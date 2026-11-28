@@ -1,0 +1,55 @@
+Study OS v95 — Current Working Master v6 QA
+Date: 2026-11-28
+Status: private working master; v95 brand + UI redesign v1 + UI quality v2-v8 + workflow audit v1 + performance pass v1 + storage/recovery/sync safety pass v1. Not published.
+
+AUTOMATED TESTS
+- 115 total Node test cases: 114 passed, 0 failed, 1 skipped.
+- The skipped test is the external v91 timer-format byte comparison; the standalone v91 reference file is not present in this runtime.
+- New recovery logic tests cover nested study/exam validation, schema-v80 backup normalization, SHA-256 verification, checksum corruption, missing checksum, unknown algorithms, shape-only fallback, local-settings validation, and local snapshot signature validation.
+- New in-memory IndexedDB tests cover snapshot creation, automatic deduplication, readback, and bounded retention: 3 general + 2 before-cloud-apply + 2 before-restore snapshots.
+- New cloud/storage contract tests cover the IndexedDB module connection, legacy-copy migration order, safe restore marker, rollback path, cloud snapshot ordering, post-backup latest-local remerge, quota-safe sync metadata, v95 cache identity and dynamic same-origin asset caching.
+- Existing UI, workflow, performance, v95 branding and data-regression suites all pass; the v91 comparison remains skipped only because the reference is absent.
+
+STORAGE / RECOVERY IMPLEMENTATION
+- `study-os-recovery-v1.js` stores local recovery snapshots in IndexedDB database `StudyOSRecoveryV1`, separate from localStorage.
+- History is bounded by category: up to 3 general/after-restore snapshots, 2 before-cloud-apply snapshots and 2 before-restore snapshots.
+- The legacy localStorage cloud backup is migrated only after IndexedDB confirms the snapshot commit; the old key is removed only after that success.
+- Full backup schema is version 80. SHA-256 is used when both digest operations succeed; otherwise the export is explicitly labeled `shape-only` with null digests. Import validates structure and warns when a cryptographic checksum is not present.
+- SHA-256 backup import fails closed on missing digests, unsupported algorithms, inability to compute the digest, or mismatch.
+- Restore validates nested study/exam data and allowed local preference values, writes a pre-restore IndexedDB snapshot and a recovery marker, then applies the new state. On quota failure it attempts to restore the prior localStorage state; if rollback fails, the marker and safe snapshot remain available on next startup.
+- Local snapshot restore validates JSON structure and its stored corruption signature. Invalid/empty records are shown as unavailable instead of offering a broken restore button.
+- All full-backup export entry points (settings, report JSON export, exportAll) use the v80 exporter; the import entry point opens the unified recovery dialog.
+- The recovery status estimates browser storage use. `navigator.storage.persist()` is an explicit user action and may be denied by the browser.
+
+CLOUD-SYNC SAFETY
+- Before applying remote educational data, cloud reconciliation commits a local IndexedDB snapshot.
+- After the asynchronous snapshot is committed, reconciliation re-reads local data and rebuilds the three-way merge against the latest local state. This prevents changes made during the snapshot window from being overwritten by a stale pre-snapshot merge.
+- If the local educational payload already equals the intended payload, no redundant before-cloud snapshot is created.
+- If localStorage cannot be read or the safe snapshot cannot be committed, the remote apply is stopped.
+- Sync metadata quota failures are caught and shown as an explicit warning; they do not throw through the main educational data write.
+
+SYNTAX / STATIC VALIDATION
+- All standalone JavaScript and CommonJS test files pass `node --check`.
+- All 9 CSS files parse with tinycss2 and zero CSS parser errors.
+- `manifest.webmanifest` parses as valid JSON.
+- Existing v95 test suite parses all inline scripts in `index.html` and verifies referenced local assets.
+
+INTEGRITY / SCOPE
+- `sw.js`, `manifest.webmanifest`, `study-os-v93.js` and the v95 Service Worker cache identity remain byte-identical to the v5 baseline.
+- `cloud-sync.js` has an additive safety change; cloud schema, auth/session/config keys, Supabase project and two-key educational allowlist are unchanged.
+- No study data, production account, Supabase row, migration, Edge Function, invite, AI request or deployment was accessed or changed.
+- The new recovery JavaScript is dynamically cached by the existing same-origin GET handler after a successful online fetch. Add it to the explicit shell precache list and bump the cache identity only in final release consolidation.
+
+NOT VERIFIED / REMAINING
+- The in-memory IndexedDB test is a logic test, not a real browser IndexedDB test.
+- Real browser reload/recovery, actual quota behavior, cross-tab storage events, browser persistence grants, and file-picker/import/export flows remain to be tested in Chrome and Safari.
+- No live Supabase two-device synchronization/conflict test or offline-reconnect test was performed.
+- No PWA install/update/offline launch test was performed. Full headless Chromium navigation is blocked in this execution environment; it is not counted as passed.
+- No physical device test on Windows laptop, Lenovo tablet, phone, Safari/iOS or installed PWA was performed in this pass.
+- Prior 55 workflow interaction scenarios and the prior viewport audit are carried forward from earlier passes; they were not all rerun after the storage changes.
+- A very large imported archive should be tried on the actual target device before release. Browser-managed storage can still be evicted; a downloaded JSON backup remains important.
+
+RELEASE SAFETY
+- This is the only private development master for continued work; no publish/deploy occurred.
+- Keep release identity and v95 cache metadata untouched for now.
+- In final release, add `study-os-recovery-v1.js` to the explicit Service Worker shell list, bump the cache and registration query versions together, verify the offline update flow, and then produce one consolidated release package.

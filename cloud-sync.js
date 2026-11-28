@@ -1,4 +1,4 @@
-/* Study OS cloud sync v94 — production: educational data sync only; device-local preferences retained locally. */
+/* Study OS cloud sync v95 branding refresh — production: educational data sync only; device-local preferences retained locally. */
 (function () {
   'use strict';
   // Production compatibility: retain the existing v79 config/session/meta keys so current accounts stay signed in.
@@ -28,7 +28,17 @@
   function getConfig() { var saved = readJSON(CONFIG_KEY, null); return saved && saved.url && saved.key ? saved : DEFAULT_CONFIG; }
   function getSession() { return readJSON(SESSION_KEY, null); }
   function getMeta() { return readJSON(META_KEY, { lastRemoteUpdatedAt: null, initialized: false, dirty: false, basePayload: null, lastLocalChangeAt: 0 }); }
-  function setMeta(patch) { var m = getMeta(); Object.keys(patch).forEach(function (k) { m[k] = patch[k]; }); writeJSON(META_KEY, m); }
+  function setMeta(patch) {
+    var m = getMeta(); Object.keys(patch).forEach(function (k) { m[k] = patch[k]; });
+    try { writeJSON(META_KEY, m); state.metaPersistFailed = false; return true; }
+    catch (e) {
+      // Never let a sync-bookkeeping quota failure bubble through the app's data write.
+      // The educational record has already been written locally; mark sync as needing attention.
+      state.metaPersistFailed = true; state.dirty = true;
+      try { note('دادهٔ این دستگاه ذخیره شد، اما فضای کافی برای ثبت وضعیت همگام‌سازی نیست. یک پشتیبان کامل دانلود کن.', true); } catch (_) {}
+      return false;
+    }
+  }
   function safeParse(raw, fallback) {
     try { return raw == null ? fallback : JSON.parse(raw); } catch (e) { return fallback; }
   }
@@ -221,10 +231,22 @@
     });
   }
   function backupLocalBeforeRestore() {
+    var hasLocalStore = false;
+    try { hasLocalStore = DATA_KEYS.some(function (key) { return localStorage.getItem(key) !== null; }); }
+    catch (readError) { note('خواندن اطلاعات محلی ممکن نیست؛ دریافت نسخهٔ ابری برای حفظ داده‌ها متوقف شد.', true); return Promise.reject(readError); }
+    if (!hasLocalStore) return Promise.resolve();
+    // Prefer an IndexedDB recovery snapshot so cloud reconciliation does not duplicate
+    // a potentially multi-megabyte study archive inside localStorage.
+    if (window.StudyOSRecoveryV1 && typeof window.StudyOSRecoveryV1.takeSnapshot === 'function') {
+      return window.StudyOSRecoveryV1.takeSnapshot('before-cloud-apply').catch(function (err) {
+        note('نسخهٔ امن محلی پیش از همگام‌سازی ساخته نشد؛ برای جلوگیری از جایگزینی بدون پشتیبان، دریافت دادهٔ ابری متوقف شد.', true);
+        throw err;
+      });
+    }
     var backupKey = 'studyOSLocalBackupBeforeCloudV89';
-    if (localStorage.getItem(backupKey)) return;
-    try { localStorage.setItem(backupKey, JSON.stringify(snapshot())); }
-    catch (e) { note('فضای مرورگر برای تهیهٔ نسخهٔ پشتیبان کافی نیست؛ همگام‌سازی متوقف شد.', true); throw e; }
+    if (localStorage.getItem(backupKey)) return Promise.resolve();
+    try { localStorage.setItem(backupKey, JSON.stringify(snapshot())); return Promise.resolve(); }
+    catch (e) { note('فضای مرورگر برای تهیهٔ نسخهٔ پشتیبان کافی نیست؛ همگام‌سازی متوقف شد.', true); return Promise.reject(e); }
   }
   function canonical(value) {
     if (value === undefined) return 'undefined';
@@ -313,32 +335,46 @@
     if (!payload || typeof payload !== 'object') return false;
     return Object.keys(payload).some(function (key) { return DATA_KEYS.indexOf(key) === -1; });
   }
-  function writeLocalPayload(payload, updatedAt) {
-    var changed = [];
-    backupLocalBeforeRestore();
-    state.applying = true;
-    try {
-      DATA_KEYS.forEach(function (key) {
-        var next = Object.prototype.hasOwnProperty.call(payload || {}, key) ? String(payload[key]) : null;
-        var current = localStorage.getItem(key);
-        // Keep device-specific navigation/timer defaults and preferences when applying remote study data.
-        if (key === STUDY_DATA_KEY && next !== null) next = preserveDeviceLocalStudyFields(next, current);
-        if (current === next) return;
-        if (next === null) localStorage.removeItem(key); else localStorage.setItem(key, next);
-        changed.push(key);
-      });
-    } finally { state.applying = false; }
-    if (changed.length) {
-      try { window.dispatchEvent(new CustomEvent('studyos:cloud-data-updated', { detail: { changedKeys: changed, updatedAt: updatedAt || null } })); } catch (e) {}
-    }
-    return changed;
+  function writeLocalPayload(payload, updatedAt, rebuildAfterBackup) {
+    var atStart = snapshot();
+    // If reconciliation would not change local educational data, avoid an unnecessary IDB snapshot.
+    if (payloadEqual(atStart, payload)) return Promise.resolve([]);
+    return backupLocalBeforeRestore().then(function () {
+      // IndexedDB backup is asynchronous. Re-merge against the latest local state afterwards,
+      // so a study action made while the snapshot is being committed is not overwritten.
+      var currentBeforeWrite = snapshot();
+      var nextPayload = typeof rebuildAfterBackup === 'function' ? rebuildAfterBackup(currentBeforeWrite) : payload;
+      if (payloadEqual(currentBeforeWrite, nextPayload)) return [];
+      var changed = [];
+      state.applying = true;
+      try {
+        DATA_KEYS.forEach(function (key) {
+          var next = Object.prototype.hasOwnProperty.call(nextPayload || {}, key) ? String(nextPayload[key]) : null;
+          var current = localStorage.getItem(key);
+          // Keep device-specific navigation/timer defaults and preferences when applying remote study data.
+          if (key === STUDY_DATA_KEY && next !== null) next = preserveDeviceLocalStudyFields(next, current);
+          if (current === next) return;
+          if (next === null) localStorage.removeItem(key); else localStorage.setItem(key, next);
+          changed.push(key);
+        });
+      } finally { state.applying = false; }
+      if (changed.length) {
+        try { window.dispatchEvent(new CustomEvent('studyos:cloud-data-updated', { detail: { changedKeys: changed, updatedAt: updatedAt || null } })); } catch (e) {}
+      }
+      return changed;
+    });
   }
   function updateSyncedMeta(remote) {
     var payload = remote && remote.payload ? normalizeSyncPayload(remote.payload) : snapshot();
-    setMeta({ lastRemoteUpdatedAt: remote && remote.updated_at || null, initialized: true, dirty: false, basePayload: payload, lastLocalChangeAt: 0 });
-    state.dirty = false;
-    setStatus('همگام است', 'ok');
-    note('اطلاعات آموزشی همگام شدند؛ تنظیمات ظاهری و صدای این دستگاه محلی باقی می‌مانند.');
+    var stored = setMeta({ lastRemoteUpdatedAt: remote && remote.updated_at || null, initialized: true, dirty: false, basePayload: payload, lastLocalChangeAt: 0 });
+    state.dirty = !stored;
+    if (stored) {
+      setStatus('همگام است', 'ok');
+      note('اطلاعات آموزشی همگام شدند؛ تنظیمات ظاهری و صدای این دستگاه محلی باقی می‌مانند.');
+    } else {
+      setStatus('همگام شد؛ وضعیت محلی ذخیره نشد', 'warn');
+      note('داده‌ها به ابر رسیدند، اما وضعیت محلی همگام‌سازی به‌دلیل کمبود فضای مرورگر ثبت نشد. یک پشتیبان دانلود کن.', true);
+    }
   }
   function reconcileRemote(remote, attempt) {
     attempt = attempt || 0;
@@ -353,28 +389,36 @@
     var base = meta.initialized && meta.basePayload ? normalizeSyncPayload(meta.basePayload) : {};
     var remotePayload = remote && remote.payload && typeof remote.payload === 'object' ? normalizeSyncPayload(remote.payload) : (meta.initialized && meta.basePayload ? normalizeSyncPayload(meta.basePayload) : {});
     var merged = mergePayload(base, localAtStart, remotePayload, localTime, remoteTime);
-    writeLocalPayload(merged, remote && remote.updated_at);
-    var localNow = snapshot();
-    if (remote && payloadEqual(localNow, normalizeSyncPayload(remote.payload)) && !payloadHasLegacyDeviceSettings(remote.payload)) {
-      updateSyncedMeta(remote);
-      if (state.localRevision !== revisionAtStart) { state.dirty = true; setMeta({ dirty: true }); setTimeout(function () { runSync(false); }, 120); }
-      return Promise.resolve(remote);
-    }
-    setStatus('در حال هماهنگ‌سازی…', 'busy');
-    return saveRemote(localNow, remote && remote.updated_at || null).then(function (result) {
-      if (result.conflict) return getRemote().then(function (latest) { return reconcileRemote(latest, attempt + 1); });
-      var savedRow = result.row || { payload: localNow, updated_at: null };
-      var currentChanged = state.localRevision !== revisionAtStart;
-      setMeta({ lastRemoteUpdatedAt: savedRow.updated_at, initialized: true, dirty: currentChanged, basePayload: normalizeSyncPayload(savedRow.payload || localNow), lastLocalChangeAt: currentChanged ? (state.lastLocalChangeAt || Date.now()) : 0 });
-      state.dirty = currentChanged;
-      if (currentChanged) {
-        setStatus('تغییر تازه در صف ارسال', 'warn');
-        setTimeout(function () { runSync(false); }, 120);
-      } else {
-        setStatus('همگام است', 'ok');
-        note('اطلاعات آموزشی همگام شدند؛ تنظیمات ظاهری و صدای این دستگاه محلی باقی می‌مانند.');
+    return writeLocalPayload(merged, remote && remote.updated_at, function (latestLocal) {
+      var latestMeta = getMeta();
+      var latestLocalTime = Number(latestMeta.lastLocalChangeAt || state.lastLocalChangeAt || localTime);
+      return mergePayload(base, latestLocal, remotePayload, latestLocalTime, remoteTime);
+    }).then(function () {
+      var localNow = snapshot();
+      if (remote && payloadEqual(localNow, normalizeSyncPayload(remote.payload)) && !payloadHasLegacyDeviceSettings(remote.payload)) {
+        updateSyncedMeta(remote);
+        if (state.localRevision !== revisionAtStart) { state.dirty = true; setMeta({ dirty: true }); setTimeout(function () { runSync(false); }, 120); }
+        return remote;
       }
-      return savedRow;
+      setStatus('در حال هماهنگ‌سازی…', 'busy');
+      return saveRemote(localNow, remote && remote.updated_at || null).then(function (result) {
+        if (result.conflict) return getRemote().then(function (latest) { return reconcileRemote(latest, attempt + 1); });
+        var savedRow = result.row || { payload: localNow, updated_at: null };
+        var currentChanged = state.localRevision !== revisionAtStart;
+        var metaStored = setMeta({ lastRemoteUpdatedAt: savedRow.updated_at, initialized: true, dirty: currentChanged, basePayload: normalizeSyncPayload(savedRow.payload || localNow), lastLocalChangeAt: currentChanged ? (state.lastLocalChangeAt || Date.now()) : 0 });
+        state.dirty = currentChanged || !metaStored;
+        if (!metaStored) {
+          setStatus('همگام شد؛ وضعیت محلی ذخیره نشد', 'warn');
+          note('داده به ابر ارسال شد، اما فضای کافی برای ثبت مبنای همگام‌سازی در این مرورگر نیست. یک پشتیبان دانلود کن.', true);
+        } else if (currentChanged) {
+          setStatus('تغییر تازه در صف ارسال', 'warn');
+          setTimeout(function () { runSync(false); }, 120);
+        } else {
+          setStatus('همگام است', 'ok');
+          note('اطلاعات آموزشی همگام شدند؛ تنظیمات ظاهری و صدای این دستگاه محلی باقی می‌مانند.');
+        }
+        return savedRow;
+      });
     });
   }
   function finishSync() {
@@ -667,7 +711,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=94', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=95', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {

@@ -1,3 +1,30 @@
-Study OS v94 — Production Release Candidate
-Based on stable v91 UI and v93.2.1 additions.
-Not yet published to GitHub Pages or deployed to Supabase.
+Study OS v95 — Current Working Master v6
+Baseline: v95 branded working master.
+Integrated working updates:
+- Visual identity and PWA icon set.
+- Responsive UI redesign v1.
+- UI quality passes v2 through v8.
+- Workflow behavior audit v1.
+- Large-data, reporting and review/planner performance pass v1.
+- Storage, recovery and cloud-reconciliation safety pass v1.
+
+Storage/recovery v1:
+- Local recovery snapshots are stored in a dedicated IndexedDB database (`StudyOSRecoveryV1`), not duplicated into localStorage.
+- Snapshot history is bounded by category: up to 3 general/after-restore snapshots, 2 before-cloud-apply snapshots and 2 before-restore snapshots.
+- The old `studyOSLocalBackupBeforeCloudV89` localStorage copy is migrated to IndexedDB only after the IndexedDB commit succeeds; the legacy key is then removed.
+- Full backup export uses schema version 80 and SHA-256 checksums when Web Crypto is available. Without Web Crypto, it is explicitly marked `shape-only` and the restore confirmation warns that no cryptographic checksum is available.
+- Import accepts the prior v79 full backup and legacy study-only / exam-only JSON formats, with nested shape validation.
+- Restore takes a pre-restore snapshot, writes an IndexedDB recovery marker, replaces the selected stores with rollback on write failure, and leaves a recoverable marker if rollback cannot complete.
+- Local snapshot restores validate stored JSON shape and local corruption signature before enabling the restore action.
+- The account settings backup, report JSON backup and import entry points route through the same recovery module.
+- Cloud reconciliation waits for a local IndexedDB snapshot before applying remote data. After that asynchronous snapshot completes, the merge is rebuilt against the latest local state to avoid overwriting study actions made during the snapshot window.
+- Cloud metadata quota errors are caught and surfaced as sync warnings; they do not bubble through the main educational data write.
+
+Unchanged production compatibility:
+- Study data model and current localStorage keys remain unchanged.
+- Cloud sync still shares only `pasokhBargDigitalV2` and `pasokhBargStudyOS_v2`.
+- Supabase project, RLS, database schema, session/config keys and sharing rules are unchanged.
+- `sw.js`, `manifest.webmanifest`, `study-os-v93.js` and the v95 Service Worker cache identity remain unchanged. The new recovery module is fetched as a same-origin asset and dynamically cached after a successful online request; it will be added to the explicit shell list and the cache identity bumped only during final release consolidation.
+
+This is the continuing private development master, not a published release.
+Keep adding approved changes here; consolidate final release assets, Service Worker cache metadata, and final QA only once the user approves the complete update set.

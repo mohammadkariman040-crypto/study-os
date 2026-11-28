@@ -1,0 +1,44 @@
+Study OS v95 — UI Redesign v1 (integrated into current working master)
+Date: 2026-11-28
+Status: Integrated working source; not a published release.
+
+REGRESSION TESTS
+- Base v95 branding/regression suite: 23 passed, 0 failed, 1 skipped.
+- UI redesign contract suite: 6 passed, 0 failed.
+- Combined: 29 passed, 0 failed, 1 skipped.
+- The skipped test compares timer formatting byte-for-byte with a separate v91 reference file that is not available in this runtime.
+
+MERGE INTEGRITY
+- UI redesign v1 is integrated directly into the current working copy derived from v95 branded.
+- v95 emblem, wordmark, favicon, Apple touch icon and PWA icon assets are retained.
+- Existing study-os-v93.js, cloud-sync.js, Supabase configuration, migrations and server functions are retained.
+- index.html retains v95 branding and adds the system appearance mode plus the responsive UI layer.
+- cloud-sync.js is byte-identical to the v95 branded source.
+- The original v95 branded release ZIP remains unchanged as the rollback/reference artifact.
+
+STATIC VALIDATION
+- ui-redesign-v1.js, study-os-v93.js and cloud-sync.js pass node --check.
+- Branding suite confirms inline scripts parse and required local assets are present.
+- manifest.webmanifest parses as valid JSON.
+- UI CSS parses with 169 top-level rules and no parser errors.
+- UI contract tests confirm automatic device layout, five mobile primary destinations, More menu, unified theme settings, and accessible drawer states.
+
+RESPONSIVE NAVIGATION BROWSER CHECK
+- Chromium harness at 390x844 viewport.
+- Exactly five primary tabs visible: dash, planner, tasks, stopwatch, review.
+- Exactly one More button visible.
+- More menu opens and displays calendar, manual test, reports, assistant and admin.
+- Music moved into More > Focus, not the primary rail.
+- Harness is an isolated navigation fixture, not a full end-to-end run of every app page.
+
+NOT YET VERIFIED
+- Full interactive run of all pages in actual Chrome on the user's Windows laptop.
+- Physical phone/tablet rendering, touch gestures, and orientation.
+- OS appearance changes across a live light/dark mode switch.
+- Final Service Worker cache list/version and PWA offline install behavior.
+- Full layout checks for all long forms, tables, dialogs and edge-width phones.
+
+IMPORTANT
+- This current working master is not deployed.
+- The original v95 release archive has not been overwritten.
+- The Service Worker cache metadata is intentionally deferred until all planned updates are complete.

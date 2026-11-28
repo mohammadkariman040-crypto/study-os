@@ -1,0 +1,29 @@
+Study OS v95 — Brand Integration QA
+
+SOURCE BASE
+- Based on the v94 production release candidate.
+- Existing v94 application logic, local storage and cloud sync code paths were preserved.
+
+BRAND INTEGRATION
+- New square emblem used for 192px/512px PWA icons, Apple touch icon and browser favicons.
+- New round emblem placed in the answer-sheet identity signature, Study OS app topbar, launcher and navigation drawer.
+- Study OS wordmark banner placed on the Study OS dashboard.
+- Full brand-board source images retained in brand-assets/.
+- Manifest and Service Worker shell updated; cache namespace bumped to v95.
+
+STATIC VALIDATION
+- Manifest JSON parsed successfully.
+- Every icon/banner asset referenced in HTML/manifest/SW exists.
+- All source JavaScript files and inline script blocks are checked by the v95 Node regression suite.
+- Regression result: 23 passed, 0 failed, 1 skipped (standalone v91 comparison reference is not included in this archive).
+- Existing v94 behavior tests retained and rerun under v95 suite.
+
+NOT VERIFIED
+- A local Chrome preview was attempted but the runtime blocked local page navigation; no interactive browser session could be completed.
+- No physical mobile/tablet installation test was performed.
+- PWA icon rendering and banner responsiveness still require a quick device preview.
+- No GitHub Pages upload, Supabase migration or deployment was performed.
+
+SAFETY / DATA PRESERVATION
+- No local-storage key, study record schema, account/session key, Supabase URL/key, sync allowlist or server function was intentionally changed.
+- Only service-worker cache namespace and asset cache-busting references were updated.
