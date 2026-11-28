@@ -1,0 +1,19 @@
+Study OS v5 — Synthetic Performance Benchmark
+Runtime: Node.js v22.16.0
+Environment: current isolated coding container; not a mobile-device benchmark.
+Method: build deterministic synthetic data in memory, execute the current production functions 5 times, report median/min/max wall time using process.hrtime.bigint().
+
+1) reportRows aggregation
+Input: 12,000 sessions; 1,500 plans; 2,400 tasks; 800 daily test rows; dates distributed over 3,000 days.
+Output: 3,000 sparse date rows; all session/task/test/plan totals match source counts/sums (also asserted by the unit test).
+Median: 6.28 ms
+Minimum: 3.32 ms
+Maximum: 12.17 ms
+
+2) recalcPlanActual
+Input: 12,000 sessions mapped to 2,500 plans.
+Median: 2.36 ms
+Minimum: 2.30 ms
+Maximum: 5.08 ms
+
+Caution: timings vary by CPU, JS runtime, browser, dataset shape and memory pressure. They demonstrate that the tested synthetic workload executes quickly in this Node environment; they do not guarantee identical performance on the user's laptop, Lenovo tablet or any phone.

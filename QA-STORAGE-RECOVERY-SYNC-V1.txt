@@ -1,0 +1,38 @@
+Study OS v6 — Storage / Recovery / Sync pass v1
+Date: 2026-11-28
+
+IMPLEMENTED
+- IndexedDB-backed local recovery database: StudyOSRecoveryV1.
+- Bounded snapshots: 3 general/after-restore, 2 before-cloud-apply, 2 before-restore.
+- Legacy localStorage duplicate backup migration; removal only after IndexedDB commit.
+- Full backup schema v80; SHA-256 where supported; explicit shape-only fallback otherwise.
+- Fail-closed import for malformed SHA metadata, unknown algorithms, unavailable digest computation in SHA mode, checksum mismatch, malformed nested data and malformed allowed local preference values.
+- Pre-restore snapshot + persistent recovery marker + localStorage rollback attempt; retained recovery marker if rollback cannot complete.
+- Corruption signature validation for local IndexedDB snapshots and disabled restore controls for invalid/empty records.
+- Unified v80 export path for settings, report JSON export and export-all; unified restore entry point.
+- Cloud remote apply waits for a committed IndexedDB snapshot; latest local state is re-read and re-merged after the async snapshot before writes.
+- No-op reconciliation avoids redundant snapshots.
+- localStorage read failures stop remote apply; metadata quota errors are caught and surfaced as sync warning.
+
+TEST RESULTS
+- Recovery schema/integrity test script: 25 checks passed.
+- In-memory IndexedDB snapshot lifecycle test: 8 checks passed.
+- Storage/sync source-contract test script: 10 checks passed.
+- Full project regression: 115 checks total, 114 passed, 0 failed, 1 skipped (external v91 timer reference missing).
+- All standalone JS/test files pass `node --check`.
+- Nine CSS files parse with zero tinycss2 errors.
+- manifest.webmanifest parses as valid JSON.
+
+NOT VERIFIED
+- Native browser IndexedDB runtime and persistence behavior.
+- Browser storage eviction and actual quota failure recovery.
+- Actual file export/import UI in Chrome/Safari.
+- Real two-device Supabase sync, conflict handling and offline reconnect.
+- Actual PWA precache/offline launch after deployment.
+- Physical laptop/tablet/phone testing.
+- The in-memory IndexedDB shim validates application logic only; it is not a replacement for real browser testing.
+
+RELEASE POLICY
+- No production or Supabase action has been performed.
+- sw.js, manifest.webmanifest, study-os-v93.js and v95 cache identity are unchanged.
+- Final release must add study-os-recovery-v1.js to the explicit Service Worker shell list and bump cache/registration metadata together, after manual tests and user approval.

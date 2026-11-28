@@ -1,0 +1,5 @@
+/* UI Quality v6 — inline field feedback */
+#studyOS .ui-v6-inline-error{display:block;margin:6px 2px 0;color:#b42318;font-size:.82rem;font-weight:650;line-height:1.55}
+#studyOS .ui-v6-inline-error[hidden]{display:none!important}
+:root.dark #studyOS .ui-v6-inline-error{color:#ff9b9b}
+#studyOS input[aria-invalid="true"]{border-color:#cf5555!important;box-shadow:0 0 0 2px rgba(207,85,85,.12)}

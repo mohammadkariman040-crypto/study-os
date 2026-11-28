@@ -1,0 +1,442 @@
+TAP version 13
+# Subtest: v2 quality layer is loaded after the integrated v1 redesign
+ok 1 - v2 quality layer is loaded after the integrated v1 redesign
+  ---
+  duration_ms: 1.125401
+  type: 'test'
+  ...
+# Subtest: semantic icon metadata matches all primary and secondary destinations
+ok 2 - semantic icon metadata matches all primary and secondary destinations
+  ---
+  duration_ms: 0.244688
+  type: 'test'
+  ...
+# Subtest: active navigation exposes current page to assistive technology
+ok 3 - active navigation exposes current page to assistive technology
+  ---
+  duration_ms: 0.10661
+  type: 'test'
+  ...
+# Subtest: page motion is triggered only by explicit navigation and reduced motion is respected
+ok 4 - page motion is triggered only by explicit navigation and reduced motion is respected
+  ---
+  duration_ms: 0.124727
+  type: 'test'
+  ...
+# Subtest: first-run guide has persistent local dismissal and does not reappear after dismissal
+ok 5 - first-run guide has persistent local dismissal and does not reappear after dismissal
+  ---
+  duration_ms: 0.159019
+  type: 'test'
+  ...
+# Subtest: redundant visual copy is reduced but critical privacy/security copy is not removed
+ok 6 - redundant visual copy is reduced but critical privacy/security copy is not removed
+  ---
+  duration_ms: 0.854124
+  type: 'test'
+  ...
+# Subtest: generic page-head explanations are hidden while dates and privacy context remain available
+ok 7 - generic page-head explanations are hidden while dates and privacy context remain available
+  ---
+  duration_ms: 0.234773
+  type: 'test'
+  ...
+# Subtest: touch targets, safe areas and mobile input sizes receive explicit finishing rules
+ok 8 - touch targets, safe areas and mobile input sizes receive explicit finishing rules
+  ---
+  duration_ms: 0.143386
+  type: 'test'
+  ...
+# Subtest: v2 keeps the release manifest and service worker untouched
+ok 9 - v2 keeps the release manifest and service worker untouched
+  ---
+  duration_ms: 0.395555
+  type: 'test'
+  ...
+# Subtest: v3 and v4 responsive quality layers are included inside the document body in order
+ok 10 - v3 and v4 responsive quality layers are included inside the document body in order
+  ---
+  duration_ms: 2.897285
+  type: 'test'
+  ...
+# Subtest: late-mounted focus music control is moved from the rail into More > Focus
+ok 11 - late-mounted focus music control is moved from the rail into More > Focus
+  ---
+  duration_ms: 0.202194
+  type: 'test'
+  ...
+# Subtest: selecting music closes More and the cloud panel so the music dialog remains topmost
+ok 12 - selecting music closes More and the cloud panel so the music dialog remains topmost
+  ---
+  duration_ms: 0.131137
+  type: 'test'
+  ...
+# Subtest: media-dialog controls remain touch friendly and form fields avoid mobile auto-zoom
+ok 13 - media-dialog controls remain touch friendly and form fields avoid mobile auto-zoom
+  ---
+  duration_ms: 0.188904
+  type: 'test'
+  ...
+# Subtest: answer-sheet header book and settings actions have 44px mobile hit boxes
+ok 14 - answer-sheet header book and settings actions have 44px mobile hit boxes
+  ---
+  duration_ms: 0.183806
+  type: 'test'
+  ...
+# Subtest: report export labels provide a large hit area while native checkbox indicators stay compact
+ok 15 - report export labels provide a large hit area while native checkbox indicators stay compact
+  ---
+  duration_ms: 0.136165
+  type: 'test'
+  ...
+# Subtest: release manifest and service worker stay at the v95 baseline until final consolidation
+ok 16 - release manifest and service worker stay at the v95 baseline until final consolidation
+  ---
+  duration_ms: 0.305019
+  type: 'test'
+  ...
+# Subtest: answer-sheet library controls preserve 44px touch targets on portrait and landscape tablets
+ok 17 - answer-sheet library controls preserve 44px touch targets on portrait and landscape tablets
+  ---
+  duration_ms: 0.179159
+  type: 'test'
+  ...
+# Subtest: media dialog close button scales to 44px for touch and 40px for desktop pointer
+ok 18 - media dialog close button scales to 44px for touch and 40px for desktop pointer
+  ---
+  duration_ms: 0.333041
+  type: 'test'
+  ...
+# Subtest: v5 typography layer is included after responsive and touch quality layers
+ok 19 - v5 typography layer is included after responsive and touch quality layers
+  ---
+  duration_ms: 2.180037
+  type: 'test'
+  ...
+# Subtest: repeated dashboard and review instructions are removed without hiding useful empty states
+ok 20 - repeated dashboard and review instructions are removed without hiding useful empty states
+  ---
+  duration_ms: 0.326611
+  type: 'test'
+  ...
+# Subtest: secondary form text receives a readable minimum and weekday labels remain compact
+ok 21 - secondary form text receives a readable minimum and weekday labels remain compact
+  ---
+  duration_ms: 0.161894
+  type: 'test'
+  ...
+# Subtest: privacy and security explanations are not targeted for hiding
+ok 22 - privacy and security explanations are not targeted for hiding
+  ---
+  duration_ms: 0.238668
+  type: 'test'
+  ...
+# Subtest: v6 quality layer is included after v5
+ok 23 - v6 quality layer is included after v5
+  ---
+  duration_ms: 1.486414
+  type: 'test'
+  ...
+# Subtest: custom task blank title receives inline accessible validation
+ok 24 - custom task blank title receives inline accessible validation
+  ---
+  duration_ms: 0.204508
+  type: 'test'
+  ...
+# Subtest: custom planner task blank title receives inline accessible validation
+ok 25 - custom planner task blank title receives inline accessible validation
+  ---
+  duration_ms: 0.096905
+  type: 'test'
+  ...
+# Subtest: task deletion and bulk clear require explicit confirmation
+ok 26 - task deletion and bulk clear require explicit confirmation
+  ---
+  duration_ms: 0.097847
+  type: 'test'
+  ...
+# Subtest: validation error styling remains legible in both themes
+ok 27 - validation error styling remains legible in both themes
+  ---
+  duration_ms: 0.238859
+  type: 'test'
+  ...
+# Subtest: custom form accessibility state survives MutationObserver rerenders
+ok 28 - custom form accessibility state survives MutationObserver rerenders
+  ---
+  duration_ms: 0.187913
+  type: 'test'
+  ...
+# Subtest: opening an exam preserves its subject and rebuilds book and chapter selectors
+ok 29 - opening an exam preserves its subject and rebuilds book and chapter selectors
+  ---
+  duration_ms: 0.228994
+  type: 'test'
+  ...
+# Subtest: report aggregation uses one pass and preserves all daily totals for a short range
+ok 30 - report aggregation uses one pass and preserves all daily totals for a short range
+  ---
+  duration_ms: 8.762339
+  type: 'test'
+  ...
+# Subtest: large-range report aggregation remains sparse and retains every source record
+ok 31 - large-range report aggregation remains sparse and retains every source record
+  ---
+  duration_ms: 28.283829
+  type: 'test'
+  ...
+# Subtest: planned actual time recalculation is one-pass and restores session-completed flags
+ok 32 - planned actual time recalculation is one-pass and restores session-completed flags
+  ---
+  duration_ms: 5.929932
+  type: 'test'
+  ...
+# Subtest: test aggregation resolves subject names through a precomputed map
+ok 33 - test aggregation resolves subject names through a precomputed map
+  ---
+  duration_ms: 1.317911
+  type: 'test'
+  ...
+# Subtest: review queue maps subject ids once, including external review items
+ok 34 - review queue maps subject ids once, including external review items
+  ---
+  duration_ms: 6.369142
+  type: 'test'
+  ...
+# Subtest: due-review badge counter matches the full review queue without allocating or sorting it
+ok 35 - due-review badge counter matches the full review queue without allocating or sorting it
+  ---
+  duration_ms: 1.886084
+  type: 'test'
+  ...
+# Subtest: large task, review, planner and report lists are progressively rendered without truncating exports
+ok 36 - large task, review, planner and report lists are progressively rendered without truncating exports
+  ---
+  duration_ms: 0.774294
+  type: 'test'
+  ...
+# Subtest: daily report paging reuses one sorted row snapshot and export guards warn without truncating data
+ok 37 - daily report paging reuses one sorted row snapshot and export guards warn without truncating data
+  ---
+  duration_ms: 0.296947
+  type: 'test'
+  ...
+# Subtest: dashboard report aggregation no longer rescans all sessions for each weekday
+ok 38 - dashboard report aggregation no longer rescans all sessions for each weekday
+  ---
+  duration_ms: 0.696607
+  type: 'test'
+  ...
+# Subtest: PDF report keeps complete export data, repeated table headers, and guarded large-print generation
+ok 39 - PDF report keeps complete export data, repeated table headers, and guarded large-print generation
+  ---
+  duration_ms: 0.459852
+  type: 'test'
+  ...
+# Subtest: v8 progressive controls are accessible, touch-sized, and follow reduced-motion preferences
+ok 40 - v8 progressive controls are accessible, touch-sized, and follow reduced-motion preferences
+  ---
+  duration_ms: 0.456916
+  type: 'test'
+  ...
+# Subtest: large Excel worksheets split into safe sheets with repeated headers and no lost rows
+ok 41 - large Excel worksheets split into safe sheets with repeated headers and no lost rows
+  ---
+  duration_ms: 133.959203
+  type: 'test'
+  ...
+# Subtest: PDF report follows selected daily-summary section and protects very large print jobs
+ok 42 - PDF report follows selected daily-summary section and protects very large print jobs
+  ---
+  duration_ms: 0.502105
+  type: 'test'
+  ...
+# Subtest: responsive device profile is automatic and manual device picker is not exposed
+ok 43 - responsive device profile is automatic and manual device picker is not exposed
+  ---
+  duration_ms: 0.813833
+  type: 'test'
+  ...
+# Subtest: mobile navigation keeps five primary tabs and hides overflow choices
+ok 44 - mobile navigation keeps five primary tabs and hides overflow choices
+  ---
+  duration_ms: 0.222825
+  type: 'test'
+  ...
+# Subtest: music and advanced visual preferences stay outside the primary navigation
+ok 45 - music and advanced visual preferences stay outside the primary navigation
+  ---
+  duration_ms: 1.056198
+  type: 'test'
+  ...
+# Subtest: settings provide system, light and dark themes while backup controls are retained
+ok 46 - settings provide system, light and dark themes while backup controls are retained
+  ---
+  duration_ms: 0.240892
+  type: 'test'
+  ...
+# Subtest: mobile book drawer and overlays expose accessible expanded/hidden state
+ok 47 - mobile book drawer and overlays expose accessible expanded/hidden state
+  ---
+  duration_ms: 0.210296
+  type: 'test'
+  ...
+# Subtest: redesign remains a separate additive layer and does not modify service-worker release metadata
+ok 48 - redesign remains a separate additive layer and does not modify service-worker release metadata
+  ---
+  duration_ms: 0.682296
+  type: 'test'
+  ...
+# Subtest: v95 app extension, sync layer and service worker pass JavaScript syntax parsing
+ok 49 - v95 app extension, sync layer and service worker pass JavaScript syntax parsing
+  ---
+  duration_ms: 4.546343
+  type: 'test'
+  ...
+# Subtest: Persian timer digit formatting remains byte-identical to stable v91
+ok 50 - Persian timer digit formatting remains byte-identical to stable v91 # SKIP
+  ---
+  duration_ms: 0.194533
+  type: 'test'
+  ...
+# Subtest: AI context does not double-count manual tests included in API.testRows
+ok 51 - AI context does not double-count manual tests included in API.testRows
+  ---
+  duration_ms: 3.551378
+  type: 'test'
+  ...
+# Subtest: AI target range is withheld until three comparable manual results exist
+ok 52 - AI target range is withheld until three comparable manual results exist
+  ---
+  duration_ms: 9.336662
+  type: 'test'
+  ...
+# Subtest: calendar seed date counts and test-day weekdays match the source schedules
+ok 53 - calendar seed date counts and test-day weekdays match the source schedules
+  ---
+  duration_ms: 13.684247
+  type: 'test'
+  ...
+# Subtest: cloud sync shares the two educational stores and strips per-device preference fields
+ok 54 - cloud sync shares the two educational stores and strips per-device preference fields
+  ---
+  duration_ms: 0.144848
+  type: 'test'
+  ...
+# Subtest: goal prompt pauses measured time for 10 seconds then auto-resumes
+ok 55 - goal prompt pauses measured time for 10 seconds then auto-resumes
+  ---
+  duration_ms: 0.423496
+  type: 'test'
+  ...
+# Subtest: multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+ok 56 - multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+  ---
+  duration_ms: 0.433893
+  type: 'test'
+  ...
+# Subtest: question and key cards update in place for one answer or key change
+ok 57 - question and key cards update in place for one answer or key change
+  ---
+  duration_ms: 0.464108
+  type: 'test'
+  ...
+# Subtest: external review questions are included in subject, source and chapter filters
+ok 58 - external review questions are included in subject, source and chapter filters
+  ---
+  duration_ms: 0.608655
+  type: 'test'
+  ...
+# Subtest: music panel has verified long-form selections and a non-bypass fallback link
+ok 59 - music panel has verified long-form selections and a non-bypass fallback link
+  ---
+  duration_ms: 0.421945
+  type: 'test'
+  ...
+# Subtest: account-data access is owner-consented, audited and summary scope returns counts only
+ok 60 - account-data access is owner-consented, audited and summary scope returns counts only
+  ---
+  duration_ms: 0.177607
+  type: 'test'
+  ...
+# Subtest: AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+ok 61 - AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+  ---
+  duration_ms: 0.178388
+  type: 'test'
+  ...
+# Subtest: music preference always falls back to a real verified selection and presents checked durations
+ok 62 - music preference always falls back to a real verified selection and presents checked durations
+  ---
+  duration_ms: 0.087141
+  type: 'test'
+  ...
+# Subtest: music control is placed inside the navigation rail, not as a fixed floating obstruction
+ok 63 - music control is placed inside the navigation rail, not as a fixed floating obstruction
+  ---
+  duration_ms: 0.260602
+  type: 'test'
+  ...
+# Subtest: daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+ok 64 - daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+  ---
+  duration_ms: 0.208243
+  type: 'test'
+  ...
+# Subtest: AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+ok 65 - AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+  ---
+  duration_ms: 0.092279
+  type: 'test'
+  ...
+# Subtest: primary admin profile initialization fails closed when its database write fails
+ok 66 - primary admin profile initialization fails closed when its database write fails
+  ---
+  duration_ms: 0.064847
+  type: 'test'
+  ...
+# Subtest: all inline scripts parse and required local assets are included
+ok 67 - all inline scripts parse and required local assets are included
+  ---
+  duration_ms: 6.400399
+  type: 'test'
+  ...
+# Subtest: v95 migration is additive and does not rewrite the existing cloud snapshot table
+ok 68 - v95 migration is additive and does not rewrite the existing cloud snapshot table
+  ---
+  duration_ms: 0.283016
+  type: 'test'
+  ...
+# Subtest: local-only appearance, device layout and media preferences are not added to the cloud allowlist
+ok 69 - local-only appearance, device layout and media preferences are not added to the cloud allowlist
+  ---
+  duration_ms: 0.181392
+  type: 'test'
+  ...
+# Subtest: filtered cloud snapshot excludes local UI preferences and preserves them on remote apply
+ok 70 - filtered cloud snapshot excludes local UI preferences and preserves them on remote apply
+  ---
+  duration_ms: 2.094958
+  type: 'test'
+  ...
+# Subtest: production build preserves existing Supabase account while sharing only learning data
+ok 71 - production build preserves existing Supabase account while sharing only learning data
+  ---
+  duration_ms: 0.512741
+  type: 'test'
+  ...
+# Subtest: v95 Study OS identity assets are wired into app shell and install metadata
+ok 72 - v95 Study OS identity assets are wired into app shell and install metadata
+  ---
+  duration_ms: 7.234423
+  type: 'test'
+  ...
+1..72
+# tests 72
+# suites 0
+# pass 71
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 616.636293

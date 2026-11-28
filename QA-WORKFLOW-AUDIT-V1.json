@@ -1,0 +1,490 @@
+{
+  "checks": [
+    {
+      "name": "planner: create new plan",
+      "passed": true,
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "name": "planner: overlapping plan cancel preserves data",
+      "passed": true,
+      "detail": {
+        "rows": 1,
+        "dialog": {
+          "type": "confirm",
+          "message": "این زمان با فعالیت دیگری تداخل دارد. با همین زمان ذخیره شود؟"
+        }
+      }
+    },
+    {
+      "name": "planner: overlapping plan accepted only after confirmation",
+      "passed": true,
+      "detail": {
+        "rows": 2
+      }
+    },
+    {
+      "name": "planner: edit updates existing row",
+      "passed": true,
+      "detail": "09:00\n۴۵د\nجلسهٔ آزمایشی\nزیست‌شناسی · مطالعه\n▶\n✎\n×\n⠿\n09:00\n۶۰د\nتست‌زنی\nزیست‌شناسی · تست‌زنی\n▶\n✎\n×\n⠿"
+    },
+    {
+      "name": "planner: delete cancellation preserves plan",
+      "passed": true,
+      "detail": {
+        "rows": 2
+      }
+    },
+    {
+      "name": "planner: delete confirmation removes plan",
+      "passed": true,
+      "detail": {
+        "rows": 1
+      }
+    },
+    {
+      "name": "planner: cancel editor leaves data unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "planner: blank custom activity shows inline validation",
+      "passed": true,
+      "detail": {
+        "ariaInvalid": true,
+        "error": "عنوان فعالیت را وارد کن."
+      }
+    },
+    {
+      "name": "planner: custom activity error clears after user correction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "planner: valid custom activity saves after correction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tasks: quick add creates one task for selected subject",
+      "passed": true,
+      "detail": {
+        "before": 3,
+        "after": 4
+      }
+    },
+    {
+      "name": "tasks: duplicate active task is blocked",
+      "passed": true,
+      "detail": {
+        "count": 4,
+        "alert": "این کار برای امروز از قبل در فهرست هست."
+      }
+    },
+    {
+      "name": "tasks: completion toggle persists to rendered state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tasks: completed task allows a fresh task",
+      "passed": true,
+      "detail": {
+        "count": 5
+      }
+    },
+    {
+      "name": "tasks: blank custom task shows inline accessible error",
+      "passed": true,
+      "detail": {
+        "count": 5,
+        "ariaInvalid": true,
+        "error": "عنوان کار را بنویس."
+      }
+    },
+    {
+      "name": "tasks: custom task error clears after user correction",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tasks: custom task create works",
+      "passed": true,
+      "detail": "count=6"
+    },
+    {
+      "name": "tasks: task deletion is protected by confirmation",
+      "passed": true,
+      "detail": {
+        "before": 6,
+        "after": 6,
+        "lastDialog": {
+          "type": "confirm",
+          "message": "این کار از فهرست امروز حذف شود؟"
+        }
+      }
+    },
+    {
+      "name": "tasks: confirmed deletion removes one task",
+      "passed": true,
+      "detail": {
+        "after": 5
+      }
+    },
+    {
+      "name": "tasks: bulk clear cancellation preserves completed tasks",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tasks: confirmed bulk clear removes completed tasks",
+      "passed": true,
+      "detail": {
+        "after": 4
+      }
+    },
+    {
+      "name": "manual exam: invalid totals are rejected",
+      "passed": true,
+      "detail": {
+        "validation": "مجموع فعلی: ۳ از ۵ سؤال؛ باید برابر باشد و کل از ۲۰۰۰ بیشتر نباشد."
+      }
+    },
+    {
+      "name": "manual exam: official percent above 100 is rejected",
+      "passed": true,
+      "detail": {
+        "alert": {
+          "type": "alert",
+          "message": "درصد رسمی باید بین صفر تا صد باشد."
+        }
+      }
+    },
+    {
+      "name": "manual exam: valid result saved with calculated percentage",
+      "passed": true,
+      "detail": {
+        "rows": 1,
+        "text": "آزمون آزمایشی\nمنبع آزمایشی · 2026-11-28 · زیست‌شناسی\nکل ۵\nدرست ۳\nغلط ۱\nنزده ۱\n53.33٪ محاسباتی\n×"
+      }
+    },
+    {
+      "name": "manual exam: important questions feed review queue",
+      "passed": true,
+      "detail": "مرور؛ از ضعف تا تسلط\nشروع از مرورهای رسیده ۳\nپاک‌کردن فیلترها\n۳\nبرای مرور\n✧\nسؤال‌های رسیده\n۳\nامروز یا عقب‌افتاده\nعقب‌افتاده\n۰\nنیازمند توجه زودتر\nدر ۷ روز آینده\n۰\nمرورهای زمان‌بندی‌شده\nقبلاً مرورشده\n۰\nدارای سابقهٔ مرور\nپیدا کردن دقیق سؤال‌ها\nدرس\nهمهٔ درس‌ها\nزیست‌شناسی\nکتاب / منبع\nهمهٔ منابع\nمنبع آزمایشی\nفصل\nهمهٔ فصل‌ها\nبدون فصل\nجست‌وجو\nرسیده ۳\nآینده ۰\nهمه ۳\nمرورشده ۰\nغلط ۰\nنزده ۰\nمهم ۳\nعلامت‌دار ۰\n۳ سؤال پیدا شد\nمرتب‌شده بر اساس درس، منبع و فصل\nبازکردن همه\nبستن همه\n＋ برنامه‌ریزی ۳ مرور\n◈\nزیست‌شناسی\n۳ سؤال\n۳ رسیده\n▤\nمنبع آزمایشی\n۳ سؤال · ۳ رسیده"
+    },
+    {
+      "name": "manual exam: cancelled deletion keeps record",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "manual exam: confirmed deletion removes record",
+      "passed": true,
+      "detail": {
+        "dialogs": [
+          {
+            "type": "confirm",
+            "message": "این آزمون دستی و آمار مربوط به آن حذف شود؟"
+          },
+          {
+            "type": "confirm",
+            "message": "این آزمون دستی و آمار مربوط به آن حذف شود؟"
+          }
+        ]
+      }
+    },
+    {
+      "name": "calendar class: blank title rejected",
+      "passed": true,
+      "detail": {
+        "alert": {
+          "type": "alert",
+          "message": "نام کلاس را وارد کن."
+        }
+      }
+    },
+    {
+      "name": "calendar class: valid class saved",
+      "passed": true,
+      "detail": {
+        "text": "ان فعال بودن سایت بررسی می‌شوند. اعلان پس‌زمینه هنگام بسته‌بودن کامل مرورگر بدون راه‌اندازی سرویس اعلان سروری تضمین نمی‌شود.\nافزودن رویداد دلخواه\nبرای آزمون‌های مدرسه، کلاس جبرانی یا موعد شخصی\nعنوان\nتاریخ\nمنبع / دسته\nیادآوری\nیک روز قبل\nهمان روز\nدو روز قبل\nسه روز قبل\nتوضیح یا بودجه‌بندی\nذخیرهٔ رویداد"
+      }
+    },
+    {
+      "name": "calendar class: delete cancellation preserves class",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "calendar class: confirmed delete removes class",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "calendar event: blank title rejected",
+      "passed": true,
+      "detail": {
+        "alert": {
+          "type": "alert",
+          "message": "عنوان و تاریخ رویداد را وارد کن."
+        }
+      }
+    },
+    {
+      "name": "calendar event: valid event saved",
+      "passed": true,
+      "detail": {
+        "text": "درس / توضیح\nروز هفته\nشنبه\nیکشنبه\nدوشنبه\nسه‌شنبه\nچهارشنبه\nپنجشنبه\nجمعه\nساعت (اختیاری)\nرنگ\nآبی\nسبز\nبنفش\nکهربایی\nصورتی\nافزودن کلاس هفتگی\nیادآوری‌ها در زمان فعال بودن سایت بررسی می‌شوند. اعلان پس‌زمینه هنگام بسته‌بودن کامل مرورگر بدون راه‌اندازی سرویس اعلان سروری تضمین نمی‌شود.\nافزودن رویداد دلخواه\nبرای آزمون‌های مدرسه، کلاس جبرانی یا موعد شخصی\nعنوان\nتاریخ\nمنبع / دسته\nیادآوری\nیک روز قبل\nهمان روز\nدو روز قبل\nسه روز قبل\nتوضیح یا بودجه‌بندی\nذخیرهٔ رویداد"
+      }
+    },
+    {
+      "name": "calendar event: delete cancellation preserves event",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "calendar event: confirmed delete removes event",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: blank subject name rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: new subject creates and selects",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: duplicate subject blocked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: blank book name is rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: book creates and selects",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: blank chapter name is rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: chapter creates and selects",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: invalid question range is rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: valid exam created and opened",
+      "passed": true,
+      "detail": "آزمون آزمایشی\nمنبع آزمایشی ← فصل آزمایشی • درس آزمایشی • سؤال 10 تا 12\nحذف آزمون\nمدیریت بخش‌های آزمون\n۰\nپاسخ‌داده‌شده\n۳\nنزده\n—\nدرست (با کلید)\n—\nدرصد (با کلید)\n⏱ زمان آزمون\nزمان پیش"
+    },
+    {
+      "name": "answer sheet: opening exam preserves selected subject, book, chapter and edit action",
+      "passed": true,
+      "detail": {
+        "subject": "درس آزمایشی",
+        "book": "منبع آزمایشی",
+        "chapter": "فصل آزمایشی",
+        "editButtons": 1
+      }
+    },
+    {
+      "name": "answer sheet: answer click updates selected answer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: edit saves while retaining exam id and answer",
+      "passed": true,
+      "detail": {
+        "exam": "آزمون ویرایش‌شده\nمنبع آزمایشی ← فصل آزمایشی • درس آزمایشی • سؤال 10 تا 12\nحذف آزمون\nمدیریت بخش‌های آزمون\n۱\nپاسخ‌داده‌شده\n۲\nنزده\n—\nدرست (با کلید)\n—\nدرص"
+      }
+    },
+    {
+      "name": "answer sheet: cancel edit leaves saved exam unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: cancel exam deletion preserves it",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "answer sheet: confirmed exam deletion removes it",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stopwatch: finish saves one study session",
+      "passed": true,
+      "detail": {
+        "sessions": 1,
+        "text": "گزارش و نمودار\nاز\nتا\nدرس\nهمه درس‌ها\nزیست‌شناسی\nشیمی\nفیزیک\nریاضی\nزمین‌شناسی\nعمومی\n۷ روز\n۳۰ روز\nاین ماه\nهمه\n◷\nزمان مطالعه\n۰۰:۰۵\n۱ روز فعال · میانگین ۰ دقیقه\n▤\nجلسه‌ها\n۱\nدر بازه\n✓\nتست‌ها\n۰\nثبت‌شده در پاسخ‌برگ\n▦\nزمان برنامه\n۱ ساعت و ۴۵ دقیقه\nفعالیت‌های برنامه‌ریزی‌شده\nزمان مطالعه در روزها\n۰ دقیقه\nی\nد\nس\nچ\nپ\nج\n۰د\nش\nبرنامه در برابر مطالعه\nواقعی در برابر ب"
+      }
+    },
+    {
+      "name": "reports: cancel session deletion retains row",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "reports: confirmed session deletion removes row",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "review: no-result search shows empty result state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "review: clear filters restores baseline state",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": 55,
+  "failed": 0,
+  "errors": [],
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "این زمان با فعالیت دیگری تداخل دارد. با همین زمان ذخیره شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این زمان با فعالیت دیگری تداخل دارد. با همین زمان ذخیره شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این زمان با فعالیت دیگری تداخل دارد. با همین زمان ذخیره شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این فعالیت حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این فعالیت حذف شود؟"
+    },
+    {
+      "type": "alert",
+      "message": "این کار برای امروز از قبل در فهرست هست."
+    },
+    {
+      "type": "confirm",
+      "message": "این کار از فهرست امروز حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این کار از فهرست امروز حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "تعداد 1 کار انجام‌شده حذف شوند؟"
+    },
+    {
+      "type": "confirm",
+      "message": "تعداد 1 کار انجام‌شده حذف شوند؟"
+    },
+    {
+      "type": "alert",
+      "message": "تعداد درست، غلط و نزده باید عدد صحیح باشند و مجموعشان دقیقاً با کل سؤال‌ها برابر باشد."
+    },
+    {
+      "type": "alert",
+      "message": "درصد رسمی باید بین صفر تا صد باشد."
+    },
+    {
+      "type": "alert",
+      "message": "آزمون ثبت شد و در گزارش‌ها و آمار تست روزانه لحاظ می‌شود."
+    },
+    {
+      "type": "confirm",
+      "message": "این آزمون دستی و آمار مربوط به آن حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این آزمون دستی و آمار مربوط به آن حذف شود؟"
+    },
+    {
+      "type": "alert",
+      "message": "نام کلاس را وارد کن."
+    },
+    {
+      "type": "confirm",
+      "message": "این کلاس هفتگی حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این کلاس هفتگی حذف شود؟"
+    },
+    {
+      "type": "alert",
+      "message": "عنوان و تاریخ رویداد را وارد کن."
+    },
+    {
+      "type": "confirm",
+      "message": "این رویداد حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این رویداد حذف شود؟"
+    },
+    {
+      "type": "alert",
+      "message": "نام درس را وارد کن."
+    },
+    {
+      "type": "alert",
+      "message": "این درس از قبل وجود دارد."
+    },
+    {
+      "type": "alert",
+      "message": "نام منبع را وارد کن."
+    },
+    {
+      "type": "alert",
+      "message": "نام فصل را وارد کن."
+    },
+    {
+      "type": "alert",
+      "message": "بازهٔ شماره سؤال معتبر نیست (حداکثر ۵۰۰ سؤال)."
+    },
+    {
+      "type": "confirm",
+      "message": "آزمون «آزمون ویرایش‌شده» و همهٔ پاسخ‌ها و یادداشت‌هایش حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "آزمون «آزمون ویرایش‌شده» و همهٔ پاسخ‌ها و یادداشت‌هایش حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این جلسه از گزارش حذف شود؟"
+    },
+    {
+      "type": "confirm",
+      "message": "این جلسه از گزارش حذف شود؟"
+    }
+  ],
+  "storage": "ephemeral in-memory test shim; no user data or cloud account was accessed"
+}
