@@ -2027,14 +2027,61 @@ const fmt=sec=>{sec=Math.max(0,Math.floor(Number(sec)||0));const h=Math.floor(se
 const minuteText=m=>m>=60?`${fa(Math.floor(m/60))} ساعت${m%60?` و ${fa(m%60)} دقیقه`:''}`:`${fa(m)} دقیقه`;
 const startOfWeekDates=s=>Array.from({length:7},(_,i)=>addDays(weekStart(s),i));
 const timeOptions=()=>Array.from({length:35},(_,i)=>{let mins=6*60+i*30;return `${String(Math.floor(mins/60)).padStart(2,'0')}:${String(mins%60).padStart(2,'0')}`});
+function stableIdentityCanonical(value, omitRootId){
+ if(value===null||typeof value!=='object')return JSON.stringify(value);
+ if(Array.isArray(value))return '['+value.map(x=>stableIdentityCanonical(x,false)).join(',')+']';
+ return '{'+Object.keys(value).filter(k=>!(omitRootId&&k==='id')).sort().map(k=>JSON.stringify(k)+':'+stableIdentityCanonical(value[k],false)).join(',')+'}';
+}
+function stableIdentityHash(value,scope,index){
+ const input=String(scope)+'|'+String(index)+'|'+stableIdentityCanonical(value,true);let hash=2166136261;
+ for(let i=0;i<input.length;i++){hash^=input.charCodeAt(i);hash=Math.imul(hash,16777619);}
+ return (hash>>>0).toString(36);
+}
+function stableRepairId(prefix,scope,index,item,used){
+ const base=prefix+'-legacy-'+stableIdentityHash(item,scope,index);let id=base,suffix=1;
+ while(used.has(id))id=base+'-'+suffix++;
+ return id;
+}
+function normalizeIdCollection(items,prefix){
+ const used=new Set();
+ return items.map((item,index)=>{
+  if(!item||typeof item!=='object'||Array.isArray(item))return item;
+  const next={...item};let id=next.id==null||next.id===''?prefix+'-'+index:String(next.id);
+  if(used.has(id))id=stableRepairId(prefix,'collection',index,item,used);
+  next.id=id;used.add(id);return next;
+ });
+}
 const defaultData=()=>({version:3,plans:{},tasks:{},sessions:[],reviewed:{},settings:{stopwatch:null,selectedGoal:3600,alarmEnabled:true},legacy:{}});
 function normalizeData(raw){
  const d=raw&&typeof raw==='object'?raw:defaultData();
  d.version=3;d.plans=d.plans&&typeof d.plans==='object'?d.plans:{};d.tasks=d.tasks&&typeof d.tasks==='object'?d.tasks:{};
- d.sessions=Array.isArray(d.sessions)?d.sessions:[];d.reviewed=d.reviewed&&typeof d.reviewed==='object'?d.reviewed:{};d.settings=d.settings&&typeof d.settings==='object'?d.settings:{};d.legacy=d.legacy&&typeof d.legacy==='object'?d.legacy:{};d.reviewSchedule=d.reviewSchedule&&typeof d.reviewSchedule==='object'?d.reviewSchedule:{};d.goals=d.goals&&typeof d.goals==='object'?d.goals:{};d.externalTests=Array.isArray(d.externalTests)?d.externalTests:[];d.externalReviewItems=Array.isArray(d.externalReviewItems)?d.externalReviewItems:[];d.calendarEvents=Array.isArray(d.calendarEvents)?d.calendarEvents:[];d.recurringClasses=Array.isArray(d.recurringClasses)?d.recurringClasses:[];
- for(const [date,list] of Object.entries(d.tasks)){d.tasks[date]=Array.isArray(list)?list.filter(x=>x&&typeof x==='object').map((x,i)=>({...x,id:x.id||`task-${date}-${i}`,title:String(x.title||'کار روزانه'),done:!!x.done})):[]}
- for(const [date,list] of Object.entries(d.plans)){d.plans[date]=Array.isArray(list)?list.filter(x=>x&&typeof x==='object').map((x,i)=>({...x,id:x.id||`plan-${date}-${i}`,title:String(x.title||'مطالعه'),kind:x.kind||'study',subject:x.subject||'عمومی',start:x.start||'08:00',minutes:Math.max(5,Number(x.minutes)||60),done:!!x.done,actualSeconds:Math.max(0,Number(x.actualSeconds)||0)})):[]}
- d.sessions=d.sessions.filter(x=>x&&typeof x==='object').map((x,i)=>({...x,id:x.id||`session-${i}`,date:x.date||today(),subject:x.subject||'عمومی',duration:Math.max(0,Number(x.duration)||0),createdAt:x.createdAt||x.endAt||new Date().toISOString()})).filter(x=>x.duration>0);const sessionIds=new Set();d.sessions=d.sessions.filter(x=>{if(sessionIds.has(x.id))return false;sessionIds.add(x.id);return true});const planIds=new Set();Object.values(d.plans).forEach(list=>list.forEach(p=>{if(planIds.has(p.id))p.id=makeId();planIds.add(p.id)}));const taskIds=new Set();Object.values(d.tasks).forEach(list=>list.forEach(t=>{if(taskIds.has(t.id))t.id=makeId();taskIds.add(t.id)}));
+ d.sessions=Array.isArray(d.sessions)?d.sessions:[];d.reviewed=d.reviewed&&typeof d.reviewed==='object'?d.reviewed:{};d.settings=d.settings&&typeof d.settings==='object'?d.settings:{};d.legacy=d.legacy&&typeof d.legacy==='object'?d.legacy:{};d.reviewSchedule=d.reviewSchedule&&typeof d.reviewSchedule==='object'?d.reviewSchedule:{};d.goals=d.goals&&typeof d.goals==='object'?d.goals:{};d.externalTests=normalizeIdCollection(Array.isArray(d.externalTests)?d.externalTests:[],'external-test');d.externalReviewItems=normalizeIdCollection(Array.isArray(d.externalReviewItems)?d.externalReviewItems:[],'external-review');d.calendarEvents=normalizeIdCollection(Array.isArray(d.calendarEvents)?d.calendarEvents:[],'calendar-event');d.recurringClasses=normalizeIdCollection(Array.isArray(d.recurringClasses)?d.recurringClasses:[],'recurring-class');
+ const taskIds=new Set();
+ for(const [date,list] of Object.entries(d.tasks)){
+  d.tasks[date]=Array.isArray(list)?list.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map((x,i)=>{
+   const next={...x};let id=next.id==null||next.id===''?`task-${date}-${i}`:String(next.id);
+   if(taskIds.has(id))id=stableRepairId('task',date,i,x,taskIds);
+   next.id=id;taskIds.add(id);next.title=String(x.title||'کار روزانه');next.done=!!x.done;return next;
+  }):[];
+ }
+ const planIds=new Set();
+ for(const [date,list] of Object.entries(d.plans)){
+  d.plans[date]=Array.isArray(list)?list.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map((x,i)=>{
+   const next={...x};let id=next.id==null||next.id===''?`plan-${date}-${i}`:String(next.id);
+   if(planIds.has(id))id=stableRepairId('plan',date,i,x,planIds);
+   next.id=id;planIds.add(id);next.title=String(x.title||'مطالعه');next.kind=x.kind||'study';next.subject=x.subject||'عمومی';next.start=x.start||'08:00';next.minutes=Math.max(5,Number(x.minutes)||60);next.done=!!x.done;next.actualSeconds=Math.max(0,Number(x.actualSeconds)||0);return next;
+  }):[];
+ }
+ const sessionIds=new Set(),sessionVariants=new Map();
+ d.sessions=d.sessions.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map((x,i)=>{
+  const next={...x};const originalId=next.id==null||next.id===''?`session-${i}`:String(next.id);
+  next.id=originalId;next.date=x.date||today();next.subject=x.subject||'عمومی';next.duration=Math.max(0,Number(x.duration)||0);next.createdAt=x.createdAt||x.endAt||new Date().toISOString();
+  if(next.duration<=0)return null;
+  const fingerprint=stableIdentityCanonical(x,true);let variants=sessionVariants.get(originalId);
+  if(!variants){variants=new Set();sessionVariants.set(originalId,variants);variants.add(fingerprint);sessionIds.add(originalId);return next;}
+  if(variants.has(fingerprint))return null;
+  next.id=stableRepairId('session','sessions',i,x,sessionIds);sessionIds.add(next.id);variants.add(fingerprint);return next;
+ }).filter(Boolean);
  if(!d.settings.stopwatch&&d.settings.activeTimer){const old=d.settings.activeTimer;d.settings.stopwatch={id:makeId(),subject:old.subject||'زیست',targetSeconds:3600,accumulatedSeconds:0,startedAt:old.startedAt?new Date(old.startedAt).getTime():Date.now(),firstStartedAt:old.startedAt||new Date().toISOString(),running:true,alarmPlayed:false,planId:null,planTitle:''};}
  delete d.settings.activeTimer;
  return d;
