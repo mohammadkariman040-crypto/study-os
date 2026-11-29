@@ -102,10 +102,10 @@ test('v108 home artwork is versioned and included in the offline shell',()=>{
 
 test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
-  assert.match(html,/study-os-symbol-v112\\.png/);
+  assert.match(html,/study-os-symbol-v112\.png/);
   assert.ok(manifest.icons.some(icon => icon.src === 'study-os-symbol-v112.png?v=112'));
-  assert.match(sw,/study-os-symbol-v112\\.png/);
-  assert.match(sw,/study-os-symbol-v112\\.png/);
+  assert.match(sw,/study-os-symbol-v112\.png/);
+  assert.match(sw,/study-os-symbol-v112\.png/);
 });
 
 test('v108 service worker and online shell use one matching cache generation',()=>{
