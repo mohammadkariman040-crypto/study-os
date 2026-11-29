@@ -17,6 +17,9 @@
     'DM Sans':{family:"'DM Sans', sans-serif",label:'DM Sans'},
     'Outfit':{family:"'Outfit', sans-serif",label:'Outfit'},
     'Vazirmatn':{family:"'Vazirmatn', sans-serif",label:'Vazirmatn'},
+    'Readex Pro':{family:"'Readex Pro', sans-serif",label:'Readex Pro'},
+    'Cairo':{family:"'Cairo', sans-serif",label:'Cairo'},
+    'Amiri':{family:"'Amiri', serif",label:'Amiri'},
     'Estedad':{family:"'Estedad', sans-serif",label:'Estedad'},
     'Noto Sans Arabic':{family:"'Noto Sans Arabic', sans-serif",label:'Noto Sans Arabic'},
     'Noto Naskh Arabic':{family:"'Noto Naskh Arabic', serif",label:'Noto Naskh Arabic'},
@@ -107,7 +110,7 @@
     'کلید عمومی پروژه کامل به نظر نمی‌رسد.':'The public project key appears incomplete.',
     'تنظیمات پروژه ذخیره شد. حالا با همان حساب در همهٔ دستگاه‌ها وارد شو.':'Project settings saved. Now sign in with the same account on every device.',
     'ورود انجام نشد:':'Sign-in failed:','ثبت درخواست انجام نشد:':'Request submission failed:',
-    'آفلاین؛ تغییرات روی همین دستگاه محفوظ‌اند':'Offline · changes are محفوظ on this device',
+    'آفلاین؛ تغییرات روی همین دستگاه محفوظ‌اند':'Offline · changes are safe on this device',
     'اینترنت وصل شد؛ اتصال حساب، دستگاه و تغییرات معوق دوباره بررسی می‌شوند.':'Internet restored. Account, device and pending changes are being checked again.',
     'نصب Study OS':'Install Study OS','Study OS به صفحهٔ اصلی اضافه شد.':'Study OS was added to the home screen.',
     'تأیید ایمیل کامل نشد:':'Email confirmation failed:',
@@ -144,6 +147,56 @@
     'قلم و نوشتار':'Typography','فونت رابط':'Interface font',
     'فقط روی این دستگاه ذخیره می‌شود':'Saved on this device',
     'بازنشانی':'Reset','نمونهٔ فارسی':'Persian sample','نمونهٔ انگلیسی':'English sample'
+  });
+
+  Object.assign(EN,{
+    'این دستگاه از مدیریت حساب خارج شده است. همگام‌سازی سرور نیز این دستگاه را نمی‌پذیرد؛ برای ادامه باید دوباره تأیید شود.':'This device has been removed from account management. The sync server will also reject it until it is approved again.',
+    'دسترسی دستگاه دوباره مجاز شد. برای اتصال دوباره، همان دستگاه را یک بار بارگذاری مجدد کن.':'Device access was restored. Reload that device to reconnect.',
+    'دریافت اطلاعات مدیریت انجام نشد:':'Could not load management information:',
+    'دستگاهی با این جست‌وجو یا فیلتر پیدا نشد.':'No devices match this search or filter.',
+    'نسخهٔ امن محلی پیش از همگام‌سازی ساخته نشد؛ برای جلوگیری از جایگزینی بدون پشتیبان، دریافت دادهٔ ابری متوقف شد.':'A safe local backup could not be created. Cloud restore was stopped to avoid replacing data without a backup.',
+    'داده‌ها به ابر رسیدند، اما وضعیت محلی همگام‌سازی به‌دلیل کمبود فضای مرورگر ثبت نشد. یک پشتیبان دانلود کن.':'Data reached the cloud, but local sync status could not be saved because browser storage is full. Download a backup.',
+    'همگام‌سازی هم‌زمان چند دستگاه بیش از حد تکرار شد؛ چند ثانیه بعد دوباره تلاش می‌کنیم.':'Too many overlapping syncs from multiple devices. We will retry in a few seconds.',
+    'داده به ابر ارسال شد، اما فضای کافی برای ثبت مبنای همگام‌سازی در این مرورگر نیست. یک پشتیبان دانلود کن.':'Data was uploaded, but this browser has insufficient space to record the sync baseline. Download a backup.',
+    'کانال زنده هنوز فعال نشده؛ همگام‌سازی پشتیبان ادامه دارد. اگر این وضعیت ماند، SQL فعال‌سازی Realtime را اجرا کن.':'The live channel is not active yet; backup sync is continuing. If this persists, enable Realtime for the device table.',
+    'این حساب هم‌اکنون سه دستگاه ثبت‌شده دارد. از فهرست زیر یکی از دستگاه‌های قبلی را خارج کن تا این دستگاه جایگزین شود.':'This account already has three registered devices. Remove one of the existing devices below to make room for this one.',
+    'دریافت اطلاعات مدیریت انجام نشد:':'Could not load management information:',
+    'مرکز مدیریت Study OS':'Study OS Admin Center',
+    'برنامهٔ مطالعه':'Study plan','عملکرد':'Performance','تقویم':'Calendar','تنظیمات':'Settings','زبان':'Language',
+    'نام درس':'Subject name','نام منبع':'Source name','عنوان آزمون':'Test title','نام آزمون':'Test name',
+    'تاریخ شروع':'Start date','تاریخ پایان':'End date','تاریخ':'Date','ساعت شروع':'Start time','ساعت پایان':'End time',
+    'ذخیره تغییرات':'Save changes','تأیید':'Confirm','رد کردن':'Reject','بله':'Yes','خیر':'No',
+    'بارگذاری مجدد':'Reload','بستن پنجره':'Close window','باز کردن':'Open','ادامه دادن':'Continue',
+    'دانلود':'Download','بارگذاری':'Upload','چاپ':'Print','خروجی':'Export','ورودی':'Import',
+    'پشتیبان':'Backup','فایل':'File','راهنما':'Help','درباره':'About','نسخه':'Version',
+    'وضعیت':'Status','موفق':'Success','ناموفق':'Failed','خطا':'Error','هشدار':'Warning',
+    'در حال بارگذاری':'Loading','در حال ذخیره':'Saving','در حال پردازش':'Processing',
+    'هیچ موردی یافت نشد':'No results found','موردی برای نمایش وجود ندارد':'Nothing to display',
+    'انتخاب همه':'Select all','پاک کردن همه':'Clear all','حذف انتخاب‌شده‌ها':'Delete selected',
+    'بازگشت به بالا':'Back to top','مرحلهٔ بعد':'Next step','مرحلهٔ قبل':'Previous step',
+    'مدیریت کاربران':'User management','مدیریت دستگاه‌ها':'Device management',
+    'مدیریت دسترسی':'Access management','سطح دسترسی':'Access level','نقش کاربر':'User role',
+    'مدیر':'Administrator','مدیر آموزشی':'Learning manager','دانش‌آموز':'Student',
+    'در انتظار':'Pending','تأیید شده':'Approved','رد شده':'Rejected','مسدود':'Blocked',
+    'فعال‌سازی':'Enable','غیرفعال‌سازی':'Disable','قطع دسترسی':'Revoke access',
+    'بازگرداندن دسترسی':'Restore access','آخرین فعالیت':'Last activity',
+    'آخرین ورود':'Last sign-in','تاریخ ایجاد':'Created date','شناسه':'ID',
+    'نام دستگاه':'Device name','نوع دستگاه':'Device type','بخش فعلی':'Current section',
+    'همگام‌سازی':'Sync','همگام‌سازی ابری':'Cloud sync','اتصال ابری':'Cloud connection',
+    'اتصال برقرار است':'Connected','اتصال قطع است':'Disconnected','اتصال برقرار نشد':'Connection failed',
+    'ذخیره محلی':'Local save','ذخیره ابری':'Cloud save','همگام‌سازی خودکار':'Automatic sync',
+    'تلاش دوباره':'Retry','تلاش مجدد':'Try again','به‌روزرسانی فهرست':'Refresh list',
+    'بدون داده':'No data','داده‌ای وجود ندارد':'No data available','تغییرات ذخیره شد':'Changes saved',
+    'تغییرات ذخیره نشد':'Changes were not saved','عملیات انجام شد':'Operation completed',
+    'عملیات انجام نشد':'Operation failed','درخواست ثبت شد':'Request submitted',
+    'درخواست در حال بررسی است':'Your request is under review',
+    'برای ادامه وارد حساب شو':'Sign in to continue','از حساب خارج شو':'Sign out',
+    'نام کاربری':'Username','گذرواژهٔ جدید':'New password','تکرار گذرواژه':'Confirm password',
+    'گذرواژه را فراموش کرده‌ام':'Forgot password','ایجاد حساب':'Create account',
+    'ثبت‌نام':'Sign up','ثبت درخواست':'Submit request','ورود به حساب':'Sign in',
+    'ایمیل معتبر نیست':'Invalid email address','گذرواژه کوتاه است':'Password is too short',
+    'فیلد الزامی است':'This field is required','مقدار واردشده معتبر نیست':'The entered value is invalid',
+    'به‌روزرسانی شد':'Updated','حذف شد':'Deleted','افزوده شد':'Added','ویرایش شد':'Edited'
   });
 
   const entries=Object.entries(EN).sort((a,b)=>b[0].length-a[0].length);
@@ -240,14 +293,7 @@
     document.documentElement.dir=currentLanguage==='fa'?'rtl':'ltr';
     if(document.title)document.title=currentLanguage==='fa'?'Study OS — محیط مطالعه':'Study OS — Spatial Edition';
     scan(document.body);
-    ['osLanguageToggleV98','answerLanguageToggleV98'].forEach(id=>{
-      const button=$(id);
-      if(button){
-        button.textContent=currentLanguage==='fa'?'EN':'فا';
-        button.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';
-        button.setAttribute('aria-label',button.title);
-      }
-    });
+    if(typeof updateLanguageButtons==='function')updateLanguageButtons();
     if(typeof renderFontPanel==='function')renderFontPanel();
     document.dispatchEvent(new CustomEvent('studyos:language-changed',{detail:{language:currentLanguage}}));
   }
@@ -270,6 +316,37 @@
   });
   if(document.body)observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','data-tip']});
 
+  // A language switch is present in both workspaces, and controls one global locale.
+  const languageButton=$('osLanguageToggleV98')||null;
+  const fontButton=$('osFontToggle');
+  let studyLanguageButton=languageButton;
+  if(fontButton&&!studyLanguageButton){
+    studyLanguageButton=document.createElement('button');
+    studyLanguageButton.type='button';studyLanguageButton.id='osLanguageToggleV98';
+    studyLanguageButton.className=fontButton.className;
+    fontButton.parentElement.insertBefore(studyLanguageButton,fontButton);
+  }
+  const answerActionsForLanguage=document.querySelector('.answer-app-actions-v63');
+  let answerLanguageButton=$('answerLanguageToggleV98');
+  if(answerActionsForLanguage&&!answerLanguageButton){
+    answerLanguageButton=document.createElement('button');
+    answerLanguageButton.type='button';answerLanguageButton.id='answerLanguageToggleV98';
+    answerLanguageButton.className='secondary answer-language-toggle-v99';
+    const theme=$('themeToggle');answerActionsForLanguage.insertBefore(answerLanguageButton,theme||null);
+  }
+  function updateLanguageButtons(){
+    [studyLanguageButton,answerLanguageButton].filter(Boolean).forEach(function(button){
+      button.textContent=currentLanguage==='fa'?'EN':'فا';
+      button.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';
+      button.setAttribute('aria-label',button.title);
+      button.setAttribute('aria-pressed',currentLanguage==='en'?'true':'false');
+    });
+  }
+  [studyLanguageButton,answerLanguageButton].filter(Boolean).forEach(function(button){
+    button.addEventListener('click',function(){setLanguage(currentLanguage==='fa'?'en':'fa');});
+  });
+  updateLanguageButtons();
+
   // Typography is shared visually across both workspaces, but saved per device.
   const fontButton=$('osFontToggle');
   const answerActionsForFont=document.querySelector('.answer-app-actions-v63');
@@ -289,7 +366,7 @@
     const chosen=FONTS[name]?name:'Manrope';
     if(!$('studyOsFontCatalogV97')){
       const link=document.createElement('link');link.id='studyOsFontCatalogV97';link.rel='stylesheet';
-      link.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Estedad:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
+      link.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Estedad:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
       document.head.appendChild(link);
     }
     document.documentElement.style.setProperty('--study-font',FONTS[chosen].family);
@@ -369,63 +446,4 @@
   window.StudyOSSetFontFamilyV97=loadFont;
   window.StudyOSSetLanguageV98=setLanguage;
   window.StudyOSTranslateTextV99=localize;
-})();
-  function loadFont(name){
-    const chosen=FONTS[name]?name:'Manrope';
-    const linkId='studyOsFontCatalogV97';
-    if(!$('studyOsFontCatalogV97')){
-      const link=document.createElement('link');link.id=linkId;link.rel='stylesheet';
-      link.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Estedad:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
-      document.head.appendChild(link);
-    }
-    document.documentElement.style.setProperty('--study-font',FONTS[chosen].family);
-    $('studyOS')?.style.setProperty('--study-font',FONTS[chosen].family);
-    document.documentElement.dataset.studyFont=chosen;
-    try{localStorage.setItem(FONT_KEY,chosen)}catch(e){}
-    const select=$('osFontChoiceV97');if(select&&select.value!==chosen)select.value=chosen;
-    const preview=$('osFontPreviewV97');if(preview){preview.style.fontFamily=FONTS[chosen].family;preview.textContent=currentLanguage==='fa'?'آرام‌تر و متمرکزتر مطالعه کن.':'A calmer way to focus.';}
-    if(fontButton){fontButton.title='Typography · '+chosen;fontButton.setAttribute('aria-label','Typography · '+chosen)}
-  }
-  function positionFontPanel(){
-    if(!fontButton||!fontPanel)return;
-    const r=fontButton.getBoundingClientRect(),w=Math.min(310,innerWidth-24);
-    let left=Math.max(12,Math.min(innerWidth-w-12,r.right-w));
-    let top=r.bottom+10;
-    if(top+fontPanel.offsetHeight>innerHeight-12)top=Math.max(12,r.top-fontPanel.offsetHeight-10);
-    fontPanel.style.left=left+'px';fontPanel.style.top=top+'px';
-  }
-  function setFontPanel(open){
-    if(!fontPanel)return;
-    fontPanel.hidden=!open;fontButton?.setAttribute('aria-expanded',String(open));
-    if(open){positionFontPanel();fontPanel.querySelector('select')?.focus();}
-  }
-  function createFontPanel(){
-    if(!fontButton||fontPanel)return;
-    fontPanel=document.createElement('section');fontPanel.id='osFontPanelV97';fontPanel.hidden=true;
-    fontPanel.setAttribute('aria-label','Typography settings');fontPanel.innerHTML=`
-      <div class="font-panel-head"><span>${currentLanguage==='fa'?'قلم و نوشتار':'TYPEFACE'}</span><span aria-hidden="true">Aa</span></div>
-      <label for="osFontChoiceV97">${currentLanguage==='fa'?'فونت رابط':'Interface font'}<select id="osFontChoiceV97">${Object.keys(FONTS).map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>
-      <div class="font-preview" id="osFontPreviewV97">A calmer way to focus.</div>
-      <div class="font-panel-footer"><span class="font-panel-note">${currentLanguage==='fa'?'فقط روی این دستگاه ذخیره می‌شود':'Saved on this device'}</span><button type="button" id="osFontResetV97">${currentLanguage==='fa'?'بازنشانی':'Reset'}</button></div>`;
-    document.body.appendChild(fontPanel);
-    const select=$('osFontChoiceV97');select.addEventListener('change',()=>loadFont(select.value));
-    $('osFontResetV97').addEventListener('click',()=>{loadFont('Manrope');select.value='Manrope'});
-    fontButton.addEventListener('click',ev=>{ev.stopPropagation();setFontPanel(fontPanel.hidden)});
-    document.addEventListener('pointerdown',ev=>{if(fontPanel.hidden)return;if(!fontPanel.contains(ev.target)&&!fontButton.contains(ev.target))setFontPanel(false)},true);
-    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!fontPanel.hidden){setFontPanel(false);fontButton.focus()}});
-    window.addEventListener('resize',()=>{if(!fontPanel.hidden)positionFontPanel()});
-    window.addEventListener('scroll',()=>{if(!fontPanel.hidden)positionFontPanel()},true);
-  }
-  createFontPanel();loadFont(saved);setLanguage(currentLanguage);
-  if(fontButton){fontButton.textContent='Aa';fontButton.title='Typography';fontButton.setAttribute('aria-label','Typography');fontButton.setAttribute('aria-expanded','false');}
-  // The navigation rail is permanently anchored. The legacy drawer controls are deliberately inert/hidden.
-  const navToggle=$('osNavToggle');if(navToggle){navToggle.style.display='none';navToggle.onclick=null;}
-  const navClose=$('osNavClose');if(navClose)navClose.style.display='none';
-  const backdrop=$('osNavBackdrop');if(backdrop)backdrop.style.display='none';
-  // Keep the new English shell labels and icons aligned after tab rerenders.
-  document.querySelectorAll('#sTabs [data-tab]').forEach(btn=>{btn.setAttribute('dir','ltr');});
-  document.querySelectorAll('#studyOS [dir="rtl"]').forEach(el=>{el.setAttribute('dir','ltr')});
-  // Expose an intentionally small public preference hook for other Study OS surfaces.
-  window.StudyOSSetFontFamilyV97=loadFont;
-  window.StudyOSSetLanguageV98=setLanguage;
 })();
