@@ -339,6 +339,16 @@
   function buildRailRefresh(){ $("v106Rail")?.remove();buildRail();setActive(route==="native"?nav.find(x=>x.tab===selectedTab())?.id||route:route); }
   function boot() {
     buildTopbar();buildRail();observe();
+    // Re-opening the study workspace from the launcher always returns to the dashboard.
+    document.addEventListener("click",event=>{
+      if(!event.target.closest("#studyOSBtn"))return;
+      setTimeout(()=>{
+        if(document.body.classList.contains("study-os-active-v63")){
+          route="home";setActive("home");setPageTheme("home");
+          API?.setTab("dash");queue();
+        }
+      },0);
+    },true);
     if(clockTimer)clearInterval(clockTimer);
     clockTimer=setInterval(()=>{updateClock();},15000);
     if(statsTimer)clearInterval(statsTimer);
