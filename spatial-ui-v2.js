@@ -101,6 +101,7 @@
     'همگام‌سازی پشتیبان فعال است':'Backup sync is active',
     'درخواست حساب رد شده':'Account request rejected','در انتظار تأیید مدیر':'Awaiting administrator approval',
     'درخواست ساخت حساب تأیید نشده است. برای پیگیری با مدیر Study OS تماس بگیر.':'Your account request has not been approved. Contact the Study OS administrator for help.',
+    'زمان هدف مطالعه رسید':'Study timer goal reached','ثانیه برای تصمیم':'seconds to decide',
     'ورود تأیید شد؛ دستگاه به فضای مشترک حساب متصل شد.':'Signed in. This device is connected to the account workspace.',
     'اتصال حساب و دستگاه بررسی شد؛ همگام‌سازی خودکار فعال است.':'Account and device verified. Automatic sync is active.',
     'دسترسی این دستگاه لغو شده':'This device access has been revoked','ظرفیت سه دستگاه تکمیل است':'All three device slots are in use',
@@ -308,6 +309,7 @@
   });
 
   const FA=Object.fromEntries(Object.entries(EN).map(([fa,en])=>[en,fa]));
+  Object.assign(FA,{'Study timer goal reached':'زمان هدف مطالعه رسید','seconds to decide':'ثانیه برای تصمیم','Show more ·':'نمایش موارد بیشتر ·'});
   Object.assign(FA,{
     'Only an approved Study OS admin can manage account approvals and device access':'فقط مدیر تأییدشدهٔ Study OS می‌تواند حساب‌ها و دسترسی دستگاه‌ها را مدیریت کند.',
     'An approved manager role is required':'برای این عملیات، نقش مدیر تأییدشده لازم است.',
@@ -557,5 +559,18 @@
   window.confirm=function(message){return nativeConfirm(localize(message));};
   window.StudyOSSetFontFamilyV97=loadFont;
   window.StudyOSSetLanguageV98=setLanguage;
+
+  // Native notifications must follow the selected UI language too.
+  if(typeof window.Notification==='function'){
+    const NativeNotification=window.Notification;
+    function StudyOSLocalizedNotification(title,options){
+      const localized=options?Object.assign({},options,{body:localize(options.body||'')}):options;
+      return new NativeNotification(localize(title),localized);
+    }
+    Object.setPrototypeOf(StudyOSLocalizedNotification,NativeNotification);
+    StudyOSLocalizedNotification.prototype=NativeNotification.prototype;
+    window.Notification=StudyOSLocalizedNotification;
+  }
+
   window.StudyOSTranslateTextV99=localize;
 })();
