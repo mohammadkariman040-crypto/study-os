@@ -288,12 +288,16 @@
   function evaluateCalculatorExpression(expression, degrees) {
     const source=String(expression||"").trim();
     if(!source||source.length>180)throw new Error("Invalid expression");
-    const tokenRe=/\s*((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|(asin|acos|atan|sqrt|sin|cos|tan|log|ln|abs|pi|π|e)|[()+*/%^!-])/igy;
-    const tokens=[];let cursor=0,match;
+    const tokens=[];let cursor=0;
     while(cursor<source.length){
-      tokenRe.lastIndex=cursor;match=tokenRe.exec(source);
-      if(!match||tokenRe.lastIndex===cursor)throw new Error("Invalid token");
-      tokens.push(match[1]||match[2]||match[0].trim());cursor=tokenRe.lastIndex;
+      const tail=source.slice(cursor);
+      if(/\s/.test(tail[0])){cursor++;continue;}
+      const numberToken=/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i.exec(tail);
+      if(numberToken){tokens.push(numberToken[0]);cursor+=numberToken[0].length;continue;}
+      const nameToken=/^(?:asin|acos|atan|sqrt|sin|cos|tan|log|ln|abs|pi|π|e)/i.exec(tail);
+      if(nameToken){tokens.push(nameToken[0]);cursor+=nameToken[0].length;continue;}
+      if("()+-*/%^!".includes(tail[0])){tokens.push(tail[0]);cursor++;continue;}
+      throw new Error("Invalid token");
     }
     let position=0;
     const peek=()=>tokens[position];
