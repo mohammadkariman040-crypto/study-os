@@ -24,7 +24,7 @@ test('v106 keeps the current Study OS data model and report API', () => {
 
 test('v106 app shell precaches its versioned assets and prism brand', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v106'));
+  assert.ok(sw.includes('study-os-shell-v107'));
   assert.ok(sw.includes('cloud-sync.js?v=106'));
   for (const asset of [
     'dashboard-v106.css?v=107','dashboard-v106.js?v=106',
