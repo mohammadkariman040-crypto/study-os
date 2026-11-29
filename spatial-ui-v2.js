@@ -288,6 +288,21 @@
   });
 
   const entries=Object.entries(EN).sort((a,b)=>b[0].length-a[0].length);
+  Object.assign(EN,{
+    'تغییر زبان به فارسی':'Switch to Persian','تغییر زبان به انگلیسی':'Switch to English',
+    'Only user or manager roles are allowed':'فقط نقش کاربر عادی یا مدیر آموزشی مجاز است.',
+    'Primary administrator roles cannot be changed here':'نقش مدیر اصلی از این بخش قابل تغییر نیست.',
+    'Approve the account before changing its role':'پیش از تغییر نقش، حساب را تأیید کن.',
+    'Invalid JSON body':'بدنهٔ درخواست معتبر نیست.','Manager email is required':'ایمیل مدیر آموزشی لازم است.',
+    'This account is not an approved manager. Ask the primary admin to invite it as a manager first.':'این حساب مدیر آموزشی تأییدشده نیست.',
+    'Grant not found or not owned by caller':'مجوز پیدا نشد یا متعلق به این حساب نیست.',
+    'No active owner consent exists for this data':'برای مشاهدهٔ این داده‌ها رضایت فعالی از صاحب حساب وجود ندارد.',
+    'Owner has no cloud data yet':'صاحب حساب هنوز داده‌ای در فضای ابری ندارد.',
+    'The requested account operation could not be completed':'عملیات درخواستی مدیریت حساب انجام نشد.',
+    'Unknown action':'درخواست مدیریت ناشناخته است.','Method not allowed':'این روش درخواست پشتیبانی نمی‌شود.',
+    'Origin is not allowed':'این مبدأ اجازهٔ دسترسی ندارد.'
+  });
+
   const FA=Object.fromEntries(Object.entries(EN).map(([fa,en])=>[en,fa]));
   Object.assign(FA,{
     'Only an approved Study OS admin can manage account approvals and device access':'فقط مدیر تأییدشدهٔ Study OS می‌تواند حساب‌ها و دسترسی دستگاه‌ها را مدیریت کند.',
