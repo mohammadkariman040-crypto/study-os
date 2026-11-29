@@ -285,8 +285,8 @@
     const box=modal(tr("یادداشت سریع","Quick notes"),'<textarea id="v106Note" rows="8" placeholder="'+tr("ایده‌ها و نکته‌هایت را اینجا بنویس…","Capture a thought or reminder…")+'">'+esc(saved)+'</textarea>','<button type="button" id="v106NoteSave" class="v106-primary">'+tr("ذخیره یادداشت","Save note")+'</button>');
     $("v106NoteSave").onclick=()=>{try{localStorage.setItem(NOTE_KEY,$("v106Note").value);}catch(_){}box.remove();toast(tr("یادداشت روی این دستگاه ذخیره شد.","Note saved on this device."));};
   }
-  function evaluateCalculatorExpression(expression, degrees) {
-    const source=String(expression||"").trim();
+  function evaluateCalculatorExpression(inputExpression, degrees) {
+    const source=String(inputExpression||"").trim();
     if(!source||source.length>180)throw new Error("Invalid expression");
     const tokens=[];let cursor=0;
     while(cursor<source.length){
