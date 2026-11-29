@@ -1,5 +1,5 @@
-Study OS v95 — Current Working Master v6
-Baseline: v95 branded working master.
+Study OS v97 — Spatial Edition Working Master
+Baseline: v95 branded working master with the v96 account/device and reconnect pass.
 Integrated working updates:
 - Visual identity and PWA icon set.
 - Responsive UI redesign v1.
@@ -20,11 +20,32 @@ Storage/recovery v1:
 - Cloud reconciliation waits for a local IndexedDB snapshot before applying remote data. After that asynchronous snapshot completes, the merge is rebuilt against the latest local state to avoid overwriting study actions made during the snapshot window.
 - Cloud metadata quota errors are caught and surfaced as sync warnings; they do not bubble through the main educational data write.
 
-Unchanged production compatibility:
+Compatibility retained through v96:
 - Study data model and current localStorage keys remain unchanged.
 - Cloud sync still shares only `pasokhBargDigitalV2` and `pasokhBargStudyOS_v2`.
-- Supabase project, RLS, database schema, session/config keys and sharing rules are unchanged.
-- `sw.js`, `manifest.webmanifest`, `study-os-v93.js` and the v95 Service Worker cache identity remain unchanged. The new recovery module is fetched as a same-origin asset and dynamically cached after a successful online request; it will be added to the explicit shell list and the cache identity bumped only during final release consolidation.
+- Supabase project, auth/session/config keys and sharing rules remain compatible; v96 adds an account/device migration and device-checked RPCs.
+- `manifest.webmanifest`, `study-os-v93.js` and visual identity assets remain on the v95 app identity. `cloud-sync.js`, `index.html` and `sw.js` are updated for v96; the Service Worker shell cache is `study-os-shell-v96`.
 
 This is the continuing private development master, not a published release.
 Keep adding approved changes here; consolidate final release assets, Service Worker cache metadata, and final QA only once the user approves the complete update set.
+
+
+Study OS v96 — account/device and reconnect pass (2026-11-29)
+- Added self-signup account requests; new accounts remain pending until primary-admin approval and direct invitation is disabled.
+- Added an atomic three-device registration cap and device revoke/heartbeat controls. Revoked device IDs cannot auto-reactivate; owner/admin restore actions repeat the cap check under the same per-account database lock.
+- Cloud read/write RPCs now validate both account approval and active device registration.
+- Added account/device management surfaces for the primary admin.
+- Added exponential retry after failed reconnects and full startup on the browser online event.
+- Added a payload-free Realtime sync signal on device rows, with an 8-second version-marker fallback; the educational snapshot remains available only through device-checked RPCs.
+- Requires Supabase migration 202611290001_account_devices_approval.sql and redeployment of study-admin Edge Function.
+- Live Supabase and physical-device tests have not been performed in this workspace.
+
+
+Study OS v97 — spatial redesign pass (2026-11-29)
+- Rebuilt the Study OS shell styling around layered spatial depth, perspective, glass surfaces and restrained motion.
+- Replaced the overlapping drawer/toggle layout with a single anchored navigation system: left rail on desktop and bottom dock on small screens.
+- Set the app document and PWA manifest to English/LTR; added English mappings for the built-in study and exam surfaces while preserving marked user-entered content.
+- Added a local typography selector beside lighting/theme controls. Fonts: Manrope, Inter, Plus Jakarta Sans, Space Grotesk, DM Sans and Outfit.
+- Added the spatial stylesheet and runtime to the Service Worker shell cache for offline availability.
+- Existing v96 account/device and cloud-sync logic is retained unchanged.
+- This is a private working build. Real-device visual QA, live Supabase migration and publishing have not been performed.

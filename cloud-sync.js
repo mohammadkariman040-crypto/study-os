@@ -1,4 +1,4 @@
-/* Study OS cloud sync v95 branding refresh — production: educational data sync only; device-local preferences retained locally. */
+/* Study OS cloud sync v96 account/device controls — production: educational data sync only; device-local preferences retained locally. */
 (function () {
   'use strict';
   // Production compatibility: retain the existing v79 config/session/meta keys so current accounts stay signed in.
@@ -20,7 +20,7 @@
     'plannerSubject', 'taskSubject', 'selectedGoal', 'sessionKind', 'alarmEnabled'
   ];
   var DEVICE_LOCAL_GOAL_SETTINGS = ['focusGoalModeV68'];
-  var state = { session: null, syncing: false, dirty: false, applying: false, panelOpen: false, installPrompt: null, poll: null, localRevision: 0, lastLocalChangeAt: 0, queuedRemote: null, realtime: null, realtimeReady: false, realtimeTopic: null, joinRef: null, heartbeat: null, reconnectTimer: null, reconnectAttempt: 0, stopRealtime: false };
+  var state = { session: null, syncing: false, dirty: false, applying: false, panelOpen: false, installPrompt: null, poll: null, pollCount: 0, localRevision: 0, lastLocalChangeAt: 0, queuedRemote: null, realtime: null, realtimeReady: false, realtimeTopic: null, joinRef: null, heartbeat: null, reconnectTimer: null, reconnectAttempt: 0, stopRealtime: false, syncRetryTimer: null, syncRetryAttempt: 0, startupRetryTimer: null, startupRetryAttempt: 0, deviceHeartbeatTimer: null, adminRefreshTimer: null, adminRefreshDebounceTimer: null, approvalCheckTimer: null, profile: null, deviceKey: null, currentDeviceId: null, deviceAccessRevoked: false };
 
   function byId(id) { return document.getElementById(id); }
   function readJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; } }
@@ -141,13 +141,16 @@
     if (panel) panel.hidden = !open;
     var btn = byId('sosCloudPill');
     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && state.profile && state.profile.role === 'admin') { refreshAdminAccounts(); if (!state.adminRefreshTimer) state.adminRefreshTimer = setInterval(refreshAdminAccounts, 15000); }
+    else if (!open && state.adminRefreshTimer) { clearInterval(state.adminRefreshTimer); state.adminRefreshTimer = null; }
+    if (open && state.profile && state.profile.approved) refreshMyDevices();
   }
   function note(msg, isError) {
     var el = byId('sosCloudNote');
     if (el) { el.textContent = msg; el.className = 'sos-cloud-note' + (isError ? ' error' : ''); }
   }
   function setBusy(busy) {
-    ['sosCloudSignup','sosCloudLogin','sosCloudSyncNow','sosCloudSaveConfig','sosCloudSetPassword'].forEach(function (id) {
+    ['sosCloudSignup','sosCloudLogin','sosCloudSyncNow','sosCloudSaveConfig'].forEach(function (id) {
       var el = byId(id); if (el) el.disabled = !!busy;
     });
   }
@@ -205,8 +208,8 @@
     return fetch(c.url + '/auth/v1/signup', { method: 'POST', headers: { apikey: c.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: password }) })
       .then(parseResponse).then(function (data) {
         byId('sosCloudPassword').value = '';
-        if (data.access_token) { storeSession(data); return startSync(true); }
-        note('حساب ثبت شد. اگر تأیید ایمیل در پروژه روشن است، ایمیل را تأیید کن و سپس وارد شو.');
+        if (data.access_token) { storeSession(data); return startSync(false).then(function () { note('درخواست ساخت حساب ثبت شد. پس از تأیید مدیر اصلی، اتصال دستگاه و همگام‌سازی خودکار آغاز می‌شود.'); }); }
+        note('درخواست ساخت حساب ثبت شد. ایمیل را تأیید کن؛ پس از آن مدیر اصلی باید حساب را تأیید کند.');
         return null;
       });
   }
@@ -217,13 +220,206 @@
       .then(parseResponse).then(function (data) { byId('sosCloudPassword').value = ''; storeSession(data); return startSync(true); });
   }
   function currentUserId() { var s = getSession(); return s && s.user && s.user.id; }
+  function edgeRequest(action, extra) {
+    var payload = Object.assign({ action: action }, extra || {});
+    return api('/functions/v1/study-admin', { method: 'POST', body: JSON.stringify(payload) });
+  }
+  function loadAccountStatus() {
+    return edgeRequest('account_status').then(function (data) { return data.profile || null; }).catch(function (edgeError) {
+      // A deployment may still be on the previous Edge Function; fall back to the self-read RLS profile.
+      var uid = currentUserId();
+      if (!uid) throw edgeError;
+      return api('/rest/v1/study_os_user_profiles?select=user_id,email,role,approved,approval_status&user_id=eq.' + encodeURIComponent(uid) + '&limit=1', { method: 'GET' })
+        .then(function (rows) { if (!rows || !rows.length) throw edgeError; return rows[0]; });
+    });
+  }
+  function getDeviceKey() {
+    if (state.deviceKey) return state.deviceKey;
+    try {
+      var key = localStorage.getItem('studyOSDeviceKeyV1');
+      if (!key) {
+        key = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'sos-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2) + '-' + Math.random().toString(36).slice(2);
+        localStorage.setItem('studyOSDeviceKeyV1', key);
+      }
+      state.deviceKey = key;
+      return key;
+    } catch (e) { throw new Error('شناسهٔ امن دستگاه ذخیره نشد؛ فضای ذخیره‌سازی مرورگر را بررسی کن.'); }
+  }
+  function getDeviceInfo() {
+    var kind = 'unknown';
+    try { if (window.StudyOSDeviceProfileV85 && window.StudyOSDeviceProfileV85.getDevice) kind = window.StudyOSDeviceProfileV85.getDevice(); } catch (e) {}
+    if (!['desktop','tablet','phone'].includes(kind)) {
+      var ua = navigator.userAgent || '';
+      kind = /ipad|tablet/i.test(ua) ? 'tablet' : (/mobile|iphone|android/i.test(ua) ? 'phone' : 'desktop');
+    }
+    return { type: kind, label: kind === 'tablet' ? 'تبلت' : kind === 'phone' ? 'موبایل' : kind === 'desktop' ? 'کامپیوتر' : 'دستگاه' };
+  }
+  function registerCurrentDevice() {
+    var info = getDeviceInfo();
+    return api('/rest/v1/rpc/study_os_register_device', {
+      method: 'POST',
+      body: JSON.stringify({ p_device_key: getDeviceKey(), p_device_label: info.label, p_device_type: info.type })
+    }).then(function (result) {
+      var row = Array.isArray(result) ? result[0] : result;
+      if (!row || row.allowed !== true) {
+        var code = row && row.error_code || 'device_limit';
+        if (code === 'approval_required') throw new Error('در انتظار تأیید حساب');
+        var registrationError = new Error(code === 'device_revoked' ? 'دسترسی این دستگاه لغو شده؛ از یک دستگاه مجاز دیگر آن را دوباره فعال کن.' : 'device_limit'); registrationError.code = code; throw registrationError;
+      }
+      return row;
+    });
+  }
+  function currentSectionLabel() {
+    var candidates = document.querySelectorAll('[data-tab], [role="tab"], .nav-item.active, .tab-button.active');
+    for (var i = 0; i < candidates.length; i++) {
+      var el = candidates[i];
+      var active = el.classList.contains('active') || el.getAttribute('aria-selected') === 'true' || el.getAttribute('aria-current') === 'page';
+      if (active) return String(el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 48) || 'داخل سامانه';
+    }
+    return 'داخل سامانه';
+  }
+  function heartbeatDevice() {
+    if (!getSession() || !state.profile || state.profile.approved !== true || state.deviceAccessRevoked || !navigator.onLine) return Promise.resolve();
+    var activity = document.visibilityState === 'hidden' ? 'background' : (Date.now() - (state.lastInteractionAt || Date.now()) > 120000 ? 'idle' : 'active');
+    return api('/rest/v1/rpc/study_os_device_heartbeat', {
+      method: 'POST',
+      body: JSON.stringify({ p_device_key: getDeviceKey(), p_current_section: currentSectionLabel(), p_activity_state: activity })
+    }).then(function (result) {
+      var row = Array.isArray(result) ? result[0] : result;
+      if (row && row.ok === false) {
+        state.deviceAccessRevoked = true; stopDeviceHeartbeat(); refreshAccountUI();
+        setStatus('دسترسی این دستگاه برداشته شده', 'error');
+        stopRealtime(); if (state.poll) clearInterval(state.poll); state.poll = null;
+        note('این دستگاه از مدیریت حساب خارج شده است. همگام‌سازی سرور نیز این دستگاه را نمی‌پذیرد؛ برای ادامه باید دوباره تأیید شود.', true);
+      }
+    }).catch(function () {});
+  }
+  function startDeviceHeartbeat() {
+    stopDeviceHeartbeat(); heartbeatDevice();
+    state.deviceHeartbeatTimer = setInterval(heartbeatDevice, 15000);
+  }
+  function stopDeviceHeartbeat() {
+    if (state.deviceHeartbeatTimer) clearInterval(state.deviceHeartbeatTimer);
+    state.deviceHeartbeatTimer = null;
+  }
+  function refreshMyDevices() {
+    if (!getSession() || !state.profile || state.profile.approved !== true) return Promise.resolve();
+    var uid = currentUserId(); if (!uid) return Promise.resolve();
+    return api('/rest/v1/study_os_devices?select=device_key,device_label,device_type,status,current_section,activity_state,last_seen_at,online_until,created_at&user_id=eq.' + encodeURIComponent(uid) + '&order=created_at.asc', { method: 'GET' })
+      .then(function (rows) { renderMyDevices(rows || []); return rows || []; }).catch(function () {});
+  }
+  function appendText(parent, tag, className, value) {
+    var el = document.createElement(tag); if (className) el.className = className; el.textContent = value == null ? '' : String(value); parent.appendChild(el); return el;
+  }
+  function renderMyDevices(rows) {
+    var host = byId('sosCloudDeviceList'); if (!host) return;
+    host.textContent = '';
+    var active = rows.filter(function (r) { return r.status === 'active'; });
+    appendText(host, 'div', 'sos-cloud-small', 'دستگاه‌های ثبت‌شده: ' + active.length + ' از ۳');
+    if (!rows.length) { appendText(host, 'div', 'sos-cloud-empty', 'هنوز دستگاهی ثبت نشده است.'); return; }
+    rows.forEach(function (row) {
+      var online = row.status === 'active' && Date.parse(row.online_until || '') > Date.now();
+      var current = row.device_key === getDeviceKey();
+      var card = document.createElement('div'); card.className = 'sos-cloud-device';
+      var title = appendText(card, 'strong', '', (row.device_label || 'دستگاه') + (current ? ' · همین دستگاه' : ''));
+      appendText(card, 'span', online ? 'sos-cloud-state online' : 'sos-cloud-state', row.status === 'revoked' ? 'دسترسی لغو شده' : online ? 'آنلاین' : 'آفلاین');
+      appendText(card, 'small', '', (row.current_section || 'داخل سامانه') + ' · ' + (row.activity_state === 'background' ? 'پس‌زمینه' : row.activity_state === 'idle' ? 'بدون فعالیت' : 'فعال'));
+      if (!current && row.status === 'active') {
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'secondary'; btn.textContent = 'خروج دستگاه'; btn.dataset.revokeDevice = row.device_key; card.appendChild(btn);
+      } else if (!current && row.status === 'revoked') {
+        var restore = document.createElement('button'); restore.type = 'button'; restore.className = 'secondary'; restore.textContent = 'اجازهٔ اتصال دوباره'; restore.dataset.restoreDevice = row.id; card.appendChild(restore);
+      }
+      host.appendChild(card);
+    });
+  }
+  function restoreMyDevice(deviceId) {
+    return api('/rest/v1/rpc/study_os_restore_device', { method: 'POST', body: JSON.stringify({ p_device_id: deviceId }) })
+      .then(function (result) {
+        var row = Array.isArray(result) ? result[0] : result;
+        if (!row || row.restored !== true) throw new Error(row && row.error_code === 'device_limit' ? 'هر سه جایگاه دستگاه پر است؛ ابتدا یک دستگاه فعال را خارج کن.' : 'فعال‌سازی دستگاه انجام نشد.');
+        note('دسترسی دستگاه دوباره مجاز شد. برای اتصال دوباره، همان دستگاه را یک بار بارگذاری مجدد کن.');
+        return refreshMyDevices();
+      }).catch(function (err) { note('فعال‌سازی مجدد دستگاه انجام نشد: ' + err.message, true); });
+  }
+  function revokeMyDevice(deviceKey) {
+    return api('/rest/v1/rpc/study_os_revoke_device', { method: 'POST', body: JSON.stringify({ p_device_key: deviceKey }) })
+      .then(function () { note('دسترسی دستگاه انتخاب‌شده لغو شد.'); return refreshMyDevices(); })
+      .then(function (rows) { if (state.profile && state.profile.approved && !state.currentDeviceId) return registerCurrentDevice().then(function (registration) { state.currentDeviceId = registration.device_id || null; state.deviceAccessRevoked = false; startDeviceHeartbeat(); beginPolling(); connectRealtime(); refreshMyDevices(); return runSync(true); }); return rows; })
+      .catch(function (err) { note('لغو دستگاه انجام نشد: ' + err.message, true); });
+  }
+  function scheduleAdminRefresh() {
+    if (!state.panelOpen || !state.profile || state.profile.role !== 'admin' || state.adminRefreshDebounceTimer) return;
+    state.adminRefreshDebounceTimer = setTimeout(function () {
+      state.adminRefreshDebounceTimer = null;
+      if (state.panelOpen) refreshAdminAccounts();
+    }, 2500);
+  }
+  function refreshAdminAccounts() {
+    if (!state.profile || state.profile.role !== 'admin' || !state.profile.approved) return Promise.resolve();
+    return edgeRequest('list').then(function (data) { renderAdminAccounts(data.users || [], data.devices || []); })
+      .catch(function (err) { var host = byId('sosCloudAdminList'); if (host) host.textContent = 'دریافت حساب‌ها انجام نشد: ' + err.message; });
+  }
+  function renderAdminAccounts(users, devices) {
+    var host = byId('sosCloudAdminList'); if (!host) return;
+    host.textContent = '';
+    if (!users.length) { appendText(host, 'div', 'sos-cloud-empty', 'درخواستی ثبت نشده است.'); return; }
+    users.forEach(function (user) {
+      var card = document.createElement('article'); card.className = 'sos-cloud-account';
+      var pending = user.approval_status === 'pending' || (!user.approval_status && !user.approved);
+      var rejected = user.approval_status === 'rejected';
+      var userDevices = devices.filter(function (d) { return d.user_id === user.user_id; });
+      var onlineCount = userDevices.filter(function (d) { return d.online && d.status === 'active'; }).length;
+      appendText(card, 'strong', '', user.email || user.user_id);
+      appendText(card, 'span', 'sos-cloud-state ' + (pending ? '' : rejected ? '' : 'online'), pending ? 'در انتظار تأیید' : rejected ? 'رد شده' : 'فعال');
+      appendText(card, 'small', '', 'دستگاه‌ها: ' + userDevices.filter(function (d) { return d.status === 'active'; }).length + ' از ۳ · آنلاین: ' + onlineCount);
+      userDevices.forEach(function (device) {
+        var activityLabel = device.activity_state === 'background' ? 'پس‌زمینه' : device.activity_state === 'idle' ? 'بدون فعالیت' : 'فعال';
+        var devicePresence = device.status === 'revoked' ? 'دسترسی لغوشده' : device.online ? 'آنلاین' : 'آفلاین';
+        var dline = appendText(card, 'small', 'sos-cloud-admin-device', (device.online && device.status === 'active' ? '● ' : '○ ') + (device.device_label || 'دستگاه') + ' — ' + devicePresence + ' · ' + (device.current_section || 'داخل سامانه') + ' · ' + activityLabel);
+        if (device.status === 'active') {
+          var revoke = document.createElement('button'); revoke.type = 'button'; revoke.className = 'secondary'; revoke.textContent = 'قطع اتصال'; revoke.dataset.adminRevokeDevice = device.id; card.appendChild(revoke);
+        } else if (device.status === 'revoked') {
+          var restore = document.createElement('button'); restore.type = 'button'; restore.className = 'secondary'; restore.textContent = 'فعال‌سازی دوباره'; restore.dataset.adminRestoreDevice = device.id; card.appendChild(restore);
+        }
+      });
+      if (pending) {
+        var actions = document.createElement('div'); actions.className = 'sos-cloud-actions';
+        var approve = document.createElement('button'); approve.type = 'button'; approve.textContent = 'تأیید حساب'; approve.dataset.accountAction = 'approve_account'; approve.dataset.userId = user.user_id;
+        var reject = document.createElement('button'); reject.type = 'button'; reject.className = 'secondary'; reject.textContent = 'رد درخواست'; reject.dataset.accountAction = 'reject_account'; reject.dataset.userId = user.user_id;
+        actions.appendChild(approve); actions.appendChild(reject); card.appendChild(actions);
+      }
+      host.appendChild(card);
+    });
+  }
+  function handleAccountPanelClick(event) {
+    var target = event.target;
+    if (!target || !target.dataset) return;
+    if (target.dataset.revokeDevice) { revokeMyDevice(target.dataset.revokeDevice); return; }
+    if (target.dataset.adminRevokeDevice) {
+      if (!window.confirm('دسترسی این دستگاه لغو شود؟')) return;
+      edgeRequest('revoke_any_device', { deviceId: target.dataset.adminRevokeDevice }).then(refreshAdminAccounts).catch(function (e) { note('قطع دستگاه انجام نشد: ' + e.message, true); });
+      return;
+    }
+    if (target.dataset.restoreDevice) { restoreMyDevice(target.dataset.restoreDevice); return; }
+    if (target.dataset.adminRestoreDevice) {
+      if (!window.confirm('دسترسی این دستگاه دوباره فعال شود؟')) return;
+      edgeRequest('restore_any_device', { deviceId: target.dataset.adminRestoreDevice }).then(function () { note('دسترسی دستگاه دوباره فعال شد.'); return refreshAdminAccounts(); }).catch(function (e) { note('فعال‌سازی مجدد دستگاه انجام نشد: ' + e.message, true); });
+      return;
+    }
+    if (target.dataset.accountAction) {
+      var action = target.dataset.accountAction;
+      if (action === 'reject_account' && !window.confirm('درخواست این حساب رد شود؟')) return;
+      edgeRequest(action, { userId: target.dataset.userId }).then(function () { note(action === 'approve_account' ? 'حساب تأیید شد.' : 'درخواست حساب رد شد.'); return refreshAdminAccounts(); })
+        .catch(function (e) { note('تغییر وضعیت حساب انجام نشد: ' + e.message, true); });
+    }
+  }
   function getRemote() {
     var uid = currentUserId();
     if (!uid) return Promise.reject(new Error('ابتدا وارد حساب شو.'));
-    return api('/rest/v1/study_os_sync?select=payload,updated_at&user_id=eq.' + encodeURIComponent(uid) + '&limit=1', { method: 'GET' }).then(function (rows) { return rows && rows.length ? rows[0] : null; });
+    return api('/rest/v1/rpc/study_os_sync_read', { method: 'POST', body: JSON.stringify({ p_device_key: getDeviceKey() }) }).then(function (rows) { return rows && rows.length ? rows[0] : null; });
   }
   function saveRemote(payload, expectedUpdatedAt) {
-    return api('/rest/v1/rpc/study_os_sync_save', { method: 'POST', body: JSON.stringify({ p_payload: payload, p_expected_updated_at: expectedUpdatedAt || null }) }).then(function (rows) {
+    return api('/rest/v1/rpc/study_os_sync_save', { method: 'POST', body: JSON.stringify({ p_payload: payload, p_expected_updated_at: expectedUpdatedAt || null, p_device_key: getDeviceKey() }) }).then(function (rows) {
       var row = Array.isArray(rows) ? rows[0] : rows;
       if (!row) throw new Error('پاسخ ذخیره‌سازی ابری خالی بود.');
       if (!row.saved) return { conflict: true, row: row };
@@ -369,6 +565,8 @@
     var stored = setMeta({ lastRemoteUpdatedAt: remote && remote.updated_at || null, initialized: true, dirty: false, basePayload: payload, lastLocalChangeAt: 0 });
     state.dirty = !stored;
     if (stored) {
+      state.syncRetryAttempt = 0;
+      if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer); state.syncRetryTimer = null;
       setStatus('همگام است', 'ok');
       note('اطلاعات آموزشی همگام شدند؛ تنظیمات ظاهری و صدای این دستگاه محلی باقی می‌مانند.');
     } else {
@@ -407,6 +605,7 @@
         var currentChanged = state.localRevision !== revisionAtStart;
         var metaStored = setMeta({ lastRemoteUpdatedAt: savedRow.updated_at, initialized: true, dirty: currentChanged, basePayload: normalizeSyncPayload(savedRow.payload || localNow), lastLocalChangeAt: currentChanged ? (state.lastLocalChangeAt || Date.now()) : 0 });
         state.dirty = currentChanged || !metaStored;
+        if (!currentChanged && metaStored) { state.syncRetryAttempt = 0; if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer); state.syncRetryTimer = null; }
         if (!metaStored) {
           setStatus('همگام شد؛ وضعیت محلی ذخیره نشد', 'warn');
           note('داده به ابر ارسال شد، اما فضای کافی برای ثبت مبنای همگام‌سازی در این مرورگر نیست. یک پشتیبان دانلود کن.', true);
@@ -421,20 +620,30 @@
       });
     });
   }
+  function scheduleSyncRetry(delayOverride) {
+    if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer);
+    state.syncRetryTimer = null;
+    if (!getSession() || !navigator.onLine || !state.profile || state.profile.approved !== true) return;
+    var delay = Number(delayOverride) || Math.min(60000, 1800 * Math.pow(1.8, state.syncRetryAttempt++));
+    state.syncRetryTimer = setTimeout(function () {
+      state.syncRetryTimer = null;
+      if (navigator.onLine && getSession()) runSync(false);
+    }, delay);
+  }
   function finishSync() {
     state.syncing = false; setBusy(false);
     var queued = state.queuedRemote; state.queuedRemote = null;
     if (queued && getSession() && navigator.onLine) { handleRemoteRow(queued); return; }
-    if (state.dirty && getSession() && navigator.onLine) setTimeout(function () { runSync(false); }, 140);
+    if (state.dirty && getSession() && navigator.onLine && !state.deviceAccessRevoked) scheduleSyncRetry();
   }
   function runSync(force) {
     if (state.syncing) return Promise.resolve();
     var s = getSession();
     if (!s || !s.access_token) { setStatus('فقط روی این دستگاه', 'idle'); return Promise.resolve(); }
-    if (!navigator.onLine) { setStatus('آفلاین؛ اطلاعات محلی محفوظ است', 'warn'); return Promise.resolve(); }
+    if (!navigator.onLine) { state.dirty = true; setMeta({ dirty: true }); setStatus('آفلاین؛ اطلاعات محلی محفوظ است', 'warn'); return Promise.resolve(); }
     state.syncing = true; setStatus('در حال بررسی…', 'busy');
     return getRemote().then(function (remote) { return reconcileRemote(remote, 0); })
-      .catch(function (err) { setStatus(navigator.onLine ? 'خطا در همگام‌سازی' : 'آفلاین؛ اطلاعات محلی محفوظ است', navigator.onLine ? 'error' : 'warn'); note('همگام‌سازی انجام نشد: ' + err.message + '؛ اطلاعات محلی محفوظ است.', true); })
+      .catch(function (err) { state.dirty = true; setMeta({ dirty: true }); setStatus(navigator.onLine ? 'خطا در همگام‌سازی؛ تلاش دوباره زمان‌بندی شد' : 'آفلاین؛ اطلاعات محلی محفوظ است', navigator.onLine ? 'error' : 'warn'); note('همگام‌سازی انجام نشد: ' + err.message + '؛ اطلاعات محلی محفوظ است و دوباره تلاش می‌کنیم.', true); if (navigator.onLine) scheduleSyncRetry(); })
       .then(finishSync);
   }
   function handleRemoteRow(row) {
@@ -474,7 +683,7 @@
     if (!uid || !session || !session.access_token || !navigator.onLine || typeof WebSocket === 'undefined') return;
     if (state.realtime && (state.realtime.readyState === 0 || state.realtime.readyState === 1)) return;
     state.stopRealtime = false;
-    var topic = 'realtime:public:study_os_sync'; state.realtimeTopic = topic;
+    var topic = 'realtime:public:study_os_devices'; state.realtimeTopic = topic;
     var endpoint = cleanUrl(c.url).replace(/^https:/, 'wss:') + '/realtime/v1/websocket?apikey=' + encodeURIComponent(c.key) + '&vsn=1.0.0';
     var ws;
     try { ws = new WebSocket(endpoint); } catch (e) { scheduleRealtimeReconnect(); return; }
@@ -485,7 +694,7 @@
       if (!uidNow) { stopRealtime(); return; }
       state.joinRef = String(nextRef());
       sendRealtime('phx_join', {
-        config: { broadcast: { ack: false, self: false, replication_ready: true }, presence: { enabled: false, key: uidNow }, postgres_changes: [{ event: '*', schema: 'public', table: 'study_os_sync', filter: 'user_id=eq.' + uidNow }], private: false },
+        config: { broadcast: { ack: false, self: false, replication_ready: true }, presence: { enabled: false, key: uidNow }, postgres_changes: [{ event: '*', schema: 'public', table: 'study_os_devices' }], private: false },
         access_token: (getSession() || {}).access_token || ''
       }, topic, state.joinRef);
       if (state.heartbeat) clearInterval(state.heartbeat);
@@ -495,7 +704,7 @@
       var message; try { message = JSON.parse(event.data); } catch (e) { return; }
       if (message.event === 'phx_reply' && message.payload && message.payload.status === 'ok' && String(message.ref || '') === String(state.joinRef || '')) {
         state.reconnectAttempt = 0;
-        setStatus('اتصال زنده برقرار شد', 'ok');
+        setStatus('اتصال زندهٔ دستگاه‌ها برقرار شد', 'ok');
         return;
       }
       if (message.event === 'phx_reply' && message.payload && message.payload.status === 'error') {
@@ -507,11 +716,20 @@
       if (message.event === 'postgres_changes') {
         var data = message.payload && message.payload.data || {};
         var record = data.record || message.payload && message.payload.record;
-        if (record) handleRemoteRow(record);
+        var table = data.table || data.table_name || '';
+        if (table === 'study_os_devices') {
+          if (state.panelOpen) refreshMyDevices();
+          if (state.profile && state.profile.role === 'admin') scheduleAdminRefresh();
+          if (record && record.user_id === currentUserId() && record.sync_signal_at) {
+            var signaledAt = Date.parse(record.sync_signal_at);
+            var lastAppliedAt = Date.parse(getMeta().lastRemoteUpdatedAt || '');
+            if (Number.isFinite(signaledAt) && (!Number.isFinite(lastAppliedAt) || signaledAt > lastAppliedAt)) checkRemoteVersion();
+          }
+        } else if (record) handleRemoteRow(record);
       }
       if (message.event === 'system' && message.payload) {
         if (message.payload.extension === 'postgres_changes' && message.payload.status === 'ok') {
-          state.realtimeReady = true; setStatus('همگام‌سازی زنده فعال', 'ok');
+          state.realtimeReady = true; setStatus('وضعیت دستگاه‌ها زنده است؛ داده‌ها پیوسته بررسی می‌شوند', 'ok');
         } else if (message.payload.status === 'error') {
           state.realtimeReady = false; note('کانال زنده موقتاً قطع شد؛ همگام‌سازی پشتیبان ادامه دارد.');
           try { ws.close(); } catch (e) {}
@@ -526,11 +744,63 @@
       scheduleRealtimeReconnect();
     };
   }
+  function scheduleStartupRetry() {
+    if (state.startupRetryTimer || !getSession() || !navigator.onLine || state.deviceAccessRevoked) return;
+    var delay = Math.min(60000, 2500 * Math.pow(1.8, state.startupRetryAttempt++));
+    state.startupRetryTimer = setTimeout(function () {
+      state.startupRetryTimer = null;
+      if (getSession() && navigator.onLine && !state.deviceAccessRevoked) startSync(false).catch(function () {});
+    }, delay);
+  }
+  function clearStartupRetry() {
+    if (state.startupRetryTimer) clearTimeout(state.startupRetryTimer);
+    state.startupRetryTimer = null; state.startupRetryAttempt = 0;
+  }
   function startSync(fromLogin) {
     state.dirty = !!getMeta().dirty;
     refreshAccountUI();
-    note(fromLogin ? 'ورود انجام شد؛ همگام‌سازی خودکار دستگاه‌ها فعال می‌شود…' : 'همگام‌سازی خودکار فعال است.');
-    return runSync(true).then(function () { beginPolling(); connectRealtime(); });
+    return loadAccountStatus().then(function (profile) {
+      state.profile = profile;
+      refreshAccountUI();
+      if (!profile || profile.approved !== true || profile.approval_status !== 'approved') {
+        stopDeviceHeartbeat();
+        if (state.approvalCheckTimer) clearInterval(state.approvalCheckTimer);
+        state.approvalCheckTimer = setInterval(function () { loadAccountStatus().then(function (latest) { if (latest && latest.approved === true && latest.approval_status === 'approved') { clearInterval(state.approvalCheckTimer); state.approvalCheckTimer = null; startSync(false).catch(function () {}); } else { state.profile = latest; refreshAccountUI(); } }).catch(function () {}); }, 20000);
+        var rejected = profile && profile.approval_status === 'rejected';
+        setStatus(rejected ? 'درخواست حساب رد شده' : 'در انتظار تأیید مدیر', 'warn');
+        note(rejected ? 'درخواست ساخت حساب تأیید نشده است. برای پیگیری با مدیر Study OS تماس بگیر.' : 'حساب ساخته شد، اما تا تأیید مدیر اصلی هیچ داده‌ای از فضای ابری دریافت یا ارسال نمی‌شود.');
+        return null;
+      }
+      return registerCurrentDevice().then(function (registration) {
+        clearStartupRetry();
+        state.currentDeviceId = registration.device_id || null; state.deviceAccessRevoked = false;
+        note(fromLogin ? 'ورود تأیید شد؛ دستگاه به فضای مشترک حساب متصل شد.' : 'اتصال حساب و دستگاه بررسی شد؛ همگام‌سازی خودکار فعال است.');
+        beginPolling(); connectRealtime(); startDeviceHeartbeat();
+        refreshMyDevices();
+        if (state.approvalCheckTimer) clearInterval(state.approvalCheckTimer); state.approvalCheckTimer = null;
+        if (profile.role === 'admin') refreshAdminAccounts();
+        return runSync(true);
+      });
+    }).catch(function (err) {
+      if (err.code === 'device_revoked') {
+        state.deviceAccessRevoked = true; stopDeviceHeartbeat(); stopRealtime();
+        if (state.poll) clearInterval(state.poll); state.poll = null;
+        setStatus('دسترسی این دستگاه لغو شده', 'error');
+        note('این دستگاه توسط مدیر یا صاحب حساب خارج شده است. برای فعال‌سازی دوباره، از یک دستگاه مجاز دیگر وارد مدیریت دستگاه‌ها شو.', true);
+        refreshAccountUI(); refreshMyDevices(); if (state.profile && state.profile.role === 'admin') refreshAdminAccounts();
+        throw err;
+      }
+      if (err.code === 'device_limit' || String(err.message || '').indexOf('device_limit') !== -1) {
+        setStatus('ظرفیت سه دستگاه تکمیل است', 'error');
+        note('این حساب هم‌اکنون سه دستگاه ثبت‌شده دارد. از فهرست زیر یکی از دستگاه‌های قبلی را خارج کن تا این دستگاه جایگزین شود.', true);
+        refreshAccountUI(); refreshMyDevices(); if (state.profile && state.profile.role === 'admin') refreshAdminAccounts();
+        throw err;
+      }
+      setStatus('اتصال حساب نیاز به بررسی دارد', 'error');
+      note('شروع همگام‌سازی انجام نشد: ' + err.message + '؛ داده‌های محلی دست‌نخورده باقی ماندند و اتصال دوباره تلاش می‌شود.', true);
+      scheduleStartupRetry();
+      throw err;
+    });
   }
   function queueSync() {
     if (state.applying) return;
@@ -544,48 +814,59 @@
     clearTimeout(queueSync.timer);
     queueSync.timer = setTimeout(function () { runSync(false); }, 60);
   }
+  function checkRemoteVersion() {
+    if (state.syncing || !navigator.onLine || !getSession() || !state.currentDeviceId || state.deviceAccessRevoked) return Promise.resolve();
+    return api('/rest/v1/rpc/study_os_sync_version', {
+      method: 'POST',
+      body: JSON.stringify({ p_device_key: getDeviceKey() })
+    }).then(function (rows) {
+      var row = Array.isArray(rows) ? rows[0] : rows;
+      var remoteUpdatedAt = row && row.updated_at || null;
+      var meta = getMeta();
+      if (remoteUpdatedAt !== (meta.lastRemoteUpdatedAt || null)) return runSync(false);
+    }).catch(function (err) {
+      // A marker read is intentionally small. Full snapshot reconciliation remains available
+      // through the retry path, and local data is never cleared on marker failure.
+      if (state.dirty) scheduleSyncRetry();
+    });
+  }
   function beginPolling() {
     if (state.poll) clearInterval(state.poll);
-    // Realtime is the primary path. Poll only as a recovery path while the socket is unavailable.
+    // The sync snapshot is protected by a device-checked RPC, so its payload table cannot
+    // expose Postgres row events to the browser. Poll only its tiny version marker every 8s;
+    // device presence itself is pushed live through the RLS-protected device table.
+    state.pollCount = 0;
     state.poll = setInterval(function () {
-      if (!state.realtimeReady && document.visibilityState !== 'hidden' && navigator.onLine && getSession()) runSync(false);
-    }, 18000);
+      if (document.visibilityState !== 'hidden' && navigator.onLine && getSession()) {
+        state.pollCount += 1;
+        checkRemoteVersion();
+        if (state.pollCount % 3 === 0 && state.panelOpen) {
+          refreshMyDevices();
+          if (state.profile && state.profile.role === 'admin') refreshAdminAccounts();
+        }
+      }
+    }, 8000);
   }
   function clearPendingRemote() { state.queuedRemote = null; }
   function refreshAccountUI() {
     var logged = !!(getSession() && getSession().access_token);
     var auth = byId('sosCloudAuthFields'), logout = byId('sosCloudLogout'), login = byId('sosCloudLogin'), signup = byId('sosCloudSignup'), sync = byId('sosCloudSyncNow');
-    var inviteSetup = byId('sosCloudInviteSetup');
-    var invitePending = readJSON('studyOSCloudInvitePendingV79', false) === true;
+    var devices = byId('sosCloudDevicesPanel'), adminPanel = byId('sosCloudAdminPanel');
     if (auth) auth.hidden = logged;
-    if (inviteSetup) inviteSetup.hidden = !(logged && invitePending);
     if (logout) logout.hidden = !logged;
     if (login) login.hidden = logged;
     if (signup) signup.hidden = logged;
-    if (sync) sync.hidden = !logged;
-    if (logged) setStatus('حساب متصل', 'ok'); else setStatus('فقط روی این دستگاه', 'idle');
-  }
-  function setInvitePassword() {
-    var c = getConfig(), session = getSession(), password = (byId('sosCloudInvitePassword').value || '');
-    if (!session || !session.access_token) return Promise.reject(new Error('لینک دعوت منقضی شده است؛ دوباره از مدیر اصلی دعوت بخواه.'));
-    if (password.length < 8) return Promise.reject(new Error('گذرواژه باید حداقل ۸ نویسه داشته باشد.'));
-    return fetch(c.url + '/auth/v1/user', {
-      method: 'PUT',
-      headers: { apikey: c.key, Authorization: 'Bearer ' + session.access_token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: password })
-    }).then(parseResponse).then(function () {
-      byId('sosCloudInvitePassword').value = '';
-      localStorage.removeItem('studyOSCloudInvitePendingV79');
-      refreshAccountUI();
-      note('گذرواژه ثبت شد؛ همگام‌سازی حساب آغاز می‌شود.');
-      return startSync(true);
-    });
+    if (sync) sync.hidden = !(logged && state.profile && state.profile.approved === true && state.currentDeviceId && !state.deviceAccessRevoked);
+    if (devices) devices.hidden = !(logged && state.profile && state.profile.approved === true);
+    if (adminPanel) adminPanel.hidden = !(logged && state.profile && state.profile.role === 'admin' && state.profile.approved === true);
+    if (logged && state.profile && state.profile.approved !== true) setStatus(state.profile.approval_status === 'rejected' ? 'درخواست رد شده' : 'در انتظار تأیید مدیر', 'warn');
+    else if (logged) setStatus('حساب متصل', 'ok'); else setStatus('فقط روی این دستگاه', 'idle');
   }
   function logout() {
-    stopRealtime();
+    stopRealtime(); stopDeviceHeartbeat(); clearStartupRetry(); if (state.adminRefreshDebounceTimer) clearTimeout(state.adminRefreshDebounceTimer); state.adminRefreshDebounceTimer = null; if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer); state.syncRetryTimer = null; if (state.adminRefreshTimer) clearInterval(state.adminRefreshTimer); state.adminRefreshTimer = null; if (state.approvalCheckTimer) clearInterval(state.approvalCheckTimer); state.approvalCheckTimer = null;
     var c = getConfig(), s = getSession();
     var req = s ? fetch(c.url + '/auth/v1/logout', { method: 'POST', headers: { apikey: c.key, Authorization: 'Bearer ' + s.access_token } }).catch(function () {}) : Promise.resolve();
-    return req.then(function () { localStorage.removeItem(SESSION_KEY); localStorage.removeItem('studyOSCloudInvitePendingV79'); state.session = null; state.dirty = false; refreshAccountUI(); setStatus('فقط روی این دستگاه', 'idle'); note('از حساب ابری خارج شدی؛ اطلاعات محلی این دستگاه پاک نشده است.'); });
+    return req.then(function () { localStorage.removeItem(SESSION_KEY); state.session = null; state.profile = null; state.currentDeviceId = null; state.dirty = false; refreshAccountUI(); setStatus('فقط روی این دستگاه', 'idle'); note('از حساب ابری خارج شدی؛ اطلاعات محلی این دستگاه پاک نشده است.'); });
   }
   function saveConfig() {
     var url = cleanUrl(byId('sosCloudUrl').value), key = (byId('sosCloudKey').value || '').trim();
@@ -606,7 +887,7 @@
   }
   function buildUI() {
     var css = document.createElement('style');
-    css.textContent = '#sosCloudPill{position:fixed;z-index:9998;left:14px;bottom:14px;border:1px solid rgba(129,157,210,.32);background:rgba(17,27,46,.94);color:#eaf0ff;border-radius:999px;padding:9px 13px;display:flex;align-items:center;gap:8px;box-shadow:0 5px 24px rgba(0,0,0,.2);font:500 13px Tahoma,sans-serif;cursor:pointer}#sosCloudPill:focus-visible,#sosCloudPanel button:focus-visible{outline:2px solid #83baff;outline-offset:2px}.sos-cloud-dot{width:8px;height:8px;border-radius:50%;background:#8b96aa;display:inline-block}.sos-cloud-dot.ok{background:#55cf9c}.sos-cloud-dot.busy{background:#71baff;box-shadow:0 0 0 4px rgba(113,186,255,.13)}.sos-cloud-dot.warn{background:#e8bd69}.sos-cloud-dot.error{background:#ed7777}#sosCloudPanel{position:fixed;z-index:9999;left:12px;bottom:62px;width:min(370px,calc(100vw - 24px));max-height:82vh;overflow:auto;background:#111b2e;color:#ecf2ff;border:1px solid rgba(134,161,211,.28);border-radius:16px;padding:15px;box-shadow:0 16px 52px rgba(0,0,0,.36);font:13px/1.75 Tahoma,sans-serif;direction:rtl}#sosCloudPanel[hidden],#sosCloudChoice[hidden]{display:none}#sosCloudPanel h3{font-size:15px;margin:0 0 5px}#sosCloudPanel p{margin:4px 0 12px;color:#b9c5da}#sosCloudPanel label{display:block;margin:9px 0 3px;color:#cbd7ea}#sosCloudPanel input{display:block;width:100%;min-height:40px;padding:8px 10px;border-radius:9px;border:1px solid #354763;background:#0b1322;color:#fff;font:13px Tahoma,sans-serif;direction:ltr;text-align:left}#sosCloudPanel input:focus{outline:2px solid #679bdc;outline-offset:1px}#sosCloudPanel button{border:0;border-radius:9px;padding:9px 11px;background:#4979c7;color:white;font:600 12px Tahoma,sans-serif;cursor:pointer;min-height:38px}#sosCloudPanel button.secondary{background:#263752;color:#e5edff}#sosCloudPanel button:disabled{opacity:.55;cursor:wait}.sos-cloud-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.sos-cloud-note{margin-top:10px;padding:9px 10px;border-radius:9px;background:#1a2a43;color:#cbdaf1;overflow-wrap:anywhere}.sos-cloud-note.error{background:#3a222d;color:#ffd6dc}.sos-cloud-small{font-size:11px;color:#9eacc4;margin-top:10px}.sos-cloud-choice-title{font-weight:700;color:#fff;margin-bottom:4px}.sos-cloud-choice-copy{color:#becae0}.sos-cloud-choice-actions{display:grid;gap:7px;margin-top:10px}.sos-cloud-choice{padding:11px;margin-top:12px;border:1px solid #53698e;border-radius:11px;background:#192942}#sosCloudPanel .sos-cloud-top{display:flex;justify-content:space-between;align-items:center;gap:10px}#sosCloudPanel .sos-cloud-top button{min-height:30px;padding:4px 9px}#sosCloudPanel .sos-cloud-warning{color:#e9ca8b;font-size:11px;margin-top:8px}@media(max-width:520px){#sosCloudPill{left:10px;bottom:10px;padding:8px 11px}#sosCloudPanel{left:8px;bottom:56px;width:calc(100vw - 16px);max-height:78vh}}';
+    css.textContent = '#sosCloudPill{position:fixed;z-index:9998;left:14px;bottom:14px;border:1px solid rgba(129,157,210,.32);background:rgba(17,27,46,.94);color:#eaf0ff;border-radius:999px;padding:9px 13px;display:flex;align-items:center;gap:8px;box-shadow:0 5px 24px rgba(0,0,0,.2);font:500 13px Tahoma,sans-serif;cursor:pointer}#sosCloudPill:focus-visible,#sosCloudPanel button:focus-visible{outline:2px solid #83baff;outline-offset:2px}.sos-cloud-dot{width:8px;height:8px;border-radius:50%;background:#8b96aa;display:inline-block}.sos-cloud-dot.ok{background:#55cf9c}.sos-cloud-dot.busy{background:#71baff;box-shadow:0 0 0 4px rgba(113,186,255,.13)}.sos-cloud-dot.warn{background:#e8bd69}.sos-cloud-dot.error{background:#ed7777}#sosCloudPanel{position:fixed;z-index:9999;left:12px;bottom:62px;width:min(370px,calc(100vw - 24px));max-height:82vh;overflow:auto;background:#111b2e;color:#ecf2ff;border:1px solid rgba(134,161,211,.28);border-radius:16px;padding:15px;box-shadow:0 16px 52px rgba(0,0,0,.36);font:13px/1.75 Tahoma,sans-serif;direction:rtl}#sosCloudPanel[hidden],#sosCloudChoice[hidden]{display:none}#sosCloudPanel h3{font-size:15px;margin:0 0 5px}#sosCloudPanel p{margin:4px 0 12px;color:#b9c5da}#sosCloudPanel label{display:block;margin:9px 0 3px;color:#cbd7ea}#sosCloudPanel input{display:block;width:100%;min-height:40px;padding:8px 10px;border-radius:9px;border:1px solid #354763;background:#0b1322;color:#fff;font:13px Tahoma,sans-serif;direction:ltr;text-align:left}#sosCloudPanel input:focus{outline:2px solid #679bdc;outline-offset:1px}#sosCloudPanel button{border:0;border-radius:9px;padding:9px 11px;background:#4979c7;color:white;font:600 12px Tahoma,sans-serif;cursor:pointer;min-height:38px}#sosCloudPanel button.secondary{background:#263752;color:#e5edff}#sosCloudPanel button:disabled{opacity:.55;cursor:wait}.sos-cloud-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.sos-cloud-note{margin-top:10px;padding:9px 10px;border-radius:9px;background:#1a2a43;color:#cbdaf1;overflow-wrap:anywhere}.sos-cloud-note.error{background:#3a222d;color:#ffd6dc}.sos-cloud-small{font-size:11px;color:#9eacc4;margin-top:10px}.sos-cloud-choice-title{font-weight:700;color:#fff;margin-bottom:4px}.sos-cloud-choice-copy{color:#becae0}.sos-cloud-choice-actions{display:grid;gap:7px;margin-top:10px}.sos-cloud-choice{padding:11px;margin-top:12px;border:1px solid #53698e;border-radius:11px;background:#192942}#sosCloudPanel .sos-cloud-top{display:flex;justify-content:space-between;align-items:center;gap:10px}#sosCloudPanel .sos-cloud-top button{min-height:30px;padding:4px 9px}#sosCloudPanel .sos-cloud-warning{color:#e9ca8b;font-size:11px;margin-top:8px}.sos-cloud-section{margin-top:13px;padding-top:12px;border-top:1px solid rgba(134,161,211,.2)}.sos-cloud-section h4{font-size:13px;margin:0 0 7px}.sos-cloud-device,.sos-cloud-account{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:9px;margin-top:7px;border:1px solid #354763;border-radius:10px;background:#15243a}.sos-cloud-device small,.sos-cloud-account small{grid-column:1/-1;color:#aebdd4}.sos-cloud-device button,.sos-cloud-account button{font-size:11px;min-height:30px;padding:5px 8px}.sos-cloud-state{font-size:10px;color:#d9bd7a}.sos-cloud-state.online{color:#67d8a6}.sos-cloud-empty{font-size:12px;color:#9eacc4;padding:8px}.sos-cloud-admin-device{display:block!important;grid-column:1/-1!important;overflow-wrap:anywhere}@media(max-width:520px){#sosCloudPill{left:10px;bottom:10px;padding:8px 11px}#sosCloudPanel{left:8px;bottom:56px;width:calc(100vw - 16px);max-height:78vh}}';
     css.textContent += `
       /* V89: compact icon-only cloud control, consistent on desktop/tablet/phone. */
       #sosCloudPill { position:fixed!important; z-index:100007!important; left:14px!important; right:auto!important; bottom:14px!important; width:46px!important; min-width:46px!important; max-width:46px!important; height:46px!important; min-height:46px!important; padding:0!important; display:grid!important; place-items:center!important; border-radius:50%!important; background:rgba(17,27,46,.97)!important; border:1px solid rgba(129,157,210,.42)!important; color:#eaf0ff!important; box-shadow:0 5px 18px rgba(0,0,0,.24)!important; }
@@ -665,22 +946,26 @@
     document.head.appendChild(css);
     var markup = '<button id="sosCloudPill" type="button" aria-expanded="false" aria-label="وضع همگام‌سازی"><span id="sosCloudDot" class="sos-cloud-dot"></span><span class="sos-cloud-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 18h9.6a4.4 4.4 0 0 0 .7-8.75 5.7 5.7 0 0 0-11.1 1.2A3.8 3.8 0 0 0 7.2 18Z"/></svg></span></button>' +
       '<section id="sosCloudPanel" hidden aria-label="همگام‌سازی ابری"><div class="sos-cloud-top"><div><h3>همگام‌سازی Study OS</h3><div id="sosCloudStatusText" class="sos-cloud-small">فقط روی این دستگاه</div></div><button id="sosCloudClose" class="secondary" type="button">بستن</button></div>' +
-      '<p>آزمون‌ها، پاسخ‌ها، شمارش تست، برنامه‌ها، کارها، مرورها و جلسه‌های مطالعه بین دستگاه‌ها همگام می‌شوند. تم، نورپردازی، چیدمان، موسیقی و تنظیمات نمایشی فقط روی همین دستگاه می‌مانند.</p>' +
+      '<p>آزمون‌ها، پاسخ‌ها، شمارش تست، برنامه‌ها، کارها، مرورها و جلسه‌های مطالعه بین دستگاه‌ها همگام می‌شوند. هر حساب حداکثر سه دستگاه دارد؛ مدیر اصلی وضعیت اتصال و بخش فعال دستگاه‌ها را می‌بیند. تم، نورپردازی، چیدمان و موسیقی محلی می‌مانند.</p>' +
       '<label for="sosCloudUrl">نشانی پروژهٔ Supabase</label><input id="sosCloudUrl" inputmode="url" autocomplete="url" placeholder="https://your-project.supabase.co">' +
       '<label for="sosCloudKey">کلید عمومی (anon / publishable)</label><input id="sosCloudKey" type="password" autocomplete="off" placeholder="کلید عمومی پروژه">' +
       '<div class="sos-cloud-actions"><button id="sosCloudSaveConfig" type="button">ذخیرهٔ تنظیمات پروژه</button><button id="sosInstallApp" type="button" class="secondary">افزودن به صفحهٔ اصلی</button></div>' +
-      '<div id="sosCloudAuthFields"><label for="sosCloudEmail">ایمیل حساب</label><input id="sosCloudEmail" type="email" autocomplete="username" placeholder="ایمیل حساب"><label for="sosCloudPassword">گذرواژه</label><input id="sosCloudPassword" type="password" autocomplete="current-password" placeholder="گذرواژه"><div class="sos-cloud-actions"><button id="sosCloudLogin" type="button">ورود</button><span class="sos-cloud-small" id="sosCloudInviteOnly">ثبت‌نام فقط با دعوت مدیر اصلی انجام می‌شود.</span></div></div>' +
-      '<section id="sosCloudInviteSetup" hidden><label for="sosCloudInvitePassword">برای تکمیل دعوت، گذرواژهٔ جدید بساز</label><input id="sosCloudInvitePassword" type="password" autocomplete="new-password" placeholder="حداقل ۸ نویسه"><button id="sosCloudSetPassword" type="button">ثبت گذرواژه و ورود</button></section>' +
+      '<div id="sosCloudAuthFields"><label for="sosCloudEmail">ایمیل حساب</label><input id="sosCloudEmail" type="email" autocomplete="username" placeholder="ایمیل حساب"><label for="sosCloudPassword">گذرواژه</label><input id="sosCloudPassword" type="password" autocomplete="current-password" placeholder="گذرواژه"><div class="sos-cloud-actions"><button id="sosCloudLogin" type="button">ورود</button><button id="sosCloudSignup" type="button" class="secondary">درخواست ساخت حساب</button><span class="sos-cloud-small" id="sosCloudInviteOnly">ساخت حساب پس از ثبت درخواست و تأیید مدیر اصلی فعال می‌شود.</span></div></div>' +
       '<div class="sos-cloud-actions"><button id="sosCloudSyncNow" type="button" hidden>همگام‌سازی همین حالا</button><button id="sosCloudLogout" type="button" class="secondary" hidden>خروج از حساب</button></div>' +
+      '<section id="sosCloudDevicesPanel" class="sos-cloud-section" hidden><h4>دستگاه‌های این حساب · حداکثر ۳</h4><div id="sosCloudDeviceList"></div></section>' +
+      '<section id="sosCloudAdminPanel" class="sos-cloud-section" hidden><h4>مدیریت حساب‌ها و درخواست‌ها</h4><div class="sos-cloud-actions"><button id="sosCloudAdminRefresh" type="button" class="secondary">به‌روزرسانی فهرست</button></div><div id="sosCloudAdminList"></div></section>' +
       '<div id="sosCloudChoice" class="sos-cloud-choice" hidden></div><div id="sosCloudNote" class="sos-cloud-note">هنوز به فضای ابری وصل نشده‌ای.</div>' +
       '<div class="sos-cloud-warning">فقط کلید عمومی پروژه را وارد کن؛ کلید service_role محرمانه است و نباید در برنامه قرار بگیرد.</div>' +
-      '<div class="sos-cloud-small">اتصال پروژهٔ Study OS از قبل تنظیم شده است. ورود با حساب موجود یا دعوت مدیر اصلی انجام می‌شود. داده‌ها ابتدا محلی ذخیره و سپس با اینترنت همگام می‌شوند.</div></section>';
+      '<div class="sos-cloud-small">هر حساب حداکثر سه دستگاه ثبت‌شده دارد. ساخت حساب با درخواست انجام می‌شود و فعال‌شدن فضای ابری به تأیید مدیر اصلی وابسته است. تغییرات هنگام آفلاین روی دستگاه می‌مانند و پس از برگشت اتصال دوباره ارسال می‌شوند.</div></section>';
     document.body.insertAdjacentHTML('beforeend', markup);
     byId('sosCloudPill').onclick = function () { showPanel(!state.panelOpen); };
     byId('sosCloudClose').onclick = function () { showPanel(false); };
     byId('sosCloudSaveConfig').onclick = function () { try { saveConfig(); } catch (e) { note(e.message, true); } };
     byId('sosCloudLogin').onclick = function () { setBusy(true); login().catch(function (e) { note('ورود انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
-    byId('sosCloudSetPassword').onclick = function () { setBusy(true); setInvitePassword().catch(function (e) { note('ثبت گذرواژه انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
+    byId('sosCloudSignup').onclick = function () { setBusy(true); signup().catch(function (e) { note('ثبت درخواست انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
+    byId('sosCloudDeviceList').addEventListener('click', handleAccountPanelClick);
+    byId('sosCloudAdminList').addEventListener('click', handleAccountPanelClick);
+    byId('sosCloudAdminRefresh').onclick = refreshAdminAccounts;
     byId('sosCloudSyncNow').onclick = function () { runSync(true); };
     byId('sosCloudLogout').onclick = logout;
     byId('sosInstallApp').onclick = installApp;
@@ -704,18 +989,19 @@
     window.addEventListener('storage', function (event) {
       if (event.storageArea === localStorage && event.key && DATA_KEYS.indexOf(String(event.key)) !== -1) queueSync();
     });
-    window.addEventListener('online', function () { if (getSession()) { note('اینترنت وصل شد؛ همگام‌سازی زنده از سر گرفته می‌شود.'); runSync(false); connectRealtime(); } });
+    window.addEventListener('offline', function () { state.dirty = true; setMeta({ dirty: true }); setStatus('آفلاین؛ تغییرات روی همین دستگاه محفوظ‌اند', 'warn'); if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer); state.syncRetryTimer = null; });
+    window.addEventListener('online', function () { if (getSession()) { state.syncRetryAttempt = 0; note('اینترنت وصل شد؛ اتصال حساب، دستگاه و تغییرات معوق دوباره بررسی می‌شوند.'); startSync(false).catch(function () {}); } });
     window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); state.installPrompt = event; var b = byId('sosInstallApp'); if (b) b.textContent = 'نصب Study OS'; });
     window.addEventListener('appinstalled', function () { state.installPrompt = null; note('Study OS به صفحهٔ اصلی اضافه شد.'); });
-    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && getSession() && navigator.onLine) { runSync(false); connectRealtime(); } });
+    document.addEventListener('visibilitychange', function () { if (getSession() && navigator.onLine) { heartbeatDevice(); if (document.visibilityState === 'visible') startSync(false).catch(function () {}); } });
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=95', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=97', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
-    // Supabase invite/confirmation links may return an implicit-flow token in the URL fragment.
+    // Supabase email-confirmation links may return an implicit-flow token in the URL fragment.
     // Persist only the standard session fields, then remove tokens from the visible address bar.
     var hash = String(window.location.hash || '').replace(/^#/, '');
     if (!hash) return null;
@@ -742,7 +1028,6 @@
       user: user ? { id: user.sub || null, email: user.email || null } : null
     };
     writeJSON(SESSION_KEY, session);
-    if (params.get('type') === 'invite' || params.get('type') === 'recovery') writeJSON('studyOSCloudInvitePendingV79', true);
     try { window.history.replaceState({}, document.title, window.location.pathname + window.location.search); } catch (e) {}
     return session;
   }
@@ -750,15 +1035,11 @@
     captureAuthCallback();
     buildUI();
     var callbackError = localStorage.getItem('studyOSCloudAuthCallbackErrorV79');
-    if (callbackError) { note('تأیید دعوت کامل نشد: ' + callbackError, true); localStorage.removeItem('studyOSCloudAuthCallbackErrorV79'); }
+    if (callbackError) { note('تأیید ایمیل کامل نشد: ' + callbackError, true); localStorage.removeItem('studyOSCloudAuthCallbackErrorV79'); }
     installHooks(); registerWorker();
     if (getSession()) {
       state.session = getSession();
-      if (readJSON('studyOSCloudInvitePendingV79', false) === true) {
-        setStatus('دعوت تأیید شد؛ گذرواژه را ثبت کن', 'warn');
-        note('برای تکمیل دعوت ایمیلی، یک گذرواژهٔ جدید بساز. تا آن زمان همگام‌سازی شروع نمی‌شود.');
-        refreshAccountUI();
-      } else if (navigator.onLine) startSync(false);
+      if (navigator.onLine) startSync(false);
       else setStatus('آفلاین؛ اطلاعات محلی محفوظ است', 'warn');
     }
   }

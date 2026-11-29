@@ -55,9 +55,11 @@ test('touch targets, safe areas and mobile input sizes receive explicit finishin
   assert.match(css, /font-size: 16px/);
 });
 
-test('v2 keeps the release manifest and service worker untouched', () => {
+test('v2 quality layer remains compatible with the English Spatial Edition manifest and v97 shell cache', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-  assert.match(sw, /v95/);
-  assert.match(manifest.name, /^Study OS v95/);
+  assert.match(sw, /study-os-shell-v97/);
+  assert.equal(manifest.name, 'Study OS — Spatial Edition');
+  assert.equal(manifest.lang, 'en');
+  assert.equal(manifest.dir, 'ltr');
 });

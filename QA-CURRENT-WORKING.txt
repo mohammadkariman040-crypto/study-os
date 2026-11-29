@@ -1,10 +1,10 @@
-Study OS v95 — Current Working Master v6 QA
-Date: 2026-11-28
-Status: private working master; v95 brand + UI redesign v1 + UI quality v2-v8 + workflow audit v1 + performance pass v1 + storage/recovery/sync safety pass v1. Not published.
+Study OS v96 — Current Working Master v6 QA
+Date: 2026-11-29
+Status: private working master; v95 branded UI baseline + v96 account/device approval, three-device registry and reconnect recovery. Not published or deployed.
 
 AUTOMATED TESTS
-- 115 total Node test cases: 114 passed, 0 failed, 1 skipped.
-- The skipped test is the external v91 timer-format byte comparison; the standalone v91 reference file is not present in this runtime.
+- Historical v6 baseline: 115 Node test cases, 114 passed, 0 failed, 1 skipped.
+- Current v96 run: `node --test tests/*.test.cjs` reports 76 test entries, 75 passed, 0 failed, 1 skipped. The v91 timer-format byte comparison remains skipped because the standalone reference file is not present in this runtime. Separate module-level contract checks report 11 account/device, 8 IndexedDB, 25 recovery and 10 storage/sync checks passing.
 - New recovery logic tests cover nested study/exam validation, schema-v80 backup normalization, SHA-256 verification, checksum corruption, missing checksum, unknown algorithms, shape-only fallback, local-settings validation, and local snapshot signature validation.
 - New in-memory IndexedDB tests cover snapshot creation, automatic deduplication, readback, and bounded retention: 3 general + 2 before-cloud-apply + 2 before-restore snapshots.
 - New cloud/storage contract tests cover the IndexedDB module connection, legacy-copy migration order, safe restore marker, rollback path, cloud snapshot ordering, post-backup latest-local remerge, quota-safe sync metadata, v95 cache identity and dynamic same-origin asset caching.
@@ -35,9 +35,9 @@ SYNTAX / STATIC VALIDATION
 - Existing v95 test suite parses all inline scripts in `index.html` and verifies referenced local assets.
 
 INTEGRITY / SCOPE
-- `sw.js`, `manifest.webmanifest`, `study-os-v93.js` and the v95 Service Worker cache identity remain byte-identical to the v5 baseline.
-- `cloud-sync.js` has an additive safety change; cloud schema, auth/session/config keys, Supabase project and two-key educational allowlist are unchanged.
-- No study data, production account, Supabase row, migration, Edge Function, invite, AI request or deployment was accessed or changed.
+- `manifest.webmanifest`, `study-os-v93.js` and branded assets retain the v95 app identity. `cloud-sync.js`, `index.html` and `sw.js` are updated for v96; the Service Worker shell cache is `study-os-shell-v96`.
+- Cloud configuration keys and the two-key educational allowlist remain unchanged. V96 adds a separate account/device migration and secure device-checked RPCs.
+- No study data, production account, Supabase row, migration execution, Edge Function deployment, GitHub branch or production site was changed.
 - The new recovery JavaScript is dynamically cached by the existing same-origin GET handler after a successful online fetch. Add it to the explicit shell precache list and bump the cache identity only in final release consolidation.
 
 NOT VERIFIED / REMAINING
@@ -51,5 +51,17 @@ NOT VERIFIED / REMAINING
 
 RELEASE SAFETY
 - This is the only private development master for continued work; no publish/deploy occurred.
-- Keep release identity and v95 cache metadata untouched for now.
+- The v96 cache shell is prepared in the working package; production deployment remains pending the staged Supabase and physical-device tests.
 - In final release, add `study-os-recovery-v1.js` to the explicit Service Worker shell list, bump the cache and registration query versions together, verify the offline update flow, and then produce one consolidated release package.
+
+
+Study OS v96 — حساب/دستگاه و بازیابی اتصال (2026-11-29)
+- اصلاح برگشت از آفلاین: رویداد online کل زنجیرهٔ بررسی حساب، تأیید، ثبت دستگاه و sync را دوباره اجرا می‌کند.
+- شکست در شروع وضعیت حساب یا ثبت دستگاه، تلاش مجدد پلکانی مستقل دارد؛ شکست خواندن/نوشتن snapshot نیز retry جداگانه دارد.
+- کنترل سه دستگاه در RPC تراکنشی با advisory lock اجرا می‌شود؛ صرفاً محدودیت UI نیست.
+- حساب تازه در حالت pending می‌ماند؛ primary admin از Edge Function می‌تواند approve/reject کند.
+- هر دستگاه heartbeat پانزده‌ثانیه‌ای دارد و بخش فعال/وضعیت فعالیت آن به مدیر اصلی گزارش می‌شود؛ کاربر از این قابلیت مطلع می‌شود.
+- دادهٔ آموزشی فقط از RPCهای امنیتی read/save/version در دسترس است؛ دسترسی مستقیم REST به جدول snapshot برای authenticated لغو شده است.
+- برای اجتناب از افشای snapshot در Realtime، فقط جدول کم‌حساسیت دستگاه‌ها رویداد زنده دارد؛ هر ذخیرهٔ موفق، نشانگر بدون محتوای `sync_signal_at` را روی رکورد دستگاه نویسنده تغییر می‌دهد و دستگاه‌های دیگر با دریافت این سیگنال snapshot را از RPC محافظت‌شده می‌خوانند. نشانگر نسخهٔ snapshot هر ۸ ثانیه نیز مسیر پشتیبان است.
+- برای اتصال کامل، مهاجرت `202611290001_account_devices_approval.sql` و Edge Function به‌روزشدهٔ `study-admin` باید در پروژهٔ Supabase نصب شوند.
+- اجرای SQL، Deploy به Supabase، انتشار GitHub Pages و آزمون فیزیکی چند دستگاه در این محیط انجام نشده است.

@@ -39,11 +39,11 @@ test('v95 app extension, sync layer and service worker pass JavaScript syntax pa
   new vm.Script(ext);
   new vm.Script(sync);
   new vm.Script(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'));
-  assert.match(html, /cloud-sync\.js\?v=95/);
+  assert.match(html, /cloud-sync\.js\?v=97/);
   assert.match(html, /study-os-v93\.css\?v=95/);
   assert.match(html, /study-os-v93\.js\?v=95/);
   assert.doesNotMatch(html, /navigator\.serviceWorker\.register/);
-  assert.match(sync, /navigator\.serviceWorker\.register\('\.\/sw\.js\?v=95'/);
+  assert.match(sync, /navigator\.serviceWorker\.register\('\.\/sw\.js\?v=97'/);
   assert.match(html, /prefs\.alertVolume/);
   const examTone = extractFunction(html, 'playTimerEndChime', 'function startTimer');
   assert.match(examTone, /prefs\.alertTone/);
@@ -190,7 +190,7 @@ test('account-data access is owner-consented, audited and summary scope returns 
   assert.match(summary, /bookCount:/);
   assert.match(summary, /studySeconds:/);
   assert.doesNotMatch(summary, /email:|phone:|questionText:|studentName:/);
-  assert.match(adminFn, /Only the configured primary admin can manage invitations and account roles/);
+  assert.match(adminFn, /Only the configured primary admin can manage account approvals and device access/);
   assert.match(aiFn, /store: false/);
   assert.match(aiFn, /OPENAI_API_KEY/);
 });
@@ -226,10 +226,10 @@ test('music control is placed inside the navigation rail, not as a fixed floatin
 
 test('daily PDF includes sessions, plans, tasks and subject-wise test breakdown', () => {
   const dailyPdf = extractBetween(html, 'function openDailyPdfV93(day){', 'function fullBackup(){');
-  assert.match(dailyPdf, /جزئیات آزمون‌ها به تفکیک درس/);
-  assert.match(dailyPdf, /جلسه‌های ثبت‌شده/);
-  assert.match(dailyPdf, /برنامهٔ روز/);
-  assert.match(dailyPdf, /چک‌لیست کارها/);
+  assert.match(dailyPdf, /Test details by subject/);
+  assert.match(dailyPdf, /Saved sessions/);
+  assert.match(dailyPdf, /Daily plan/);
+  assert.match(dailyPdf, /Task checklist/);
   assert.match(dailyPdf, /display:table-header-group/);
 });
 
@@ -315,13 +315,16 @@ test('production build preserves existing Supabase account while sharing only le
   assert.match(ext, /studyOSCloudConfigV79/);
   assert.match(ext, /studyOSCloudSessionV79/);
   assert.match(sync, /function captureAuthCallback/);
-  assert.match(sync, /studyOSCloudInvitePendingV79/);
-  assert.match(sync, /function setInvitePassword/);
-  assert.match(sync, /auth\/v1\/user/);
+  assert.doesNotMatch(sync, /studyOSCloudInvitePendingV79|function setInvitePassword|sosCloudInviteSetup/);
+  assert.match(sync, /auth\/v1\/signup/);
+  assert.match(adminFn, /Direct invitations are disabled/);
   assert.match(sync, /sosCloudInviteOnly/);
-  assert.doesNotMatch(sync, /id=\"sosCloudSignup\"/);
+  assert.match(sync, /id="sosCloudSignup"/);
+  assert.match(sync, /approval_status/);
+  assert.match(sync, /dataset\.restoreDevice = row\.id/);
+  assert.match(adminFn, /study_os_admin_restore_device/);
   assert.match(sync, /registerWorker\(\)/);
-  assert.match(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), /study-os-shell-v95/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), /study-os-shell-v97/);
   assert.match(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'), /study-os-v93\.js\?v=95/);
   for (const fn of [aiFn, adminFn]) {
     assert.match(fn, /const appOrigin = Deno\.env\.get\('APP_ORIGIN'\) \|\| ''/);
@@ -335,7 +338,7 @@ test('production build preserves existing Supabase account while sharing only le
 });
 
 
-test('v95 Study OS identity assets are wired into app shell and install metadata', () => {
+test('Study OS brand assets are wired into the English Spatial Edition shell', () => {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
   const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
@@ -345,11 +348,13 @@ test('v95 Study OS identity assets are wired into app shell and install metadata
   assert.match(html, /os-brand-mark-v95/);
   assert.match(html, /launch-mark-v95/);
   assert.match(html, /os-brand-ribbon-v95/);
-  assert.equal(manifest.name, 'Study OS v95 | سامانهٔ مطالعه');
+  assert.equal(manifest.name, 'Study OS — Spatial Edition');
+  assert.equal(manifest.lang, 'en');
+  assert.equal(manifest.dir, 'ltr');
   assert.ok(manifest.icons.some(icon => icon.sizes === '512x512' && icon.purpose === 'maskable'));
   for (const asset of ['study-os-logo-round.png','study-os-wordmark-banner.webp','apple-touch-icon.png','favicon-32.png','favicon-48.png']) {
     assert.ok(fs.existsSync(path.join(ROOT, asset)), `Missing brand asset: ${asset}`);
     assert.ok(sw.includes(`./${asset}`), `Service Worker does not precache: ${asset}`);
   }
-  assert.match(sw, /study-os-shell-v95/);
+  assert.match(sw, /study-os-shell-v97/);
 });
