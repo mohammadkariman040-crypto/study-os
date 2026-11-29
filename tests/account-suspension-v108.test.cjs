@@ -40,7 +40,7 @@ const checks = [
     assert.match(cloud, /value="suspended"/);
     assert.match(cloud, /تعلیق دسترسی حساب/);
     assert.match(cloud, /بازگرداندن دسترسی حساب/);
-    assert.match(cloud, /preservedEducationalData/);
+    assert.match(admin, /preservedEducationalData: true/);
     assert.doesNotMatch(admin, /deleteUser\(|from\('study_os_sync'\)\.delete/);
   }],
   ['Study OS management route opens the existing protected approval console', () => {
