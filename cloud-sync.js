@@ -1,4 +1,4 @@
-/* Study OS cloud sync v104 — cache recovery and account/device controls — production: educational data sync only; device-local preferences retained locally. */
+/* Study OS cloud sync v105 — cache recovery and account/device controls — production: educational data sync only; device-local preferences retained locally. */
 (function () {
   'use strict';
   // Production compatibility: retain the existing v79 config/session/meta keys so current accounts stay signed in.
@@ -657,7 +657,54 @@
     }
     return (localTime || 0) >= (remoteTime || 0) ? (local || []) : (remote || []);
   }
-  function mergeNode(base, local, remote, localTime, remoteTime) {
+  var DATED_BUCKET_META_V105 = '__studyOsSyncBucketV105';
+  function flattenDatedCollection(value) {
+    if (!isObject(value)) return null;
+    var out = [];
+    var dates = Object.keys(value);
+    for (var di = 0; di < dates.length; di++) {
+      var date = dates[di], list = value[date];
+      if (!Array.isArray(list)) return null;
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        if (!isObject(item) || item.id === undefined || item.id === null || item.id === '' || Object.prototype.hasOwnProperty.call(item, DATED_BUCKET_META_V105)) return null;
+        var copy = cloneJSON(item);
+        copy[DATED_BUCKET_META_V105] = { date: date, order: i };
+        out.push(copy);
+      }
+    }
+    return out;
+  }
+  function hasUniqueRecordIds(items) {
+    var seen = new Set();
+    for (var i = 0; i < (items || []).length; i++) {
+      var item = items[i];
+      if (!isObject(item) || item.id === undefined || item.id === null || item.id === '') return false;
+      var id = String(item.id);
+      if (seen.has(id)) return false;
+      seen.add(id);
+    }
+    return true;
+  }
+  function mergeDatedCollection(base, local, remote, localTime, remoteTime) {
+    var b = flattenDatedCollection(base == null ? {} : base), l = flattenDatedCollection(local), r = flattenDatedCollection(remote);
+    if (!b || !l || !r || !hasUniqueRecordIds(b) || !hasUniqueRecordIds(l) || !hasUniqueRecordIds(r)) return null;
+    var merged = mergeArray(b, l, r, localTime, remoteTime), buckets = {};
+    for (var i = 0; i < merged.length; i++) {
+      var item = merged[i], meta = item && item[DATED_BUCKET_META_V105];
+      if (!isObject(item) || !isObject(meta) || typeof meta.date !== 'string') return null;
+      var copy = cloneJSON(item);
+      delete copy[DATED_BUCKET_META_V105];
+      if (!buckets[meta.date]) buckets[meta.date] = [];
+      buckets[meta.date].push({ order: Number(meta.order) || 0, id: String(copy.id), item: copy });
+    }
+    Object.keys(buckets).forEach(function (date) {
+      buckets[date].sort(function (a, b) { return a.order - b.order || a.id.localeCompare(b.id); });
+      buckets[date] = buckets[date].map(function (entry) { return entry.item; });
+    });
+    return buckets;
+  }
+  function mergeNode(base, local, remote, localTime, remoteTime, path) {
     // When one device deletes a record while the other edits it, preserve the edit.
     // A deletion still wins when the other side left the base record unchanged.
     if (local === undefined && remote !== undefined) return equalValue(remote, base) ? undefined : remote;
@@ -665,6 +712,12 @@
     if (equalValue(local, remote)) return local;
     if (equalValue(local, base)) return remote;
     if (equalValue(remote, base)) return local;
+    // Plans and tasks are stored in date buckets. Merge them by globally unique record ID
+    // so a move on one device and an edit on another remain one record in the destination day.
+    if (path === STUDY_DATA_KEY + '.plans' || path === STUDY_DATA_KEY + '.tasks') {
+      var dated = mergeDatedCollection(base, local, remote, localTime, remoteTime);
+      if (dated !== null) return dated;
+    }
     if (isObject(local) && isObject(remote)) {
       var result = {}, keys = new Set(Object.keys(base || {}).concat(Object.keys(local), Object.keys(remote)));
       keys.forEach(function (key) {
@@ -672,7 +725,8 @@
         var lHas = Object.prototype.hasOwnProperty.call(local, key);
         var rHas = Object.prototype.hasOwnProperty.call(remote, key);
         var b = bHas ? base[key] : undefined, l = lHas ? local[key] : undefined, r = rHas ? remote[key] : undefined;
-        var v = mergeNode(b, l, r, localTime, remoteTime);
+        var childPath = path ? path + '.' + key : key;
+        var v = mergeNode(b, l, r, localTime, remoteTime, childPath);
         if (v !== undefined) result[key] = v;
       });
       return result;
@@ -688,7 +742,7 @@
     var base = basePayload || {}, local = localPayload || {}, remote = remotePayload || {}, result = {};
     DATA_KEYS.forEach(function (key) {
       var b = parseStoredValue(base[key]), l = parseStoredValue(local[key]), r = parseStoredValue(remote[key]);
-      var merged = mergeNode(b, l, r, localTime, remoteTime);
+      var merged = mergeNode(b, l, r, localTime, remoteTime, key);
       if (merged !== undefined) result[key] = typeof merged === 'string' && (typeof l === 'string' || typeof r === 'string') ? merged : JSON.stringify(merged);
     });
     return result;
@@ -1210,7 +1264,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=104', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=105', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
