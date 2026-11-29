@@ -38,7 +38,7 @@ const checks = [
   }],
   ['installed clients receive the v101 cloud and Service Worker assets', () => {
     assert.match(html, /cloud-sync\.js\?v=104/);
-    assert.match(cloud, /sw\.js\?v=103/);
+    assert.match(cloud, /sw\.js\?v=104/);
     assert.match(sw, /study-os-shell-v104/);
     assert.match(sw, /cloud-sync\.js\?v=104/);
   }],
