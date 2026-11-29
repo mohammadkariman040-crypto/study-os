@@ -96,7 +96,7 @@ test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   assert.match(sw,/app-icon-v108\.svg/);
 });
 
-test('v108 service worker and online shell use one matching cache generation',()=>
+test('v108 service worker and online shell use one matching cache generation',()=>{
   assert.match(sw,/study-os-shell-v108/);
   assert.match(sw,/dashboard-v106\.css\?v=108/);
   assert.match(sw,/dashboard-v106\.js\?v=108/);
