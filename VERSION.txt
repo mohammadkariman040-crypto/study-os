@@ -110,3 +110,13 @@ Study OS v110 — remove answer-sheet overlay from Study OS and soften the home 
 - Replace the busy cosmic home banner with a subdued study-desk illustration, warmer paper tones, soft morning light, and a smaller visual footprint.
 - Bump the dashboard asset URLs and Service Worker shell cache to v110 so installed browsers can receive the corrected interface.
 - No study records, account data, cloud-sync payloads, or Supabase schema are changed.
+
+
+Study OS v111 — original four-colour brand, retractable headers, and clean first paint (2026-11-30)
+- Restore the original open-book, orbit, star and small-world emblem from the earlier brand direction, with four coordinated colours; apply the same symbol to the site mark, browser icon and installed-app icon.
+- Remove the topbar close control and the settings shortcut; keep Settings & Support reachable from the main navigation.
+- Restore the auto-retracting workspace header: it hides after downward scrolling or pointer departure and returns at the top edge, on upward scrolling, keyboard focus, or the slim reveal handle.
+- Convert the right-side answer-sheet library into an off-canvas, hover/touch-revealed drawer with an edge handle; it no longer remains open as a permanent column.
+- Start directly into the current Study OS dashboard without painting the legacy answer-sheet shell first; the existing answer-sheet engine remains available when opening Test Center.
+- Remove northeast-arrow glyphs from the live interface and align dashboard/cache references with v111.
+- No educational records, account settings, cloud payloads, Supabase data, or database schema are changed.
