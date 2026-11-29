@@ -6,6 +6,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const html = read('index.html');
 const dashboard = read('dashboard-v106.js');
+const uiRedesign = read('ui-redesign-v1.js');
 const css = read('dashboard-v106.css');
 const sw = read('sw.js');
 const cloud = read('cloud-sync.js');
@@ -28,6 +29,7 @@ test('v111 removes both topbar shortcuts without breaking the Test Center exit b
   assert.ok(html.includes('window.closeStudyOSV63=leaveStudyOSV63'));
   assert.ok(dashboard.includes('window.closeStudyOSV63?.()'));
   assert.ok(!dashboard.includes('v106Profile'));
+  assert.ok(!uiRedesign.includes('uiSettingsGearStudy'));
   assert.ok(css.includes('#studyOS .os-top-actions #uiSettingsGearStudy'));
   assert.ok(css.includes('display:none!important'));
   assert.ok(dashboard.includes('id:"settings",icon:"⚙"'));
@@ -46,6 +48,7 @@ test('v111 test-library drawer starts hidden and reveals on edge hover, focus, o
   assert.ok(html.includes('setSidebarCollapsed(true)'));
   assert.ok(html.includes("sidebarPanel.addEventListener('pointerenter',revealSidebarV111)"));
   assert.ok(html.includes("showSidebar.addEventListener('pointerenter',revealSidebarV111)"));
+  assert.ok(html.includes("showSidebar.addEventListener('focus',revealSidebarV111)"));
   assert.ok(html.includes("document.addEventListener('pointerdown'"));
   assert.ok(css.includes('#showSidebar:not(.hidden)'));
   assert.ok(css.includes('position:fixed!important'));
