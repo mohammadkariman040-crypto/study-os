@@ -190,11 +190,7 @@
     const settingsGearAnswer = makeButton({
       id: 'uiSettingsGearAnswer', label: 'تنظیمات', icon: svg('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.6 2.77-.08-.02a1.7 1.7 0 0 0-1.82.72l-.04.07h-3.2l-.04-.07a1.7 1.7 0 0 0-1.82-.72l-.08.02-1.6-2.77.06-.06A1.7 1.7 0 0 0 9.92 15l-.08-.04v-3.2l.08-.04a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.6-2.77.08.02a1.7 1.7 0 0 0 1.82-.72l.04-.07h3.2l.04.07a1.7 1.7 0 0 0 1.82.72l.08-.02 1.6 2.77-.06.06a1.7 1.7 0 0 0 .34 1.88l.08.04v3.2z')
     });
-    const settingsGearStudy = makeButton({
-      id: 'uiSettingsGearStudy', label: 'تنظیمات', icon: svg('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.6 2.77-.08-.02a1.7 1.7 0 0 0-1.82.72l-.04.07h-3.2l-.04-.07a1.7 1.7 0 0 0-1.82-.72l-.08.02-1.6-2.77.06-.06A1.7 1.7 0 0 0 9.92 15l-.08-.04v-3.2l.08-.04a1.7 1.7 0 0 0-.34-1.88l-.06-.06 1.6-2.77.08.02a1.7 1.7 0 0 0 1.82-.72l.04-.07h3.2l.04.07a1.7 1.7 0 0 0 1.82.72l.08-.02 1.6 2.77-.06.06a1.7 1.7 0 0 0 .34 1.88l.08.04v3.2z')
-    });
     answerHeaderActions.appendChild(settingsGearAnswer);
-    studyHeaderActions.insertBefore(settingsGearStudy, $('sClose') || null);
 
     const mobileBooks = makeButton({
       id: 'mobileBooksToggle', label: 'کتاب‌ها', icon: svg('M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zM4 5.5v14A2.5 2.5 0 0 1 6.5 17H20M8 7h8M8 10h8')
@@ -263,7 +259,6 @@
       if (returnFocus && typeof returnFocus.focus === 'function') returnFocus.focus();
     }
     settingsGearAnswer.addEventListener('click', openSettings);
-    settingsGearStudy.addEventListener('click', openSettings);
     $('uiSettingsClose')?.addEventListener('click', closeSettings);
     settingsOverlay.addEventListener('click', (event) => { if (event.target === settingsOverlay) closeSettings(); });
 
