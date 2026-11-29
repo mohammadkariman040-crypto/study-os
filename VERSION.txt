@@ -1,4 +1,4 @@
-Study OS v97 — Spatial Edition Working Master
+Study OS v101 — Spatial Edition Working Master
 Baseline: v95 branded working master with the v96 account/device and reconnect pass.
 Integrated working updates:
 - Visual identity and PWA icon set.
@@ -59,3 +59,12 @@ Study OS v99 — full bilingual and admin workspace pass (2026-11-29)
 - Restricted execution of the internal RLS event-trigger helper from public application roles.
 - Existing study records and local preferences remain in their existing stores; cloud sync still shares only the two educational stores.
 - Live cross-device sync and real-device visual testing remain to be confirmed after deployment.
+
+
+Study OS v101 — auth refresh recovery pass (2026-11-29)
+- Detects invalid/expired refresh tokens and stops automatic retry loops without deleting local educational data or cloud metadata.
+- Uses bounded backoff for Supabase 429 responses and honors Retry-After when available.
+- Detects refresh-token rotation from another open tab and adopts the newer session instead of invalidating the account.
+- Propagates session changes across tabs and refreshes the Realtime authorization token.
+- Bumps the Service Worker shell and cloud-sync asset to v101 so installed clients can update from v100.
+- Existing cloud snapshot remains unchanged; no user data was rewritten by this release.
