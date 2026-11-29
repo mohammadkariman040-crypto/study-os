@@ -87,10 +87,10 @@ const checks = [
     assert.match(sql, /function public\.study_os_admin_restore_device\(p_admin_user_id uuid, p_device_id uuid\)/);
   }],
   ['service worker cache is bumped for installed devices', () => {
-    assert.match(html, /cloud-sync\.js\?v=97/);
-    assert.match(cloud, /sw\.js\?v=97/);
+    assert.match(html, /cloud-sync\.js\?v=100/);
+    assert.match(cloud, /sw\.js\?v=100/);
     assert.match(sw, /study-os-shell-v100/);
-    assert.match(sw, /cloud-sync\.js\?v=97/);
+    assert.match(sw, /cloud-sync\.js\?v=100/);
   }],
 ];
 let failed = 0;
