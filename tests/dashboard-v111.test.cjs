@@ -31,12 +31,13 @@ test('v112 restores the Settings shortcut and removes only the first-left topbar
  assert.ok(dashboard.includes('id:"settings",icon:"⚙"'));
 });
 
-test('v112 keeps the topbar auto-hide controller and its accessible reveal handle',()=>{
- assert.ok(dashboard.includes('function installV111TopbarAutoHide(top)'));
- assert.ok(dashboard.includes('v111TopbarReveal'));
- assert.ok(dashboard.includes('event.clientY<=24'));
- assert.ok(dashboard.includes('root.addEventListener("scroll"'));
- assert.ok(css.includes('#studyOS.v111-topbar-hidden .os-topbar'));
+test('v112 retains the original topbar auto-hide and accessible reveal tab',()=>{
+ assert.ok(html.includes('<script id="study-os-v68-topbar-auto-hide">'));
+ assert.ok(html.includes('osTopbarPeekV65'));
+ assert.ok(html.includes('os-topbar-hidden-v68'));
+ assert.ok(html.includes('classList.add(\'os-topbar-auto-v68\')'));
+ assert.ok(css.includes('#studyOS.os-topbar-auto-v68.os-topbar-hidden-v68 .os-topbar'));
+ assert.ok(css.includes('#studyNavPortalV67 #osTopbarPeekV65'));
 });
 
 test('v112 test-library drawer is hide/show only, without a collapse state or button',()=>{
