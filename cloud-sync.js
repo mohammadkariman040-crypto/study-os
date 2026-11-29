@@ -687,7 +687,7 @@
     return true;
   }
   function mergeDatedCollection(base, local, remote, localTime, remoteTime) {
-    var b = flattenDatedCollection(base), l = flattenDatedCollection(local), r = flattenDatedCollection(remote);
+    var b = flattenDatedCollection(base == null ? {} : base), l = flattenDatedCollection(local), r = flattenDatedCollection(remote);
     if (!b || !l || !r || !hasUniqueRecordIds(b) || !hasUniqueRecordIds(l) || !hasUniqueRecordIds(r)) return null;
     var merged = mergeArray(b, l, r, localTime, remoteTime), buckets = {};
     for (var i = 0; i < merged.length; i++) {
