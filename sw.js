@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v108';
+const CACHE = 'study-os-shell-v109';
 const SHELL = [
   './',
   './index.html',
@@ -16,8 +16,8 @@ const SHELL = [
   './favicon-v108.svg',
   './app-icon-v108.svg',
   './study-os-wordmark-banner.svg',
-  './dashboard-v106.css?v=108',
-  './dashboard-v106.js?v=108',
+  './dashboard-v106.css?v=109',
+  './dashboard-v106.js?v=109',
   './assets-v106/hero-v108.svg',
   './assets-v106/hero.svg',
   './assets-v106/tile-test-center-v108.svg',

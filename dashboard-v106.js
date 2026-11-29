@@ -86,19 +86,48 @@
     if (root) root.dataset.v106Section = id || "home";
     document.body.dataset.v106Route = id || "home";
   };
+  const MAIN_RAIL_PREF_KEY = "studyOSMainRailHiddenV109";
+  function setMainRailHidden(hidden) {
+    const next = !!hidden;
+    $("v106Rail")?.classList.toggle("v109-retracted", next);
+    document.body.classList.toggle("v109-main-rail-hidden", next);
+    const button = $("v109NavToggle");
+    if (button) {
+      button.setAttribute("aria-expanded", String(!next));
+      button.title = next ? tr("نمایش نوار کناری","Show navigation") : tr("پنهان‌کردن نوار کناری","Hide navigation");
+      button.setAttribute("aria-label", button.title);
+    }
+    try { localStorage.setItem(MAIN_RAIL_PREF_KEY, next ? "1" : "0"); } catch (_) {}
+  }
   const hideWorkspace = () => $("sClose") && $("sClose").click();
 
+  function revealMoreThen(callback) {
+    const panel = $("studyOSMorePanel"), toggle = $("studyOSMoreToggle");
+    if (panel && !panel.classList.contains("open") && toggle) toggle.click();
+    requestAnimationFrame(() => requestAnimationFrame(() => callback && callback()));
+  }
   function go(id) {
     setActive(id); setPageTheme(id);
     if (id === "home") { route="home"; API?.setTab("dash"); queue(); return; }
     if (id === "library") { route="library"; renderLibrary(); return; }
     if (id === "settings") { route="settings"; renderSettings(); return; }
-    if (id === "admin") { route="admin"; window.StudyOSCloudV108?.openAdminConsole?.(); return; }
+    if (id === "admin") {
+      route="admin";
+      revealMoreThen(() => window.StudyOSCloudV108?.openAdminConsole?.());
+      return;
+    }
     if (id === "manual") { route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
     if (id === "test") { route="test"; hideWorkspace(); return; }
-    if (id === "cloud") { route="cloud"; $("sosCloudPill")?.click(); return; }
+    if (id === "cloud") {
+      route="cloud";
+      revealMoreThen(() => {
+        const pill = $("sosCloudPill"), panel = $("sosCloudPanel");
+        if (pill && (!panel || panel.hidden)) pill.click();
+      });
+      return;
+    }
     if (id === "music") { route="music"; $("v93MusicNavButton")?.click(); return; }
-    if (id === "reports" || id === "planner" || id === "tasks" || id === "stopwatch" || id === "review" || id === "calendar" || id === "manual" || id === "assistant" || id === "admin") {
+    if (id === "reports" || id === "planner" || id === "tasks" || id === "stopwatch" || id === "review" || id === "calendar" || id === "manual" || id === "assistant") {
       route="native";
       API?.setTab(id);
       setPageTheme(id);
@@ -114,11 +143,14 @@
     const groupLabels = {main:tr("فضای کار","WORKSPACE"),study:tr("مطالعه و برنامه","STUDY"),tools:tr("ابزارها","TOOLS")};
     const groups = ["main","study","tools"].map(group => {
       return '<section class="v106-nav-group"><small>'+groupLabels[group]+'</small>'+nav.filter(x=>x.group===group).map(x=>{
-        return '<button type="button" data-v106-route="'+x.id+'" class="'+(x.id==="home"?"active":"")+'" title="'+(fa()?x.fa:x.en)+'"><i>'+x.icon+'</i><span>'+ (fa()?x.fa:x.en) +'</span></button>';
+        return '<button type="button" data-v106-route="'+x.id+'" class="'+(x.id==="home"?"active":"")+'" title="'+(fa()?x.fa:x.en)+'"><i class="v109-nav-mark" aria-hidden="true"><img src="study-os-mark.svg" alt=""></i><span>'+ (fa()?x.fa:x.en) +'</span></button>';
       }).join("")+'</section>';
     }).join("");
     rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-mark.svg" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span></div>';
     document.body.appendChild(rail);
+    let railWasHidden = false;
+    try { railWasHidden = localStorage.getItem(MAIN_RAIL_PREF_KEY) === "1"; } catch (_) {}
+    setMainRailHidden(railWasHidden);
     const railBrand=one(".v106-rail-brand",rail);
     if(railBrand){railBrand.setAttribute("role","button");railBrand.setAttribute("tabindex","0");railBrand.setAttribute("aria-label",tr("بازگشت به خانه","Return home"));railBrand.addEventListener("click",()=>go("home"));railBrand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
     rail.addEventListener("click",event=>{
@@ -147,6 +179,17 @@
     actions.insertBefore(notice,close||null);
     actions.insertBefore(profile,close||null);
     actions.insertBefore(clock,close||null);
+    const railToggle = document.createElement("button");
+    railToggle.type = "button";
+    railToggle.id = "v109NavToggle";
+    railToggle.className = "os-icon-btn v109-nav-toggle";
+    railToggle.innerHTML = '<img src="study-os-mark.svg" alt="" width="25" height="25">';
+    railToggle.title = tr("پنهان‌کردن نوار کناری","Hide navigation");
+    railToggle.setAttribute("aria-label", railToggle.title);
+    railToggle.setAttribute("aria-controls", "v106Rail");
+    railToggle.setAttribute("aria-expanded", "true");
+    actions.insertBefore(railToggle,close||null);
+    railToggle.addEventListener("click",()=>setMainRailHidden(!$("v106Rail")?.classList.contains("v109-retracted")));
     notice.addEventListener("click",openNotifications);
     profile.addEventListener("click",()=>go("settings"));
     const brandMark=one("#studyOS .os-brand-mark-v95");
@@ -195,7 +238,11 @@
       ["stopwatch","assets-v106/tile-timer.svg",tr("زمان‌سنج","Timer"),tr("تمرکز و زمان مطالعه","Focus & study time"),"cyan"],
       ["planner","assets-v106/tile-planner.svg",tr("برنامه‌ریزی","Planner"),tr("نقشه‌ی روز و هفته","Plan your day & week"),"amber"],
       ["calendar","assets-v106/tile-calendar.svg",tr("تقویم","Calendar"),tr("تقویم شمسی و رویدادها","Persian dates & events"),"mint"],
-      ["tasks","assets-v106/tile-tasks.svg",tr("کارها","Tasks"),tr("پیگیری و انجام کارها","Track what matters"),"indigo"]
+      ["tasks","assets-v106/tile-tasks.svg",tr("کارها","Tasks"),tr("پیگیری و انجام کارها","Track what matters"),"indigo"],
+      ["review","assets-v106/tile-review.svg",tr("مرور","Review"),tr("بازبینی و تثبیت یادگیری","Review and reinforce"),"violet"],
+      ["cloud","assets-v106/tile-cloud.svg",tr("فضای ابری","Cloud"),tr("حساب و همگام‌سازی","Account and sync"),"cyan"],
+      ["reports","assets-v106/tile-reports.svg",tr("گزارش‌ها","Reports"),tr("تحلیل روند پیشرفت","Progress analytics"),"blue"],
+      ["admin","assets-v106/tile-admin.svg",tr("مدیریت","Admin"),tr("مدیریت حساب‌ها","Account administration"),"indigo"]
     ];
     const statLabels=[
       [fmtTime(s.seconds),tr("زمان مطالعه امروز","Study time today"),"◷","cyan"],
@@ -214,10 +261,10 @@
           '</div>'+
           '<div class="v106-hero-emblem"><img src="study-os-mark.svg" alt="Study OS" width="100" height="100"></div>'+
         '</section>'+
-        '<section class="v106-modules">'+cards.map(c=>'<button type="button" data-v106-route="'+c[0]+'" class="v106-module '+c[4]+'"><span class="v106-module-art"><img src="'+c[1]+'" alt="" loading="eager"></span><span class="v106-module-info"><b>'+c[2]+'</b><small>'+c[3]+'</small></span></button>').join("")+'</section>'+
+        '<section class="v106-modules">'+cards.map(c=>'<button type="button" data-v106-route="'+c[0]+'" class="v106-module '+c[4]+'"><span class="v106-module-art"><img class="v106-module-illustration" src="'+c[1]+'" alt="" loading="eager"><span class="v109-module-emblem" aria-hidden="true"><img src="study-os-mark.svg" alt=""></span></span><span class="v106-module-info"><b>'+c[2]+'</b><small>'+c[3]+'</small></span></button>').join("")+'</section>'+
         '<section class="v106-dashboard-lower">'+
           '<article class="v106-panel v106-progress"><header><span class="v106-panel-icon">▥</span><div><h2>'+tr("پیشرفت تو","Your progress")+'</h2><small>'+tr("هدف روزانه","DAILY TARGET")+'</small></div></header>'+
-            '<div class="v106-progress-content"><div class="v106-ring" style="--v106-progress:'+s.progress+'%"><div><b>'+s.progress+'%</b><small>'+tr("از هدف","of goal")+'</small></div></div><div class="v106-stat-list">'+statLabels.map(x=>'<div><i class="'+x[3]+'">'+x[2]+'</i><span>'+x[1]+'</span><b>'+esc(x[0])+'</b></div>').join("")+'</div></div>'+
+            '<div class="v106-progress-content"><div class="v106-ring" style="--v106-progress:'+s.progress+'%"><div><b>'+s.progress+'%</b><small>'+tr("از هدف","of goal")+'</small></div></div><div class="v106-stat-list">'+statLabels.map(x=>'<div><i class="'+x[3]+'"><img src="study-os-mark.svg" alt=""></i><span>'+x[1]+'</span><b>'+esc(x[0])+'</b></div>').join("")+'</div></div>'+
             '<footer><span>'+tr("هدف","Goal")+': '+fmtTime(s.target)+'</span><span>'+fmtTime(s.seconds)+' / '+fmtTime(s.target)+'</span></footer>'+
           '</article>'+
           '<article class="v106-panel v106-today"><header><span class="v106-panel-icon">▦</span><div><h2>'+tr("برنامه امروز","Today’s plan")+'</h2><small>'+s.plans.length+' '+tr("فعالیت برنامه‌ریزی‌شده","planned activities")+'</small></div><button type="button" data-v106-route="planner">'+tr("مشاهده همه","View all")+' ↗</button></header>'+
@@ -251,11 +298,30 @@
     const subjectName=id=>subjects.find(x=>String(x.id)===String(id))?.name||tr("عمومی","General");
     const bookCards=books.map(book=>{
       const chapters=Array.isArray(book.chapters)?book.chapters:[];
-      return '<article class="v106-book"><div class="v106-book-icon">▤</div><div class="v106-book-head"><b>'+esc(book.name||tr("منبع بدون نام","Untitled resource"))+'</b><small>'+esc(subjectName(book.subject))+' · '+chapters.length+' '+tr("فصل","chapters")+'</small></div><details><summary>'+tr("نمایش فصل‌ها","Show chapters")+'</summary><div>'+chapters.map(ch=>'<p><span>'+esc(ch.name||tr("فصل","Chapter"))+'</span><small>'+(Array.isArray(ch.exams)?ch.exams.length:0)+' '+tr("آزمون","tests")+'</small></p>').join("")+'</div></details></article>';
+      const chapterRows=chapters.map(chapter=>{
+        const tests=Array.isArray(chapter.exams)?chapter.exams:[];
+        const testButtons=tests.map(test=>{
+          const questionCount=Array.isArray(test.questions)?test.questions.length:Math.max(0,(Number(test.end)||0)-(Number(test.start)||1)+1);
+          return '<button type="button" class="v109-library-exam" data-v109-open-exam="'+esc(test.id)+'" title="'+tr("بازکردن این آزمون در مرکز آزمون","Open this test in Test Center")+'">'+
+            '<span class="v109-library-exam-mark" aria-hidden="true"><img src="study-os-mark.svg" alt=""></span>'+
+            '<span class="v109-library-exam-copy"><b>'+esc(test.name||tr("آزمون بدون نام","Untitled test"))+'</b><small>'+esc(fa(questionCount))+' '+tr("سؤال","questions")+(test.start!=null&&test.end!=null?' · '+esc(fa(test.start))+'–'+esc(fa(test.end)):'')+'</small></span>'+
+            '<span class="v109-library-open-arrow" aria-hidden="true">↗</span></button>';
+        }).join("");
+        return '<details class="v109-library-chapter"><summary><span class="v109-library-chapter-mark" aria-hidden="true"><img src="study-os-mark.svg" alt=""></span><b>'+esc(chapter.name||tr("فصل","Chapter"))+'</b><small>'+esc(fa(tests.length))+' '+tr("آزمون","tests")+'</small></summary>'+
+          '<div class="v109-library-exams">'+(testButtons||'<p class="v109-library-empty">'+tr("هنوز آزمونی در این فصل ثبت نشده است.","No tests in this chapter yet.")+'</p>')+'</div></details>';
+      }).join("");
+      return '<article class="v106-book"><div class="v106-book-icon"><img src="study-os-mark.svg" alt=""></div><div class="v106-book-head"><b>'+esc(book.name||tr("منبع بدون نام","Untitled resource"))+'</b><small>'+esc(subjectName(book.subject))+' · '+esc(fa(chapters.length))+' '+tr("فصل","chapters")+'</small></div>'+
+        '<details class="v109-book-chapters"><summary>'+tr("نمایش فصل‌ها و آزمون‌ها","Show chapters and tests")+'</summary><div class="v109-library-chapters">'+(chapterRows||'<p class="v109-library-empty">'+tr("هنوز فصلی ثبت نشده است.","No chapters have been added yet.")+'</p>')+'</div></details></article>';
     }).join("");
     route="library"; setActive("library"); setPageTheme("library");
-    panel.innerHTML='<section class="v106-library"><header><div><small>'+tr("فضای مطالعه","STUDY SPACE")+'</small><h1>'+tr("کتابخانه‌ی تو","Your library")+'</h1><p>'+tr("منابع، فصل‌ها و آزمون‌ها؛ در یک فضای آرام و منظم.","Your books, chapters and tests in one calm, organized space.")+'</p></div><img src="study-os-mark.svg" alt="" width="70" height="70"></header><div class="v106-library-metrics"><div><b>'+books.length+'</b><small>'+tr("منبع","Books")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).length,0)+'</b><small>'+tr("فصل","Chapters")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).reduce((m,c)=>m+(c.exams||[]).length,0),0)+'</b><small>'+tr("آزمون","Tests")+'</small></div></div><div class="v106-library-toolbar"><input id="v106LibrarySearch" type="search" placeholder="'+tr("جست‌وجوی منبع یا فصل…","Search books or chapters…")+'"><button type="button" class="v106-primary" data-v106-route="test">'+tr("ورود به مرکز آزمون","Open Test Center")+' ↗</button></div><div class="v106-books-grid" id="v106BooksGrid">'+(bookCards||'<div class="v106-library-empty"><img src="study-os-mark.svg" alt="" width="74"><b>'+tr("کتابخانه هنوز خالی است.","Your library is waiting for its first book.")+'</b><p>'+tr("برای افزودن منابع، از مرکز آزمون یک درس، منبع و فصل بساز.","Create a subject, book and chapter in the Test Center to get started.")+'</p></div>')+'</div></section>';
+    panel.innerHTML='<section class="v106-library"><header><div><small>'+tr("فضای مطالعه","STUDY SPACE")+'</small><h1>'+tr("کتابخانه‌ی تو","Your library")+'</h1><p>'+tr("منابع، فصل‌ها و آزمون‌ها؛ در یک فضای آرام و منظم.","Your books, chapters and tests in one calm, organized space.")+'</p></div><img src="study-os-mark.svg" alt="" width="70" height="70"></header><div class="v106-library-metrics"><div><b>'+books.length+'</b><small>'+tr("منبع","Books")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).length,0)+'</b><small>'+tr("فصل","Chapters")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).reduce((m,c)=>m+(c.exams||[]).length,0),0)+'</b><small>'+tr("آزمون","Tests")+'</small></div></div><div class="v106-library-toolbar"><input id="v106LibrarySearch" type="search" placeholder="'+tr("جست‌وجوی منبع، فصل یا آزمون…","Search books, chapters or tests…")+'"><button type="button" class="v106-primary" data-v106-route="test">'+tr("ورود به مرکز آزمون","Open Test Center")+' ↗</button></div><div class="v106-books-grid" id="v106BooksGrid">'+(bookCards||'<div class="v106-library-empty"><img src="study-os-mark.svg" alt="" width="74"><b>'+tr("کتابخانه هنوز خالی است.","Your library is waiting for its first book.")+'</b><p>'+tr("برای افزودن منابع، از مرکز آزمون یک درس، منبع و فصل بساز.","Create a subject, book and chapter in the Test Center to get started.")+'</p></div>')+'</div></section>';
     all("[data-v106-route]",panel).forEach(button=>button.addEventListener("click",()=>go(button.dataset.v106Route)));
+    all("[data-v109-open-exam]",panel).forEach(button=>button.addEventListener("click",()=>{
+      const id=button.dataset.v109OpenExam;
+      if(!id)return;
+      go("test");
+      window.setTimeout(()=>window.dispatchEvent(new CustomEvent("pasokh-open-exam",{detail:{id}})),360);
+    }));
     $("v106LibrarySearch")?.addEventListener("input",event=>{
       const q=event.target.value.trim().toLowerCase();
       all(".v106-book",$("v106BooksGrid")).forEach(card=>card.hidden=!card.textContent.toLowerCase().includes(q));
@@ -450,12 +516,17 @@
     document.addEventListener("click",event=>{
       if(event.target.closest("#sTabs [data-tab]"))setTimeout(onTabClick,0);
     },true);
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape" && !$("studyOSMorePanel")?.classList.contains("open"))setMainRailHidden(true);
+    });
     document.addEventListener("studyos:language-changed",()=>{
       buildRailRefresh();
       if($("v106SearchInput")){
         $("v106SearchInput").placeholder=tr("جست‌وجو در همه‌جا…","Search anywhere…");
         $("v106SearchInput").setAttribute("aria-label",tr("جست‌وجو","Search"));
       }
+      const navToggle=$("v109NavToggle");
+      if(navToggle){const hidden=$("v106Rail")?.classList.contains("v109-retracted");navToggle.title=hidden?tr("نمایش نوار کناری","Show navigation"):tr("پنهان‌کردن نوار کناری","Hide navigation");navToggle.setAttribute("aria-label",navToggle.title);}
       const notice=$("v106Notifications"), profile=$("v106Profile");
       if(notice){notice.title=tr("نمای کلی امروز","Today at a glance");notice.setAttribute("aria-label",notice.title);}
       if(profile){profile.title=tr("تنظیمات و پشتیبان","Settings and backup");profile.setAttribute("aria-label",profile.title);}
