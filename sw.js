@@ -16,7 +16,6 @@ const SHELL = [
   './study-os-v93.js?v=95',
   './spatial-ui-v1.css?v=1',
   './spatial-ui-v2.css?v=98',
-  './spatial-ui-v1.js?v=1',
   './spatial-ui-v2.js?v=98'
 ];
 self.addEventListener('install', event => {
