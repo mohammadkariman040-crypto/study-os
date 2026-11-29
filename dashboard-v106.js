@@ -67,7 +67,8 @@
     const tasks = Array.isArray(d.tasks && d.tasks[key]) ? d.tasks[key] : [];
     let tested = 0;
     try {
-      const row = API && typeof API.testRows === "function" ? API.testRows().find(x=>x.date===key) : null;
+      const rows = API && Array.isArray(API.testRows) ? API.testRows : [];
+      const row = rows.find(x=>x.date===key);
       tested = Number(row && row.count) || 0;
     } catch (_) {}
     const externals = Array.isArray(d.externalTests) ? d.externalTests : [];
