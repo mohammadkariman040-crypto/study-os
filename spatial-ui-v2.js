@@ -101,6 +101,7 @@
     'همگام‌سازی پشتیبان فعال است':'Backup sync is active',
     'درخواست حساب رد شده':'Account request rejected','در انتظار تأیید مدیر':'Awaiting administrator approval',
     'درخواست ساخت حساب تأیید نشده است. برای پیگیری با مدیر Study OS تماس بگیر.':'Your account request has not been approved. Contact the Study OS administrator for help.',
+    '/ مرورشده':'/ reviewed',
     'زمان هدف مطالعه رسید':'Study timer goal reached','ثانیه برای تصمیم':'seconds to decide',
     'ورود تأیید شد؛ دستگاه به فضای مشترک حساب متصل شد.':'Signed in. This device is connected to the account workspace.',
     'اتصال حساب و دستگاه بررسی شد؛ همگام‌سازی خودکار فعال است.':'Account and device verified. Automatic sync is active.',
@@ -557,6 +558,8 @@
   const nativeConfirm=window.confirm.bind(window);
   window.alert=function(message){return nativeAlert(localize(message));};
   window.confirm=function(message){return nativeConfirm(localize(message));};
+  const nativePrompt=window.prompt.bind(window);
+  window.prompt=function(message,defaultValue){return nativePrompt(localize(message),defaultValue);};
   window.StudyOSSetFontFamilyV97=loadFont;
   window.StudyOSSetLanguageV98=setLanguage;
 
