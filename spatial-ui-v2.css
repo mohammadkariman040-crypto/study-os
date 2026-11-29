@@ -1,0 +1,43 @@
+
+/* v98: real reversible RTL/LTR support for both the answer sheet and Study Space. */
+html[dir="rtl"],html[dir="rtl"] body{direction:rtl!important}
+html[dir="rtl"] body{text-align:right!important}
+html[dir="rtl"] .answer-app-header-wrap-v63,
+html[dir="rtl"] #studyOS,
+html[dir="rtl"] #studyNavPortalV67 #sTabs{direction:rtl!important;text-align:right!important}
+html[dir="rtl"] #studyOS .os-topbar,
+html[dir="rtl"] #studyOS .os-brand,
+html[dir="rtl"] #studyOS .os-top-actions,
+html[dir="rtl"] #studyOS .os-main,
+html[dir="rtl"] #studyOS .scontent,
+html[dir="rtl"] #studyOS .page-head,
+html[dir="rtl"] #studyOS .home-head,
+html[dir="rtl"] #studyOS .section-head,
+html[dir="rtl"] #studyOS .plan-item,
+html[dir="rtl"] #studyOS .task-row,
+html[dir="rtl"] #studyOS .home-task,
+html[dir="rtl"] #studyOS .planner-entry,
+html[dir="rtl"] #studyOS .control,
+html[dir="rtl"] #studyOS label,
+html[dir="rtl"] #studyOS table,
+html[dir="rtl"] #studyNavPortalV67 #sTabs,
+html[dir="rtl"] #studyNavPortalV67 #sTabs button[data-tab]{direction:rtl!important;text-align:right!important}
+html[dir="rtl"] #studyOS .scontent{padding-left:clamp(18px,3vw,48px)!important;padding-right:clamp(270px,22vw,330px)!important}
+html[dir="rtl"] #studyNavPortalV67 #sTabs{left:auto!important;right:18px!important}
+html[dir="rtl"] #studyOS #osNavToggle{left:auto!important;right:10px!important}
+html[dir="rtl"] #studyOS button{text-align:center!important}
+html[dir="rtl"] #studyOS input[type="number"],
+html[dir="rtl"] #studyOS input[type="date"],
+html[dir="rtl"] #studyOS input[type="time"],
+html[dir="rtl"] #studyOS input[type="email"],
+html[dir="rtl"] #studyOS input[type="password"],
+html[dir="rtl"] #studyOS input[type="url"]{direction:ltr!important;text-align:left!important}
+html[dir="rtl"] #osFontPanelV97{direction:rtl!important;text-align:right!important}
+html[dir="rtl"] #osFontPanelV97 label{text-align:right!important}
+html[dir="rtl"] #osFontPanelV97 select{direction:rtl!important;text-align:right!important}
+html[dir="rtl"] .answer-app-actions-v63{direction:rtl!important}
+html[dir="ltr"] #studyOS .scontent{padding-left:clamp(270px,22vw,330px)!important;padding-right:clamp(18px,3vw,48px)!important}
+@media(max-width:760px){
+ html[dir="rtl"] #studyOS .scontent{padding:18px 14px 105px!important}
+ html[dir="rtl"] #studyNavPortalV67 #sTabs{left:10px!important;right:10px!important}
+}
