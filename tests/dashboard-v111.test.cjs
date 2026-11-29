@@ -21,7 +21,7 @@ test('v112 opens the current Study OS workspace on first paint without flashing 
 });
 
 test('v112 restores the Settings shortcut and removes only the first-left topbar control',()=>{
- assert.ok(html.includes('id="sClose"'));
+ assert.ok(dashboard.includes('const close=$("sClose")'));
  assert.match(css,/#studyOS \.os-top-actions #sClose\s*\{display:none!important;\}/);
  assert.ok(dashboard.includes('profile.id="v106Profile"'));
  assert.ok(dashboard.includes('profile.addEventListener("click",()=>go("settings"))'));
