@@ -7,7 +7,7 @@
   const $=id=>document.getElementById(id);
   const FONT_KEY='studyOSFontFamilyV97';
   const LANG_KEY='studyOSLanguageV98';
-  const originalText=new WeakMap(), renderedText=new WeakMap(), originalAttrs=new WeakMap();
+  const originalText=new WeakMap(), renderedText=new WeakMap(), originalAttrs=new WeakMap(), renderedAttrs=new WeakMap();
   let currentLanguage=(()=>{try{return localStorage.getItem(LANG_KEY)==='en'?'en':'fa'}catch(e){return 'fa'}})();
   const FONTS={
     'Manrope':{family:"'Manrope', sans-serif",label:'Manrope'},
@@ -147,58 +147,91 @@
   });
 
   const entries=Object.entries(EN).sort((a,b)=>b[0].length-a[0].length);
+  const FA=Object.fromEntries(Object.entries(EN).map(([fa,en])=>[en,fa]));
+  Object.assign(FA,{
+    'Only an approved Study OS admin can manage account approvals and device access':'فقط مدیر تأییدشدهٔ Study OS می‌تواند حساب‌ها و دسترسی دستگاه‌ها را مدیریت کند.',
+    'An approved manager role is required':'برای این عملیات، نقش مدیر تأییدشده لازم است.',
+    'Supabase server credentials are not configured':'اعتبارهای سرور Supabase تنظیم نشده‌اند.',
+    'Authentication required':'ورود به حساب لازم است.','Invalid session':'نشست ورود معتبر نیست؛ دوباره وارد شو.',
+    'Account permissions could not be verified':'امکان بررسی مجوزهای حساب وجود ندارد.',
+    'Account profile has not been created yet':'هنوز برای این حساب پرونده‌ای ساخته نشده است.',
+    'A different account id is required':'شناسهٔ یک حساب دیگر لازم است.','Account not found':'حساب پیدا نشد.',
+    'Active device not found':'دستگاه فعال پیدا نشد.',
+    'The account already has three active devices':'این حساب در حال حاضر سه دستگاه فعال دارد.',
+    'Revoked device could not be restored':'دسترسی این دستگاه بازگردانده نشد.',
+    'Direct invitations are disabled. Users must request an account and await primary-admin approval.':'دعوت مستقیم غیرفعال است؛ کاربران باید درخواست حساب ثبت کنند و منتظر تأیید مدیر اصلی بمانند.',
+    'Manager email is required':'ایمیل مدیر آموزشی لازم است.',
+    'This account is not an approved manager. Ask the primary admin to invite it as a manager first.':'این حساب مدیر آموزشی تأییدشده نیست.',
+    'Grant not found or not owned by caller':'مجوز پیدا نشد یا متعلق به این حساب نیست.',
+    'No active owner consent exists for this data':'برای مشاهدهٔ این داده‌ها رضایت فعالی از صاحب حساب وجود ندارد.',
+    'Owner has no cloud data yet':'صاحب حساب هنوز داده‌ای در فضای ابری ندارد.',
+    'The requested account operation could not be completed':'عملیات درخواستی مدیریت حساب انجام نشد.',
+    'Unknown action':'درخواست مدیریت ناشناخته است.','Method not allowed':'این روش درخواست پشتیبانی نمی‌شود.',
+    'Origin is not allowed':'این مبدأ اجازهٔ دسترسی ندارد.'
+  });
+
   const digits={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
-  function translate(s){
+  function localize(s){
     let t=String(s??'');
     const trimmed=t.trim();
-    if(EN[trimmed])t=t.replace(trimmed,EN[trimmed]);
-    else if(/[\u0600-\u06ff]/.test(t)){
-      for(const [fa,en] of entries){if((fa.includes(' ')||fa.length>=12)&&t.includes(fa))t=t.split(fa).join(en);}
+    const dictionary=currentLanguage==='en'?EN:FA;
+    if(dictionary[trimmed])return t.replace(trimmed,dictionary[trimmed]);
+    const pairs=Object.entries(dictionary).sort((a,b)=>b[0].length-a[0].length);
+    if(currentLanguage==='en'){
+      for(const [from,to] of pairs){if((from.includes(' ')||from.length>=12)&&t.includes(from))t=t.split(from).join(to);}
+      t=t.replace(/[۰-۹٠-٩]/g,d=>digits[d]||d).replace(/٪/g,'%').replace(/٫/g,'.').replace(/،/g,',');
+      t=t.replace(/^(\d+) از (\d+) انجام‌شده$/,'$1 of $2 completed')
+         .replace(/^از (.+) هدف روزانه$/,'of $1 daily goal')
+         .replace(/^(\d+) روز فعال · میانگین (.+)$/,'$1 active days · average $2')
+         .replace(/^تعداد (\d+) کار انجام‌شده حذف شوند؟$/,'Delete $1 completed tasks?')
+         .replace(/^نمایش (\d+) از (\d+) کار$/,'Showing $1 of $2 tasks')
+         .replace(/^نمایش (\d+) (.+) دیگر · (\d+) از (\d+)$/,'Show $1 more · $3 of $4')
+         .replace(/(\d+(?:\.\d+)?)\s*ساعت/g,'$1 hr')
+         .replace(/(\d+(?:\.\d+)?)\s*دقیقه/g,'$1 min')
+         .replace(/(\d+(?:\.\d+)?)\s*ث(?![\u0600-\u06ff])/g,'$1 sec')
+         .replace(/(\d+)\s*تست/g,'$1 tests')
+         .replace(/(\d+)\s*جلسه/g,'$1 sessions')
+         .replace(/(\d+)\s*سؤال/g,'$1 questions')
+         .replace(/(\d+)\s*روز/g,'$1 days')
+         .replace(/(\d+(?:\.\d+)?\s*(?:hr|min|sec))\s+و\s+(\d+(?:\.\d+)?\s*(?:hr|min|sec))/g,'$1 and $2')
+         .replace(/درست:\s*(\d+)/g,'Correct: $1')
+         .replace(/غلط:\s*(\d+)/g,'Incorrect: $1')
+         .replace(/نزده:\s*(\d+)/g,'Blank: $1')
+         .replace(/درصد:\s*(\d+)/g,'Score: $1');
+    }else{
+      for(const [from,to] of pairs){if((from.includes(' ')||from.length>=14)&&t.includes(from))t=t.split(from).join(to);}
     }
-    t=t.replace(/[۰-۹٠-٩]/g,d=>digits[d]||d).replace(/٪/g,'%').replace(/٫/g,'.').replace(/،/g,',');
-    t=t.replace(/^(\d+) از (\d+) انجام‌شده$/,'$1 of $2 completed')
-       .replace(/^از (.+) هدف روزانه$/,'of $1 daily goal')
-       .replace(/^(\d+) روز فعال · میانگین (.+)$/,'$1 active days · average $2')
-       .replace(/^تعداد (\d+) کار انجام‌شده حذف شوند؟$/,'Delete $1 completed tasks?')
-       .replace(/^نمایش (\d+) از (\d+) کار$/,'Showing $1 of $2 tasks')
-       .replace(/^نمایش (\d+) (.+) دیگر · (\d+) از (\d+)$/,'Show $1 more · $3 of $4')
-       .replace(/(\d+(?:\.\d+)?)\s*ساعت/g,'$1 hr')
-       .replace(/(\d+(?:\.\d+)?)\s*دقیقه/g,'$1 min')
-       .replace(/(\d+(?:\.\d+)?)\s*ث(?![\u0600-\u06ff])/g,'$1 sec')
-       .replace(/(\d+)\s*تست/g,'$1 tests')
-       .replace(/(\d+)\s*جلسه/g,'$1 sessions')
-       .replace(/(\d+)\s*سؤال/g,'$1 questions')
-       .replace(/(\d+)\s*روز/g,'$1 days')
-       .replace(/(\d+(?:\.\d+)?\s*(?:hr|min|sec))\s+و\s+(\d+(?:\.\d+)?\s*(?:hr|min|sec))/g,'$1 and $2')
-       .replace(/درست:\s*(\d+)/g,'Correct: $1')
-       .replace(/غلط:\s*(\d+)/g,'Incorrect: $1')
-       .replace(/نزده:\s*(\d+)/g,'Blank: $1')
-       .replace(/درصد:\s*(\d+)/g,'Score: $1');
     return t;
   }
+  function translate(s){return localize(s);}
   function translateNode(node){
     if(!node||node.nodeType!==Node.TEXT_NODE||!node.nodeValue.trim())return;
-    if(node.parentElement?.closest('script,style,textarea,input,select,option[data-user-content],code,pre,[data-no-translate],[data-user-content],.user-content,.custom-content,[contenteditable="true"]'))return;
+    const parent=node.parentElement;
+    if(parent?.closest('script,style,textarea,input,code,pre,[data-no-translate],[data-user-content],.user-content,.custom-content,[contenteditable="true"]'))return;
+    if(parent?.closest('select')){
+      if(parent.tagName!=='OPTION')return;
+      const optionText=parent.textContent.trim();
+      if(!EN[optionText]&&!FA[optionText])return;
+    }
     const live=node.nodeValue,previous=renderedText.get(node);
-    if(!originalText.has(node)|| (previous!==undefined && live!==previous)) originalText.set(node,live);
-    const source=originalText.get(node),next=currentLanguage==='en'?translate(source):source;
+    if(!originalText.has(node)||(previous!==undefined&&live!==previous))originalText.set(node,live);
+    const source=originalText.get(node),next=localize(source);
     if(next!==live){node.nodeValue=next;renderedText.set(node,next);}else renderedText.set(node,live);
   }
   function translateElement(el){
     if(!(el instanceof Element))return;
-    let attrs=originalAttrs.get(el);
-    if(!attrs){attrs={};for(const attr of ['dir','aria-label','title','placeholder','data-tip'])attrs[attr]=el.getAttribute(attr);originalAttrs.set(el,attrs);}
-    if(el.hasAttribute('dir') && el.id!=='studyOS') el.setAttribute('dir',currentLanguage==='fa'?'rtl':'ltr');
+    let original=originalAttrs.get(el)||{},rendered=renderedAttrs.get(el)||{};
     for(const attr of ['aria-label','title','placeholder','data-tip']){
-      const live=el.getAttribute(attr),key=attr+'|'+currentLanguage;
-      if(!el.__studyOsOriginalAttrs)el.__studyOsOriginalAttrs={};
-      if(!Object.prototype.hasOwnProperty.call(el.__studyOsOriginalAttrs,attr))el.__studyOsOriginalAttrs[attr]=live;
-      const source=el.__studyOsOriginalAttrs[attr];
-      if(source!==null){const next=currentLanguage==='en'?translate(source):source;if(next!==live)el.setAttribute(attr,next);}
+      const live=el.getAttribute(attr);
+      if(!Object.prototype.hasOwnProperty.call(rendered,attr)||live!==rendered[attr])original[attr]=live;
+      const source=original[attr];
+      if(source!==null&&source!==undefined){
+        const next=localize(source);
+        if(next!==live)el.setAttribute(attr,next);
+        rendered[attr]=next;
+      }else rendered[attr]=live;
     }
-    if(el.tagName==='OPTION' && !el.hasAttribute('data-user-content')){
-      const node=el.firstChild;if(node&&node.nodeType===Node.TEXT_NODE)translateNode(node);
-    }
+    originalAttrs.set(el,original);renderedAttrs.set(el,rendered);
   }
   function setLanguage(language){
     currentLanguage=language==='en'?'en':'fa';
@@ -207,8 +240,15 @@
     document.documentElement.dir=currentLanguage==='fa'?'rtl':'ltr';
     if(document.title)document.title=currentLanguage==='fa'?'Study OS — محیط مطالعه':'Study OS — Spatial Edition';
     scan(document.body);
-    ['osLanguageToggleV98','answerLanguageToggleV98'].forEach(id=>{const button=$(id);if(button){button.textContent=currentLanguage==='fa'?'EN':'فا';button.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';button.setAttribute('aria-label',button.title);}});
-    const preview=$('osFontPreviewV97');if(preview)preview.textContent=currentLanguage==='fa'?'آرام‌تر و متمرکزتر مطالعه کن.':'A calmer way to focus.';
+    ['osLanguageToggleV98','answerLanguageToggleV98'].forEach(id=>{
+      const button=$(id);
+      if(button){
+        button.textContent=currentLanguage==='fa'?'EN':'فا';
+        button.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';
+        button.setAttribute('aria-label',button.title);
+      }
+    });
+    if(typeof renderFontPanel==='function')renderFontPanel();
     document.dispatchEvent(new CustomEvent('studyos:language-changed',{detail:{language:currentLanguage}}));
   }
   function scan(root){
@@ -224,18 +264,112 @@
   const observer=new MutationObserver(records=>{
     for(const record of records){
       if(record.type==='characterData')translateNode(record.target);
+      else if(record.type==='attributes')translateElement(record.target);
       record.addedNodes?.forEach(n=>scan(n));
     }
   });
-  if(document.body)observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+  if(document.body)observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','data-tip']});
 
-  // Typography settings are local per device, just like display preferences.
+  // Typography is shared visually across both workspaces, but saved per device.
   const fontButton=$('osFontToggle');
+  const answerActionsForFont=document.querySelector('.answer-app-actions-v63');
+  let answerFontButton=$('answerFontToggleV99');
+  if(answerActionsForFont&&!answerFontButton){
+    answerFontButton=document.createElement('button');
+    answerFontButton.type='button';answerFontButton.id='answerFontToggleV99';
+    answerFontButton.className='secondary answer-font-toggle-v99';answerFontButton.textContent='Aa';
+    answerFontButton.title='Typography';answerFontButton.setAttribute('aria-label','Typography');
+    const theme=$('themeToggle');answerActionsForFont.insertBefore(answerFontButton,theme||null);
+  }
+  const fontControls=[fontButton,answerFontButton].filter(Boolean);
   let fontPanel=$('osFontPanelV97');
-  if(fontButton&&!$('osLanguageToggleV98')){const b=document.createElement('button');b.type='button';b.id='osLanguageToggleV98';b.className=fontButton.className;b.textContent=currentLanguage==='fa'?'EN':'فا';b.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';b.setAttribute('aria-label',b.title);fontButton.parentElement.insertBefore(b,fontButton);b.addEventListener('click',()=>setLanguage(currentLanguage==='fa'?'en':'fa'));}
-  const answerActions=document.querySelector('.answer-app-actions-v63');
-  if(answerActions&&!$('answerLanguageToggleV98')){const b=document.createElement('button');b.type='button';b.id='answerLanguageToggleV98';b.className='secondary';b.textContent=currentLanguage==='fa'?'EN':'فا';b.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';b.addEventListener('click',()=>setLanguage(currentLanguage==='fa'?'en':'fa'));const theme=$('themeToggle');answerActions.insertBefore(b,theme||null);}
+  let activeFontControl=fontControls[0]||null;
   const saved=(()=>{try{return localStorage.getItem(FONT_KEY)||'Manrope'}catch(e){return 'Manrope'}})();
+  function loadFont(name){
+    const chosen=FONTS[name]?name:'Manrope';
+    if(!$('studyOsFontCatalogV97')){
+      const link=document.createElement('link');link.id='studyOsFontCatalogV97';link.rel='stylesheet';
+      link.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Estedad:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
+      document.head.appendChild(link);
+    }
+    document.documentElement.style.setProperty('--study-font',FONTS[chosen].family);
+    document.body.style.setProperty('--study-font',FONTS[chosen].family);
+    $('studyOS')?.style.setProperty('--study-font',FONTS[chosen].family);
+    document.documentElement.dataset.studyFont=chosen;
+    try{localStorage.setItem(FONT_KEY,chosen)}catch(e){}
+    fontControls.forEach(button=>{button.title=(currentLanguage==='fa'?'فونت · ':'Font · ')+chosen;button.setAttribute('aria-label',button.title);});
+    const select=$('osFontChoiceV97');if(select&&select.value!==chosen)select.value=chosen;
+    renderFontPreview();
+  }
+  function renderFontPreview(){
+    const preview=$('osFontPreviewV97');if(!preview)return;
+    const selected=FONTS[$('osFontChoiceV97')?.value]||FONTS[saved]||FONTS.Manrope;
+    preview.style.fontFamily=selected.family;
+    preview.textContent=currentLanguage==='fa'?'محیط مطالعه؛ آرام، روشن و متمرکز':'A calmer, clearer way to focus.';
+  }
+  function renderFontPanel(){
+    if(!fontPanel)return;
+    const current=(FONTS[$('osFontChoiceV97')?.value]?$('osFontChoiceV97').value:(FONTS[saved]?saved:'Manrope'));
+    const fa=currentLanguage==='fa';
+    fontPanel.dir=fa?'rtl':'ltr';
+    fontPanel.innerHTML=
+      '<div class="font-panel-head"><span>'+(fa?'فونت و نوشتار':'Typography')+'</span><span aria-hidden="true">Aa</span></div>'+
+      '<label for="osFontChoiceV97">'+(fa?'انتخاب خانوادهٔ قلم':'Choose a font family')+
+      '<select id="osFontChoiceV97">'+Object.keys(FONTS).map(function(name){return '<option value="'+name+'"'+(name===current?' selected':'')+'>'+name+'</option>';}).join('')+'</select></label>'+
+      '<div class="font-preview" id="osFontPreviewV97"></div>'+
+      '<div class="font-panel-footer"><span class="font-panel-note">'+(fa?'انتخاب فونت فقط روی همین دستگاه ذخیره می‌شود.':'Your font choice is saved on this device only.')+'</span>'+
+      '<button type="button" id="osFontResetV97">'+(fa?'بازگشت به پیش‌فرض':'Reset to default')+'</button></div>';
+    $('osFontChoiceV97').addEventListener('change',function(event){loadFont(event.target.value);});
+    $('osFontResetV97').addEventListener('click',function(){loadFont('Manrope');});
+    renderFontPreview();
+  }
+  function positionFontPanel(){
+    if((!fontButton&&!answerFontButton)||!fontPanel)return;
+    const trigger=activeFontControl||fontButton||answerFontButton;
+    if(!trigger)return;
+    const r=trigger.getBoundingClientRect(),w=Math.min(330,innerWidth-24);
+    let left=Math.max(12,Math.min(innerWidth-w-12,r.right-w));
+    let top=r.bottom+10;
+    if(top+fontPanel.offsetHeight>innerHeight-12)top=Math.max(12,r.top-fontPanel.offsetHeight-10);
+    fontPanel.style.left=left+'px';fontPanel.style.top=top+'px';
+  }
+  function setFontPanel(open,trigger){
+    if(!fontPanel)return;
+    if(trigger)activeFontControl=trigger;
+    fontPanel.hidden=!open;
+    fontControls.forEach(button=>button.setAttribute('aria-expanded',String(!!open)));
+    if(open){positionFontPanel();fontPanel.querySelector('select')?.focus();}
+  }
+  function createFontPanel(){
+    if(fontPanel||!fontControls.length)return;
+    fontPanel=document.createElement('section');fontPanel.id='osFontPanelV97';fontPanel.hidden=true;
+    fontPanel.setAttribute('aria-label','Typography settings');
+    document.body.appendChild(fontPanel);
+    renderFontPanel();
+    fontControls.forEach(button=>button.addEventListener('click',function(event){
+      event.stopPropagation();setFontPanel(fontPanel.hidden,button);
+    }));
+    document.addEventListener('pointerdown',function(event){
+      if(fontPanel.hidden)return;
+      if(!fontPanel.contains(event.target)&&!fontControls.some(button=>button.contains(event.target)))setFontPanel(false);
+    },true);
+    document.addEventListener('keydown',function(event){
+      if(event.key==='Escape'&&!fontPanel.hidden){setFontPanel(false);activeFontControl?.focus();}
+    });
+    window.addEventListener('resize',function(){if(!fontPanel.hidden)positionFontPanel();});
+    window.addEventListener('scroll',function(){if(!fontPanel.hidden)positionFontPanel();},true);
+  }
+  createFontPanel();loadFont(saved);
+  if(fontButton){fontButton.textContent='Aa';fontButton.setAttribute('aria-expanded','false');}
+  if(answerFontButton)answerFontButton.setAttribute('aria-expanded','false');
+  const nativeAlert=window.alert.bind(window);
+  const nativeConfirm=window.confirm.bind(window);
+  window.alert=function(message){return nativeAlert(localize(message));};
+  window.confirm=function(message){return nativeConfirm(localize(message));};
+  window.StudyOSSetFontFamilyV97=loadFont;
+  window.StudyOSSetLanguageV98=setLanguage;
+  window.StudyOSTranslateTextV99=localize;
+})();
   function loadFont(name){
     const chosen=FONTS[name]?name:'Manrope';
     const linkId='studyOsFontCatalogV97';
