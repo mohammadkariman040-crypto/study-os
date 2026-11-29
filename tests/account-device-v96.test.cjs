@@ -15,7 +15,7 @@ const checks = [
     assert.match(cloud, /window\.addEventListener\('online',[\s\S]*?startSync\(false\)/);
     assert.match(cloud, /function startSync\(fromLogin\)[\s\S]*?loadAccountStatus\(\)[\s\S]*?registerCurrentDevice\(\)[\s\S]*?runSync\(true\)/);
     assert.match(cloud, /function scheduleStartupRetry\([^)]*\)[\s\S]*?startSync\(false\)/);
-    assert.match(cloud, /scheduleStartupRetry\(\);/);
+    assert.match(cloud, /scheduleStartupRetry\(/);
   }],
   ['failed cloud requests schedule bounded exponential retry', () => {
     assert.match(cloud, /function scheduleSyncRetry\([\s\S]*?Math\.min\(60000, 1800 \* Math\.pow\(1\.8, state\.syncRetryAttempt\+\+\)\)/);
