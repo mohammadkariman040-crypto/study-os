@@ -120,3 +120,12 @@ Study OS v111 — original four-colour brand, retractable headers, and clean fir
 - Start directly into the current Study OS dashboard without painting the legacy answer-sheet shell first; the existing answer-sheet engine remains available when opening Test Center.
 - Remove northeast-arrow glyphs from the live interface and align dashboard/cache references with v111.
 - No educational records, account settings, cloud payloads, Supabase data, or database schema are changed.
+
+
+Study OS v112 — exact four-colour symbol, restored Settings shortcut, and hide-only test drawer (2026-11-30)
+- Use the exact four-point blue, violet, gold and teal emblem supplied by the user; remove only the checkerboard preview backdrop and preserve the original artwork.
+- Reuse the same transparent original emblem on the website, browser tab, home-screen shortcut and installed-app icon.
+- Restore the Settings & Support topbar shortcut; remove the first-left topbar control that retracted the main navigation rail and keep that rail visible.
+- Keep the topbar close control hidden and preserve its automatic hide/reveal behavior.
+- Replace the test-library collapse/expand affordance with one auto-revealing edge drawer, hidden by default and opened by pointer, focus or touch.
+- Preserve the test engine, study records, local data, account settings, Supabase configuration and cloud-sync payloads.

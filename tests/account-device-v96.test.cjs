@@ -93,10 +93,10 @@ const checks = [
     assert.match(cloud, /state\.refreshPromise = null/);
   }],
   ['service worker cache is bumped for installed devices', () => {
-    assert.match(html, /cloud-sync\.js\?v=111/);
-    assert.match(cloud, /sw\.js\?v=111/);
-    assert.match(sw, /study-os-shell-v111/);
-    assert.match(sw, /cloud-sync\.js\?v=111/);
+    assert.match(html, /cloud-sync\.js\?v=112/);
+    assert.match(cloud, /sw\.js\?v=112/);
+    assert.match(sw, /study-os-shell-v112/);
+    assert.match(sw, /cloud-sync\.js\?v=112/);
   }],
 ];
 let failed = 0;

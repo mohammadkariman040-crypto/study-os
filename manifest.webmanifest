@@ -13,22 +13,16 @@
   "theme_color": "#0b1c42",
   "icons": [
     {
-      "src": "app-icon-v108.svg?v=111",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
+      "src": "study-os-symbol-v112.png?v=112",
+      "sizes": "384x384",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "app-icon-v108.svg?v=111",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
+      "src": "study-os-symbol-v112.png?v=112",
+      "sizes": "384x384",
+      "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "favicon-v108.svg?v=111",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ]
 }
