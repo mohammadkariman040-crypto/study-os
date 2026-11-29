@@ -274,11 +274,13 @@
   function translateElement(el){
     if(!(el instanceof Element))return;
     let original=originalAttrs.get(el)||{},rendered=renderedAttrs.get(el)||{};
-    for(const attr of ['aria-label','title','placeholder','data-tip']){
+    for(const attr of ['aria-label','title','placeholder','data-tip','aria-description','alt']){
       const live=el.getAttribute(attr);
       if(!Object.prototype.hasOwnProperty.call(rendered,attr)||live!==rendered[attr])original[attr]=live;
       const source=original[attr];
       if(source!==null&&source!==undefined){
+        if(attr==='value' && !['BUTTON','INPUT'].includes(el.tagName))continue;
+        if(attr==='value' && el.tagName==='INPUT' && !['button','submit','reset'].includes((el.type||'').toLowerCase()))continue;
         const next=localize(source);
         if(next!==live)el.setAttribute(attr,next);
         rendered[attr]=next;
@@ -314,17 +316,17 @@
       record.addedNodes?.forEach(n=>scan(n));
     }
   });
-  if(document.body)observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','data-tip']});
+  if(document.body)observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder','data-tip','aria-description','alt','value']});
 
   // A language switch is present in both workspaces, and controls one global locale.
   const languageButton=$('osLanguageToggleV98')||null;
-  const fontButton=$('osFontToggle');
+  const fontTrigger=$('osFontToggle');
   let studyLanguageButton=languageButton;
-  if(fontButton&&!studyLanguageButton){
+  if(fontTrigger&&!studyLanguageButton){
     studyLanguageButton=document.createElement('button');
     studyLanguageButton.type='button';studyLanguageButton.id='osLanguageToggleV98';
-    studyLanguageButton.className=fontButton.className;
-    fontButton.parentElement.insertBefore(studyLanguageButton,fontButton);
+    studyLanguageButton.className=fontTrigger.className;
+    fontTrigger.parentElement.insertBefore(studyLanguageButton,fontTrigger);
   }
   const answerActionsForLanguage=document.querySelector('.answer-app-actions-v63');
   let answerLanguageButton=$('answerLanguageToggleV98');
