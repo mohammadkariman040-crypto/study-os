@@ -642,33 +642,6 @@ body:has(#studyOS.v108-focus-active) .v106-rail,body:has(#studyOS.v108-focus-act
  #studyOS[data-v106-section="cloud"] .page-head{background-size:72px auto;background-position:right 8px center;padding-inline-end:88px;}
 }
 
-/* The answer-sheet library column becomes an automatic hover/focus drawer. */
-@media(min-width:1100px) and (hover:hover){
- body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-collapsed){grid-template-columns:72px minmax(0,1fr)!important;}
- body:not(.study-os-active-v63) main:has(> #sidebarPanel:hover):not(.sidebar-collapsed),
- body:not(.study-os-active-v63) main:has(> #sidebarPanel:focus-within):not(.sidebar-collapsed){grid-template-columns:310px minmax(0,1fr)!important;}
- body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-collapsed)>#sidebarPanel{
-  position:sticky;top:14px;align-self:start;width:72px;max-height:calc(100dvh - 28px);overflow-x:hidden;overflow-y:auto;
-  padding:12px 8px;z-index:20;transition:width .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-radius .28s;
- }
- body:not(.study-os-active-v63) main:has(> #sidebarPanel:hover):not(.sidebar-collapsed)>#sidebarPanel,
- body:not(.study-os-active-v63) main:has(> #sidebarPanel:focus-within):not(.sidebar-collapsed)>#sidebarPanel{
-  width:310px;box-shadow:0 20px 55px rgba(19,38,76,.16);border-radius:20px;
- }
- #sidebarPanel:not(:hover):not(:focus-within)>.sidebar-head{justify-content:center;}
- #sidebarPanel:not(:hover):not(:focus-within)>.sidebar-head h2{display:none;}
- #sidebarPanel:not(:hover):not(:focus-within)>.sidebar-head #collapseSidebar{display:none!important;}
- #sidebarPanel:not(:hover):not(:focus-within)>:not(.sidebar-head):not(.daily-test-panel):not(#v108ExternalTestShortcut){display:none!important;}
- #sidebarPanel:not(:hover):not(:focus-within)>.daily-test-panel{padding:8px 5px!important;text-align:center;}
- #sidebarPanel:not(:hover):not(:focus-within)>.daily-test-panel .daily-test-head{display:grid;justify-items:center;}
- #sidebarPanel:not(:hover):not(:focus-within)>.daily-test-panel .daily-test-head span,
- #sidebarPanel:not(:hover):not(:focus-within)>.daily-test-panel .daily-test-record{display:none!important;}
- #sidebarPanel:not(:hover):not(:focus-within) #v108ExternalTestShortcut{width:42px;min-height:42px;margin:9px auto;padding:5px;gap:0;}
- #sidebarPanel:not(:hover):not(:focus-within) #v108ExternalTestShortcut>span:last-child{display:none;}
- #sidebarPanel:not(:hover):not(:focus-within) #v108ExternalTestShortcut>span:first-child{width:30px;height:30px;}
- #collapseSidebar,#showSidebar{display:none!important;}
-}
-
 /* v108 — richly illustrated native spaces and automatic answer-sheet navigation. */
 #studyOS[data-v106-section="reports"] .page-head{background-image:linear-gradient(90deg,rgba(8,24,62,.96),rgba(10,31,78,.78)),url("assets-v106/tile-reports.svg");background-size:auto,128px 96px;}
 #studyOS[data-v106-section="calendar"] .page-head{background-image:url("assets-v106/tile-calendar.svg");background-repeat:no-repeat;background-position:right 16px center;background-size:100px auto;}
@@ -699,7 +672,6 @@ html[dir="rtl"] body.study-os-active-v63:has(.v106-rail:focus-within) #studyOS .
   box-sizing:border-box !important;width:100% !important;max-width:none !important;margin:0 !important;padding:17px 20px 34px !important;
 }
 .v106-rail {width:218px !important;max-width:min(218px,calc(100vw - 20px)) !important;transform:translateX(0) !important;opacity:1 !important;transition:transform .36s cubic-bezier(.2,.8,.2,1),opacity .24s ease !important;will-change:transform;}
-.v106-rail.v109-retracted {transform:translateX(calc(100% + 26px)) !important;opacity:0 !important;pointer-events:none !important;}
 .v106-rail:not(:hover):not(:focus-within) .v106-rail-brand {justify-content:flex-start !important;padding-inline:7px !important;}
 .v106-rail:not(:hover):not(:focus-within) .v106-rail-brand span {display:grid !important;}
 .v106-rail:not(:hover):not(:focus-within) .v106-nav-group>small {display:block !important;}
@@ -708,26 +680,21 @@ html[dir="rtl"] body.study-os-active-v63:has(.v106-rail:focus-within) #studyOS .
 .v106-rail:not(:hover):not(:focus-within) .v106-nav-group button {justify-content:flex-start !important;padding-inline:9px !important;}
 .v106-nav-group button .v109-nav-mark {display:grid !important;place-items:center !important;flex:0 0 29px !important;width:29px !important;height:29px !important;padding:1px !important;border-radius:9px !important;background:rgba(100,145,230,.12) !important;}
 .v106-nav-group button .v109-nav-mark img {display:block !important;width:100% !important;height:100% !important;object-fit:contain !important;filter:drop-shadow(0 0 5px rgba(95,169,255,.34));}
-#studyOS .os-top-actions #v109NavToggle {display:grid !important;place-items:center !important;overflow:hidden !important;padding:4px !important;border-radius:12px !important;}
-#studyOS .os-top-actions #v109NavToggle img {display:block !important;width:27px !important;height:27px !important;object-fit:contain !important;filter:drop-shadow(0 0 7px rgba(89,163,255,.38));}
-#studyOS .os-top-actions #v109NavToggle[aria-expanded="false"] {border-color:rgba(255,196,111,.56) !important;box-shadow:0 0 17px rgba(255,178,83,.15) !important;}
 @media(min-width:901px) {
   .v106-rail {top:94px !important;right:13px !important;left:auto !important;bottom:13px !important;height:auto !important;min-height:0 !important;max-height:none !important;}
-  .v106-rail.v109-retracted {transform:translateX(calc(100% + 26px)) !important;}
-}
+  }
 @media(max-width:900px) {
   #studyOS .os-topbar,html[dir="rtl"] #studyOS .os-topbar {margin:6px 12px 0 !important;}
   #studyOS .scontent,html[dir="rtl"] #studyOS .scontent {padding:14px 14px 101px !important;}
   .v106-rail {top:auto !important;right:9px !important;left:9px !important;bottom:max(7px,env(safe-area-inset-bottom)) !important;width:auto !important;height:68px !important;min-height:68px !important;max-height:68px !important;max-width:none !important;transform:translateY(0) !important;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s ease !important;}
-  .v106-rail.v109-retracted {transform:translateY(calc(100% + 22px)) !important;}
   .v106-rail .v106-rail-brand,.v106-rail .v106-rail-foot {display:none !important;}
   .v106-rail .v106-nav-group button .v109-nav-mark {width:24px !important;height:24px !important;flex-basis:24px !important;}
 }
 /* Answer-sheet books and exams: an overlay drawer, not a layout column. */
 body > main {display:block !important;grid-template-columns:minmax(0,1fr) !important;width:min(1200px,calc(100% - 24px)) !important;}
-body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-collapsed),
-body:not(.study-os-active-v63) main:has(> #sidebarPanel:hover):not(.sidebar-collapsed),
-body:not(.study-os-active-v63) main:has(> #sidebarPanel:focus-within):not(.sidebar-collapsed) {
+body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-hidden),
+body:not(.study-os-active-v63) main:has(> #sidebarPanel:hover):not(.sidebar-hidden),
+body:not(.study-os-active-v63) main:has(> #sidebarPanel:focus-within):not(.sidebar-hidden) {
   display:block !important;grid-template-columns:minmax(0,1fr) !important;
 }
 body > main > #sidebarPanel {
@@ -737,7 +704,7 @@ body > main > #sidebarPanel {
   transform:translateX(0) !important;visibility:visible !important;opacity:1 !important;pointer-events:auto !important;
   transition:transform .34s cubic-bezier(.2,.8,.2,1),opacity .22s ease !important;box-shadow:0 24px 70px rgba(3,12,31,.28) !important;background:var(--card,#fff) !important;
 }
-body > main.sidebar-collapsed > #sidebarPanel {display:block !important;transform:translateX(calc(100% + 28px)) !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}
+body > main.sidebar-hidden > #sidebarPanel {display:block !important;transform:translateX(calc(100% + 28px)) !important;visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}
 body > main > section.card {display:block !important;grid-column:auto !important;width:100% !important;max-width:100% !important;min-width:0 !important;margin:0 !important;}
 #showSidebar:not(.hidden) {position:fixed !important;z-index:100302 !important;top:112px !important;right:14px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;
   max-width:min(350px,calc(100vw - 28px)) !important;min-height:42px !important;margin:0 !important;border:1px solid rgba(110,160,235,.32) !important;border-radius:13px !important;
@@ -778,7 +745,7 @@ body > main > section.card {display:block !important;grid-column:auto !important
 #studyOS[data-v106-section="review"] .page-head::after,#studyOS[data-v106-section="stopwatch"] .page-head::after,#studyOS[data-v106-section="planner"] .page-head::after,
 #studyOS[data-v106-section="manual"] .page-head::after {
   content:"" !important;position:absolute !important;z-index:2 !important;right:18px !important;top:50% !important;width:40px !important;height:40px !important;
-  transform:translateY(-50%) !important;pointer-events:none !important;background:url("study-os-mark.svg?v=111") center/contain no-repeat !important;filter:drop-shadow(0 0 9px rgba(78,168,255,.55)) !important;
+  transform:translateY(-50%) !important;pointer-events:none !important;background:url("study-os-symbol-v112.png?v=112") center/contain no-repeat !important;filter:drop-shadow(0 0 9px rgba(78,168,255,.55)) !important;
 }
 /* Library hierarchy: book → chapter → clickable exam. */
 .v106-book-icon img {display:block;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(88,165,255,.35));}
@@ -852,14 +819,13 @@ body.study-os-active-v63 #showSidebar {
 }
 /* v111 — test-book drawer stays off-canvas until the right-edge handle is used. */
 body:not(.study-os-active-v63) > main > #sidebarPanel {right:0!important;}
-body:not(.study-os-active-v63) > main.sidebar-collapsed > #sidebarPanel {
+body:not(.study-os-active-v63) > main.sidebar-hidden > #sidebarPanel {
   transform:translateX(calc(100% + 22px))!important;
   visibility:hidden!important;opacity:0!important;pointer-events:none!important;
 }
-body:not(.study-os-active-v63) > main:not(.sidebar-collapsed) > #sidebarPanel {
+body:not(.study-os-active-v63) > main:not(.sidebar-hidden) > #sidebarPanel {
   transform:translateX(0)!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
 }
-body:not(.study-os-active-v63) #collapseSidebar {display:none!important;}
 body:not(.study-os-active-v63) #showSidebar:not(.hidden) {
   position:fixed!important;z-index:100302!important;top:50%!important;right:0!important;left:auto!important;
   display:grid!important;place-items:center!important;
@@ -880,11 +846,10 @@ body:not(.study-os-active-v63) #showSidebar:not(.hidden):hover,
 body:not(.study-os-active-v63) #showSidebar:not(.hidden):focus-visible {
   width:18px!important;opacity:1!important;outline:2px solid rgba(148,190,255,.5)!important;outline-offset:2px;
 }
-body:not(.study-os-active-v63) > main:not(.sidebar-collapsed) #showSidebar {display:none!important;}
+body:not(.study-os-active-v63) > main:not(.sidebar-hidden) #showSidebar {display:none!important;}
 @media(max-width:900px) {
   body:not(.study-os-active-v63) > main > #sidebarPanel {right:0!important;top:74px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;}
   body:not(.study-os-active-v63) #showSidebar:not(.hidden) {right:0!important;top:50%!important;width:15px!important;height:72px!important;min-height:72px!important;}
 }
 
-/* v111 — the dedicated Settings shortcut is removed from the Study OS topbar; Settings remains in the navigation rail. */
-#studyOS .os-top-actions #uiSettingsGearStudy {display:none!important;visibility:hidden!important;pointer-events:none!important;}
+/* Settings is available from the restored topbar shortcut and main navigation. */
