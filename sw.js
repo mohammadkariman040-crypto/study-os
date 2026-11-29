@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v99';
+const CACHE = 'study-os-shell-v100';
 const SHELL = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const SHELL = [
   './study-os-logo-round.png',
   './study-os-wordmark-banner.webp',
   './study-os-mark.svg',
-  './cloud-sync.js?v=99',
+  './cloud-sync.js?v=100',
   './study-os-v93.css?v=95',
   './study-os-v93.js?v=95',
   './spatial-ui-v1.css?v=1',

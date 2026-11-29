@@ -1,4 +1,4 @@
-/* Study OS cloud sync v96 account/device controls — production: educational data sync only; device-local preferences retained locally. */
+/* Study OS cloud sync v100 — cache recovery and account/device controls — production: educational data sync only; device-local preferences retained locally. */
 (function () {
   'use strict';
   // Production compatibility: retain the existing v79 config/session/meta keys so current accounts stay signed in.
@@ -182,12 +182,23 @@
     });
   }
   function refreshSession() {
+    // Supabase rotates refresh tokens. Serialize concurrent 401 recoveries so two
+    // simultaneous RPCs cannot race with the same one-time refresh token.
+    if (state.refreshPromise) return state.refreshPromise;
     var c = getConfig(), s = getSession();
     if (!s || !s.refresh_token) return Promise.reject(new Error('نشست منقضی شده؛ دوباره وارد شو.'));
-    return fetch(c.url + '/auth/v1/token?grant_type=refresh_token', {
+    var request = fetch(c.url + '/auth/v1/token?grant_type=refresh_token', {
       method: 'POST', headers: { apikey: c.key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ refresh_token: s.refresh_token })
     }).then(parseResponse).then(function (data) { storeSession(data); return data; });
+    state.refreshPromise = request.then(function (data) {
+      state.refreshPromise = null;
+      return data;
+    }, function (error) {
+      state.refreshPromise = null;
+      throw error;
+    });
+    return state.refreshPromise;
   }
   function storeSession(data) {
     if (!data || !data.access_token) throw new Error('ورود کامل نشد؛ پاسخ سرویس نشست معتبر نداشت.');
@@ -1123,7 +1134,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=97', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=100', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {

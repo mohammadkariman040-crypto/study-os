@@ -86,11 +86,16 @@ const checks = [
     assert.match(sql, /function public\.study_os_restore_device\(p_device_id uuid\)/);
     assert.match(sql, /function public\.study_os_admin_restore_device\(p_admin_user_id uuid, p_device_id uuid\)/);
   }],
+  ['concurrent 401 responses share one rotating refresh-token request', () => {
+    assert.match(cloud, /if \(state\.refreshPromise\) return state\.refreshPromise/);
+    assert.match(cloud, /state\.refreshPromise = request\.then/);
+    assert.match(cloud, /state\.refreshPromise = null/);
+  }],
   ['service worker cache is bumped for installed devices', () => {
-    assert.match(html, /cloud-sync\.js\?v=97/);
-    assert.match(cloud, /sw\.js\?v=97/);
-    assert.match(sw, /study-os-shell-v97/);
-    assert.match(sw, /cloud-sync\.js\?v=97/);
+    assert.match(html, /cloud-sync\.js\?v=100/);
+    assert.match(cloud, /sw\.js\?v=100/);
+    assert.match(sw, /study-os-shell-v100/);
+    assert.match(sw, /cloud-sync\.js\?v=100/);
   }],
 ];
 let failed = 0;
