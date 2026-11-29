@@ -105,8 +105,7 @@
     document.documentElement.dir=currentLanguage==='fa'?'rtl':'ltr';
     if(document.title)document.title=currentLanguage==='fa'?'Study OS — محیط مطالعه':'Study OS — Spatial Edition';
     scan(document.body);
-    const button=$('osLanguageToggleV98');
-    if(button){button.textContent=currentLanguage==='fa'?'EN':'فا';button.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';button.setAttribute('aria-label',button.title);}
+    ['osLanguageToggleV98','answerLanguageToggleV98'].forEach(id=>{const button=$(id);if(button){button.textContent=currentLanguage==='fa'?'EN':'فا';button.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';button.setAttribute('aria-label',button.title);}});
     const preview=$('osFontPreviewV97');if(preview)preview.textContent=currentLanguage==='fa'?'آرام‌تر و متمرکزتر مطالعه کن.':'A calmer way to focus.';
     document.dispatchEvent(new CustomEvent('studyos:language-changed',{detail:{language:currentLanguage}}));
   }
@@ -132,6 +131,8 @@
   const fontButton=$('osFontToggle');
   let fontPanel=$('osFontPanelV97');
   if(fontButton&&!$('osLanguageToggleV98')){const b=document.createElement('button');b.type='button';b.id='osLanguageToggleV98';b.className=fontButton.className;b.textContent=currentLanguage==='fa'?'EN':'فا';b.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';b.setAttribute('aria-label',b.title);fontButton.parentElement.insertBefore(b,fontButton);b.addEventListener('click',()=>setLanguage(currentLanguage==='fa'?'en':'fa'));}
+  const answerActions=document.querySelector('.answer-app-actions-v63');
+  if(answerActions&&!$('answerLanguageToggleV98')){const b=document.createElement('button');b.type='button';b.id='answerLanguageToggleV98';b.className='secondary';b.textContent=currentLanguage==='fa'?'EN':'فا';b.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';b.addEventListener('click',()=>setLanguage(currentLanguage==='fa'?'en':'fa'));const theme=$('themeToggle');answerActions.insertBefore(b,theme||null);}
   const saved=(()=>{try{return localStorage.getItem(FONT_KEY)||'Manrope'}catch(e){return 'Manrope'}})();
   function loadFont(name){
     const chosen=FONTS[name]?name:'Manrope';
@@ -146,7 +147,7 @@
     document.documentElement.dataset.studyFont=chosen;
     try{localStorage.setItem(FONT_KEY,chosen)}catch(e){}
     const select=$('osFontChoiceV97');if(select&&select.value!==chosen)select.value=chosen;
-    const preview=$('osFontPreviewV97');if(preview){preview.style.fontFamily=FONTS[chosen].family;preview.textContent='A calmer way to focus.';}
+    const preview=$('osFontPreviewV97');if(preview){preview.style.fontFamily=FONTS[chosen].family;preview.textContent=currentLanguage==='fa'?'آرام‌تر و متمرکزتر مطالعه کن.':'A calmer way to focus.';}
     if(fontButton){fontButton.title='Typography · '+chosen;fontButton.setAttribute('aria-label','Typography · '+chosen)}
   }
   function positionFontPanel(){
@@ -166,10 +167,10 @@
     if(!fontButton||fontPanel)return;
     fontPanel=document.createElement('section');fontPanel.id='osFontPanelV97';fontPanel.hidden=true;
     fontPanel.setAttribute('aria-label','Typography settings');fontPanel.innerHTML=`
-      <div class="font-panel-head"><span>TYPEFACE</span><span aria-hidden="true">Aa</span></div>
-      <label for="osFontChoiceV97">Interface font<select id="osFontChoiceV97">${Object.keys(FONTS).map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>
+      <div class="font-panel-head"><span>${currentLanguage==='fa'?'قلم و نوشتار':'TYPEFACE'}</span><span aria-hidden="true">Aa</span></div>
+      <label for="osFontChoiceV97">${currentLanguage==='fa'?'فونت رابط':'Interface font'}<select id="osFontChoiceV97">${Object.keys(FONTS).map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>
       <div class="font-preview" id="osFontPreviewV97">A calmer way to focus.</div>
-      <div class="font-panel-footer"><span class="font-panel-note">Saved on this device</span><button type="button" id="osFontResetV97">Reset</button></div>`;
+      <div class="font-panel-footer"><span class="font-panel-note">${currentLanguage==='fa'?'فقط روی این دستگاه ذخیره می‌شود':'Saved on this device'}</span><button type="button" id="osFontResetV97">${currentLanguage==='fa'?'بازنشانی':'Reset'}</button></div>`;
     document.body.appendChild(fontPanel);
     const select=$('osFontChoiceV97');select.addEventListener('change',()=>loadFont(select.value));
     $('osFontResetV97').addEventListener('click',()=>{loadFont('Manrope');select.value='Manrope'});
