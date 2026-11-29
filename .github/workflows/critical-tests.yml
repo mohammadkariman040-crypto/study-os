@@ -30,3 +30,10 @@ jobs:
           tests/recovery-v1.test.cjs
           tests/recovery-indexeddb-v1.test.cjs
           tests/study-data-identity-v104.test.cjs
+      - name: Validate v106 dashboard, icons and offline shell
+        run: |
+          node --check dashboard-v106.js
+          node --check sw.js
+          node --check cloud-sync.js
+          node --test tests/dashboard-v106.test.cjs
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
