@@ -1,84 +1,82 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const ROOT = path.resolve(__dirname, '..');
-const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const html = read('index.html');
-const dashboard = read('dashboard-v106.js');
-const uiRedesign = read('ui-redesign-v1.js');
-const css = read('dashboard-v106.css');
-const sw = read('sw.js');
-const cloud = read('cloud-sync.js');
-const manifest = JSON.parse(read('manifest.webmanifest'));
-const mark = read('study-os-mark.svg');
-const appIcon = read('app-icon-v108.svg');
-const favicon = read('favicon-v108.svg');
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const ROOT=path.resolve(__dirname,'..');
+const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
+const html=read('index.html');
+const dashboard=read('dashboard-v106.js');
+const css=read('dashboard-v106.css');
+const sw=read('sw.js');
+const cloud=read('cloud-sync.js');
+const manifest=JSON.parse(read('manifest.webmanifest'));
 
-test('v111 shows the current Study OS workspace on first paint instead of flashing the old answer-sheet shell', () => {
-  assert.ok(html.includes('study-os-booting-v111'));
-  assert.ok(html.includes('html.study-os-booting-v111 body > header.answer-app-header-v63'));
-  assert.ok(html.includes('html.study-os-booting-v111 body > main'));
-  assert.ok(html.includes("classList.remove('study-os-booting-v111')"));
-  assert.ok(dashboard.includes('requestAnimationFrame(start)'));
-  assert.ok(!dashboard.includes('setTimeout(start,120)'));
+test('v112 opens the current Study OS workspace on first paint without flashing the old answer-sheet shell',()=>{
+ assert.ok(html.includes('study-os-booting-v112'));
+ assert.ok(html.includes('html.study-os-booting-v112 body > header.answer-app-header-v63'));
+ assert.ok(html.includes('html.study-os-booting-v112 body > main'));
+ assert.ok(html.includes("classList.remove('study-os-booting-v112')"));
+ assert.ok(dashboard.includes('requestAnimationFrame(start)'));
+ assert.ok(!dashboard.includes('setTimeout(start,120)'));
 });
 
-test('v111 removes both topbar shortcuts without breaking the Test Center exit bridge', () => {
-  assert.ok(!html.includes('id="sClose"'));
-  assert.ok(html.includes('window.closeStudyOSV63=leaveStudyOSV63'));
-  assert.ok(dashboard.includes('window.closeStudyOSV63?.()'));
-  assert.ok(!dashboard.includes('v106Profile'));
-  assert.ok(!uiRedesign.includes('uiSettingsGearStudy'));
-  assert.ok(css.includes('#studyOS .os-top-actions #uiSettingsGearStudy'));
-  assert.ok(css.includes('display:none!important'));
-  assert.ok(dashboard.includes('id:"settings",icon:"⚙"'));
+test('v112 restores the Settings shortcut and removes only the first-left topbar control',()=>{
+ assert.ok(html.includes('id="sClose"'));
+ assert.match(css,/#studyOS \.os-top-actions #sClose\s*\{display:none!important;\}/);
+ assert.ok(dashboard.includes('profile.id="v106Profile"'));
+ assert.ok(dashboard.includes('profile.addEventListener("click",()=>go("settings"))'));
+ assert.ok(!dashboard.includes('v109NavToggle'));
+ assert.ok(!dashboard.includes('setMainRailHidden'));
+ assert.ok(!dashboard.includes('MAIN_RAIL_PREF_KEY'));
+ assert.ok(dashboard.includes('id:"settings",icon:"⚙"'));
 });
 
-test('v111 restores the original auto-hiding topbar controller and its reveal handle', () => {
-  assert.ok(html.includes('study-os-v68-topbar-auto-hide'));
-  assert.ok(html.includes('osTopbarPeekV65'));
-  assert.ok(html.includes('os-topbar-hidden-v65'));
-  assert.ok(html.includes('os-topbar-hidden-v68'));
-  assert.ok(css.includes('#studyOS.os-topbar-auto-v68.os-topbar-hidden-v68 .os-topbar'));
-  assert.ok(css.includes('#studyNavPortalV67 #osTopbarPeekV65 {display:grid!important'));
+test('v112 keeps the topbar auto-hide controller and its accessible reveal handle',()=>{
+ assert.ok(dashboard.includes('function installV111TopbarAutoHide(top)'));
+ assert.ok(dashboard.includes('v111TopbarReveal'));
+ assert.ok(dashboard.includes('event.clientY<=24'));
+ assert.ok(dashboard.includes('root.addEventListener("scroll"'));
+ assert.ok(css.includes('#studyOS.v111-topbar-hidden .os-topbar'));
 });
 
-test('v111 test-library drawer starts hidden and reveals on edge hover, focus, or touch', () => {
-  assert.ok(html.includes('setSidebarCollapsed(true)'));
-  assert.ok(html.includes("sidebarPanel.addEventListener('pointerenter',revealSidebarV111)"));
-  assert.ok(html.includes("showSidebar.addEventListener('pointerenter',revealSidebarV111)"));
-  assert.ok(html.includes("showSidebar.addEventListener('focus',revealSidebarV111)"));
-  assert.ok(html.includes("document.addEventListener('pointerdown'"));
-  assert.ok(css.includes('#showSidebar:not(.hidden)'));
-  assert.ok(css.includes('position:fixed!important'));
+test('v112 test-library drawer is hide/show only, without a collapse state or button',()=>{
+ assert.ok(!html.includes('id="collapseSidebar"'));
+ assert.ok(!html.includes('collapseSidebar'));
+ assert.ok(!html.includes('setSidebarCollapsed'));
+ assert.ok(!html.includes('sidebar-collapsed'));
+ assert.ok(html.includes('function setSidebarHidden(hidden)'));
+ assert.ok(html.includes("sidebarPanel.addEventListener('pointerenter',revealSidebarV111)"));
+ assert.ok(html.includes("sidebarPanel.addEventListener('focusin',revealSidebarV111)"));
+ assert.ok(html.includes('setSidebarHidden(true)'));
+ assert.ok(css.includes('main.sidebar-hidden'));
+ assert.ok(css.includes('#showSidebar:not(.hidden)'));
+ assert.ok(!css.includes('#collapseSidebar'));
+ assert.ok(!css.includes('automatic hover/focus drawer'));
 });
 
-test('v111 removes north-east arrows from live site content', () => {
-  assert.ok(!html.includes('↗'));
-  assert.ok(!dashboard.includes('↗'));
+test('v112 removes northeast arrows from live site content',()=>{
+ assert.ok(!html.includes('↗'));
+ assert.ok(!dashboard.includes('↗'));
 });
 
-test('v111 restores the four-colour open-book/orbit identity across website and installed-app icons', () => {
-  for (const term of ['pageBlue','pageViolet','id="orbit"','id="teal"','id="gold"','M256 370C201 333','M256 30L273 89']) {
-    assert.ok(mark.includes(term), 'Missing mark feature: ' + term);
-  }
-  assert.ok(appIcon.includes('M256 370C201 333'));
-  assert.ok(favicon.includes('M256 370C201 333'));
-  assert.ok(html.includes('study-os-mark.svg?v=111'));
-  assert.ok(html.includes('favicon-v108.svg?v=111'));
-  assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v108.svg?v=111'));
-  assert.ok(html.includes('apple-touch-icon.png?v=111'));
-  assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v108.svg?v=111'));
-  assert.ok(manifest.icons.some(icon => icon.src === 'favicon-v108.svg?v=111'));
-  assert.ok(sw.includes('study-os-shell-v111'));
-  assert.ok(sw.includes('study-os-mark.svg?v=111'));
-  assert.ok(sw.includes('app-icon-v108.svg?v=111'));
-  assert.ok(sw.includes('apple-touch-icon.png?v=111'));
+test('v112 uses the exact supplied transparent four-colour emblem in the website and installed-app icon',()=>{
+ const png=fs.readFileSync(path.join(ROOT,'study-os-symbol-v112.png'));
+ assert.deepEqual(Array.from(png.subarray(0,8)),[137,80,78,71,13,10,26,10]);
+ assert.equal(png.readUInt32BE(16),384);
+ assert.equal(png.readUInt32BE(20),384);
+ for(const source of [html,dashboard,css,sw])assert.ok(source.includes('study-os-symbol-v112.png?v=112'));
+ assert.deepEqual([...new Set(manifest.icons.map(icon=>icon.src))],['study-os-symbol-v112.png?v=112']);
+ assert.ok(manifest.icons.every(icon=>icon.type==='image/png'&&icon.sizes==='384x384'));
+ assert.ok(sw.includes('study-os-symbol-v112.png?v=112'));
 });
 
-test('v111 cache-busts the changed cloud and service-worker client code', () => {
-  assert.ok(html.includes('cloud-sync.js?v=111'));
-  assert.ok(sw.includes('cloud-sync.js?v=111'));
-  assert.ok(cloud.includes("register('./sw.js?v=111'"));
+test('v112 cache-busts the app shell, styles, scripts and service-worker registration together',()=>{
+ for(const source of [html,sw]){
+  assert.ok(source.includes('manifest.webmanifest?v=112'));
+  assert.ok(source.includes('dashboard-v106.css?v=112'));
+  assert.ok(source.includes('dashboard-v106.js?v=112'));
+  assert.ok(source.includes('cloud-sync.js?v=112'));
+ }
+ assert.ok(sw.includes('study-os-shell-v112'));
+ assert.ok(cloud.includes("register('./sw.js?v=112'"));
 });
