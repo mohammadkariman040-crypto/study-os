@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=106','dashboard-v106.js?v=106','cloud-sync.js?v=106','favicon-v106.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=107','dashboard-v106.js?v=106','cloud-sync.js?v=106','favicon-v106.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -27,7 +27,7 @@ test('v106 app shell precaches its versioned assets and prism brand', () => {
   assert.ok(sw.includes('study-os-shell-v106'));
   assert.ok(sw.includes('cloud-sync.js?v=106'));
   for (const asset of [
-    'dashboard-v106.css?v=106','dashboard-v106.js?v=106',
+    'dashboard-v106.css?v=107','dashboard-v106.js?v=106',
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
     'assets-v106/tile-timer.svg','assets-v106/tile-planner.svg','assets-v106/tile-calendar.svg',
     'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg',
