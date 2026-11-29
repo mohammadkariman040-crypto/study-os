@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v105';
+const CACHE = 'study-os-shell-v106';
 const SHELL = [
   './',
   './index.html',
@@ -11,13 +11,27 @@ const SHELL = [
   './study-os-logo-round.png',
   './study-os-wordmark-banner.webp',
   './study-os-mark.svg',
-  './cloud-sync.js?v=105',
+  './cloud-sync.js?v=106',
   './study-os-recovery-v1.js?v=1',
   './study-os-v93.css?v=95',
   './study-os-v93.js?v=95',
   './spatial-ui-v1.css?v=1',
   './spatial-ui-v2.css?v=99',
-  './spatial-ui-v2.js?v=99'
+  './spatial-ui-v2.js?v=99',
+  './favicon-v106.svg',
+  './app-icon-v106.svg',
+  './study-os-wordmark-banner.svg',
+  './dashboard-v106.css?v=106',
+  './dashboard-v106.js?v=106',
+  './assets-v106/hero.svg',
+  './assets-v106/tile-test-center.svg',
+  './assets-v106/tile-library.svg',
+  './assets-v106/tile-timer.svg',
+  './assets-v106/tile-planner.svg',
+  './assets-v106/tile-calendar.svg',
+  './assets-v106/tile-tasks.svg',
+  './assets-v106/plan-plant.svg',
+  './assets-v106/daily-motivation.svg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
