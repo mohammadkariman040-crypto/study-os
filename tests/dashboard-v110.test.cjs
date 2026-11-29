@@ -20,8 +20,8 @@ test('v110 hides answer-sheet drawer controls while the Study OS workspace is ac
 test('v110 home uses the calm study-desk artwork and precaches it for offline use', () => {
   assert.ok(css.includes('assets-v106/hero-v110.svg'));
   assert.ok(hero.includes('<svg') && hero.includes('open book') && hero.includes('morning light'));
-  assert.ok(sw.includes('study-os-shell-v110'));
+  assert.ok(sw.includes('study-os-shell-v111'));
   assert.ok(sw.includes('assets-v106/hero-v110.svg'));
-  assert.ok(html.includes('dashboard-v106.css?v=110'));
-  assert.ok(html.includes('dashboard-v106.js?v=110'));
+  assert.ok(html.includes('dashboard-v106.css?v=111'));
+  assert.ok(html.includes('dashboard-v106.js?v=111'));
 });
