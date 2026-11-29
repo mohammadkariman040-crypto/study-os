@@ -82,17 +82,12 @@ test('v108 focus mode can be exited and hides navigation distractions',()=>{
   assert.match(css,/body:has\(#studyOS\.v108-focus-active\) \.v106-rail/);
 });
 
-test('v108 keeps one answer-sheet hover drawer definition',()=>{
-  assert.equal((css.match(/body:not\(\.study-os-active-v63\) main:has\(> #sidebarPanel\):not\(\.sidebar-collapsed\)\{/g)||[]).length,1);
-  // Each hover/focus selector intentionally appears once on the grid and once on the drawer itself.
-  assert.equal((css.match(/body:not\(\.study-os-active-v63\) main:has\(> #sidebarPanel:hover\):not\(\.sidebar-collapsed\)/g)||[]).length,2);
-  assert.equal((css.match(/body:not\(\.study-os-active-v63\) main:has\(> #sidebarPanel:focus-within\):not\(\.sidebar-collapsed\)/g)||[]).length,2);
-});
-
-test('v108 answer-sheet sidebar auto-expands on hover and keyboard focus',()=>{
-  assert.match(css,/main:has\(> #sidebarPanel:hover\)/);
-  assert.match(css,/main:has\(> #sidebarPanel:focus-within\)/);
-  assert.match(css,/#sidebarPanel:not\(:hover\):not\(:focus-within\)/);
+test('v109 replaces the old answer-sheet hover-width behavior with a fixed overlay drawer',()=>{
+  assert.ok(css.includes('body > main > #sidebarPanel {'));
+  assert.ok(css.includes('position:fixed !important'));
+  assert.ok(css.includes('body > main.sidebar-collapsed > #sidebarPanel {display:block !important;transform:translateX(calc(100% + 28px))'));
+  assert.ok(css.includes('body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-collapsed)'));
+  assert.ok(css.includes('grid-template-columns:minmax(0,1fr) !important'));
 });
 
 test('v108 home artwork is versioned and included in the offline shell',()=>{
@@ -113,9 +108,9 @@ test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
 });
 
 test('v108 service worker and online shell use one matching cache generation',()=>{
-  assert.match(sw,/study-os-shell-v108/);
-  assert.match(sw,/dashboard-v106\.css\?v=108/);
-  assert.match(sw,/dashboard-v106\.js\?v=108/);
-  assert.match(html,/dashboard-v106\.css\?v=108/);
-  assert.match(html,/dashboard-v106\.js\?v=108/);
+  assert.match(sw,/study-os-shell-v109/);
+  assert.match(sw,/dashboard-v106\.css\?v=109/);
+  assert.match(sw,/dashboard-v106\.js\?v=109/);
+  assert.match(html,/dashboard-v106\.css\?v=109/);
+  assert.match(html,/dashboard-v106\.js\?v=109/);
 });
