@@ -83,13 +83,16 @@ test('v108 focus mode can be exited and hides navigation distractions',()=>{
   assert.match(css,/body:has\(#studyOS\.v108-focus-active\) \.v106-rail/);
 });
 
-test('v109 replaces the old answer-sheet hover-width behavior with a fixed overlay drawer',()=>{
-  assert.ok(css.includes('body > main > #sidebarPanel {'));
-  assert.ok(css.includes('position:fixed !important'));
-  assert.ok(css.includes('body > main.sidebar-collapsed > #sidebarPanel {display:block !important;transform:translateX(calc(100% + 28px))'));
-  assert.ok(css.includes('body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-collapsed)'));
-  assert.ok(css.includes('grid-template-columns:minmax(0,1fr) !important'));
+test('v112 test-library drawer is a hide-only floating overlay',()=>{
+  assert.ok(html.includes('function setSidebarHidden(hidden)'));
+  assert.ok(html.includes('setSidebarHidden(true)'));
+  assert.ok(!html.includes('collapseSidebar'));
+  assert.ok(!html.includes('setSidebarCollapsed'));
+  assert.ok(css.includes('body:not(.study-os-active-v63) > main.sidebar-hidden > #sidebarPanel'));
+  assert.ok(css.includes('#showSidebar:not(.hidden)'));
+  assert.ok(!css.includes('#collapseSidebar'));
 });
+
 
 test('v108 home artwork is versioned and included in the offline shell',()=>{
   assert.ok(css.includes('assets-v106/hero-v110.svg'));
@@ -103,7 +106,7 @@ test('v108 home artwork is versioned and included in the offline shell',()=>{
 test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
   assert.match(html,/study-os-symbol-v112\.png/);
-  assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v108.svg?v=111'));
+  assert.ok(manifest.icons.some(icon => icon.src === 'study-os-symbol-v112.png?v=112'));
   assert.match(sw,/study-os-symbol-v112\.png/);
   assert.match(sw,/study-os-symbol-v112\.png/);
 });
