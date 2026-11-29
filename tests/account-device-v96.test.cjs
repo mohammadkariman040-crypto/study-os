@@ -80,9 +80,10 @@ const checks = [
     assert.match(cloud, /appendAdminAction\(actions, 'تأیید حساب', 'approve', \{ accountAction: 'approve_account'/);
     assert.match(cloud, /dataset.revokeDevice = row.device_key/);
     assert.match(cloud, /dataset.restoreDevice = row.id/);
-    assert.match(cloud, /dataset.adminRestoreDevice = device.id/);
-    assert.match(cloud, /var activityLabel = device.activity_state/);
-    assert.match(cloud, /var devicePresence = device.status === 'revoked'/);
+    assert.match(cloud, /adminRevokeDevice: device.id/);
+    assert.match(cloud, /adminRestoreDevice: device.id/);
+    assert.match(cloud, /device.activity_state === 'background'/);
+    assert.match(cloud, /var online = device.status === 'active' && device.online === true/);
     assert.match(sql, /function public\.study_os_restore_device\(p_device_id uuid\)/);
     assert.match(sql, /function public\.study_os_admin_restore_device\(p_admin_user_id uuid, p_device_id uuid\)/);
   }],
