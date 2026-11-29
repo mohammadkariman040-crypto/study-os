@@ -1,4 +1,4 @@
-/* Study OS cloud sync v104 — cache recovery and account/device controls — production: educational data sync only; device-local preferences retained locally. */
+/* Study OS cloud sync v105 — cache recovery and account/device controls — production: educational data sync only; device-local preferences retained locally. */
 (function () {
   'use strict';
   // Production compatibility: retain the existing v79 config/session/meta keys so current accounts stay signed in.
@@ -1264,7 +1264,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=104', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=105', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
