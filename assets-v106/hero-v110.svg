@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-label="A calm study desk with an open book, soft morning light and a small plant">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172b43"/><stop offset=".55" stop-color="#243b53"/><stop offset="1" stop-color="#314b5c"/></linearGradient>
+ <radialGradient id="morning"><stop stop-color="#f2d8ac" stop-opacity=".48"/><stop offset=".55" stop-color="#d9c9b0" stop-opacity=".14"/><stop offset="1" stop-color="#d9c9b0" stop-opacity="0"/></radialGradient>
+ <linearGradient id="window" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e7d8bf" stop-opacity=".48"/><stop offset="1" stop-color="#8daeb5" stop-opacity=".1"/></linearGradient>
+ <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6d7880"/><stop offset="1" stop-color="#344b58"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f5eee0"/><stop offset="1" stop-color="#d9d7ca"/></linearGradient>
+ <linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a9b7ad"/><stop offset="1" stop-color="#657e7d"/></linearGradient>
+ <linearGradient id="mug" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e5dfd1"/><stop offset="1" stop-color="#9caeb0"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="14"/><feOffset dy="12"/><feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="620" fill="url(#bg)"/>
+<ellipse cx="1180" cy="250" rx="550" ry="380" fill="url(#morning)"/>
+<g opacity=".24" filter="url(#blur)"><circle cx="1270" cy="170" r="150" fill="#f1d9b5"/><circle cx="1040" cy="280" r="120" fill="#9fb8b0"/></g>
+<!-- quiet architectural window and morning haze -->
+<g opacity=".5">
+ <path d="M1010 0h430v338h-430z" fill="url(#window)" stroke="#d7d7c8" stroke-opacity=".28" stroke-width="3"/>
+ <path d="M1225 0v338M1010 174h430" stroke="#e9dfcb" stroke-opacity=".22" stroke-width="4"/>
+ <path d="M1020 280q130-150 245-45t165 2v101h-410z" fill="#d8cdb7" opacity=".18"/>
+</g>
+<!-- soft distant foliage -->
+<g fill="#8da99a" opacity=".42">
+ <ellipse cx="1490" cy="290" rx="88" ry="34"/><ellipse cx="1438" cy="260" rx="62" ry="26"/><ellipse cx="1530" cy="238" rx="58" ry="24"/>
+ <ellipse cx="970" cy="318" rx="76" ry="28"/><ellipse cx="1012" cy="282" rx="54" ry="23"/>
+</g>
+<!-- desk -->
+<path d="M0 438Q390 398 790 425t810 0v195H0Z" fill="url(#desk)"/>
+<path d="M0 440Q400 402 800 428t800-1" fill="none" stroke="#d7c7ac" stroke-opacity=".24" stroke-width="3"/>
+<path d="M0 485Q400 455 800 482t800-2" fill="none" stroke="#d6d0c3" stroke-opacity=".1" stroke-width="2"/>
+<!-- open book, intentionally placed on the right so the headline remains clear -->
+<g filter="url(#shadow)">
+ <path d="M790 370Q965 323 1134 385Q1302 322 1480 367l-25 174q-170-39-320 21-160-61-325-21Z" fill="url(#cover)" stroke="#b8c4b7" stroke-opacity=".65" stroke-width="4"/>
+ <path d="M810 375Q970 337 1134 392v151q-156-54-323-19Z" fill="url(#paper)" stroke="#f6efdf" stroke-width="3"/>
+ <path d="M1134 392Q1300 337 1460 375l-21 167q-165-35-305 19Z" fill="url(#paper)" stroke="#f6efdf" stroke-width="3"/>
+ <path d="M1134 392v151" stroke="#b9b5a8" stroke-width="5"/>
+ <g stroke="#9aa6a2" stroke-opacity=".42" stroke-width="3" fill="none">
+  <path d="M850 403q128-30 240 5M846 424q132-30 246 5M842 445q135-30 250 5M838 466q138-30 254 5M834 487q140-30 258 5"/>
+  <path d="M1170 407q128-37 240-12M1170 429q130-37 237-12M1170 451q130-37 234-12M1170 473q128-37 231-12M1170 495q126-37 228-12"/>
+ </g>
+</g>
+<!-- pencil -->
+<g transform="translate(1432 505) rotate(-28)" opacity=".78">
+ <rect x="-8" y="-104" width="16" height="126" rx="6" fill="#d4b88b"/>
+ <path d="M-8-104l8-20 8 20" fill="#e7d6b7"/><path d="M-3-124l3-8 3 8" fill="#3e4d57"/>
+ <path d="M-8 5h16l-8 18Z" fill="#c5a27c"/>
+</g>
+<!-- ceramic cup -->
+<g transform="translate(700 474)" opacity=".82">
+ <ellipse cx="0" cy="47" rx="53" ry="13" fill="#1a2d3b" opacity=".28" filter="url(#soft)"/>
+ <path d="M-37-28h70l-5 70q-30 20-60 0Z" fill="url(#mug)" stroke="#e7e2d6" stroke-opacity=".55" stroke-width="3"/>
+ <path d="M31-14q42-6 34 28-5 21-38 17" fill="none" stroke="#c8d0c7" stroke-width="10"/>
+ <ellipse cx="-2" cy="-27" rx="35" ry="10" fill="#d9d1c2"/><ellipse cx="-2" cy="-27" rx="27" ry="6" fill="#6c7d79"/>
+ <path d="M-15-52q-14-20 0-35M5-52q-12-20 3-37" fill="none" stroke="#e9dfcc" stroke-opacity=".45" stroke-width="4" stroke-linecap="round"/>
+</g>
+<!-- small plant -->
+<g transform="translate(1515 365)" opacity=".76">
+ <path d="M-30 20q30-54 62-6l-5 48h-53Z" fill="#9baca5"/>
+ <path d="M0 22q-45-65-62-18 25 25 62 18M0 20q18-72 55-48 1 37-55 48M-1 18q-7-63-42-59-9 37 42 59" fill="#88a996" stroke="#bfd0b8" stroke-opacity=".45" stroke-width="2"/>
+ <path d="M0 22V-52" stroke="#b7c9b1" stroke-width="3"/>
+</g>
+<!-- understated light accents -->
+<g fill="#f3e4c8" opacity=".35"><circle cx="1040" cy="112" r="3"/><circle cx="1330" cy="80" r="2"/><circle cx="1490" cy="180" r="2.5"/></g>
+<path d="M0 0h1600v620H0Z" fill="none" stroke="#d9e0d7" stroke-opacity=".12" stroke-width="2"/>
+</svg>

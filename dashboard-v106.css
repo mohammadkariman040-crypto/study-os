@@ -55,7 +55,7 @@ body:not(.study-os-active-v63) .v106-rail{display:none!important;}
 @keyframes v106Enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 .v106-hero{position:relative;isolation:isolate;min-height:303px;display:flex;align-items:center;overflow:hidden;padding:26px 29px;border:1px solid rgba(139,178,255,.26);border-radius:27px;background:linear-gradient(115deg,#10285c,#102b68 48%,#0a1c49);box-shadow:0 18px 48px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.14);}
 .v106-hero-art,.v106-hero-shade{position:absolute;inset:0;z-index:-1;}
-.v106-hero-art{background-image:url("assets-v106/hero-v108.svg");background-size:cover;background-position:center 53%;opacity:1;filter:saturate(1.12) contrast(1.04);transform:scale(1.025);animation:v108HeroDrift 28s ease-in-out infinite alternate;}
+.v106-hero-art{background-image:url("assets-v106/hero-v110.svg");background-size:cover;background-position:center 53%;opacity:1;filter:saturate(1.12) contrast(1.04);transform:scale(1.025);animation:v108HeroDrift 28s ease-in-out infinite alternate;}
 .v106-hero-art::after{content:"";position:absolute;inset:-12%;background:radial-gradient(ellipse at 73% 34%,rgba(84,183,255,.14),transparent 31%),linear-gradient(115deg,transparent 42%,rgba(255,255,255,.08) 51%,transparent 60%);mix-blend-mode:screen;animation:v108HeroShimmer 13s ease-in-out infinite alternate;pointer-events:none;}
 @keyframes v108HeroDrift{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.075) translate3d(-.6%,.4%,0)}}
 @keyframes v108HeroShimmer{from{opacity:.35;transform:translateX(-1.5%)}to{opacity:.9;transform:translateX(1.5%)}}
@@ -802,4 +802,36 @@ body > main > section.card {display:block !important;grid-column:auto !important
   #studyOS[data-v106-section] .page-head {background-size:76px auto !important;padding-inline-end:95px !important;}
   #studyOS[data-v106-section] .page-head::after {right:12px !important;width:31px !important;height:31px !important;}
   .v106-module-art .v109-module-emblem {width:27px !important;height:27px !important;right:6px !important;bottom:6px !important;}
+}
+
+
+/* v110 — keep the answer-sheet drawer strictly inside the answer-sheet view. */
+body.study-os-active-v63 #sidebarPanel,
+body.study-os-active-v63 #showSidebar {
+  display:none !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+
+/* v110 — a quieter study-desk illustration replaces the oversized cosmic artwork. */
+.v106-hero {min-height:292px !important;}
+.v106-hero-art {
+  background-image:url("assets-v106/hero-v110.svg") !important;
+  background-position:center 56% !important;
+  opacity:.76 !important;
+  filter:saturate(.72) contrast(.94) !important;
+  animation:none !important;
+  transform:none !important;
+}
+.v106-hero-art::after {opacity:.22 !important;animation:none !important;}
+.v106-hero-shade {
+  background:linear-gradient(90deg,rgba(8,20,39,.97) 0%,rgba(9,25,47,.88) 28%,rgba(12,30,51,.48) 52%,rgba(14,32,50,.18) 100%),linear-gradient(0deg,rgba(8,20,36,.28),transparent 55%) !important;
+}
+@media(max-width:760px) {
+  .v106-hero {min-height:330px !important;}
+  .v106-hero-art {background-position:68% 55% !important;opacity:.58 !important;}
+  .v106-hero-shade {background:linear-gradient(90deg,rgba(8,20,39,.94),rgba(9,25,47,.72) 72%,rgba(14,32,50,.42)) !important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .v106-hero-art,.v106-hero-art::after {animation:none !important;transform:none !important;}
 }
