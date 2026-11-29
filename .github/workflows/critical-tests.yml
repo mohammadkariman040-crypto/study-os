@@ -27,6 +27,7 @@ jobs:
           tests/storage-sync-v1.test.cjs
           tests/cloud-auth-refresh-v101.test.cjs
           tests/account-device-v96.test.cjs
+          tests/account-suspension-v108.test.cjs
           tests/recovery-v1.test.cjs
           tests/recovery-indexeddb-v1.test.cjs
           tests/study-data-identity-v104.test.cjs

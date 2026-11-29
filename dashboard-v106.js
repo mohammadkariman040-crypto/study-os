@@ -93,6 +93,7 @@
     if (id === "home") { route="home"; API?.setTab("dash"); queue(); return; }
     if (id === "library") { route="library"; renderLibrary(); return; }
     if (id === "settings") { route="settings"; renderSettings(); return; }
+    if (id === "admin") { route="admin"; window.StudyOSCloudV108?.openAdminConsole?.(); return; }
     if (id === "manual") { route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
     if (id === "test") { route="test"; hideWorkspace(); return; }
     if (id === "cloud") { route="cloud"; $("sosCloudPill")?.click(); return; }
