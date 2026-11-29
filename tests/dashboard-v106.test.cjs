@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=107','dashboard-v106.js?v=106','cloud-sync.js?v=106','favicon-v106.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=108','dashboard-v106.js?v=108','cloud-sync.js?v=106','favicon-v106.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -17,17 +17,18 @@ test('v106 keeps the current Study OS data model and report API', () => {
   for (const token of ['pasokhBargStudyOS_v2','pasokhBargDigitalV2','Array.isArray(API.testRows)','id:"calendar",tab:"calendar"','studyOSQuickNoteV106']) {
     assert.ok(js.includes(token), 'Missing data or route integration: ' + token);
   }
-  for (const id of ['planner','tasks','stopwatch','review','calendar','manual','assistant','admin','reports']) {
+  for (const id of ['planner','tasks','stopwatch','review','calendar','settings','assistant','admin','reports']) {
     assert.ok(js.includes('tab:"' + id + '"') || js.includes('id:"' + id + '"'), 'Missing native route: ' + id);
   }
+  assert.ok(js.includes('id === "manual"'), 'External test registration must remain reachable inside the Test Center');
 });
 
 test('v106 app shell precaches its versioned assets and prism brand', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v107'));
+  assert.ok(sw.includes('study-os-shell-v108'));
   assert.ok(sw.includes('cloud-sync.js?v=106'));
   for (const asset of [
-    'dashboard-v106.css?v=107','dashboard-v106.js?v=106',
+    'dashboard-v106.css?v=108','dashboard-v106.js?v=108',
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
     'assets-v106/tile-timer.svg','assets-v106/tile-planner.svg','assets-v106/tile-calendar.svg',
     'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg',
@@ -78,8 +79,8 @@ test('v107 shows one workspace rail and suppresses the obsolete V67 navigation p
   assert.ok(css.includes('body:not(.study-os-active-v63) .v106-rail{display:none!important;}'),
     'The new rail must remain scoped to the active Study OS workspace');
   const html = read('index.html');
-  assert.ok(html.includes('dashboard-v106.css?v=107'), 'The updated single-rail CSS must bypass the old browser cache');
+  assert.ok(html.includes('dashboard-v106.css?v=108'), 'The updated single-rail CSS must bypass the old browser cache');
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v107'), 'The service-worker cache must advance for installed clients');
-  assert.ok(sw.includes('dashboard-v106.css?v=107'), 'The service worker must precache the corrected CSS URL');
+  assert.ok(sw.includes('study-os-shell-v108'), 'The service-worker cache must advance for installed clients');
+  assert.ok(sw.includes('dashboard-v106.css?v=108'), 'The service worker must precache the corrected CSS URL');
 });
