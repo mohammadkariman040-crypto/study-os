@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Study OS — Spatial Edition",
+  "name": "Study OS — محیط مطالعه و پاسخ‌برگ",
   "short_name": "Study OS",
-  "description": "A focused workspace to learn, plan, practice and review.",
+  "description": "محیط مطالعه، برنامه‌ریزی و پاسخ‌برگ دیجیتال کنکور",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./",
