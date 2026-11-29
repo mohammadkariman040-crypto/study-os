@@ -2025,7 +2025,7 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 <button aria-label="Typography" aria-expanded="false" class="os-icon-btn" id="osFontToggle" title="Typography" type="button">Aa</button>
 <button aria-label="پشتیبان کامل" class="os-icon-btn" id="sExport" title="پشتیبان کامل" type="button">↓</button>
 <button aria-label="بازیابی پشتیبان" class="os-icon-btn" id="sRestore" title="بازیابی پشتیبان" type="button">↥</button>
-<button aria-label="بازگشت به آزمون‌ها" class="os-icon-btn close" id="sClose" title="بازگشت به آزمون‌ها" type="button">×</button>
+
 <input accept="application/json,.json" hidden="" id="sRestoreFile" type="file"/>
 </div>
 </header>
@@ -2489,7 +2489,7 @@ $('osNavBackdrop').onclick=()=>setNavOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&osRoot.classList.contains('nav-open')){setNavOpen(false);$('osNavToggle').focus();}});
 function enterStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);osRoot.classList.remove('study-transition-out-v63','study-transition-in-v63');osRoot.classList.add('study-transition-pre-v63');osRoot.style.display='block';document.body.classList.add('study-os-active-v63');document.documentElement.classList.remove('study-os-booting-v111');setNavOpen(false);render();requestAnimationFrame(()=>requestAnimationFrame(()=>{osRoot.classList.remove('study-transition-pre-v63');osRoot.classList.add('study-transition-in-v63');clearTimeout(osRoot._transitionInFinishV66);osRoot._transitionInFinishV66=setTimeout(()=>osRoot.classList.remove('study-transition-in-v63'),380)}));}
 function leaveStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);setNavOpen(false);osRoot.classList.remove('study-transition-in-v63','study-transition-pre-v63');osRoot.classList.add('study-transition-out-v63');document.body.classList.remove('study-os-active-v63');osRoot._transitionTimerV63=setTimeout(()=>{if(osRoot.classList.contains('study-transition-out-v63')){osRoot.style.display='none';osRoot.classList.remove('study-transition-out-v63')}if(window.__refreshExamAfterCloudV89)window.__refreshExamAfterCloudV89();},320);}
-$('studyOSBtn').onclick=enterStudyOSV63; $('sClose').onclick=leaveStudyOSV63;
+$('studyOSBtn').onclick=enterStudyOSV63; window.closeStudyOSV63=leaveStudyOSV63;
 document.querySelectorAll('#sTabs [data-tab]').forEach(b=>b.onclick=()=>{setNavOpen(false);setTab(b.dataset.tab)});$('sExport').onclick=fullBackup;$('sRestore').onclick=()=>$('sRestoreFile').click();$('sRestoreFile').onchange=e=>{const f=e.target.files?.[0];if(f)restoreBackup(f)};
 $('themeMode').onclick=()=>applyTheme(!document.documentElement.classList.contains('dark'));
 function applyTheme(dark,persist=true){document.documentElement.classList.toggle('dark',!!dark);document.documentElement.style.colorScheme=dark?'dark':'light';$('studyOS').classList.toggle('darkish',!!dark);const t=$('themeToggle');if(t)t.textContent=dark?'☀️ حالت روشن':'🌙 حالت تاریک';const b=$('themeMode');if(b)b.textContent=dark?'☀':'◐';if(persist){try{localStorage.setItem('pasokhBargTheme',dark?'dark':'light')}catch(e){}}window.__syncAnswerPipTheme?.()}
@@ -5531,12 +5531,12 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
  study.classList.add('os-topbar-auto-v68');
  let hideTimer=0,lastTop=0;
  const active=()=>document.body.classList.contains('study-os-active-v63');
- const show=()=>{clearTimeout(hideTimer);study.classList.remove('os-topbar-hidden-v68')};
+ const show=()=>{clearTimeout(hideTimer);study.classList.remove('os-topbar-hidden-v68','os-topbar-hidden-v65')};
  const scheduleHide=(delay=760)=>{
   clearTimeout(hideTimer);
   if(!active()||bar.matches(':hover')||bar.contains(document.activeElement))return;
   if(!study.scrollTop&&!(document.scrollingElement?.scrollTop||0))return;
-  hideTimer=setTimeout(()=>{if(active()&&!bar.matches(':hover')&&!bar.contains(document.activeElement))study.classList.add('os-topbar-hidden-v68')},delay);
+  hideTimer=setTimeout(()=>{if(active()&&!bar.matches(':hover')&&!bar.contains(document.activeElement))study.classList.add('os-topbar-hidden-v68','os-topbar-hidden-v65')},delay);
  };
  study.addEventListener('scroll',()=>{
   const top=study.scrollTop;
