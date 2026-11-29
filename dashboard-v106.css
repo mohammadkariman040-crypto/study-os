@@ -458,3 +458,15 @@ html[dir="rtl"] #studyOS[data-v106-section="admin"] .v93-form-grid>label{text-al
  #studyOS[data-v106-section="admin"] .v93-form-grid{grid-template-columns:1fr!important;}
  #studyOS[data-v106-section="manual"] .v93-wide{grid-column:auto!important;}
 }
+
+
+/* v107 single-rail fix:
+   The legacy V67 dock is portalled to <body>, outside #studyOS. Hiding
+   #studyOS #sTabs therefore leaves the old dock visible beside the V106 rail.
+   Keep the V106 rail and suppress only the obsolete portal while the workspace
+   is active. The portal remains available to the legacy shell when inactive. */
+body.study-os-active-v63 #studyNavPortalV67 {
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}

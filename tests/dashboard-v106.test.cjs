@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=106','dashboard-v106.js?v=106','cloud-sync.js?v=106','favicon-v106.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=107','dashboard-v106.js?v=106','cloud-sync.js?v=106','favicon-v106.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -24,10 +24,10 @@ test('v106 keeps the current Study OS data model and report API', () => {
 
 test('v106 app shell precaches its versioned assets and prism brand', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v106'));
+  assert.ok(sw.includes('study-os-shell-v107'));
   assert.ok(sw.includes('cloud-sync.js?v=106'));
   for (const asset of [
-    'dashboard-v106.css?v=106','dashboard-v106.js?v=106',
+    'dashboard-v106.css?v=107','dashboard-v106.js?v=106',
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
     'assets-v106/tile-timer.svg','assets-v106/tile-planner.svg','assets-v106/tile-calendar.svg',
     'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg',
@@ -66,4 +66,20 @@ test('v106 dashboard styles include RTL mirroring and responsive layouts', () =>
     assert.ok(depth >= 0, 'CSS closes a block before it opens');
   }
   assert.equal(depth, 0, 'CSS blocks must be balanced');
+});
+
+
+test('v107 shows one workspace rail and suppresses the obsolete V67 navigation portal', () => {
+  const css = read('dashboard-v106.css');
+  assert.ok(css.includes('.v106-rail{position:fixed;'), 'The new V106 rail must remain available');
+  const portalRule = css.slice(css.indexOf('body.study-os-active-v63 #studyNavPortalV67 {'));
+  assert.ok(portalRule.slice(0, 180).includes('display:none!important;'),
+    'The obsolete body-level V67 navigation portal must be hidden in the active workspace');
+  assert.ok(css.includes('body:not(.study-os-active-v63) .v106-rail{display:none!important;}'),
+    'The new rail must remain scoped to the active Study OS workspace');
+  const html = read('index.html');
+  assert.ok(html.includes('dashboard-v106.css?v=107'), 'The updated single-rail CSS must bypass the old browser cache');
+  const sw = read('sw.js');
+  assert.ok(sw.includes('study-os-shell-v107'), 'The service-worker cache must advance for installed clients');
+  assert.ok(sw.includes('dashboard-v106.css?v=107'), 'The service worker must precache the corrected CSS URL');
 });
