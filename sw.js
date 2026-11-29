@@ -13,8 +13,6 @@ const SHELL = [
   './spatial-ui-v1.css?v=1',
   './spatial-ui-v2.css?v=99',
   './spatial-ui-v2.js?v=99',
-  './study-os-symbol-v112.png?v=112',
-  './study-os-symbol-v112.png?v=112',
   './study-os-wordmark-banner.svg',
   './dashboard-v106.css?v=112',
   './dashboard-v106.js?v=112',
