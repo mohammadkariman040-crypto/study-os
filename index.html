@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 
 <html dir="rtl" lang="fa">
-<head><script>document.documentElement.classList.add('study-os-booting-v111')</script><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/><link id="studyOsFontCatalogV97" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Readex+Pro:wght@400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800&amp;family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Outfit:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;family=Estedad:wght@400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;500;600;700;800&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<head><script>document.documentElement.classList.add('study-os-booting-v112')</script><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect"/><link id="studyOsFontCatalogV97" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Readex+Pro:wght@400;500;600;700&amp;family=Cairo:wght@400;500;600;700;800&amp;family=Amiri:wght@400;700&amp;family=Inter:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=Outfit:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;family=Estedad:wght@400;500;600;700;800&amp;family=Noto+Sans+Arabic:wght@400;500;600;700;800&amp;family=Noto+Naskh+Arabic:wght@400;500;600;700&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <meta name="mobile-web-app-capable" content="yes"/>
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Study OS"/>
-<link rel="manifest" href="manifest.webmanifest?v=111"/>
-<link rel="icon" href="favicon-v108.svg?v=111" type="image/svg+xml" sizes="any"/>
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=111"/>
-<link rel="preload" as="image" href="study-os-mark.svg?v=111" fetchpriority="high"/>
+<link rel="manifest" href="manifest.webmanifest?v=112"/>
+<link rel="icon" href="study-os-symbol-v112.png?v=112" type="image/png" sizes="384x384"/>
+<link rel="apple-touch-icon" href="study-os-symbol-v112.png?v=112"/>
+<link rel="preload" as="image" href="study-os-symbol-v112.png?v=112" fetchpriority="high"/>
 <title>Study OS — Spatial Edition</title>
 <style>
 
@@ -22,8 +22,8 @@
 header{background:linear-gradient(120deg,#213b70,#4779d9);color:white;padding:22px 18px}
 header .wrap,main{max-width:1200px;margin:auto}h1{font-size:clamp(1.35rem,3vw,2rem);margin:0 0 4px}header p{margin:0;color:#e7edff}
 main{padding:18px;display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;transition:grid-template-columns .22s ease}
-main.sidebar-collapsed{grid-template-columns:minmax(0,1fr)}
-main.sidebar-collapsed > aside{display:none}
+main.sidebar-hidden{grid-template-columns:minmax(0,1fr)}
+main.sidebar-hidden > aside{display:none}
 .sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .sidebar-head h2{margin:0}
 .sidebar-head button{white-space:nowrap;padding:7px 10px}
@@ -325,10 +325,6 @@ html.sos-device-tablet #sidebarPanel .sidebar-head {
   display:flex!important;align-items:center!important;justify-content:space-between!important;gap:9px!important;min-width:0!important;
 }
 html.sos-device-tablet #sidebarPanel .sidebar-head h2 { min-width:0!important;margin:0!important;font-size:1rem!important; }
-html.sos-device-tablet #collapseSidebar {
-  display:inline-grid!important;place-items:center!important;flex:0 0 42px!important;
-  width:42px!important;min-width:42px!important;height:40px!important;min-height:40px!important;padding:0!important;
-}
 html.sos-device-tablet #showSidebar:not(.hidden) {
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
   min-height:42px!important;margin:0 0 11px!important;max-width:100%!important;
@@ -360,11 +356,11 @@ html.sos-device-tablet #sidebarPanel .daily-test-panel,
 html.sos-device-tablet #sidebarPanel details.daily-test-history {
   min-width:0!important;max-width:100%!important;background:var(--bg,#f4f7fb)!important;color:var(--ink,#202b3a)!important;
 }
-html.sos-device-tablet body>main.sidebar-collapsed {
+html.sos-device-tablet body>main.sidebar-hidden {
   display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
 }
-html.sos-device-tablet body>main.sidebar-collapsed>#sidebarPanel { display:none!important; }
-html.sos-device-tablet body>main.sidebar-collapsed>section.card {
+html.sos-device-tablet body>main.sidebar-hidden>#sidebarPanel { display:none!important; }
+html.sos-device-tablet body>main.sidebar-hidden>section.card {
   display:block!important;grid-column:1/-1!important;width:100%!important;min-width:0!important;max-width:100%!important;
 }
 
@@ -652,7 +648,7 @@ html.sos-device-tablet #studyNavPortalV67 #sTabs .rail-label { display:block!imp
 
 /* Tablet portrait: content first, fixed bottom dock, readable cards. */
 html.sos-device-tablet.sos-tablet-portrait body>main { grid-template-columns:minmax(0,1fr)!important; }
-html.sos-device-tablet.sos-tablet-portrait body>main:not(.sidebar-collapsed)>#sidebarPanel {
+html.sos-device-tablet.sos-tablet-portrait body>main:not(.sidebar-hidden)>#sidebarPanel {
   position:relative!important;top:auto!important;max-height:34vh!important;max-height:34dvh!important;
 }
 html.sos-device-tablet.sos-tablet-portrait #studyOS #sPanel.scontent { padding:14px 12px calc(94px + env(safe-area-inset-bottom,0px))!important; }
@@ -677,10 +673,10 @@ html.sos-device-tablet.sos-tablet-portrait #studyNavPortalV67 #sTabs button[data
 }
 
 /* Tablet landscape: wider working area with an independent right-side nav rail. */
-html.sos-device-tablet.sos-tablet-landscape body>main:not(.sidebar-collapsed) {
+html.sos-device-tablet.sos-tablet-landscape body>main:not(.sidebar-hidden) {
   grid-template-columns:minmax(225px,27vw) minmax(0,1fr)!important;gap:12px!important;
 }
-html.sos-device-tablet.sos-tablet-landscape body>main:not(.sidebar-collapsed)>#sidebarPanel {
+html.sos-device-tablet.sos-tablet-landscape body>main:not(.sidebar-hidden)>#sidebarPanel {
   position:sticky!important;top:10px!important;max-height:calc(100vh - 20px)!important;max-height:calc(100dvh - 20px)!important;
 }
 html.sos-device-tablet.sos-tablet-landscape #studyOS #sPanel.scontent { padding:14px 94px 24px 14px!important; }
@@ -720,7 +716,7 @@ html.sos-device-tablet.sos-tablet-landscape #studyNavPortalV67 #sTabs .rail-labe
  html.sos-device-tablet.sos-tablet-portrait #studyOS .planner-form-grid { grid-template-columns:minmax(0,1fr)!important; }
 }
 @media(max-width:780px) and (orientation:landscape){
- html.sos-device-tablet.sos-tablet-landscape body>main:not(.sidebar-collapsed){grid-template-columns:minmax(205px,34vw) minmax(0,1fr)!important}
+ html.sos-device-tablet.sos-tablet-landscape body>main:not(.sidebar-hidden){grid-template-columns:minmax(205px,34vw) minmax(0,1fr)!important}
 }
 
 /* Touch hardware: reduce expensive hover and blur work, without removing RGB or motion controls. */
@@ -745,8 +741,8 @@ html.sos-device-tablet.sos-tablet-landscape #studyNavPortalV67 #sTabs .rail-labe
 /* Existing phone-landscape refinements are retained; no new phone geometry is imposed here. */
 @media (orientation:landscape) {
   html.sos-device-phone body > main { display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;padding:8px!important;gap:8px!important; }
-  html.sos-device-phone body > main.sidebar-collapsed { grid-template-columns:minmax(0,1fr)!important; }
-  html.sos-device-phone body > main.sidebar-collapsed > #sidebarPanel { display:none!important; }
+  html.sos-device-phone body > main.sidebar-hidden { grid-template-columns:minmax(0,1fr)!important; }
+  html.sos-device-phone body > main.sidebar-hidden > #sidebarPanel { display:none!important; }
   html.sos-device-phone #sidebarPanel { max-height:30vh!important;overflow:auto!important; }
   html.sos-device-phone .answer-app-header-wrap-v63 { flex-wrap:wrap!important;gap:6px!important; }
   html.sos-device-phone .answer-app-actions-v63 { flex-wrap:nowrap!important;gap:4px!important; }
@@ -800,21 +796,21 @@ html body .device-profile-picker-v85[data-device-profile-locked="true"]{display:
 <link rel="stylesheet" href="./spatial-ui-v1.css?v=1">
 
 <style id="study-os-first-paint-v111">
-html.study-os-booting-v111 body > header.answer-app-header-v63,
-html.study-os-booting-v111 body > main,
-html.study-os-booting-v111 #studyOSBtn,
-html.study-os-booting-v111 #studyNavPortalV67 {visibility:hidden!important;pointer-events:none!important}
-html.study-os-booting-v111 #studyOS {display:block!important;visibility:hidden!important}
-html.study-os-booting-v111 body::before {
+html.study-os-booting-v112 body > header.answer-app-header-v63,
+html.study-os-booting-v112 body > main,
+html.study-os-booting-v112 #studyOSBtn,
+html.study-os-booting-v112 #studyNavPortalV67 {visibility:hidden!important;pointer-events:none!important}
+html.study-os-booting-v112 #studyOS {display:block!important;visibility:hidden!important}
+html.study-os-booting-v112 body::before {
  content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;
- background:#07122b url("./study-os-mark.svg?v=111") center/76px no-repeat;
+ background:#07122b url("./study-os-symbol-v112.png?v=112") center/76px no-repeat;
 }
 </style>
 </head>
 <body>
 <header class="answer-app-header-v63"><div class="wrap answer-app-header-wrap-v63"><h1>پاسخ‌برگ دیجیتال کنکور</h1>
 <div class="answer-brand-signature" aria-label="Study OS">
-  <img src="study-os-mark.svg?v=111" alt="" width="42" height="42" decoding="async"/>
+  <img src="study-os-symbol-v112.png?v=112" alt="" width="42" height="42" decoding="async"/>
   <span><strong>Study OS</strong><small>LEARN · PLAN · ACHIEVE</small></span>
 </div>
 <div class="answer-app-actions-v63"><button aria-label="نورپردازی: روشن" aria-pressed="true" class="answer-rgb-icon-v63 answer-prism-power-v65" id="answerPrismPowerToggle" title="خاموش کردن نورپردازی" type="button"> <svg data-power-icon-v90 aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v8"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg></button><button aria-label="حرکت نور رنگی" aria-pressed="true" class="answer-rgb-icon-v63" id="answerPrismMotionToggle" title="حرکت نور" type="button">≈</button><button aria-label="تنظیم نورپردازی" aria-expanded="false" class="answer-rgb-icon-v63" id="answerPrismSettingsToggle" title="تنظیم نور" type="button">◉</button><div class="device-profile-picker-v85" id="deviceProfilePickerV85">
@@ -834,7 +830,7 @@ html.study-os-booting-v111 body::before {
 <button class="secondary" id="themeToggle" type="button">🌙 حالت تاریک</button></div></div></header>
 <main>
 <aside class="card" id="sidebarPanel">
-<div class="sidebar-head"><h2>کتاب‌ها و آزمون‌ها</h2><button aria-expanded="true" aria-label="جمع‌کردن پنل" class="secondary" id="collapseSidebar" title="جمع‌کردن پنل" type="button">◀</button></div>
+<div class="sidebar-head"><h2>کتاب‌ها و آزمون‌ها</h2></div>
 <section class="daily-test-panel" id="dailyTestPanel"><div class="daily-test-head"><span>تست امروز</span><strong id="dailyTestCount">۰</strong></div><div class="daily-test-record">رکورد روزانه: <strong id="dailyTestRecord">۰</strong></div></section>
 <label for="subjectFilter">درس</label>
 <select id="subjectFilter"></select>
@@ -1662,21 +1658,19 @@ document.addEventListener('focusout',()=>{if(cloudExamRefreshQueuedV89)requestAn
 // v111: the answer-sheet library is an auto-revealing edge drawer, not a persistent column.
 const mainLayout=document.querySelector('main');
 const sidebarPanel=$('sidebarPanel');
-const collapseSidebar=$('collapseSidebar');
 const showSidebar=$('showSidebar');
 let sidebarHideTimerV111=0;
-function setSidebarCollapsed(collapsed){
- const hidden=!!collapsed;
- mainLayout.classList.toggle('sidebar-collapsed',hidden);
- collapseSidebar.setAttribute('aria-expanded',String(!hidden));
- showSidebar.setAttribute('aria-expanded',String(hidden));
- showSidebar.classList.toggle('hidden',!hidden);
- showSidebar.setAttribute('aria-label',hidden?'نمایش کتاب‌ها و آزمون‌ها':'کتاب‌ها و آزمون‌ها');
- showSidebar.title=hidden?'نمایش کتاب‌ها و آزمون‌ها':'کتاب‌ها و آزمون‌ها';
+function setSidebarHidden(hidden){
+ const isHidden=!!hidden;
+ mainLayout.classList.toggle('sidebar-hidden',isHidden);
+ showSidebar.setAttribute('aria-expanded',String(!isHidden));
+ showSidebar.classList.toggle('hidden',!isHidden);
+ showSidebar.setAttribute('aria-label',isHidden?'نمایش کتاب‌ها و آزمون‌ها':'کتاب‌ها و آزمون‌ها');
+ showSidebar.title=isHidden?'نمایش کتاب‌ها و آزمون‌ها':'کتاب‌ها و آزمون‌ها';
 }
 function revealSidebarV111(){
  if(sidebarHideTimerV111)clearTimeout(sidebarHideTimerV111);
- setSidebarCollapsed(false);
+ setSidebarHidden(false);
 }
 function scheduleSidebarHideV111(){
  if(!window.matchMedia||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
@@ -1684,14 +1678,12 @@ function scheduleSidebarHideV111(){
  sidebarHideTimerV111=setTimeout(()=>{
   const focused=sidebarPanel.contains(document.activeElement)||showSidebar.contains(document.activeElement);
   const hovered=sidebarPanel.matches(':hover')||showSidebar.matches(':hover');
-  if(!focused&&!hovered)setSidebarCollapsed(true);
+  if(!focused&&!hovered)setSidebarHidden(true);
  },700);
 }
-collapseSidebar.addEventListener('click',()=>setSidebarCollapsed(true));
 showSidebar.addEventListener('click',event=>{
  event.preventDefault();
- if(mainLayout.classList.contains('sidebar-collapsed'))revealSidebarV111();
- else setSidebarCollapsed(true);
+ revealSidebarV111();
 });
 showSidebar.addEventListener('pointerenter',revealSidebarV111);
 showSidebar.addEventListener('focus',revealSidebarV111);
@@ -1703,10 +1695,10 @@ sidebarPanel.addEventListener('focusin',revealSidebarV111);
 sidebarPanel.addEventListener('focusout',scheduleSidebarHideV111);
 document.addEventListener('pointerdown',event=>{
  const fine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- if(fine||mainLayout.classList.contains('sidebar-collapsed'))return;
- if(!sidebarPanel.contains(event.target)&&!showSidebar.contains(event.target))setSidebarCollapsed(true);
+ if(fine||mainLayout.classList.contains('sidebar-hidden'))return;
+ if(!sidebarPanel.contains(event.target)&&!showSidebar.contains(event.target))setSidebarHidden(true);
 },true);
-setSidebarCollapsed(true);
+setSidebarHidden(true);
 
 renderDailyTests();renderSelectors(false);
 window.addEventListener('pasokh-open-exam',ev=>{
@@ -1768,7 +1760,7 @@ button,input,select,textarea{font-family:'Vazirmatn','Noto Persian',Tahoma,'Sego
 header{background:linear-gradient(115deg,#151f35,#222c4b 56%,#28365a)!important;padding:17px 22px!important;border-bottom:1px solid #ffffff12;box-shadow:0 12px 34px #050a172b}
 header h1{font-size:1.15rem!important;font-weight:800;letter-spacing:0}
 main{max-width:1500px!important;grid-template-columns:285px minmax(0,1fr)!important;gap:14px!important;padding:16px!important}
-main.sidebar-collapsed{grid-template-columns:minmax(0,1fr)!important}
+main.sidebar-hidden{grid-template-columns:minmax(0,1fr)!important}
 main>.card,main>aside.card{background:linear-gradient(150deg,#18243a,#131e30)!important;border:1px solid #9eacd21a!important;border-radius:22px!important;box-shadow:0 18px 45px #03091438!important;color:var(--ink)!important}
 .card{background:linear-gradient(150deg,#18243a,#131e30)!important;border-color:#9eacd21a!important;color:var(--ink)!important;box-shadow:0 12px 30px #0309142b!important}
 .card:hover{border-color:#9b8cf044!important}
@@ -1996,12 +1988,12 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 </style>
 
 <button aria-label="باز کردن محیط مطالعه" class="os-launch" id="studyOSBtn" title="محیط مطالعه" type="button">
-<img class="launch-mark-v95" src="study-os-mark.svg?v=111" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
+<img class="launch-mark-v95" src="study-os-symbol-v112.png?v=112" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
 </button>
 <div aria-label="محیط مطالعه" id="studyOS" role="application">
 <header class="os-topbar">
 <div class="os-brand">
-  <img class="os-brand-mark-v95" src="study-os-mark.svg?v=111" alt="" width="42" height="42" decoding="async"/>
+  <img class="os-brand-mark-v95" src="study-os-symbol-v112.png?v=112" alt="" width="42" height="42" decoding="async"/>
   <span class="os-brand-copy-v95"><strong>Study OS</strong><small>محیط مطالعه · LEARN · PLAN · ACHIEVE</small></span>
   <span class="os-save" id="osSaveStatus"><i></i> ذخیره شد</span>
 </div>
@@ -2032,7 +2024,7 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 </div>
 </header>
 <button aria-label="نمایش نوار ابزار" id="osTopbarPeekV65" title="نمایش نوار ابزار" type="button"><span></span></button>
-<div aria-hidden="true" id="osNavBackdrop"></div><button aria-expanded="false" aria-label="بازکردن فهرست بخش‌ها" id="osNavToggle" title="فهرست بخش‌ها" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><nav aria-label="بخش‌ها" class="os-rail" id="sTabs"><div class="rail-head"><span class="rail-brand-v95"><img src="study-os-mark.svg?v=111" alt="" width="30" height="30" decoding="async"/><span>بخش‌ها</span></span><button aria-label="بستن فهرست" id="osNavClose" title="بستن فهرست" type="button">•••</button></div>
+<div aria-hidden="true" id="osNavBackdrop"></div><button aria-expanded="false" aria-label="بازکردن فهرست بخش‌ها" id="osNavToggle" title="فهرست بخش‌ها" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><nav aria-label="بخش‌ها" class="os-rail" id="sTabs"><div class="rail-head"><span class="rail-brand-v95"><img src="study-os-symbol-v112.png?v=112" alt="" width="30" height="30" decoding="async"/><span>بخش‌ها</span></span><button aria-label="بستن فهرست" id="osNavClose" title="بستن فهرست" type="button">•••</button></div>
 
 <button aria-label="خانه" class="activeTab" data-tab="dash" data-tip="خانه" title="خانه" type="button"><svg aria-hidden="true" class="rail-svg" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg><span class="rail-label">خانه</span></button>
 <button aria-label="برنامه" data-tab="planner" data-tip="برنامه" title="برنامه" type="button"><svg aria-hidden="true" class="rail-svg" viewbox="0 0 24 24"><rect height="17" rx="2" width="18" x="3" y="4"></rect><path d="M16 2v4M8 2v4M3 9h18M8 13h3M8 17h3M15 13h2M15 17h2"></path></svg><span class="rail-label">برنامه</span></button>
@@ -2489,7 +2481,7 @@ $('osNavToggle').onclick=()=>setNavOpen(!osRoot.classList.contains('nav-open'));
 $('osNavClose').onclick=()=>setNavOpen(false);
 $('osNavBackdrop').onclick=()=>setNavOpen(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&osRoot.classList.contains('nav-open')){setNavOpen(false);$('osNavToggle').focus();}});
-function enterStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);osRoot.classList.remove('study-transition-out-v63','study-transition-in-v63');osRoot.classList.add('study-transition-pre-v63');osRoot.style.display='block';document.body.classList.add('study-os-active-v63');document.documentElement.classList.remove('study-os-booting-v111');setNavOpen(false);render();requestAnimationFrame(()=>requestAnimationFrame(()=>{osRoot.classList.remove('study-transition-pre-v63');osRoot.classList.add('study-transition-in-v63');clearTimeout(osRoot._transitionInFinishV66);osRoot._transitionInFinishV66=setTimeout(()=>osRoot.classList.remove('study-transition-in-v63'),380)}));}
+function enterStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);osRoot.classList.remove('study-transition-out-v63','study-transition-in-v63');osRoot.classList.add('study-transition-pre-v63');osRoot.style.display='block';document.body.classList.add('study-os-active-v63');document.documentElement.classList.remove('study-os-booting-v112');setNavOpen(false);render();requestAnimationFrame(()=>requestAnimationFrame(()=>{osRoot.classList.remove('study-transition-pre-v63');osRoot.classList.add('study-transition-in-v63');clearTimeout(osRoot._transitionInFinishV66);osRoot._transitionInFinishV66=setTimeout(()=>osRoot.classList.remove('study-transition-in-v63'),380)}));}
 function leaveStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);setNavOpen(false);osRoot.classList.remove('study-transition-in-v63','study-transition-pre-v63');osRoot.classList.add('study-transition-out-v63');document.body.classList.remove('study-os-active-v63');osRoot._transitionTimerV63=setTimeout(()=>{if(osRoot.classList.contains('study-transition-out-v63')){osRoot.style.display='none';osRoot.classList.remove('study-transition-out-v63')}if(window.__refreshExamAfterCloudV89)window.__refreshExamAfterCloudV89();},320);}
 $('studyOSBtn').onclick=enterStudyOSV63; window.closeStudyOSV63=leaveStudyOSV63;
 document.querySelectorAll('#sTabs [data-tab]').forEach(b=>b.onclick=()=>{setNavOpen(false);setTab(b.dataset.tab)});$('sExport').onclick=fullBackup;$('sRestore').onclick=()=>$('sRestoreFile').click();$('sRestoreFile').onchange=e=>{const f=e.target.files?.[0];if(f)restoreBackup(f)};
@@ -5692,7 +5684,7 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 </style>
 
 <!-- v103 account approval, device registry and conflict-safe cloud sync. -->
-<script src="./cloud-sync.js?v=111"></script>
+<script src="./cloud-sync.js?v=112"></script>
 
 
 <script id="study-os-v84-theme-portal-sync">
@@ -5773,8 +5765,8 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 <link rel="stylesheet" href="./spatial-ui-v1.css?v=1">
 <script src="./spatial-ui-v2.js?v=99"></script>
 <link rel="stylesheet" href="./spatial-ui-v2.css?v=99">
-<link rel="stylesheet" href="./dashboard-v106.css?v=111">
-<script src="./dashboard-v106.js?v=111"></script>
+<link rel="stylesheet" href="./dashboard-v106.css?v=112">
+<script src="./dashboard-v106.js?v=112"></script>
 </body>
 </html>
 
