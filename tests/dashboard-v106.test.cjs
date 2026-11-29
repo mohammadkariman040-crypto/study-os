@@ -42,8 +42,12 @@ test('v106 uses the prism identity and preserves the existing native modules', (
   const manifest = JSON.parse(read('manifest.webmanifest'));
   assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v106.svg'));
   assert.ok(manifest.icons.some(icon => icon.src === 'favicon-v106.svg'));
+  assert.deepEqual([...new Set(manifest.icons.map(icon => icon.src))].sort(), ['app-icon-v106.svg','favicon-v106.svg'].sort());
   assert.ok(read('study-os-mark.svg').includes('linearGradient'));
+  assert.doesNotMatch(read('app-icon-v106.svg'), /<image\\b[^>]*href=/);
   assert.ok(read('index.html').includes('apple-touch-icon" href="app-icon-v106.svg'));
+  assert.doesNotMatch(read('index.html'), /favicon-(32|48)\\.png/);
+  assert.doesNotMatch(read('sw.js'), /favicon-(32|48)\\.png|icon-(192|512)\\.png|apple-touch-icon\\.png/);
   const v93 = read('study-os-v93.js');
   for (const fn of ['renderCalendar','renderManual','renderAssistant','renderAdmin','mountMusic']) {
     assert.ok(v93.includes('function ' + fn + '('), 'Missing existing feature module: ' + fn);
