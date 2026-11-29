@@ -82,6 +82,11 @@ test('v108 focus mode can be exited and hides navigation distractions',()=>{
   assert.match(css,/body:has\(#studyOS\.v108-focus-active\) \.v106-rail/);
 });
 
+test('v108 keeps one answer-sheet hover drawer definition',()=>{
+  assert.equal((css.match(/body:not\(\.study-os-active-v63\) main:has\(> #sidebarPanel\):not\(\.sidebar-collapsed\)\{/g)||[]).length,1);
+  assert.equal((css.match(/body:not\(\.study-os-active-v63\) main:has\(> #sidebarPanel:hover\):not\(\.sidebar-collapsed\)/g)||[]).length,1);
+});
+
 test('v108 answer-sheet sidebar auto-expands on hover and keyboard focus',()=>{
   assert.match(css,/main:has\(> #sidebarPanel:hover\)/);
   assert.match(css,/main:has\(> #sidebarPanel:focus-within\)/);
