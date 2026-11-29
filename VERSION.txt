@@ -93,3 +93,13 @@ Study OS v104 — deterministic legacy record identity repair (2026-11-29)
 - Adds regression coverage for repeatable migrations, duplicate identities, session preservation, and auxiliary collection IDs.
 - Bumps the Service Worker shell and registration URL to v104 so installed clients receive the updated identity migration.
 - No cloud payload schema, database rows, or existing user data are changed by this code-only migration; IDs are normalized locally and persist on the next normal save.
+
+
+Study OS v105 — cross-day plan/task merge safety (2026-11-29)
+- Merges date-bucketed plans and tasks by globally unique record ID instead of reconciling each day in isolation.
+- Preserves a move from one day when the other device concurrently edits the same record, preventing duplicate copies across dates.
+- Retains the existing deletion policy when the other side leaves the base record unchanged.
+- Supports first-sync date-bucket additions when no prior base snapshot exists.
+- Adds regression tests for move-versus-edit, delete-versus-unchanged, and independent first-sync additions.
+- Bumps the Service Worker shell and cloud-sync registration to v105.
+- No Supabase schema or cloud rows are changed by this patch.
