@@ -89,12 +89,12 @@ test('v108 answer-sheet sidebar auto-expands on hover and keyboard focus',()=>{
 });
 
 test('v108 home artwork is versioned and included in the offline shell',()=>{
-  assert.match(css,/assets-v106\\/hero-v108\\.svg/);
-  assert.match(dashboard,/tile-test-center-v108\\.svg/);
-  assert.match(dashboard,/tile-library-v108\\.svg/);
-  assert.match(sw,/hero-v108\\.svg/);
-  assert.match(sw,/tile-test-center-v108\\.svg/);
-  assert.match(sw,/tile-library-v108\\.svg/);
+  assert.ok(css.includes('assets-v106/hero-v108.svg'));
+  assert.ok(dashboard.includes('tile-test-center-v108.svg'));
+  assert.ok(dashboard.includes('tile-library-v108.svg'));
+  assert.ok(sw.includes('hero-v108.svg'));
+  assert.ok(sw.includes('tile-test-center-v108.svg'));
+  assert.ok(sw.includes('tile-library-v108.svg'));
 });
 
 test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
