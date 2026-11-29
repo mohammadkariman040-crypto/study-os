@@ -86,8 +86,8 @@ test('v108 focus mode can be exited and hides navigation distractions',()=>{
 test('v109 replaces the old answer-sheet hover-width behavior with a fixed overlay drawer',()=>{
   assert.ok(css.includes('body > main > #sidebarPanel {'));
   assert.ok(css.includes('position:fixed !important'));
-  assert.ok(css.includes('body > main.sidebar-collapsed > #sidebarPanel {display:block !important;transform:translateX(calc(100% + 28px))'));
-  assert.ok(css.includes('body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-collapsed)'));
+  assert.ok(css.includes('body > main.sidebar-hidden > #sidebarPanel {display:block !important;transform:translateX(calc(100% + 28px))'));
+  assert.ok(css.includes('body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-hidden)'));
   assert.ok(css.includes('grid-template-columns:minmax(0,1fr) !important'));
 });
 
@@ -103,13 +103,13 @@ test('v108 home artwork is versioned and included in the offline shell',()=>{
 test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
   assert.match(html,/favicon-v108\.svg/);
-  assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v108.svg?v=111'));
+  assert.ok(manifest.icons.some(icon => icon.src === 'study-os-symbol-v112.png?v=112'));
   assert.match(sw,/favicon-v108\.svg/);
   assert.match(sw,/app-icon-v108\.svg/);
 });
 
 test('v108 service worker and online shell use one matching cache generation',()=>{
-  assert.match(sw,/study-os-shell-v111/);
+  assert.match(sw,/study-os-shell-v112/);
   assert.match(sw,/dashboard-v106\.css\?v=111/);
   assert.match(sw,/dashboard-v106\.js\?v=111/);
   assert.match(html,/dashboard-v106\.css\?v=111/);
