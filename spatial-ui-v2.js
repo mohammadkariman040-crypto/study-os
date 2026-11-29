@@ -274,6 +274,19 @@
     'پیشرفت امروز':'Today’s progress','پیشرفت هفتگی':'Weekly progress','پیشرفت ماهانه':'Monthly progress'
   });
 
+  Object.assign(EN,{
+    'ارتقا به مدیر آموزشی':'Promote to learning manager',
+    'برداشتن نقش مدیر آموزشی':'Remove learning manager role',
+    'این حساب به مدیر آموزشی ارتقا پیدا کند؟':'Promote this account to learning manager?',
+    'نقش مدیر آموزشی از این حساب برداشته شود؟':'Remove the learning manager role from this account?',
+    'نقش مدیر آموزشی فعال شد.':'Learning manager role enabled.',
+    'نقش حساب به کاربر عادی تغییر کرد.':'Account role changed to standard user.',
+    'تغییر نقش حساب انجام نشد:':'Could not change account role:',
+    'Only user or manager roles are allowed':'فقط نقش کاربر عادی یا مدیر آموزشی مجاز است.',
+    'Primary administrator roles cannot be changed here':'نقش مدیر اصلی از این بخش قابل تغییر نیست.',
+    'Approve the account before changing its role':'پیش از تغییر نقش، حساب را تأیید کن.'
+  });
+
   const entries=Object.entries(EN).sort((a,b)=>b[0].length-a[0].length);
   const FA=Object.fromEntries(Object.entries(EN).map(([fa,en])=>[en,fa]));
   Object.assign(FA,{
