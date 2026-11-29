@@ -68,3 +68,11 @@ Study OS v101 — auth refresh recovery pass (2026-11-29)
 - Propagates session changes across tabs and refreshes the Realtime authorization token.
 - Bumps the Service Worker shell and cloud-sync asset to v101 so installed clients can update from v100.
 - Existing cloud snapshot remains unchanged; no user data was rewritten by this release.
+
+
+Study OS v102 — Service Worker cache alignment (2026-11-29)
+- Aligned the Service Worker shell cache identity to v102.
+- Updated the cached cloud-sync asset to the exact v101 URL loaded by index.html.
+- Added the IndexedDB recovery module to the explicit offline shell asset list.
+- Updated Service Worker registration to v102 and aligned regression assertions with the deployed asset versions.
+- No database schema, account session, or educational user data was changed by this patch.
