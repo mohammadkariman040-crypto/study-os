@@ -14,8 +14,8 @@ const checks = [
   ['offline reconnect restarts full account/device startup', () => {
     assert.match(cloud, /window\.addEventListener\('online',[\s\S]*?startSync\(false\)/);
     assert.match(cloud, /function startSync\(fromLogin\)[\s\S]*?loadAccountStatus\(\)[\s\S]*?registerCurrentDevice\(\)[\s\S]*?runSync\(true\)/);
-    assert.match(cloud, /function scheduleStartupRetry\(\)[\s\S]*?startSync\(false\)/);
-    assert.match(cloud, /scheduleStartupRetry\(\);/);
+    assert.match(cloud, /function scheduleStartupRetry\([^)]*\)[\s\S]*?startSync\(false\)/);
+    assert.match(cloud, /scheduleStartupRetry\(/);
   }],
   ['failed cloud requests schedule bounded exponential retry', () => {
     assert.match(cloud, /function scheduleSyncRetry\([\s\S]*?Math\.min\(60000, 1800 \* Math\.pow\(1\.8, state\.syncRetryAttempt\+\+\)\)/);
@@ -67,7 +67,7 @@ const checks = [
     assert.match(admin, /body\.deviceId/);
     assert.match(admin, /\.eq\('id', deviceId\)/);
     assert.match(admin, /approval_status: approved \? 'approved' : 'rejected'/);
-    assert.match(admin, /callerProfile\.approval_status !== 'approved'/);
+    assert.match(admin, /const isPrimaryAdmin = callerProfile\?\.role === 'admin' && callerProfile\?\.approved === true && callerProfile\?\.approval_status === 'approved'/);
   }],
   ['direct invitations are disabled in favor of self-signup approval requests', () => {
     assert.match(cloud, /درخواست ساخت حساب/);
@@ -77,12 +77,13 @@ const checks = [
   }],
   ['account manager UI exposes approvals and current device controls', () => {
     assert.match(cloud, /sosCloudAdminPanel/);
-    assert.match(cloud, /dataset\.accountAction = 'approve_account'/);
+    assert.match(cloud, /appendAdminAction\(actions, 'تأیید حساب', 'approve', \{ accountAction: 'approve_account'/);
     assert.match(cloud, /dataset.revokeDevice = row.device_key/);
     assert.match(cloud, /dataset.restoreDevice = row.id/);
-    assert.match(cloud, /dataset.adminRestoreDevice = device.id/);
-    assert.match(cloud, /var activityLabel = device.activity_state/);
-    assert.match(cloud, /var devicePresence = device.status === 'revoked'/);
+    assert.match(cloud, /adminRevokeDevice: device.id/);
+    assert.match(cloud, /adminRestoreDevice: device.id/);
+    assert.match(cloud, /device.activity_state === 'background'/);
+    assert.match(cloud, /var online = device.status === 'active' && device.online === true/);
     assert.match(sql, /function public\.study_os_restore_device\(p_device_id uuid\)/);
     assert.match(sql, /function public\.study_os_admin_restore_device\(p_admin_user_id uuid, p_device_id uuid\)/);
   }],
@@ -92,10 +93,10 @@ const checks = [
     assert.match(cloud, /state\.refreshPromise = null/);
   }],
   ['service worker cache is bumped for installed devices', () => {
-    assert.match(html, /cloud-sync\.js\?v=101/);
-    assert.match(cloud, /sw\.js\?v=102/);
-    assert.match(sw, /study-os-shell-v102/);
-    assert.match(sw, /cloud-sync\.js\?v=101/);
+    assert.match(html, /cloud-sync\.js\?v=103/);
+    assert.match(cloud, /sw\.js\?v=103/);
+    assert.match(sw, /study-os-shell-v103/);
+    assert.match(sw, /cloud-sync\.js\?v=103/);
   }],
 ];
 let failed = 0;
