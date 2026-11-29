@@ -885,3 +885,6 @@ body:not(.study-os-active-v63) > main:not(.sidebar-collapsed) #showSidebar {disp
   body:not(.study-os-active-v63) > main > #sidebarPanel {right:0!important;top:74px!important;bottom:max(12px,env(safe-area-inset-bottom))!important;}
   body:not(.study-os-active-v63) #showSidebar:not(.hidden) {right:0!important;top:50%!important;width:15px!important;height:72px!important;min-height:72px!important;}
 }
+
+/* v111 — the dedicated Settings shortcut is removed from the Study OS topbar; Settings remains in the navigation rail. */
+#studyOS .os-top-actions #uiSettingsGearStudy {display:none!important;visibility:hidden!important;pointer-events:none!important;}
