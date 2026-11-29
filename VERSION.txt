@@ -103,3 +103,10 @@ Study OS v105 — cross-day plan/task merge safety (2026-11-29)
 - Adds regression tests for move-versus-edit, delete-versus-unchanged, and independent first-sync additions.
 - Bumps the Service Worker shell and cloud-sync registration to v105.
 - No Supabase schema or cloud rows are changed by this patch.
+
+
+Study OS v110 — remove answer-sheet overlay from Study OS and soften the home hero (2026-11-30)
+- Hide the answer-sheet sidebar drawer and its fixed reopen control while the Study OS workspace is active; they remain available in the answer-sheet view.
+- Replace the busy cosmic home banner with a subdued study-desk illustration, warmer paper tones, soft morning light, and a smaller visual footprint.
+- Bump the dashboard asset URLs and Service Worker shell cache to v110 so installed browsers can receive the corrected interface.
+- No study records, account data, cloud-sync payloads, or Supabase schema are changed.
