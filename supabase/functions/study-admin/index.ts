@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
 
   // Admin privilege is assigned only by trusted database migration/administration, never by browser input.
   const isApprovedManager = callerProfile?.role === 'manager' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
-  if (['list', 'approve_account', 'reject_account', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only an approved Study OS admin can manage account approvals and device access' }, 403);
+  if (['list', 'approve_account', 'reject_account', 'set_user_role', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only an approved Study OS admin can manage account approvals and device access' }, 403);
   if (['list_shared', 'view_shared'].includes(action) && !isPrimaryAdmin && !isApprovedManager) return json({ error: 'An approved manager role is required' }, 403);
 
   try {
@@ -67,6 +67,27 @@ Deno.serve(async (req) => {
       if (error) throw error;
       if (!target) return json({ error: 'Account not found' }, 404);
       await audit(admin, caller.id, userId, userId, approved ? 'approve_account' : 'reject_account', {});
+      return json({ ok: true, account: target });
+    }
+    if (action === 'set_user_role') {
+      const userId = String(body.userId || '');
+      const requestedRole = String(body.role || '');
+      if (!userId || userId === caller.id) return json({ error: 'A different account id is required' }, 400);
+      if (!['user', 'manager'].includes(requestedRole)) return json({ error: 'Only user or manager roles are allowed' }, 400);
+      const { data: existing, error: existingError } = await admin.from('study_os_user_profiles')
+        .select('user_id,role,approved,approval_status')
+        .eq('user_id', userId).maybeSingle();
+      if (existingError) throw existingError;
+      if (!existing) return json({ error: 'Account not found' }, 404);
+      if (existing.role === 'admin') return json({ error: 'Primary administrator roles cannot be changed here' }, 403);
+      if (existing.approved !== true || existing.approval_status !== 'approved') return json({ error: 'Approve the account before changing its role' }, 409);
+      const { data: target, error } = await admin.from('study_os_user_profiles')
+        .update({ role: requestedRole, updated_at: new Date().toISOString() })
+        .eq('user_id', userId)
+        .select('user_id,email,role,approved,approval_status')
+        .single();
+      if (error) throw error;
+      await audit(admin, caller.id, userId, userId, 'set_user_role', { previousRole: existing.role, role: requestedRole });
       return json({ ok: true, account: target });
     }
     if (action === 'list_all_devices') {
