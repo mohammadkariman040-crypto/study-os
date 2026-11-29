@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const appOrigin = Deno.env.get('APP_ORIGIN') || ''; // Staging must set its exact origin; never fall back to production.
+const appOrigin = 'https://mohammadkariman040-crypto.github.io'; // Exact production origin; no wildcard CORS.
 const corsHeaders = {
   'Access-Control-Allow-Origin': appOrigin,
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -10,7 +10,6 @@ const corsHeaders = {
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json; charset=utf-8' } });
 
 Deno.serve(async (req) => {
-  if (!appOrigin) return new Response(JSON.stringify({ error: 'APP_ORIGIN is not configured' }), { status: 503, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   const origin = req.headers.get('origin');
@@ -21,8 +20,7 @@ Deno.serve(async (req) => {
   const secretMap = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}');
   const anon = publishableMap.default || Deno.env.get('SUPABASE_ANON_KEY') || Deno.env.get('SUPABASE_PUBLISHABLE_KEY');
   const service = secretMap.default || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SUPABASE_SECRET_KEY');
-  const primaryAdminId = Deno.env.get('STUDY_OS_ADMIN_USER_ID');
-  if (!url || !anon || !service || !primaryAdminId) return json({ error: 'Server secrets are not configured' }, 503);
+  if (!url || !anon || !service) return json({ error: 'Supabase server credentials are not configured' }, 503);
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token) return json({ error: 'Authentication required' }, 401);
   const callerClient = createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false } });
@@ -34,17 +32,13 @@ Deno.serve(async (req) => {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: 'Invalid JSON body' }, 400); }
   const action = String(body.action || '');
-  const isPrimaryAdmin = caller.id === primaryAdminId;
+  const isPrimaryAdmin = callerProfile?.role === 'admin' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
   const { data: callerProfile, error: callerProfileError } = await admin.from('study_os_user_profiles').select('*').eq('user_id', caller.id).maybeSingle();
   if (callerProfileError) return json({ error: 'Account permissions could not be verified' }, 503);
 
-  // The primary admin profile is initialized server-side; no browser flag can promote a user.
-  if (isPrimaryAdmin && (!callerProfile || callerProfile.role !== 'admin' || !callerProfile.approved || callerProfile.approval_status !== 'approved')) {
-    const { error: primaryProfileWriteError } = await admin.from('study_os_user_profiles').upsert({ user_id: caller.id, email: caller.email || null, role: 'admin', approved: true, approval_status: 'approved', reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() });
-    if (primaryProfileWriteError) return json({ error: 'Primary admin profile could not be initialized' }, 503);
-  }
+  // Admin privilege is assigned only by trusted database migration/administration, never by browser input.
   const isApprovedManager = callerProfile?.role === 'manager' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
-  if (['list', 'approve_account', 'reject_account', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only the configured primary admin can manage account approvals and device access' }, 403);
+  if (['list', 'approve_account', 'reject_account', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only an approved Study OS admin can manage account approvals and device access' }, 403);
   if (['list_shared', 'view_shared'].includes(action) && !isPrimaryAdmin && !isApprovedManager) return json({ error: 'An approved manager role is required' }, 403);
 
   try {
