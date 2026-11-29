@@ -10,20 +10,24 @@
   const originalText=new WeakMap(), renderedText=new WeakMap(), originalAttrs=new WeakMap(), renderedAttrs=new WeakMap();
   let currentLanguage=(()=>{try{return localStorage.getItem(LANG_KEY)==='en'?'en':'fa'}catch(e){return 'fa'}})();
   const FONTS={
-    'Manrope':{family:"'Manrope', sans-serif",label:'Manrope'},
-    'Inter':{family:"'Inter', sans-serif",label:'Inter'},
-    'Plus Jakarta Sans':{family:"'Plus Jakarta Sans', sans-serif",label:'Plus Jakarta Sans'},
-    'Space Grotesk':{family:"'Space Grotesk', sans-serif",label:'Space Grotesk'},
-    'DM Sans':{family:"'DM Sans', sans-serif",label:'DM Sans'},
-    'Outfit':{family:"'Outfit', sans-serif",label:'Outfit'},
-    'Vazirmatn':{family:"'Vazirmatn', sans-serif",label:'Vazirmatn'},
-    'Readex Pro':{family:"'Readex Pro', sans-serif",label:'Readex Pro'},
-    'Cairo':{family:"'Cairo', sans-serif",label:'Cairo'},
-    'Amiri':{family:"'Amiri', serif",label:'Amiri'},
-    'Estedad':{family:"'Estedad', sans-serif",label:'Estedad'},
-    'Noto Sans Arabic':{family:"'Noto Sans Arabic', sans-serif",label:'Noto Sans Arabic'},
-    'Noto Naskh Arabic':{family:"'Noto Naskh Arabic', serif",label:'Noto Naskh Arabic'},
-    'IBM Plex Sans Arabic':{family:"'IBM Plex Sans Arabic', sans-serif",label:'IBM Plex Sans Arabic'}
+    'Manrope':{family:"'Manrope','Vazirmatn',Tahoma,sans-serif",label:'Manrope'},
+    'Inter':{family:"'Inter','Vazirmatn',Tahoma,sans-serif",label:'Inter'},
+    'Plus Jakarta Sans':{family:"'Plus Jakarta Sans','Vazirmatn',Tahoma,sans-serif",label:'Plus Jakarta Sans'},
+    'Space Grotesk':{family:"'Space Grotesk','Vazirmatn',Tahoma,sans-serif",label:'Space Grotesk'},
+    'DM Sans':{family:"'DM Sans','Vazirmatn',Tahoma,sans-serif",label:'DM Sans'},
+    'Outfit':{family:"'Outfit','Vazirmatn',Tahoma,sans-serif",label:'Outfit'},
+    'Vazirmatn':{family:"'Vazirmatn','Inter',Tahoma,sans-serif",label:'Vazirmatn'},
+    'Readex Pro':{family:"'Readex Pro','Inter',Tahoma,sans-serif",label:'Readex Pro'},
+    'Cairo':{family:"'Cairo','Inter',Tahoma,sans-serif",label:'Cairo'},
+    'Amiri':{family:"'Amiri','Vazirmatn',serif",label:'Amiri'},
+    'Estedad':{family:"'Estedad','Inter',Tahoma,sans-serif",label:'Estedad'},
+    'Noto Sans Arabic':{family:"'Noto Sans Arabic','Inter',Tahoma,sans-serif",label:'Noto Sans Arabic'},
+    'Noto Naskh Arabic':{family:"'Noto Naskh Arabic','Inter',serif",label:'Noto Naskh Arabic'},
+    'IBM Plex Sans Arabic':{family:"'IBM Plex Sans Arabic','Inter',Tahoma,sans-serif",label:'IBM Plex Sans Arabic'}
+  };
+  const FONT_GROUPS={
+    fa:['Vazirmatn','Estedad','Noto Sans Arabic','Noto Naskh Arabic','IBM Plex Sans Arabic','Readex Pro','Cairo','Amiri'],
+    en:['Manrope','Inter','Plus Jakarta Sans','Space Grotesk','DM Sans','Outfit']
   };
   const EN={
     'پاسخ‌برگ دیجیتال کنکور':'Digital Exam Answer Sheet','کتاب‌ها و آزمون‌ها':'Books & Tests','آزمون‌های این فصل':'Tests in this chapter','تست امروز':'Tests today','رکورد روزانه:':'Daily record:','نام درس جدید؛ مثلاً عربی':'New subject name · e.g. Arabic','افزودن درس':'Add subject','منبع جدید؛ مثلاً خیلی سبز زیست':'New source name','افزودن منبع':'Add source','فصل جدید؛ مثلاً':'New chapter name','انتخاب درس…':'Select a subject…','انتخاب منبع…':'Select a source…','ابتدا درس را انتخاب کن':'Select a subject first','ابتدا منبع را انتخاب کن':'Select a source first','هنوز آزمونی در این فصل نیست.':'No tests in this chapter yet.','خروجی پشتیبان':'Export backup','بازیابی پشتیبان':'Restore backup','تاریخچهٔ تست روزانه':'Daily test history','یک درس و فصل انتخاب کن، بعد آزمونت را بساز.':'Choose a subject and chapter, then create a test.','بازگرداندن پنل':'Restore panel','جمع‌کردن پنل':'Collapse panel','نمایش کتاب‌ها و آزمون‌ها':'Show books & tests','حذف آزمون':'Delete test','مدیریت بخش‌های آزمون':'Manage test sections','بازگشت به آزمون کامل':'Back to full test','تقسیم آزمون به بخش‌ها':'Split test into sections','نام بخش':'Section name','شماره سؤال‌ها':'Question numbers','افزودن بخش':'Add section','لغو ویرایش':'Cancel edit','پاسخ‌داده‌شده':'Answered','درست (با کلید)':'Correct (with key)','درصد (با کلید)':'Score (with key)','زمان آزمون':'TEST TIMER','مدت پیشنهادی براساس تعداد سؤال‌ها':'Suggested duration based on question count','شروع / ادامه':'Start / Resume','توقف':'Pause','بازنشانی':'Reset','شروع خودکار: خاموش':'Auto-start: off','افزودن یک دقیقه به زمان آزمون':'Add one minute','کم کردن یک دقیقه از زمان آزمون':'Subtract one minute','تاریخچهٔ جلسات':'Session history','ترتیب تصادفی: خاموش':'Shuffle: off','جلسات ثبت‌شده':'Saved sessions','پاسخ‌برگ':'Answer sheet','برای شروع یا توقف زمان یک بار کلیک کن؛ برای بازنشانی دابل‌کلیک کن':'Click to start or pause · double-click to reset','کلیک: شروع/توقف • دابل‌کلیک: بازنشانی':'Click: start/pause · double-click: reset','تمام‌صفحه':'Fullscreen','کوچک‌کردن پنل':'Collapse panel','همهٔ سؤال‌ها':'All questions','غلط‌ها':'Incorrect','نزده‌ها':'Unanswered','مهم‌ها ⭐':'Important ⭐','پاک‌کردن پاسخ‌ها':'Clear answers','کلید پاسخ برای محاسبهٔ نتیجه':'ANSWER KEY','ذخیرهٔ کلید پاسخ':'Save answer key','لغو اعمال پاسخ‌ها':'Undo answer-key grading','صحیح لحظه‌ای: خاموش':'Live answer check: off','پاک‌کردن کلید':'Clear answer key','نمره منفی: روشن':'Negative marking: on','خروجی CSV آزمون':'Export test CSV','یادداشت آزمون':'TEST NOTES','نکته‌ها، علت اشتباه‌ها یا برنامهٔ مرور...':'Notes, mistakes or review plan...','ذخیرهٔ یادداشت':'Save notes','ویرایش آزمون':'Edit test','حذف آزمون':'Delete test','برای تغییر ترتیب بکش':'Drag to reorder','دستگیره جابه‌جایی':'Reorder handle','هنوز رکوردی نیست':'No records yet','انتخاب نوع دستگاه':'Choose device type','عمومی':'General','بدون ساعت':'No time','کپی دیروز':'Copy yesterday','تغییر اولویت':'Change priority','چیدمان این دستگاه':'This device layout','تشخیص خودکار':'Auto detect','سیستم / کامپیوتر':'Desktop','تبلت':'Tablet','گوشی':'Phone','انتخاب چیدمان دستگاه':'Choose device layout','انتخاب فقط روی همین دستگاه ذخیره می‌شود.':'Saved on this device only.',
@@ -487,7 +491,7 @@
     const preview=$('osFontPreviewV97');if(!preview)return;
     const selected=FONTS[$('osFontChoiceV97')?.value]||FONTS[saved]||FONTS.Manrope;
     preview.style.fontFamily=selected.family;
-    preview.textContent=currentLanguage==='fa'?'محیط مطالعه؛ آرام، روشن و متمرکز':'A calmer, clearer way to focus.';
+    preview.innerHTML='<div lang="fa" dir="rtl">محیط مطالعه؛ آرام، روشن و متمرکز</div><div lang="en" dir="ltr">A calmer, clearer way to focus.</div>';
   }
   function renderFontPanel(){
     if(!fontPanel)return;
@@ -497,7 +501,10 @@
     fontPanel.innerHTML=
       '<div class="font-panel-head"><span>'+(fa?'فونت و نوشتار':'Typography')+'</span><span aria-hidden="true">Aa</span></div>'+
       '<label for="osFontChoiceV97">'+(fa?'انتخاب خانوادهٔ قلم':'Choose a font family')+
-      '<select id="osFontChoiceV97">'+Object.keys(FONTS).map(function(name){return '<option value="'+name+'"'+(name===current?' selected':'')+'>'+name+'</option>';}).join('')+'</select></label>'+
+      '<select id="osFontChoiceV97">'+
+      '<optgroup label="'+(fa?'فونت‌های فارسی':'Persian fonts')+'">'+FONT_GROUPS.fa.map(function(name){return '<option value="'+name+'"'+(name===current?' selected':'')+'>'+name+'</option>';}).join('')+'</optgroup>'+
+      '<optgroup label="'+(fa?'فونت‌های لاتین':'Latin fonts')+'">'+FONT_GROUPS.en.map(function(name){return '<option value="'+name+'"'+(name===current?' selected':'')+'>'+name+'</option>';}).join('')+'</optgroup>'+
+      '</select></label>'+
       '<div class="font-preview" id="osFontPreviewV97"></div>'+
       '<div class="font-panel-footer"><span class="font-panel-note">'+(fa?'انتخاب فونت فقط روی همین دستگاه ذخیره می‌شود.':'Your font choice is saved on this device only.')+'</span>'+
       '<button type="button" id="osFontResetV97">'+(fa?'بازگشت به پیش‌فرض':'Reset to default')+'</button></div>';
