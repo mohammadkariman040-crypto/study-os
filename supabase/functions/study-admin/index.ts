@@ -32,8 +32,8 @@ Deno.serve(async (req) => {
   let body: Record<string, unknown>;
   try { body = await req.json(); } catch { return json({ error: 'Invalid JSON body' }, 400); }
   const action = String(body.action || '');
-  const isPrimaryAdmin = callerProfile?.role === 'admin' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
   const { data: callerProfile, error: callerProfileError } = await admin.from('study_os_user_profiles').select('*').eq('user_id', caller.id).maybeSingle();
+  const isPrimaryAdmin = callerProfile?.role === 'admin' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
   if (callerProfileError) return json({ error: 'Account permissions could not be verified' }, 503);
 
   // Admin privilege is assigned only by trusted database migration/administration, never by browser input.
