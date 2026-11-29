@@ -9,17 +9,16 @@ const css = read('dashboard-v106.css');
 const html = read('index.html');
 const sw = read('sw.js');
 
-test('v109 main rail slides off-canvas and never reserves workspace width', () => {
-  assert.match(dashboard, /function setMainRailHidden\(hidden\)/);
-  assert.match(dashboard, /id = "v109NavToggle"/);
-  assert.match(dashboard, /classList\.toggle\("v109-retracted", next\)/);
-  assert.match(css, /\.v106-rail\.v109-retracted\s*\{[^}]*translateX\(calc\(100% \+ 26px\)\)/s);
+test('v112 keeps the main navigation rail visible and removes the topbar retract control', () => {
+  assert.doesNotMatch(dashboard, /setMainRailHidden|MAIN_RAIL_PREF_KEY|v109NavToggle/);
+  assert.doesNotMatch(css, /v109-retracted|v109-main-rail-hidden/);
+  assert.match(css, /\.v106-rail\{position:fixed;/);
   assert.match(css, /#studyOS \.scontent[\s\S]*padding:17px 20px 34px/);
 });
 
 test('v109 answer-sheet library sidebar is a floating overlay drawer', () => {
   assert.match(css, /body > main > #sidebarPanel\s*\{[^}]*position:fixed/s);
-  assert.match(css, /body > main\.sidebar-collapsed > #sidebarPanel\s*\{[^}]*translateX\(calc\(100% \+ 28px\)\)/s);
+  assert.match(css, /body > main\.sidebar-hidden > #sidebarPanel\s*\{[^}]*translateX\(calc\(100% \+ 28px\)\)/s);
   assert.match(css, /body > main\s*\{[^}]*grid-template-columns:minmax\(0,1fr\)/s);
   assert.match(css, /#showSidebar:not\(\.hidden\)\s*\{[^}]*position:fixed/s);
 });
@@ -43,7 +42,7 @@ test('v109 artwork and navigation use the official prism mark and the new shell 
   assert.match(css, /background:url\("study-os-mark\.svg\?v=111"\) center\/contain no-repeat/);
   assert.match(html, /dashboard-v106\.css\?v=111/);
   assert.match(html, /dashboard-v106\.js\?v=111/);
-  assert.match(sw, /study-os-shell-v111/);
+  assert.match(sw, /study-os-shell-v112/);
   assert.match(sw, /dashboard-v106\.css\?v=111/);
   assert.match(sw, /dashboard-v106\.js\?v=111/);
 });
