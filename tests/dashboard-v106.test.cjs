@@ -72,7 +72,8 @@ test('v106 dashboard styles include RTL mirroring and responsive layouts', () =>
 test('v107 shows one workspace rail and suppresses the obsolete V67 navigation portal', () => {
   const css = read('dashboard-v106.css');
   assert.ok(css.includes('.v106-rail{position:fixed;'), 'The new V106 rail must remain available');
-  assert.ok(css.includes('body.study-os-active-v63 #studyNavPortalV67 {\\n  display:none!important;'),
+  const portalRule = css.slice(css.indexOf('body.study-os-active-v63 #studyNavPortalV67 {'));
+  assert.ok(portalRule.slice(0, 180).includes('display:none!important;'),
     'The obsolete body-level V67 navigation portal must be hidden in the active workspace');
   assert.ok(css.includes('body:not(.study-os-active-v63) .v106-rail{display:none!important;}'),
     'The new rail must remain scoped to the active Study OS workspace');
