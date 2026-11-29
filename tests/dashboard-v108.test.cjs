@@ -88,6 +88,15 @@ test('v108 answer-sheet sidebar auto-expands on hover and keyboard focus',()=>{
   assert.match(css,/#sidebarPanel:not\(:hover\):not\(:focus-within\)/);
 });
 
+test('v108 home artwork is versioned and included in the offline shell',()=>{
+  assert.match(css,/assets-v106\\/hero-v108\\.svg/);
+  assert.match(dashboard,/tile-test-center-v108\\.svg/);
+  assert.match(dashboard,/tile-library-v108\\.svg/);
+  assert.match(sw,/hero-v108\\.svg/);
+  assert.match(sw,/tile-test-center-v108\\.svg/);
+  assert.match(sw,/tile-library-v108\\.svg/);
+});
+
 test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
   assert.match(html,/favicon-v108\.svg/);
