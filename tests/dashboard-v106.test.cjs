@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=111','dashboard-v106.js?v=111','cloud-sync.js?v=108','favicon-v108.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=111','dashboard-v106.js?v=111','cloud-sync.js?v=111','favicon-v108.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -26,7 +26,7 @@ test('v106 keeps the current Study OS data model and report API', () => {
 test('v106 app shell precaches its versioned assets and prism brand', () => {
   const sw = read('sw.js');
   assert.ok(sw.includes('study-os-shell-v111'));
-  assert.ok(sw.includes('cloud-sync.js?v=108'));
+  assert.ok(sw.includes('cloud-sync.js?v=111'));
   for (const asset of [
     'dashboard-v106.css?v=111','dashboard-v106.js?v=111',
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
@@ -46,9 +46,10 @@ test('v106 uses the prism identity and preserves the existing native modules', (
   assert.deepEqual([...new Set(manifest.icons.map(icon => icon.src))].sort(), ['app-icon-v108.svg?v=111','favicon-v108.svg?v=111'].sort());
   assert.ok(read('study-os-mark.svg').includes('linearGradient'));
   assert.doesNotMatch(read('app-icon-v108.svg'), /<image\\b[^>]*href=/);
-  assert.ok(read('index.html').includes('apple-touch-icon" href="app-icon-v108.svg'));
+  assert.ok(read('index.html').includes('apple-touch-icon" href="apple-touch-icon.png?v=111'));
   assert.doesNotMatch(read('index.html'), /favicon-(32|48)\\.png/);
-  assert.doesNotMatch(read('sw.js'), /favicon-(32|48)\\.png|icon-(192|512)\\.png|apple-touch-icon\\.png/);
+  assert.doesNotMatch(read('sw.js'), /favicon-(32|48)\\.png|icon-(192|512)\\.png/);
+  assert.ok(read('sw.js').includes('apple-touch-icon.png?v=111'));
   const v93 = read('study-os-v93.js');
   for (const fn of ['renderCalendar','renderManual','renderAssistant','renderAdmin','mountMusic']) {
     assert.ok(v93.includes('function ' + fn + '('), 'Missing existing feature module: ' + fn);

@@ -9,6 +9,7 @@ const html = read('index.html');
 const dashboard = read('dashboard-v106.js');
 const css = read('dashboard-v106.css');
 const sw = read('sw.js');
+const manifest = JSON.parse(read('manifest.webmanifest'));
 
 function between(source,start,end){
   const a=source.indexOf(start);assert.notEqual(a,-1,'Missing '+start);
@@ -102,7 +103,7 @@ test('v108 home artwork is versioned and included in the offline shell',()=>{
 test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
   assert.match(html,/favicon-v108\.svg/);
-  assert.match(html,/app-icon-v108\.svg/);
+  assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v108.svg?v=111'));
   assert.match(sw,/favicon-v108\.svg/);
   assert.match(sw,/app-icon-v108\.svg/);
 });

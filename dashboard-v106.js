@@ -99,7 +99,7 @@
     }
     try { localStorage.setItem(MAIN_RAIL_PREF_KEY, next ? "1" : "0"); } catch (_) {}
   }
-  const hideWorkspace = () => $("sClose") && $("sClose").click();
+  const hideWorkspace = () => window.closeStudyOSV63?.();
 
   function revealMoreThen(callback) {
     const panel = $("studyOSMorePanel"), toggle = $("studyOSMoreToggle");
@@ -159,51 +159,6 @@
     });
   }
 
-  function installV111TopbarAutoHide(top) {
-    const root=$("studyOS");
-    if(!root||root.dataset.v111TopbarReady==="1")return;
-    root.dataset.v111TopbarReady="1";
-    const reveal=document.createElement("button");
-    reveal.type="button";
-    reveal.id="v111TopbarReveal";
-    reveal.className="v111-topbar-reveal";
-    reveal.setAttribute("aria-label",tr("نمایش نوار بالا","Show top bar"));
-    reveal.setAttribute("aria-controls","studyOS");
-    reveal.innerHTML='<span aria-hidden="true"></span>';
-    root.appendChild(reveal);
-    let hideTimer=0,lastScrollTop=root.scrollTop||0;
-    const focused=()=>top.contains(document.activeElement);
-    const show=()=>{
-      if(hideTimer)window.clearTimeout(hideTimer);
-      root.classList.remove("v111-topbar-hidden");
-    };
-    const hideSoon=()=>{
-      if(hideTimer)window.clearTimeout(hideTimer);
-      hideTimer=window.setTimeout(()=>{
-        if(!focused()&&!top.matches(":hover"))root.classList.add("v111-topbar-hidden");
-      },850);
-    };
-    reveal.addEventListener("click",()=>{
-      if(root.classList.contains("v111-topbar-hidden"))show();
-      else hideSoon();
-    });
-    reveal.addEventListener("focus",show);
-    root.addEventListener("pointermove",event=>{
-      if(event.pointerType==="mouse"&&event.clientY<=24)show();
-    },{passive:true});
-    top.addEventListener("pointerenter",show);
-    top.addEventListener("pointerleave",hideSoon);
-    top.addEventListener("focusin",show);
-    top.addEventListener("focusout",hideSoon);
-    root.addEventListener("scroll",()=>{
-      const y=root.scrollTop||0;
-      if(y>lastScrollTop+4)hideSoon();
-      else if(y<lastScrollTop-4)show();
-      lastScrollTop=y;
-    },{passive:true});
-    root.classList.add("v111-topbar-hidden");
-  }
-
   function buildTopbar() {
     const top=one("#studyOS .os-topbar"), brand=one("#studyOS .os-brand"), actions=one("#studyOS .os-top-actions");
     if(!top||!brand||!actions||$("v106Search"))return;
@@ -237,7 +192,6 @@
     $("v106SearchInput").addEventListener("keydown",event=>{
       if(event.key==="Enter"){event.preventDefault();searchRoute(event.currentTarget.value);}
     });
-    installV111TopbarAutoHide(top);
   }
 
   function searchRoute(raw) {
