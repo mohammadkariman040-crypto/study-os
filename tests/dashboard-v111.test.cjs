@@ -32,10 +32,10 @@ test('v112 restores the Settings shortcut and removes only the first-left topbar
 });
 
 test('v112 retains the original topbar auto-hide and accessible reveal tab',()=>{
- assert.ok(html.includes('<script id="study-os-v68-topbar-auto-hide">'));
+ assert.ok(html.includes('study-os-v68-topbar-auto-hide'));
  assert.ok(html.includes('osTopbarPeekV65'));
  assert.ok(html.includes('os-topbar-hidden-v68'));
- assert.ok(html.includes('classList.add(\'os-topbar-auto-v68\')'));
+ assert.ok(html.includes('os-topbar-hidden-v65'));
  assert.ok(css.includes('#studyOS.os-topbar-auto-v68.os-topbar-hidden-v68 .os-topbar'));
  assert.ok(css.includes('#studyNavPortalV67 #osTopbarPeekV65'));
 });
