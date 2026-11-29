@@ -12,7 +12,7 @@ const sw = read('sw.js');
 test('v112 keeps the main navigation rail visible and removes the topbar retract control', () => {
   assert.doesNotMatch(dashboard, /setMainRailHidden|MAIN_RAIL_PREF_KEY|v109NavToggle/);
   assert.doesNotMatch(css, /v109-retracted|v109-main-rail-hidden/);
-  assert.match(css, /\.v106-rail\{position:fixed;/);
+  assert.match(css, /\.v106-rail\s*\{[^}]*position:fixed/s);
   assert.match(css, /#studyOS \.scontent[\s\S]*padding:17px 20px 34px/);
 });
 
@@ -36,13 +36,13 @@ test('v109 cloud and admin open their containing More menu before showing the ac
 });
 
 test('v109 artwork and navigation use the official prism mark and the new shell is cache-busted', () => {
-  assert.match(dashboard, /class="v109-nav-mark" aria-hidden="true"><img src="study-os-mark\.svg\?v=111"/);
-  assert.match(dashboard, /class="v109-module-emblem" aria-hidden="true"><img src="study-os-mark\.svg\?v=111"/);
+  assert.match(dashboard, /class="v109-nav-mark" aria-hidden="true"><img src="study-os-symbol-v112\.png\?v=112"/);
+  assert.match(dashboard, /class="v109-module-emblem" aria-hidden="true"><img src="study-os-symbol-v112\.png\?v=112"/);
   assert.match(css, /\.v109-module-emblem img/);
-  assert.match(css, /background:url\("study-os-mark\.svg\?v=111"\) center\/contain no-repeat/);
-  assert.match(html, /dashboard-v106\.css\?v=111/);
-  assert.match(html, /dashboard-v106\.js\?v=111/);
+  assert.match(css, /background:url\("study-os-symbol-v112\.png\?v=112"\) center\/contain no-repeat/);
+  assert.match(html, /dashboard-v106\.css\?v=112/);
+  assert.match(html, /dashboard-v106\.js\?v=112/);
   assert.match(sw, /study-os-shell-v112/);
-  assert.match(sw, /dashboard-v106\.css\?v=111/);
-  assert.match(sw, /dashboard-v106\.js\?v=111/);
+  assert.match(sw, /dashboard-v106\.css\?v=112/);
+  assert.match(sw, /dashboard-v106\.js\?v=112/);
 });
