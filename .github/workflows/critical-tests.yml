@@ -1,0 +1,31 @@
+name: Critical Study OS tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  critical-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run sync, auth, and recovery regression tests
+        run: >-
+          node --test
+          tests/sync-merge-v1.test.cjs
+          tests/storage-sync-v1.test.cjs
+          tests/cloud-auth-refresh-v101.test.cjs
+          tests/account-device-v96.test.cjs
+          tests/recovery-v1.test.cjs
+          tests/recovery-indexeddb-v1.test.cjs
