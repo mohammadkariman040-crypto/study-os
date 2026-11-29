@@ -71,9 +71,11 @@ test('v106 dashboard styles include RTL mirroring and responsive layouts', () =>
 
 test('v107 shows one workspace rail and suppresses the obsolete V67 navigation portal', () => {
   const css = read('dashboard-v106.css');
-  assert.match(css, /\.v106-rail\\s*\\{[^}]*position:\\s*fixed/s);
-  assert.match(css, /body\\.study-os-active-v63\\s+#studyNavPortalV67\\s*\\{[^}]*display:\\s*none\\s*!important/s);
-  assert.match(css, /body:not\\(\\.study-os-active-v63\\)\\s+\\.v106-rail\\s*\\{\\s*display:none!important;/);
+  assert.ok(css.includes('.v106-rail{position:fixed;'), 'The new V106 rail must remain available');
+  assert.ok(css.includes('body.study-os-active-v63 #studyNavPortalV67 {\\n  display:none!important;'),
+    'The obsolete body-level V67 navigation portal must be hidden in the active workspace');
+  assert.ok(css.includes('body:not(.study-os-active-v63) .v106-rail{display:none!important;}'),
+    'The new rail must remain scoped to the active Study OS workspace');
   const html = read('index.html');
   assert.ok(html.includes('dashboard-v106.css?v=107'), 'The updated single-rail CSS must bypass the old browser cache');
   const sw = read('sw.js');
