@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v100';
+const CACHE = 'study-os-shell-v101';
 const SHELL = [
   './',
   './index.html',
