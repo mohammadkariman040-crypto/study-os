@@ -49,7 +49,7 @@ test('v106 uses the prism identity and preserves the existing native modules', (
   assert.ok(read('index.html').includes('apple-touch-icon" href="apple-touch-icon.png?v=111'));
   assert.doesNotMatch(read('index.html'), /favicon-(32|48)\\.png/);
   assert.doesNotMatch(read('sw.js'), /favicon-(32|48)\\.png|icon-(192|512)\\.png/);
-  assert.match(read('sw.js'), /apple-touch-icon\\.png\\?v=111/);
+  assert.ok(read('sw.js').includes('apple-touch-icon.png?v=111'));
   const v93 = read('study-os-v93.js');
   for (const fn of ['renderCalendar','renderManual','renderAssistant','renderAdmin','mountMusic']) {
     assert.ok(v93.includes('function ' + fn + '('), 'Missing existing feature module: ' + fn);
