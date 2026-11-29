@@ -76,3 +76,11 @@ Study OS v102 — Service Worker cache alignment (2026-11-29)
 - Added the IndexedDB recovery module to the explicit offline shell asset list.
 - Updated Service Worker registration to v102 and aligned regression assertions with the deployed asset versions.
 - No database schema, account session, or educational user data was changed by this patch.
+
+
+Study OS v103 — conflict-safe cloud reconciliation (2026-11-29)
+- Preserves a concurrent record edit when the other device deletes the same record; an unchanged record can still be deleted.
+- Detects duplicate fallback array keys before using keyed reconciliation, preventing distinct records from collapsing into one map entry.
+- Adds focused regression tests for independent edits/additions, delete-versus-edit conflicts, and duplicate keys.
+- Adds a GitHub Actions workflow for critical sync, auth, and recovery regression tests.
+- Bumps the cloud-sync asset and Service Worker shell to v103.
