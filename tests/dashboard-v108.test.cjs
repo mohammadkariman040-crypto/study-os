@@ -91,10 +91,10 @@ test('v109 replaces the old answer-sheet hover-width behavior with a fixed overl
 });
 
 test('v108 home artwork is versioned and included in the offline shell',()=>{
-  assert.ok(css.includes('assets-v106/hero-v108.svg'));
+  assert.ok(css.includes('assets-v106/hero-v110.svg'));
   assert.ok(dashboard.includes('tile-test-center-v108.svg'));
   assert.ok(dashboard.includes('tile-library-v108.svg'));
-  assert.ok(sw.includes('hero-v108.svg'));
+  assert.ok(sw.includes('hero-v110.svg'));
   assert.ok(sw.includes('tile-test-center-v108.svg'));
   assert.ok(sw.includes('tile-library-v108.svg'));
 });
@@ -108,7 +108,7 @@ test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
 });
 
 test('v108 service worker and online shell use one matching cache generation',()=>{
-  assert.match(sw,/study-os-shell-v109/);
+  assert.match(sw,/study-os-shell-v110/);
   assert.match(sw,/dashboard-v106\.css\?v=109/);
   assert.match(sw,/dashboard-v106\.js\?v=109/);
   assert.match(html,/dashboard-v106\.css\?v=109/);
