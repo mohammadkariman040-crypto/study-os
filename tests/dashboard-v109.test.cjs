@@ -37,13 +37,13 @@ test('v109 cloud and admin open their containing More menu before showing the ac
 });
 
 test('v109 artwork and navigation use the official prism mark and the new shell is cache-busted', () => {
-  assert.match(dashboard, /class="v109-nav-mark" aria-hidden="true"><img src="study-os-mark\.svg"/);
-  assert.match(dashboard, /class="v109-module-emblem" aria-hidden="true"><img src="study-os-mark\.svg"/);
+  assert.match(dashboard, /class="v109-nav-mark" aria-hidden="true"><img src="study-os-mark\.svg\?v=111"/);
+  assert.match(dashboard, /class="v109-module-emblem" aria-hidden="true"><img src="study-os-mark\.svg\?v=111"/);
   assert.match(css, /\.v109-module-emblem img/);
-  assert.match(css, /background:url\("study-os-mark\.svg"\) center\/contain no-repeat/);
-  assert.match(html, /dashboard-v106\.css\?v=110/);
-  assert.match(html, /dashboard-v106\.js\?v=110/);
-  assert.match(sw, /study-os-shell-v110/);
-  assert.match(sw, /dashboard-v106\.css\?v=110/);
-  assert.match(sw, /dashboard-v106\.js\?v=110/);
+  assert.match(css, /background:url\("study-os-mark\.svg\?v=111"\) center\/contain no-repeat/);
+  assert.match(html, /dashboard-v106\.css\?v=111/);
+  assert.match(html, /dashboard-v106\.js\?v=111/);
+  assert.match(sw, /study-os-shell-v111/);
+  assert.match(sw, /dashboard-v106\.css\?v=111/);
+  assert.match(sw, /dashboard-v106\.js\?v=111/);
 });

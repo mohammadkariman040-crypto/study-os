@@ -108,9 +108,9 @@ test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
 });
 
 test('v108 service worker and online shell use one matching cache generation',()=>{
-  assert.match(sw,/study-os-shell-v110/);
-  assert.match(sw,/dashboard-v106\.css\?v=110/);
-  assert.match(sw,/dashboard-v106\.js\?v=110/);
-  assert.match(html,/dashboard-v106\.css\?v=110/);
-  assert.match(html,/dashboard-v106\.js\?v=110/);
+  assert.match(sw,/study-os-shell-v111/);
+  assert.match(sw,/dashboard-v106\.css\?v=111/);
+  assert.match(sw,/dashboard-v106\.js\?v=111/);
+  assert.match(html,/dashboard-v106\.css\?v=111/);
+  assert.match(html,/dashboard-v106\.js\?v=111/);
 });

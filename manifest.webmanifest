@@ -13,19 +13,19 @@
   "theme_color": "#0b1c42",
   "icons": [
     {
-      "src": "app-icon-v108.svg",
+      "src": "app-icon-v108.svg?v=111",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "app-icon-v108.svg",
+      "src": "app-icon-v108.svg?v=111",
       "sizes": "512x512",
       "type": "image/svg+xml",
       "purpose": "maskable"
     },
     {
-      "src": "favicon-v108.svg",
+      "src": "favicon-v108.svg?v=111",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"

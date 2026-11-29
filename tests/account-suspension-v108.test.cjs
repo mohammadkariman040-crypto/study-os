@@ -51,7 +51,7 @@ const checks = [
     assert.match(html, /cloud-sync\.js\?v=108/);
     assert.match(cloud, /sw\.js\?v=108/);
     assert.match(sw, /cloud-sync\.js\?v=108/);
-    assert.match(sw, /study-os-shell-v110/);
+    assert.match(sw, /study-os-shell-v111/);
   }]
 ];
 let failed = 0;

@@ -36,5 +36,5 @@ jobs:
           node --check dashboard-v106.js
           node --check sw.js
           node --check cloud-sync.js
-          node --test tests/dashboard-v106.test.cjs tests/dashboard-v108.test.cjs tests/dashboard-v109.test.cjs tests/dashboard-v110.test.cjs
+          node --test tests/dashboard-v106.test.cjs tests/dashboard-v108.test.cjs tests/dashboard-v109.test.cjs tests/dashboard-v110.test.cjs tests/dashboard-v111.test.cjs
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
