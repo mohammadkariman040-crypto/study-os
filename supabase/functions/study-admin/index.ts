@@ -18,8 +18,10 @@ Deno.serve(async (req) => {
   const url = Deno.env.get('SUPABASE_URL');
   const publishableMap = JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') || '{}');
   const secretMap = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}');
-  const anon = publishableMap.default || Deno.env.get('SUPABASE_ANON_KEY') || Deno.env.get('SUPABASE_PUBLISHABLE_KEY');
-  const service = secretMap.default || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SUPABASE_SECRET_KEY');
+  const anon = Deno.env.get('SUPABASE_ANON_KEY') || publishableMap.default || Deno.env.get('SUPABASE_PUBLISHABLE_KEY');
+  // Use the legacy JWT service key first with supabase-js v2. Supabase keeps legacy keys valid through 2026;
+  // a future migration to sb_secret should use @supabase/server or an apikey-only transport.
+  const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || secretMap.default || Deno.env.get('SUPABASE_SECRET_KEY');
   if (!url || !anon || !service) return json({ error: 'Supabase server credentials are not configured' }, 503);
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token) return json({ error: 'Authentication required' }, 401);
