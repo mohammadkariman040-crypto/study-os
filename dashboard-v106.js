@@ -327,7 +327,13 @@
     },true);
     document.addEventListener("studyos:language-changed",()=>{
       buildRailRefresh();
-      if($("v106SearchInput"))$("v106SearchInput").placeholder=tr("جست‌وجو در همه‌جا…","Search anywhere…");
+      if($("v106SearchInput")){
+        $("v106SearchInput").placeholder=tr("جست‌وجو در همه‌جا…","Search anywhere…");
+        $("v106SearchInput").setAttribute("aria-label",tr("جست‌وجو","Search"));
+      }
+      const notice=$("v106Notifications"), profile=$("v106Profile");
+      if(notice){notice.title=tr("نمای کلی امروز","Today at a glance");notice.setAttribute("aria-label",notice.title);}
+      if(profile){profile.title=tr("تنظیمات و پشتیبان","Settings and backup");profile.setAttribute("aria-label",profile.title);}
       if(route==="home") { const p=$("sPanel");if(p)p.innerHTML="";queue(); }
       else if(route==="library")renderLibrary();
     });
