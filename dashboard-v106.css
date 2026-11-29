@@ -28,7 +28,7 @@
 #studyOS .os-top-actions #v106Profile img{width:29px!important;height:29px!important;object-fit:contain!important;}
 #studyOS .os-main{position:relative!important;z-index:1!important;min-height:calc(100dvh - 88px)!important;padding:0!important;}
 #studyOS .scontent{width:100%!important;max-width:none!important;margin:0!important;padding:17px 250px 34px 20px!important;direction:ltr!important;text-align:left!important;}
-#studyNavPortalV67 #sTabs,#studyNavPortalV67 #osNavToggle,#studyNavPortalV67 #osNavBackdrop{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+#studyOS #sTabs,#studyOS #osNavToggle,#studyOS #osNavBackdrop{display:none!important;visibility:hidden!important;pointer-events:none!important;}
 .v106-rail{position:fixed;z-index:100010;top:94px;right:13px;bottom:13px;width:218px;display:flex;flex-direction:column;gap:10px;padding:12px 11px 11px;border:1px solid rgba(144,177,255,.27);border-radius:24px;background:linear-gradient(160deg,rgba(12,28,69,.97),rgba(8,21,54,.94));box-shadow:0 24px 60px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);color:var(--v106-ink);}
 body:not(.study-os-active-v63) .v106-rail{display:none!important;}
 .v106-rail-brand{display:flex;align-items:center;gap:9px;padding:4px 7px 12px;border-bottom:1px solid rgba(149,179,255,.18);}
