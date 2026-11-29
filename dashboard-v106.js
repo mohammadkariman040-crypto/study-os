@@ -71,8 +71,6 @@
       const row = rows.find(x=>x.date===key);
       tested = Number(row && row.count) || 0;
     } catch (_) {}
-    const externals = Array.isArray(d.externalTests) ? d.externalTests : [];
-    tested += externals.filter(x=>x && x.date===key).reduce((sum,x)=>sum+(Number(x.total)||0),0);
     const target = Math.max(900, Number(d.settings && d.settings.selectedGoal) || 3600);
     const bookDb = exam(), books = Array.isArray(bookDb.books) ? bookDb.books : [];
     return {
