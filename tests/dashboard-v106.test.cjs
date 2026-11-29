@@ -67,3 +67,16 @@ test('v106 dashboard styles include RTL mirroring and responsive layouts', () =>
   }
   assert.equal(depth, 0, 'CSS blocks must be balanced');
 });
+
+
+test('v107 shows one workspace rail and suppresses the obsolete V67 navigation portal', () => {
+  const css = read('dashboard-v106.css');
+  assert.match(css, /\.v106-rail\\s*\\{[^}]*position:\\s*fixed/s);
+  assert.match(css, /body\\.study-os-active-v63\\s+#studyNavPortalV67\\s*\\{[^}]*display:\\s*none\\s*!important/s);
+  assert.match(css, /body:not\\(\\.study-os-active-v63\\)\\s+\\.v106-rail\\s*\\{\\s*display:none!important;/);
+  const html = read('index.html');
+  assert.ok(html.includes('dashboard-v106.css?v=107'), 'The updated single-rail CSS must bypass the old browser cache');
+  const sw = read('sw.js');
+  assert.ok(sw.includes('study-os-shell-v107'), 'The service-worker cache must advance for installed clients');
+  assert.ok(sw.includes('dashboard-v106.css?v=107'), 'The service worker must precache the corrected CSS URL');
+});
