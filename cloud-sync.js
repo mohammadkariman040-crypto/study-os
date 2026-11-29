@@ -1196,7 +1196,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=101', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=102', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
