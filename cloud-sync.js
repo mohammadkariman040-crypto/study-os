@@ -441,12 +441,16 @@
       appendText(detail, 'span', '', 'دستگاه‌های آنلاین: ' + onlineForUser.length + ' از ' + activeForUser.length);
       appendText(detail, 'span', '', 'کل دستگاه‌های ثبت‌شده: ' + userDevices.length);
       card.appendChild(detail);
+      var actions = document.createElement('div'); actions.className = 'sos-admin-actions';
       if (pending) {
-        var actions = document.createElement('div'); actions.className = 'sos-admin-actions';
         appendAdminAction(actions, 'تأیید حساب', 'approve', { accountAction: 'approve_account', userId: user.user_id }, false);
         appendAdminAction(actions, 'رد درخواست', 'reject', { accountAction: 'reject_account', userId: user.user_id }, true);
-        card.appendChild(actions);
+      } else if (!rejected && user.role !== 'admin') {
+        var nextRole = user.role === 'manager' ? 'user' : 'manager';
+        var roleLabel = user.role === 'manager' ? 'برداشتن نقش مدیر آموزشی' : 'ارتقا به مدیر آموزشی';
+        appendAdminAction(actions, roleLabel, 'role', { accountRoleAction: 'set_user_role', userId: user.user_id, role: nextRole }, true);
       }
+      if (actions.children.length) card.appendChild(actions);
       accountsHost.appendChild(card);
     });
     var filteredDevices = allDevices.filter(function (device) {
@@ -504,6 +508,15 @@
     if (target.dataset.adminRestoreDevice) {
       if (!window.confirm('دسترسی این دستگاه دوباره فعال شود؟')) return;
       edgeRequest('restore_any_device', { deviceId: target.dataset.adminRestoreDevice }).then(function () { note('دسترسی دستگاه دوباره فعال شد.'); return refreshAdminAccounts(); }).catch(function (e) { note('فعال‌سازی مجدد دستگاه انجام نشد: ' + e.message, true); });
+      return;
+    }
+    if (target.dataset.accountRoleAction) {
+      var role = target.dataset.role;
+      var rolePrompt = role === 'manager' ? 'این حساب به مدیر آموزشی ارتقا پیدا کند؟' : 'نقش مدیر آموزشی از این حساب برداشته شود؟';
+      if (!window.confirm(rolePrompt)) return;
+      edgeRequest('set_user_role', { userId: target.dataset.userId, role: role })
+        .then(function () { note(role === 'manager' ? 'نقش مدیر آموزشی فعال شد.' : 'نقش حساب به کاربر عادی تغییر کرد.'); return refreshAdminAccounts(); })
+        .catch(function (e) { note('تغییر نقش حساب انجام نشد: ' + e.message, true); });
       return;
     }
     if (target.dataset.accountAction) {
