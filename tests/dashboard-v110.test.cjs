@@ -10,14 +10,18 @@ const sw = read('sw.js');
 const hero = read('assets-v106/hero-v110.svg');
 
 test('v110 hides answer-sheet drawer controls while the Study OS workspace is active', () => {
-  assert.match(css, /body\\.study-os-active-v63 #sidebarPanel[\\s\\S]*?body\\.study-os-active-v63 #showSidebar[\\s\\S]*?display:none !important/);
+  const fix = css.slice(css.indexOf('/* v110 — keep the answer-sheet drawer strictly inside the answer-sheet view. */'));
+  assert.ok(fix.includes('body.study-os-active-v63 #sidebarPanel,'));
+  assert.ok(fix.includes('body.study-os-active-v63 #showSidebar {'));
+  assert.ok(fix.includes('display:none !important;'));
+  assert.ok(fix.includes('pointer-events:none !important;'));
 });
 
 test('v110 home uses the calm study-desk artwork and precaches it for offline use', () => {
-  assert.match(css, /assets-v106\\/hero-v110\\.svg/);
-  assert.match(hero, /<svg[\\s\\S]*open book[\\s\\S]*morning light/);
-  assert.match(sw, /study-os-shell-v110/);
-  assert.match(sw, /assets-v106\\/hero-v110\\.svg/);
-  assert.match(html, /dashboard-v106\\.css\\?v=110/);
-  assert.match(html, /dashboard-v106\\.js\\?v=110/);
+  assert.ok(css.includes('assets-v106/hero-v110.svg'));
+  assert.ok(hero.includes('<svg') && hero.includes('open book') && hero.includes('morning light'));
+  assert.ok(sw.includes('study-os-shell-v110'));
+  assert.ok(sw.includes('assets-v106/hero-v110.svg'));
+  assert.ok(html.includes('dashboard-v106.css?v=110'));
+  assert.ok(html.includes('dashboard-v106.js?v=110'));
 });
