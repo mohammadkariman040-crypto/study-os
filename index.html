@@ -1682,7 +1682,7 @@ function scheduleSidebarHideV111(){
  if(!window.matchMedia||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
  if(sidebarHideTimerV111)clearTimeout(sidebarHideTimerV111);
  sidebarHideTimerV111=setTimeout(()=>{
-  const focused=sidebarPanel.contains(document.activeElement);
+  const focused=sidebarPanel.contains(document.activeElement)||showSidebar.contains(document.activeElement);
   const hovered=sidebarPanel.matches(':hover')||showSidebar.matches(':hover');
   if(!focused&&!hovered)setSidebarCollapsed(true);
  },700);
@@ -1694,6 +1694,8 @@ showSidebar.addEventListener('click',event=>{
  else setSidebarCollapsed(true);
 });
 showSidebar.addEventListener('pointerenter',revealSidebarV111);
+showSidebar.addEventListener('focus',revealSidebarV111);
+showSidebar.addEventListener('blur',scheduleSidebarHideV111);
 showSidebar.addEventListener('pointerleave',scheduleSidebarHideV111);
 sidebarPanel.addEventListener('pointerenter',revealSidebarV111);
 sidebarPanel.addEventListener('pointerleave',scheduleSidebarHideV111);
