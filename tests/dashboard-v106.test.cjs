@@ -20,7 +20,7 @@ test('v106 keeps the current Study OS data model and report API', () => {
   assert.match(js, /pasokhBargStudyOS_v2/);
   assert.match(js, /pasokhBargDigitalV2/);
   assert.match(js, /Array\\.isArray\\(API\\.testRows\\)/);
-  assert.match(js, /API\\?\\.setTab\\("calendar"\\)/); // The rail maps into existing v93/v105 tabs.
+  assert.match(js, /id:"calendar",tab:"calendar"/); // The rail maps into the existing Jalali calendar module.
   assert.match(js, /studyOSQuickNoteV106/);
   for (const id of ['planner','tasks','stopwatch','review','calendar','manual','assistant','admin','reports']) {
     assert.ok(js.includes('tab:"' + id + '"') || js.includes('id:"' + id + '"'), 'Missing native route: ' + id);
