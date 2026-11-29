@@ -1,0 +1,194 @@
+/* Study OS — reversible Persian/English interface + multilingual typography. */
+(()=>{
+  'use strict';
+  if(window.__studyOsSpatialUiV97)return;
+  window.__studyOsSpatialUiV97=true;
+
+  const $=id=>document.getElementById(id);
+  const FONT_KEY='studyOSFontFamilyV97';
+  const LANG_KEY='studyOSLanguageV98';
+  const originalText=new WeakMap(), renderedText=new WeakMap(), originalAttrs=new WeakMap();
+  let currentLanguage=(()=>{try{return localStorage.getItem(LANG_KEY)==='en'?'en':'fa'}catch(e){return 'fa'}})();
+  const FONTS={
+    'Manrope':{family:"'Manrope', sans-serif",label:'Manrope'},
+    'Inter':{family:"'Inter', sans-serif",label:'Inter'},
+    'Plus Jakarta Sans':{family:"'Plus Jakarta Sans', sans-serif",label:'Plus Jakarta Sans'},
+    'Space Grotesk':{family:"'Space Grotesk', sans-serif",label:'Space Grotesk'},
+    'DM Sans':{family:"'DM Sans', sans-serif",label:'DM Sans'},
+    'Outfit':{family:"'Outfit', sans-serif",label:'Outfit'},
+    'Vazirmatn':{family:"'Vazirmatn', sans-serif",label:'Vazirmatn'},
+    'Estedad':{family:"'Estedad', sans-serif",label:'Estedad'},
+    'Noto Sans Arabic':{family:"'Noto Sans Arabic', sans-serif",label:'Noto Sans Arabic'},
+    'Noto Naskh Arabic':{family:"'Noto Naskh Arabic', serif",label:'Noto Naskh Arabic'},
+    'IBM Plex Sans Arabic':{family:"'IBM Plex Sans Arabic', sans-serif",label:'IBM Plex Sans Arabic'}
+  };
+  const EN={
+    'پاسخ‌برگ دیجیتال کنکور':'Digital Exam Answer Sheet','کتاب‌ها و آزمون‌ها':'Books & Tests','آزمون‌های این فصل':'Tests in this chapter','تست امروز':'Tests today','رکورد روزانه:':'Daily record:','نام درس جدید؛ مثلاً عربی':'New subject name · e.g. Arabic','افزودن درس':'Add subject','منبع جدید؛ مثلاً خیلی سبز زیست':'New source name','افزودن منبع':'Add source','فصل جدید؛ مثلاً':'New chapter name','انتخاب درس…':'Select a subject…','انتخاب منبع…':'Select a source…','ابتدا درس را انتخاب کن':'Select a subject first','ابتدا منبع را انتخاب کن':'Select a source first','هنوز آزمونی در این فصل نیست.':'No tests in this chapter yet.','خروجی پشتیبان':'Export backup','بازیابی پشتیبان':'Restore backup','تاریخچهٔ تست روزانه':'Daily test history','یک درس و فصل انتخاب کن، بعد آزمونت را بساز.':'Choose a subject and chapter, then create a test.','بازگرداندن پنل':'Restore panel','جمع‌کردن پنل':'Collapse panel','نمایش کتاب‌ها و آزمون‌ها':'Show books & tests','حذف آزمون':'Delete test','مدیریت بخش‌های آزمون':'Manage test sections','بازگشت به آزمون کامل':'Back to full test','تقسیم آزمون به بخش‌ها':'Split test into sections','نام بخش':'Section name','شماره سؤال‌ها':'Question numbers','افزودن بخش':'Add section','لغو ویرایش':'Cancel edit','پاسخ‌داده‌شده':'Answered','درست (با کلید)':'Correct (with key)','درصد (با کلید)':'Score (with key)','زمان آزمون':'TEST TIMER','مدت پیشنهادی براساس تعداد سؤال‌ها':'Suggested duration based on question count','شروع / ادامه':'Start / Resume','توقف':'Pause','بازنشانی':'Reset','شروع خودکار: خاموش':'Auto-start: off','افزودن یک دقیقه به زمان آزمون':'Add one minute','کم کردن یک دقیقه از زمان آزمون':'Subtract one minute','تاریخچهٔ جلسات':'Session history','ترتیب تصادفی: خاموش':'Shuffle: off','جلسات ثبت‌شده':'Saved sessions','پاسخ‌برگ':'Answer sheet','برای شروع یا توقف زمان یک بار کلیک کن؛ برای بازنشانی دابل‌کلیک کن':'Click to start or pause · double-click to reset','کلیک: شروع/توقف • دابل‌کلیک: بازنشانی':'Click: start/pause · double-click: reset','تمام‌صفحه':'Fullscreen','کوچک‌کردن پنل':'Collapse panel','همهٔ سؤال‌ها':'All questions','غلط‌ها':'Incorrect','نزده‌ها':'Unanswered','مهم‌ها ⭐':'Important ⭐','پاک‌کردن پاسخ‌ها':'Clear answers','کلید پاسخ برای محاسبهٔ نتیجه':'ANSWER KEY','ذخیرهٔ کلید پاسخ':'Save answer key','لغو اعمال پاسخ‌ها':'Undo answer-key grading','صحیح لحظه‌ای: خاموش':'Live answer check: off','پاک‌کردن کلید':'Clear answer key','نمره منفی: روشن':'Negative marking: on','خروجی CSV آزمون':'Export test CSV','یادداشت آزمون':'TEST NOTES','نکته‌ها، علت اشتباه‌ها یا برنامهٔ مرور...':'Notes, mistakes or review plan...','ذخیرهٔ یادداشت':'Save notes','ویرایش آزمون':'Edit test','حذف آزمون':'Delete test','برای تغییر ترتیب بکش':'Drag to reorder','دستگیره جابه‌جایی':'Reorder handle','هنوز رکوردی نیست':'No records yet','انتخاب نوع دستگاه':'Choose device type','عمومی':'General','بدون ساعت':'No time','کپی دیروز':'Copy yesterday','تغییر اولویت':'Change priority','چیدمان این دستگاه':'This device layout','تشخیص خودکار':'Auto detect','سیستم / کامپیوتر':'Desktop','تبلت':'Tablet','گوشی':'Phone','انتخاب چیدمان دستگاه':'Choose device layout','انتخاب فقط روی همین دستگاه ذخیره می‌شود.':'Saved on this device only.',
+    'آزمایش صدا':'Test sound','فعال‌کردن اعلان':'Enable notifications','علامت‌دار':'Flagged','🔀 ترتیب تصادفی: خاموش':'Shuffle: off','زمان پیشنهادی:':'Suggested time:','پایان‌یافته':'Finished','متوقف':'Paused','یک جلسه در حال ثبت است':'Session in progress','هنوز زمان مطالعه‌ای ثبت نشده.':'No study time logged yet.','برنامهٔ امروز':'TODAY’S PLAN','برای امروز برنامه‌ای ثبت نشده.':'No plan added for today.','چک‌لیست':'Checklist','برای امروز کاری ثبت نشده.':'No tasks added for today.','تا هدف':'Until goal','در حال اندازه‌گیری':'Running','هنوز جلسه‌ای ذخیره نشده.':'No saved sessions yet.','جلسه‌ای در این بازه ثبت نشده.':'No sessions in this range.','تهیه‌شده با Study OS':'Prepared with Study OS','پیش‌نمایش آماده است؛ برای ذخیره، «چاپ / ذخیره به PDF» را بزن.':'Preview ready. Choose Print / Save as PDF to export.','هفت گزارش روزانهٔ جداگانه':'Seven separate daily reports','بازکردن گزارش':'Open report','انجام‌نشده':'Not completed','انجام‌شده':'Completed','فهرست را دوباره بارگذاری کن.':'Reload the list to display items.','برای امروز کاری ثبت نشده. از گزینه‌های بالا شروع کن.':'No tasks for today. Start with one of the options above.','یک بار روی دکمهٔ پخش صدا بزن.':'Tap Play sound once.','زمان هدف رسید':'Goal reached','هنگام بسته‌بودن کامل مرورگر، صدای زنگ قابل تضمین نیست؛ با بازگشت به صفحه، زمان دوباره محاسبه می‌شود.':'Audio may not play while the browser is closed. Time is recalculated when you return.','مرورگر اجازهٔ پخش صدا نداد. یک بار دیگر آزمایش کن.':'The browser blocked audio. Try again.','این مرورگر اعلان را پشتیبانی نمی‌کند.':'This browser does not support notifications.','اعلان فعال شد.':'Notifications enabled.','اجازهٔ اعلان داده نشد.':'Notification permission denied.','فعال‌سازی اعلان ممکن نشد.':'Could not enable notifications.','هنوز سؤالی به صف مرور اضافه نشده':'Your review queue is empty','فیلترها را کمی بازتر کن یا عبارت جست‌وجو را تغییر بده.':'Broaden the filters or change your search.','در پاسخ‌برگ، سؤال‌ها را مهم یا علامت‌دار کن؛ برای ثبت غلط و نزده هم کلید پاسخ آزمون را اعمال کن.':'Mark questions as important or flagged in the answer sheet. Apply the answer key to record incorrect and blank answers.','بدون مرور فوری':'Nothing due now','مطابق برنامه':'On schedule','بازهٔ تمرکز':'Focus period','به هدف این بازه رسیدی':'You reached this period’s goal','ثانیه':'sec','سؤال در این نمایش':'questions in this view','برای این روز برنامه‌ای ثبت نشده است.':'No plan saved for this day.','کاری برای این روز ثبت نشده است.':'No tasks saved for this day.','تستی برای این روز ثبت نشده است.':'No tests saved for this day.','جلسه‌ای برای این روز ثبت نشده است.':'No sessions saved for this day.','خلاصهٔ عملکرد روز':'DAILY PERFORMANCE','جزئیات آزمون‌ها به تفکیک درس':'TEST DETAILS BY SUBJECT','جلسه‌های ثبت‌شده':'SAVED SESSIONS','برنامهٔ روز':'DAILY PLAN','چک‌لیست کارها':'TASK CHECKLIST','گزارش روزانهٔ Study OS':'Study OS Daily Report','گزارش مستقل یک روز':'Single-day report','در پاسخ‌برگ، سؤال‌ها را مهم یا علامت‌دار کن':'Mark questions as important or flagged in the answer sheet',
+    'محیط مطالعه':'Study Space','محیط مطالعه · LEARN · PLAN · ACHIEVE':'LEARN · PLAN · ACHIEVE','ذخیره شد':'Saved','ذخیره در حال انجام':'Saving','ذخیره نشد':'Save failed',
+    'بخش‌ها':'WORKSPACE','خانه':'Home','برنامه':'Planner','کارها':'Tasks','زمان‌سنج':'Timer','گزارش':'Insights','مرور':'Review','بازگشت به آزمون‌ها':'Back to exams',
+    'حالت تاریک':'Dark mode','حالت روشن':'Light mode','تغییر پوسته':'Toggle theme','تنظیم نور':'Light settings','تنظیم نور رنگی':'Light settings','تغییر نورپردازی':'Lighting','خاموش کردن نورپردازی':'Turn lighting off','روشن کردن نورپردازی':'Turn lighting on','حرکت رنگ‌ها: روشن':'Ambient motion: on','حرکت نور: روشن':'Ambient motion: on','حرکت نور: خاموش':'Ambient motion: off',
+    'نورپردازی':'LIGHTING','آرام':'Calm','متعادل':'Balanced','زنده':'Vivid','حرکت':'Motion','چرخش طیف':'Spectrum','شفق':'Aurora','موج':'Wave','تنفسی':'Pulse','ثابت':'Static','رنگ':'Palette','طیف رنگین‌کمانی':'Spectrum','اقیانوسی':'Ocean','شفق قطبی':'Aurora','سحابی':'Nebula','غروب':'Sunset','نعنایی':'Mint','یخی':'Ice','رز':'Rose','زمردی':'Emerald','کهربایی':'Amber','سایبر':'Cyber','مونوکروم':'Monochrome','سفارشی':'Custom','شدت':'Intensity','سرعت':'Speed','لبه':'Edge','هاله':'Glow','رنگ‌های دلخواه':'Custom colors','واکنش':'Hover response','خاموش':'Off','نرم':'Soft','درخشان':'Bright','بالاآمدن':'Lift','تغییر چیدمان این دستگاه':'Change this device layout',
+    'خلاصهٔ روز':'DAILY OVERVIEW','خلاصه روز':'DAILY OVERVIEW','امروز':'Today','کارهای امروزت؛ بعد فقط قدم بعدی را شروع کن.':'A clear view of today. Take the next step.','تمرکز امروز':'TODAY’S FOCUS','در حال مطالعه':'Studying now','آمادهٔ شروع':'Ready to focus','آماده':'Ready','ساعت':'hr','دقیقه':'min','از':'of','هدف روزانه':'daily goal','قدم بعدی':'UP NEXT','شروع این کار':'Start session','شروع این فعالیت':'Start session','برنامهٔ بعدی مشخص نیست':'No next session','یک فعالیت کوتاه اضافه کن تا شروع ساده‌تر شود.':'Add a short session to get started.','افزودن برنامه':'Add plan',
+    'تست‌های امروز':'Tests today','تست امروز':'Tests today','درست':'Correct','غلط':'Incorrect','نزده':'Blank','کارهای انجام‌شده':'Tasks completed','چک‌لیست امروز':'Today’s checklist','جلسه‌های مطالعه':'Study sessions','ثبت امروز':'Logged today','مرورهای رسیده':'Reviews due','از سؤال‌های خود آزمون‌ها':'From your own tests','شروع سریع':'QUICK START','بدون پرکردن فرم':'One tap, no form','ریتم این هفته':'THIS WEEK','روز فعال':'active days','تقسیم زمان درس‌ها':'Study time by subject','نتیجهٔ تست امروز':'Today’s test results','نتیجه تست امروز':'Today’s test results','یک یادآوری کوچک':'A small reminder','مرور سؤال‌ها':'Review questions','فهرست امروز خالی است.':'Your list is empty today.','فهرست امروز خالی است؛ از چند گزینهٔ بالا شروع کن.':'Your list is empty today. Choose a quick action above.',
+    'برنامه هفتگی':'WEEKLY PLAN','تکرار هفته بعد':'Repeat next week','فعالیت':'Session','افزودن فعالیت':'Add session','افزودن فعالیت':'Add session','ترتیب روز':'DAILY ORDER','فعالیت‌های ساعت‌دار و بدون ساعت ثابت کنار هم مدیریت می‌شوند.':'Flexible sessions, with or without a set time.','برنامه به ترتیب انتخاب و اولویت تو نمایش داده می‌شود؛ تعیین ساعت برای هیچ فعالیتی اجباری نیست.':'Your sessions are shown in your chosen order. Times are optional.','فعالیت‌های این روز':'TODAY’S SESSIONS','برای این روز برنامه‌ای نداری. با «فعالیت» یک مورد اضافه کن.':'No sessions yet. Add one to get started.','بدون ساعت':'Flexible','بدون ساعت ثابت':'No fixed time','انجام شد':'Completed','ویرایش':'Edit','حذف':'Delete','برای جابه‌جایی بکش':'Drag to reorder','کار':'Task','درس':'Subject','شروع (اختیاری)':'Start (optional)','زمان انعطاف‌پذیر؛ بدون ساعت ثابت':'Flexible time · no fixed hour','مدت':'Duration','ذخیره':'Save','لغو':'Cancel','تکرار':'Repeat','امروز':'Today','هفته بعد':'Next week','انتخاب درس…':'Select a subject…','سایر / عمومی':'Other / General',
+    'کارهای امروز':'TODAY’S TASKS','افزودن سریع':'QUICK ADD','روز مطالعاتی':'Full study day','روز سبک':'Light day','روز آزمون':'Test day','کپی دیروز':'Copy yesterday','برداشتن تیک‌ها':'Uncheck all','تیک همه کارها':'Complete all','پاک‌کردن انجام‌شده‌ها':'Clear completed','نام کار دلخواه':'Custom task name','کار دلخواه':'Custom task','افزودن':'Add','نمایش':'Show','کار دیگر':'Other task','مطالعه کتاب':'Read','زبان انگلیسی':'English','تست کوتاه':'Quick test','بررسی غلط‌ها':'Review mistakes',
+    'تمرکز':'FOCUS','زمان واقعی را ثبت کن؛ با رسیدن به هدف، زنگ می‌زند.':'Track focused time and get an alert at your goal.','شروع':'Start','مکث':'Pause','ادامه':'Resume','پایان و ذخیره':'Finish & save','تنظیم زمان‌سنج':'TIMER SETTINGS','هدف اختیاری':'Optional goal','زنگ بعد از':'Alert after','بدون هدف':'No goal','زمان هدف رسید.':'Goal reached.','پخش صدا':'Play sound','هنوز جلسه‌ای ذخیره نشده.':'No sessions saved yet.','جلسه‌های اخیر':'RECENT SESSIONS','هنگام بسته‌بودن کامل مرورگر، صدای زنگ قابل تضمین نیست؛ با بازگشت به صفحه، زمان دوباره محاسبه می‌شود.':'Audio alerts may not play while the browser is closed. Time is recalculated when you return.',
+    'گزارش و نمودار':'INSIGHTS & ANALYTICS','گزارش‌ها':'Insights','زمان مطالعه، برنامه، کارها و تست‌های ثبت‌شده':'Study time, plans, tasks and test activity','از':'From','تا':'To','همه درس‌ها':'All subjects','۷ روز':'7 days','۳۰ روز':'30 days','این ماه':'This month','همه':'All','زمان مطالعه':'Study time','جلسه‌ها':'Sessions','تست‌ها':'Tests','زمان برنامه':'Planned time','در بازه':'In range','ثبت‌شده در پاسخ‌برگ':'Logged in answer sheet','فعالیت‌های برنامه‌ریزی‌شده':'Planned sessions','زمان مطالعه در روزها':'Daily study time','برنامه در برابر مطالعه':'Planned vs. actual','واقعی در برابر برنامه':'Actual vs. planned','سهم هر درس از زمان':'Time by subject','نوع فعالیت':'Activity type','تفکیک زمان جلسه‌ها':'Session breakdown','تعداد تست در روزها':'Daily test count','نتیجه تست‌ها':'Test results','تعداد تست به تفکیک درس':'Tests by subject','گزارش روزانه':'DAILY SUMMARY','روز':'Day','مطالعه':'Study','جلسه':'Session','کارها':'Tasks','تست':'Tests','پاسخ‌داده':'Answered','پاسخ‌داده بدون تصحیح':'Answered · ungraded','نامشخص':'Unknown','خروجی گزارش':'EXPORT','بازه و بخش‌ها را انتخاب کن':'Choose a date range and sections','خلاصه روزانه':'Daily summary','خروجی Excel':'Export Excel','خروجی CSV':'Export CSV','PDF روزانه / گزارش تجمیعی بازه':'Daily PDF / range report','۷ فایل PDF روزانه جداگانه':'7 daily PDF files','پشتیبان کامل':'Full backup','حداقل یک بخش برای خروجی انتخاب کن.':'Select at least one section to export.',
+    'صف مرور':'Review queue','هنوز سؤالی به صف مرور اضافه نشده':'No questions in your review queue yet','فیلترها را کمی بازتر کن یا عبارت جست‌وجو را تغییر بده.':'Broaden the filters or change your search.','همه':'All','باقی‌مانده':'Open','انجام‌شده':'Completed','مهم':'Important','علامت‌دار':'Flagged','فصل':'Chapter','منبع':'Source','سؤال':'Question','سؤالات':'Questions','نوبت بعد':'Next review','معوق':'Overdue','بدون مرور فوری':'Nothing due','زمان‌بندی شده':'Scheduled','افزودن به برنامه':'Add to plan','بستن':'Close','لغو':'Cancel','بازگشت':'Back','جست‌وجو':'Search','فیلتر':'Filter','پاک‌کردن':'Clear','انتخاب تاریخ':'Choose date',
+    'ذخیره نشد':'Save failed','این کار از فهرست امروز حذف شود؟':'Remove this task from today’s list?','تعداد':'Count','انجام نشده':'Not completed','انجام‌شده':'Completed','انجام‌نشده':'Not completed','این فعالیت حذف شود؟':'Delete this session?','این زمان با فعالیت دیگری تداخل دارد. با همین زمان ذخیره شود؟':'This time overlaps another session. Save anyway?','اطلاعات انتخاب‌شده جایگزین اطلاعات فعلی شود؟ قبل از جایگزینی یک پشتیبان موقت ساخته شده است.':'Replace the selected data? A temporary backup has been created.','بازیابی انجام شد. صفحه دوباره بارگذاری می‌شود.':'Restore complete. The page will reload.','فایل پشتیبان معتبر یا قابل‌شناسایی نیست.':'This backup file is invalid or unsupported.','پشتیبان موقت ساخته نشد؛ بازیابی لغو شد تا اطلاعات فعلی امن بماند.':'Could not create a temporary backup. Restore was cancelled to protect current data.',
+    'زیست‌شناسی':'Biology','شیمی':'Chemistry','فیزیک':'Physics','ریاضی':'Mathematics','زمین‌شناسی':'Geology','تست‌زنی':'Practice tests','تحلیل آزمون':'Test analysis','جمع‌بندی':'Summary','مطالعه کتاب':'Reading','مطالعه':'Study','زبان':'Language','کار دیگر':'Other',
+    'سؤال برای مرور داری':'questions due for review','رفتن به مرور':'Open review','باز کردن مرور سؤال‌ها':'Open review','باز کردن محیط مطالعه':'Open Study Space','بازکردن فهرست بخش‌ها':'Open navigation','بستن فهرست':'Close navigation','فهرست بخش‌ها':'Navigation','تغییر پوسته':'Toggle theme','بازگردانی پشتیبان':'Restore backup','بازیابی پشتیبان':'Restore backup','تغییر چیدمان این دستگاه':'Device layout'
+  };
+  Object.assign(EN,{
+    'عمومی':'General','بدون ساعت':'No time','کپی دیروز':'Copy yesterday','تغییر اولویت':'Change priority','چیدمان این دستگاه':'This device layout','تشخیص خودکار':'Auto detect','سیستم / کامپیوتر':'Desktop','تبلت':'Tablet','گوشی':'Phone','انتخاب فقط روی همین دستگاه ذخیره می‌شود.':'Saved on this device only.',
+    '+ افزودن درس':'Add subject','+ افزودن منبع':'Add source','+ افزودن فصل':'Add chapter','افزودن فصل':'Add chapter','آزمون جدید':'New test','نام آزمون':'Test name','از سؤال':'From question','تا سؤال':'To question','زمان هر تست':'Time per question','۱ دقیقه':'1 min','۱ دقیقه و ۱۰ ثانیه':'1 min 10 sec','۱ دقیقه و ۱۵ ثانیه':'1 min 15 sec','۱ دقیقه و ۲۰ ثانیه':'1 min 20 sec','۱ دقیقه و ۳۰ ثانیه':'1 min 30 sec','۲ دقیقه':'2 min','ساخت آزمون':'Create test','انصراف از ویرایش':'Cancel editing','☰ نمایش کتاب‌ها و آزمون‌ها':'☰ Show books & tests','🌙 حالت تاریک':'🌙 Dark mode','☀️ حالت روشن':'☀️ Light mode','⏱ زمان آزمون':'⏱ Test timer','＋۱':'+1','−۱':'−1','📊 تاریخچهٔ جلسات':'📊 Session history','🔀 ترتیب تصادفی: خاموش':'🔀 Shuffle: off','۱۸ث':'18 sec'
+  });
+  const entries=Object.entries(EN).sort((a,b)=>b[0].length-a[0].length);
+  const digits={'۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
+  function translate(s){
+    let t=String(s??'');
+    const trimmed=t.trim();
+    if(EN[trimmed])t=t.replace(trimmed,EN[trimmed]);
+    else if(/[\u0600-\u06ff]/.test(t)){
+      for(const [fa,en] of entries){if((fa.includes(' ')||fa.length>=12)&&t.includes(fa))t=t.split(fa).join(en);}
+    }
+    t=t.replace(/[۰-۹٠-٩]/g,d=>digits[d]||d).replace(/٪/g,'%').replace(/٫/g,'.').replace(/،/g,',');
+    t=t.replace(/^(\d+) از (\d+) انجام‌شده$/,'$1 of $2 completed')
+       .replace(/^از (.+) هدف روزانه$/,'of $1 daily goal')
+       .replace(/^(\d+) روز فعال · میانگین (.+)$/,'$1 active days · average $2')
+       .replace(/^تعداد (\d+) کار انجام‌شده حذف شوند؟$/,'Delete $1 completed tasks?')
+       .replace(/^نمایش (\d+) از (\d+) کار$/,'Showing $1 of $2 tasks')
+       .replace(/^نمایش (\d+) (.+) دیگر · (\d+) از (\d+)$/,'Show $1 more · $3 of $4')
+       .replace(/(\d+(?:\.\d+)?)\s*ساعت/g,'$1 hr')
+       .replace(/(\d+(?:\.\d+)?)\s*دقیقه/g,'$1 min')
+       .replace(/(\d+(?:\.\d+)?)\s*ث(?![\u0600-\u06ff])/g,'$1 sec')
+       .replace(/(\d+)\s*تست/g,'$1 tests')
+       .replace(/(\d+)\s*جلسه/g,'$1 sessions')
+       .replace(/(\d+)\s*سؤال/g,'$1 questions')
+       .replace(/(\d+)\s*روز/g,'$1 days')
+       .replace(/(\d+(?:\.\d+)?\s*(?:hr|min|sec))\s+و\s+(\d+(?:\.\d+)?\s*(?:hr|min|sec))/g,'$1 and $2')
+       .replace(/درست:\s*(\d+)/g,'Correct: $1')
+       .replace(/غلط:\s*(\d+)/g,'Incorrect: $1')
+       .replace(/نزده:\s*(\d+)/g,'Blank: $1')
+       .replace(/درصد:\s*(\d+)/g,'Score: $1');
+    return t;
+  }
+  function translateNode(node){
+    if(!node||node.nodeType!==Node.TEXT_NODE||!node.nodeValue.trim())return;
+    if(node.parentElement?.closest('script,style,textarea,input,select,option[data-user-content],code,pre,[data-no-translate],[data-user-content],.user-content,.custom-content,[contenteditable="true"]'))return;
+    const live=node.nodeValue,previous=renderedText.get(node);
+    if(!originalText.has(node)|| (previous!==undefined && live!==previous)) originalText.set(node,live);
+    const source=originalText.get(node),next=currentLanguage==='en'?translate(source):source;
+    if(next!==live){node.nodeValue=next;renderedText.set(node,next);}else renderedText.set(node,live);
+  }
+  function translateElement(el){
+    if(!(el instanceof Element))return;
+    let attrs=originalAttrs.get(el);
+    if(!attrs){attrs={};for(const attr of ['dir','aria-label','title','placeholder','data-tip'])attrs[attr]=el.getAttribute(attr);originalAttrs.set(el,attrs);}
+    if(el.hasAttribute('dir') && el.id!=='studyOS') el.setAttribute('dir',currentLanguage==='fa'?'rtl':'ltr');
+    for(const attr of ['aria-label','title','placeholder','data-tip']){
+      const live=el.getAttribute(attr),key=attr+'|'+currentLanguage;
+      if(!el.__studyOsOriginalAttrs)el.__studyOsOriginalAttrs={};
+      if(!Object.prototype.hasOwnProperty.call(el.__studyOsOriginalAttrs,attr))el.__studyOsOriginalAttrs[attr]=live;
+      const source=el.__studyOsOriginalAttrs[attr];
+      if(source!==null){const next=currentLanguage==='en'?translate(source):source;if(next!==live)el.setAttribute(attr,next);}
+    }
+    if(el.tagName==='OPTION' && !el.hasAttribute('data-user-content')){
+      const node=el.firstChild;if(node&&node.nodeType===Node.TEXT_NODE)translateNode(node);
+    }
+  }
+  function setLanguage(language){
+    currentLanguage=language==='en'?'en':'fa';
+    try{localStorage.setItem(LANG_KEY,currentLanguage)}catch(e){}
+    document.documentElement.lang=currentLanguage;
+    document.documentElement.dir=currentLanguage==='fa'?'rtl':'ltr';
+    if(document.title)document.title=currentLanguage==='fa'?'Study OS — محیط مطالعه':'Study OS — Spatial Edition';
+    scan(document.body);
+    const button=$('osLanguageToggleV98');
+    if(button){button.textContent=currentLanguage==='fa'?'EN':'فا';button.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';button.setAttribute('aria-label',button.title);}
+    const preview=$('osFontPreviewV97');if(preview)preview.textContent=currentLanguage==='fa'?'آرام‌تر و متمرکزتر مطالعه کن.':'A calmer way to focus.';
+    document.dispatchEvent(new CustomEvent('studyos:language-changed',{detail:{language:currentLanguage}}));
+  }
+  function scan(root){
+    if(!root)return;
+    if(root.nodeType===Node.TEXT_NODE){translateNode(root);return;}
+    if(root.nodeType===Node.ELEMENT_NODE){translateElement(root);root.querySelectorAll?.('*').forEach(translateElement);}
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+    let n;while((n=walker.nextNode()))translateNode(n);
+  }
+  document.documentElement.lang=currentLanguage;document.documentElement.dir=currentLanguage==='fa'?'rtl':'ltr';
+  if(document.title)document.title=currentLanguage==='fa'?'Study OS — محیط مطالعه':'Study OS — Spatial Edition';
+  scan(document.body);
+  const observer=new MutationObserver(records=>{
+    for(const record of records){
+      if(record.type==='characterData')translateNode(record.target);
+      record.addedNodes?.forEach(n=>scan(n));
+    }
+  });
+  if(document.body)observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+
+  // Typography settings are local per device, just like display preferences.
+  const fontButton=$('osFontToggle');
+  let fontPanel=$('osFontPanelV97');
+  if(fontButton&&!$('osLanguageToggleV98')){const b=document.createElement('button');b.type='button';b.id='osLanguageToggleV98';b.className=fontButton.className;b.textContent=currentLanguage==='fa'?'EN':'فا';b.title=currentLanguage==='fa'?'Switch to English':'تغییر زبان به فارسی';b.setAttribute('aria-label',b.title);fontButton.parentElement.insertBefore(b,fontButton);b.addEventListener('click',()=>setLanguage(currentLanguage==='fa'?'en':'fa'));}
+  const saved=(()=>{try{return localStorage.getItem(FONT_KEY)||'Manrope'}catch(e){return 'Manrope'}})();
+  function loadFont(name){
+    const chosen=FONTS[name]?name:'Manrope';
+    const linkId='studyOsFontCatalogV97';
+    if(!$('studyOsFontCatalogV97')){
+      const link=document.createElement('link');link.id=linkId;link.rel='stylesheet';
+      link.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Estedad:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
+      document.head.appendChild(link);
+    }
+    document.documentElement.style.setProperty('--study-font',FONTS[chosen].family);
+    $('studyOS')?.style.setProperty('--study-font',FONTS[chosen].family);
+    document.documentElement.dataset.studyFont=chosen;
+    try{localStorage.setItem(FONT_KEY,chosen)}catch(e){}
+    const select=$('osFontChoiceV97');if(select&&select.value!==chosen)select.value=chosen;
+    const preview=$('osFontPreviewV97');if(preview){preview.style.fontFamily=FONTS[chosen].family;preview.textContent='A calmer way to focus.';}
+    if(fontButton){fontButton.title='Typography · '+chosen;fontButton.setAttribute('aria-label','Typography · '+chosen)}
+  }
+  function positionFontPanel(){
+    if(!fontButton||!fontPanel)return;
+    const r=fontButton.getBoundingClientRect(),w=Math.min(310,innerWidth-24);
+    let left=Math.max(12,Math.min(innerWidth-w-12,r.right-w));
+    let top=r.bottom+10;
+    if(top+fontPanel.offsetHeight>innerHeight-12)top=Math.max(12,r.top-fontPanel.offsetHeight-10);
+    fontPanel.style.left=left+'px';fontPanel.style.top=top+'px';
+  }
+  function setFontPanel(open){
+    if(!fontPanel)return;
+    fontPanel.hidden=!open;fontButton?.setAttribute('aria-expanded',String(open));
+    if(open){positionFontPanel();fontPanel.querySelector('select')?.focus();}
+  }
+  function createFontPanel(){
+    if(!fontButton||fontPanel)return;
+    fontPanel=document.createElement('section');fontPanel.id='osFontPanelV97';fontPanel.hidden=true;
+    fontPanel.setAttribute('aria-label','Typography settings');fontPanel.innerHTML=`
+      <div class="font-panel-head"><span>TYPEFACE</span><span aria-hidden="true">Aa</span></div>
+      <label for="osFontChoiceV97">Interface font<select id="osFontChoiceV97">${Object.keys(FONTS).map(n=>`<option value="${n}">${n}</option>`).join('')}</select></label>
+      <div class="font-preview" id="osFontPreviewV97">A calmer way to focus.</div>
+      <div class="font-panel-footer"><span class="font-panel-note">Saved on this device</span><button type="button" id="osFontResetV97">Reset</button></div>`;
+    document.body.appendChild(fontPanel);
+    const select=$('osFontChoiceV97');select.addEventListener('change',()=>loadFont(select.value));
+    $('osFontResetV97').addEventListener('click',()=>{loadFont('Manrope');select.value='Manrope'});
+    fontButton.addEventListener('click',ev=>{ev.stopPropagation();setFontPanel(fontPanel.hidden)});
+    document.addEventListener('pointerdown',ev=>{if(fontPanel.hidden)return;if(!fontPanel.contains(ev.target)&&!fontButton.contains(ev.target))setFontPanel(false)},true);
+    document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!fontPanel.hidden){setFontPanel(false);fontButton.focus()}});
+    window.addEventListener('resize',()=>{if(!fontPanel.hidden)positionFontPanel()});
+    window.addEventListener('scroll',()=>{if(!fontPanel.hidden)positionFontPanel()},true);
+  }
+  createFontPanel();loadFont(saved);setLanguage(currentLanguage);
+  if(fontButton){fontButton.textContent='Aa';fontButton.title='Typography';fontButton.setAttribute('aria-label','Typography');fontButton.setAttribute('aria-expanded','false');}
+  // The navigation rail is permanently anchored. The legacy drawer controls are deliberately inert/hidden.
+  const navToggle=$('osNavToggle');if(navToggle){navToggle.style.display='none';navToggle.onclick=null;}
+  const navClose=$('osNavClose');if(navClose)navClose.style.display='none';
+  const backdrop=$('osNavBackdrop');if(backdrop)backdrop.style.display='none';
+  // Keep the new English shell labels and icons aligned after tab rerenders.
+  document.querySelectorAll('#sTabs [data-tab]').forEach(btn=>{btn.setAttribute('dir','ltr');});
+  document.querySelectorAll('#studyOS [dir="rtl"]').forEach(el=>{el.setAttribute('dir','ltr')});
+  // Expose an intentionally small public preference hook for other Study OS surfaces.
+  window.StudyOSSetFontFamilyV97=loadFont;
+  window.StudyOSSetLanguageV98=setLanguage;
+})();
