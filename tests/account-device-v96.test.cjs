@@ -67,7 +67,7 @@ const checks = [
     assert.match(admin, /body\.deviceId/);
     assert.match(admin, /\.eq\('id', deviceId\)/);
     assert.match(admin, /approval_status: approved \? 'approved' : 'rejected'/);
-    assert.match(admin, /callerProfile\.approval_status !== 'approved'/);
+    assert.match(admin, /const isPrimaryAdmin = callerProfile\?\.role === 'admin' && callerProfile\?\.approved === true && callerProfile\?\.approval_status === 'approved'/);
   }],
   ['direct invitations are disabled in favor of self-signup approval requests', () => {
     assert.match(cloud, /درخواست ساخت حساب/);
@@ -77,7 +77,7 @@ const checks = [
   }],
   ['account manager UI exposes approvals and current device controls', () => {
     assert.match(cloud, /sosCloudAdminPanel/);
-    assert.match(cloud, /dataset\.accountAction = 'approve_account'/);
+    assert.match(cloud, /appendAdminAction\(actions, 'تأیید حساب', 'approve', \{ accountAction: 'approve_account'/);
     assert.match(cloud, /dataset.revokeDevice = row.device_key/);
     assert.match(cloud, /dataset.restoreDevice = row.id/);
     assert.match(cloud, /dataset.adminRestoreDevice = device.id/);
