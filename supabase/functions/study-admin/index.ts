@@ -18,8 +18,10 @@ Deno.serve(async (req) => {
   const url = Deno.env.get('SUPABASE_URL');
   const publishableMap = JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS') || '{}');
   const secretMap = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}');
-  const anon = publishableMap.default || Deno.env.get('SUPABASE_ANON_KEY') || Deno.env.get('SUPABASE_PUBLISHABLE_KEY');
-  const service = secretMap.default || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SUPABASE_SECRET_KEY');
+  const anon = Deno.env.get('SUPABASE_ANON_KEY') || publishableMap.default || Deno.env.get('SUPABASE_PUBLISHABLE_KEY');
+  // Use the legacy JWT service key first with supabase-js v2. Supabase keeps legacy keys valid through 2026;
+  // a future migration to sb_secret should use @supabase/server or an apikey-only transport.
+  const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || secretMap.default || Deno.env.get('SUPABASE_SECRET_KEY');
   if (!url || !anon || !service) return json({ error: 'Supabase server credentials are not configured' }, 503);
   const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
   if (!token) return json({ error: 'Authentication required' }, 401);
@@ -38,7 +40,7 @@ Deno.serve(async (req) => {
 
   // Admin privilege is assigned only by trusted database migration/administration, never by browser input.
   const isApprovedManager = callerProfile?.role === 'manager' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
-  if (['list', 'approve_account', 'reject_account', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only an approved Study OS admin can manage account approvals and device access' }, 403);
+  if (['list', 'approve_account', 'reject_account', 'set_user_role', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only an approved Study OS admin can manage account approvals and device access' }, 403);
   if (['list_shared', 'view_shared'].includes(action) && !isPrimaryAdmin && !isApprovedManager) return json({ error: 'An approved manager role is required' }, 403);
 
   try {
@@ -67,6 +69,27 @@ Deno.serve(async (req) => {
       if (error) throw error;
       if (!target) return json({ error: 'Account not found' }, 404);
       await audit(admin, caller.id, userId, userId, approved ? 'approve_account' : 'reject_account', {});
+      return json({ ok: true, account: target });
+    }
+    if (action === 'set_user_role') {
+      const userId = String(body.userId || '');
+      const requestedRole = String(body.role || '');
+      if (!userId || userId === caller.id) return json({ error: 'A different account id is required' }, 400);
+      if (!['user', 'manager'].includes(requestedRole)) return json({ error: 'Only user or manager roles are allowed' }, 400);
+      const { data: existing, error: existingError } = await admin.from('study_os_user_profiles')
+        .select('user_id,role,approved,approval_status')
+        .eq('user_id', userId).maybeSingle();
+      if (existingError) throw existingError;
+      if (!existing) return json({ error: 'Account not found' }, 404);
+      if (existing.role === 'admin') return json({ error: 'Primary administrator roles cannot be changed here' }, 403);
+      if (existing.approved !== true || existing.approval_status !== 'approved') return json({ error: 'Approve the account before changing its role' }, 409);
+      const { data: target, error } = await admin.from('study_os_user_profiles')
+        .update({ role: requestedRole, updated_at: new Date().toISOString() })
+        .eq('user_id', userId)
+        .select('user_id,email,role,approved,approval_status')
+        .single();
+      if (error) throw error;
+      await audit(admin, caller.id, userId, userId, 'set_user_role', { previousRole: existing.role, role: requestedRole });
       return json({ ok: true, account: target });
     }
     if (action === 'list_all_devices') {

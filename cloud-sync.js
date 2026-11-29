@@ -20,7 +20,7 @@
     'plannerSubject', 'taskSubject', 'selectedGoal', 'sessionKind', 'alarmEnabled'
   ];
   var DEVICE_LOCAL_GOAL_SETTINGS = ['focusGoalModeV68'];
-  var state = { session: null, syncing: false, dirty: false, applying: false, panelOpen: false, installPrompt: null, poll: null, pollCount: 0, localRevision: 0, lastLocalChangeAt: 0, queuedRemote: null, realtime: null, realtimeReady: false, realtimeTopic: null, joinRef: null, heartbeat: null, reconnectTimer: null, reconnectAttempt: 0, stopRealtime: false, syncRetryTimer: null, syncRetryAttempt: 0, startupRetryTimer: null, startupRetryAttempt: 0, deviceHeartbeatTimer: null, adminRefreshTimer: null, adminRefreshDebounceTimer: null, approvalCheckTimer: null, profile: null, deviceKey: null, currentDeviceId: null, deviceAccessRevoked: false };
+  var state = { session: null, syncing: false, dirty: false, applying: false, panelOpen: false, installPrompt: null, poll: null, pollCount: 0, localRevision: 0, lastLocalChangeAt: 0, queuedRemote: null, realtime: null, realtimeReady: false, realtimeTopic: null, joinRef: null, heartbeat: null, reconnectTimer: null, reconnectAttempt: 0, stopRealtime: false, syncRetryTimer: null, syncRetryAttempt: 0, startupRetryTimer: null, startupRetryAttempt: 0, deviceHeartbeatTimer: null, adminRefreshTimer: null, adminRefreshDebounceTimer: null, approvalCheckTimer: null, profile: null, deviceKey: null, currentDeviceId: null, deviceAccessRevoked: false, adminUsers: [], adminDevices: [], adminTab: 'accounts' };
 
   function byId(id) { return document.getElementById(id); }
   function readJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; } }
@@ -355,45 +355,149 @@
     }, 2500);
   }
   function refreshAdminAccounts() {
-    if (!state.profile || state.profile.role !== 'admin' || !state.profile.approved) return Promise.resolve();
-    return edgeRequest('list').then(function (data) { renderAdminAccounts(data.users || [], data.devices || []); })
-      .catch(function (err) { var host = byId('sosCloudAdminList'); if (host) host.textContent = 'دریافت حساب‌ها انجام نشد: ' + err.message; });
-  }
-  function renderAdminAccounts(users, devices) {
-    var host = byId('sosCloudAdminList'); if (!host) return;
-    host.textContent = '';
-    if (!users.length) { appendText(host, 'div', 'sos-cloud-empty', 'درخواستی ثبت نشده است.'); return; }
-    users.forEach(function (user) {
-      var card = document.createElement('article'); card.className = 'sos-cloud-account';
-      var pending = user.approval_status === 'pending' || (!user.approval_status && !user.approved);
-      var rejected = user.approval_status === 'rejected';
-      var userDevices = devices.filter(function (d) { return d.user_id === user.user_id; });
-      var onlineCount = userDevices.filter(function (d) { return d.online && d.status === 'active'; }).length;
-      appendText(card, 'strong', '', user.email || user.user_id);
-      appendText(card, 'span', 'sos-cloud-state ' + (pending ? '' : rejected ? '' : 'online'), pending ? 'در انتظار تأیید' : rejected ? 'رد شده' : 'فعال');
-      appendText(card, 'small', '', 'دستگاه‌ها: ' + userDevices.filter(function (d) { return d.status === 'active'; }).length + ' از ۳ · آنلاین: ' + onlineCount);
-      userDevices.forEach(function (device) {
-        var activityLabel = device.activity_state === 'background' ? 'پس‌زمینه' : device.activity_state === 'idle' ? 'بدون فعالیت' : 'فعال';
-        var devicePresence = device.status === 'revoked' ? 'دسترسی لغوشده' : device.online ? 'آنلاین' : 'آفلاین';
-        var dline = appendText(card, 'small', 'sos-cloud-admin-device', (device.online && device.status === 'active' ? '● ' : '○ ') + (device.device_label || 'دستگاه') + ' — ' + devicePresence + ' · ' + (device.current_section || 'داخل سامانه') + ' · ' + activityLabel);
-        if (device.status === 'active') {
-          var revoke = document.createElement('button'); revoke.type = 'button'; revoke.className = 'secondary'; revoke.textContent = 'قطع اتصال'; revoke.dataset.adminRevokeDevice = device.id; card.appendChild(revoke);
-        } else if (device.status === 'revoked') {
-          var restore = document.createElement('button'); restore.type = 'button'; restore.className = 'secondary'; restore.textContent = 'فعال‌سازی دوباره'; restore.dataset.adminRestoreDevice = device.id; card.appendChild(restore);
-        }
-      });
-      if (pending) {
-        var actions = document.createElement('div'); actions.className = 'sos-cloud-actions';
-        var approve = document.createElement('button'); approve.type = 'button'; approve.textContent = 'تأیید حساب'; approve.dataset.accountAction = 'approve_account'; approve.dataset.userId = user.user_id;
-        var reject = document.createElement('button'); reject.type = 'button'; reject.className = 'secondary'; reject.textContent = 'رد درخواست'; reject.dataset.accountAction = 'reject_account'; reject.dataset.userId = user.user_id;
-        actions.appendChild(approve); actions.appendChild(reject); card.appendChild(actions);
-      }
-      host.appendChild(card);
+    if (!state.profile || state.profile.role !== 'admin' || !state.profile.approved) return Promise.resolve(null);
+    var refresh = byId('sosCloudAdminRefresh');
+    if (refresh) refresh.disabled = true;
+    return edgeRequest('list').then(function (data) {
+      state.adminUsers = Array.isArray(data.users) ? data.users : [];
+      state.adminDevices = Array.isArray(data.devices) ? data.devices : [];
+      renderAdminAccounts(state.adminUsers, state.adminDevices);
+      return data;
+    }).catch(function (err) {
+      var host = byId('sosCloudAdminAccounts');
+      if (host) { host.textContent = ''; appendText(host, 'div', 'sos-cloud-empty sos-cloud-error', 'دریافت حساب‌ها انجام نشد: ' + err.message); }
+      note('دریافت اطلاعات مدیریت انجام نشد: ' + err.message, true);
+      return null;
+    }).then(function (result) {
+      if (refresh) refresh.disabled = false;
+      return result;
     });
   }
+  function adminBadge(label, tone) {
+    var el = document.createElement('span');
+    el.className = 'sos-admin-badge ' + (tone || 'neutral');
+    el.textContent = label;
+    return el;
+  }
+  function appendAdminAction(parent, label, action, attrs, secondary) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = secondary ? 'secondary sos-admin-action' : 'sos-admin-action';
+    b.textContent = label;
+    Object.keys(attrs || {}).forEach(function (key) { b.dataset[key] = attrs[key]; });
+    b.dataset.action = action;
+    parent.appendChild(b);
+    return b;
+  }
+  function renderAdminAccounts(users, devices) {
+    state.adminUsers = Array.isArray(users) ? users : [];
+    state.adminDevices = Array.isArray(devices) ? devices : [];
+    var accountsHost = byId('sosCloudAdminAccounts');
+    var devicesHost = byId('sosCloudAdminDevices');
+    var statsHost = byId('sosCloudAdminStats');
+    if (!accountsHost || !devicesHost || !statsHost) return;
+    accountsHost.textContent = ''; devicesHost.textContent = ''; statsHost.textContent = '';
+    var allUsers = state.adminUsers, allDevices = state.adminDevices;
+    var pendingCount = allUsers.filter(function (u) { return u.approval_status === 'pending' || (!u.approval_status && !u.approved); }).length;
+    var activeDevices = allDevices.filter(function (d) { return d.status === 'active'; });
+    var onlineDevices = activeDevices.filter(function (d) { return d.online === true; });
+    [
+      ['حساب‌ها', allUsers.length],
+      ['در انتظار بررسی', pendingCount],
+      ['دستگاه‌های فعال', activeDevices.length],
+      ['آنلاین', onlineDevices.length]
+    ].forEach(function (item) {
+      var card = document.createElement('div'); card.className = 'sos-admin-stat';
+      appendText(card, 'span', 'sos-admin-stat-label', item[0]);
+      appendText(card, 'strong', 'sos-admin-stat-value', item[1]);
+      statsHost.appendChild(card);
+    });
+    var query = (byId('sosCloudAdminSearch') && byId('sosCloudAdminSearch').value || '').trim().toLowerCase();
+    var accountFilter = byId('sosCloudAdminAccountFilter') ? byId('sosCloudAdminAccountFilter').value : 'all';
+    var deviceFilter = byId('sosCloudAdminDeviceFilter') ? byId('sosCloudAdminDeviceFilter').value : 'all';
+    var emailById = new Map(allUsers.map(function (u) { return [u.user_id, u.email || u.user_id]; }));
+    var filteredUsers = allUsers.filter(function (user) {
+      var status = user.approval_status || (user.approved ? 'approved' : 'pending');
+      var matchesStatus = accountFilter === 'all' || (accountFilter === 'pending' ? status === 'pending' : accountFilter === 'approved' ? status === 'approved' : status === 'rejected');
+      var email = String(user.email || user.user_id || '').toLowerCase();
+      var deviceText = allDevices.filter(function (d) { return d.user_id === user.user_id; }).map(function (d) { return d.device_label || ''; }).join(' ').toLowerCase();
+      return matchesStatus && (!query || email.indexOf(query) !== -1 || deviceText.indexOf(query) !== -1);
+    });
+    if (!filteredUsers.length) appendText(accountsHost, 'div', 'sos-cloud-empty', allUsers.length ? 'با این جست‌وجو یا فیلتر حسابی پیدا نشد.' : 'هنوز حسابی ثبت نشده است.');
+    filteredUsers.forEach(function (user) {
+      var status = user.approval_status || (user.approved ? 'approved' : 'pending');
+      var pending = status === 'pending', rejected = status === 'rejected';
+      var userDevices = allDevices.filter(function (d) { return d.user_id === user.user_id; });
+      var activeForUser = userDevices.filter(function (d) { return d.status === 'active'; });
+      var onlineForUser = activeForUser.filter(function (d) { return d.online === true; });
+      var card = document.createElement('article'); card.className = 'sos-admin-record';
+      var head = document.createElement('div'); head.className = 'sos-admin-record-head';
+      var identity = document.createElement('div'); identity.className = 'sos-admin-identity';
+      appendText(identity, 'strong', 'sos-admin-user-email user-content', user.email || user.user_id);
+      appendText(identity, 'span', 'sos-admin-user-meta', (user.role === 'admin' ? 'مدیر اصلی' : user.role === 'manager' ? 'مدیر آموزشی' : 'کاربر') + ' · ' + activeForUser.length + ' از ۳ دستگاه');
+      head.appendChild(identity);
+      head.appendChild(adminBadge(pending ? 'در انتظار بررسی' : rejected ? 'رد شده' : 'تأییدشده', pending ? 'warning' : rejected ? 'danger' : 'success'));
+      card.appendChild(head);
+      var detail = document.createElement('div'); detail.className = 'sos-admin-record-meta';
+      appendText(detail, 'span', '', 'دستگاه‌های آنلاین: ' + onlineForUser.length + ' از ' + activeForUser.length);
+      appendText(detail, 'span', '', 'کل دستگاه‌های ثبت‌شده: ' + userDevices.length);
+      card.appendChild(detail);
+      var actions = document.createElement('div'); actions.className = 'sos-admin-actions';
+      if (pending) {
+        appendAdminAction(actions, 'تأیید حساب', 'approve', { accountAction: 'approve_account', userId: user.user_id }, false);
+        appendAdminAction(actions, 'رد درخواست', 'reject', { accountAction: 'reject_account', userId: user.user_id }, true);
+      } else if (!rejected && user.role !== 'admin') {
+        var nextRole = user.role === 'manager' ? 'user' : 'manager';
+        var roleLabel = user.role === 'manager' ? 'برداشتن نقش مدیر آموزشی' : 'ارتقا به مدیر آموزشی';
+        appendAdminAction(actions, roleLabel, 'role', { accountRoleAction: 'set_user_role', userId: user.user_id, role: nextRole }, true);
+      }
+      if (actions.children.length) card.appendChild(actions);
+      accountsHost.appendChild(card);
+    });
+    var filteredDevices = allDevices.filter(function (device) {
+      var status = device.status === 'revoked' ? 'revoked' : device.online === true ? 'online' : 'offline';
+      var matchesStatus = deviceFilter === 'all' || status === deviceFilter;
+      var email = String(emailById.get(device.user_id) || '').toLowerCase();
+      var label = String(device.device_label || '').toLowerCase();
+      var section = String(device.current_section || '').toLowerCase();
+      return matchesStatus && (!query || email.indexOf(query) !== -1 || label.indexOf(query) !== -1 || section.indexOf(query) !== -1);
+    });
+    if (!filteredDevices.length) appendText(devicesHost, 'div', 'sos-cloud-empty', allDevices.length ? 'دستگاهی با این جست‌وجو یا فیلتر پیدا نشد.' : 'هنوز دستگاهی ثبت نشده است.');
+    filteredDevices.forEach(function (device) {
+      var online = device.status === 'active' && device.online === true;
+      var revoked = device.status === 'revoked';
+      var card = document.createElement('article'); card.className = 'sos-admin-record sos-admin-device-record';
+      var head = document.createElement('div'); head.className = 'sos-admin-record-head';
+      var identity = document.createElement('div'); identity.className = 'sos-admin-identity';
+      appendText(identity, 'strong', 'sos-admin-device-name user-content', device.device_label || 'دستگاه');
+      appendText(identity, 'span', 'sos-admin-user-meta user-content', emailById.get(device.user_id) || device.user_id);
+      head.appendChild(identity);
+      head.appendChild(adminBadge(revoked ? 'دسترسی لغوشده' : online ? 'آنلاین' : 'آفلاین', revoked ? 'danger' : online ? 'success' : 'neutral'));
+      card.appendChild(head);
+      var detail = document.createElement('div'); detail.className = 'sos-admin-record-meta';
+      appendText(detail, 'span', '', 'بخش فعال: ' + (device.current_section || 'داخل سامانه'));
+      appendText(detail, 'span', '', 'وضعیت فعالیت: ' + (device.activity_state === 'background' ? 'پس‌زمینه' : device.activity_state === 'idle' ? 'بدون فعالیت' : 'فعال'));
+      card.appendChild(detail);
+      var actions = document.createElement('div'); actions.className = 'sos-admin-actions';
+      if (device.status === 'active') appendAdminAction(actions, 'قطع دسترسی دستگاه', 'revoke-device', { adminRevokeDevice: device.id }, true);
+      else appendAdminAction(actions, 'بازگرداندن دسترسی', 'restore-device', { adminRestoreDevice: device.id }, false);
+      card.appendChild(actions);
+      devicesHost.appendChild(card);
+    });
+    document.querySelectorAll('#sosCloudAdminPanel [data-admin-tab]').forEach(function (tab) {
+      tab.classList.toggle('active', tab.dataset.adminTab === state.adminTab);
+      tab.setAttribute('aria-pressed', tab.dataset.adminTab === state.adminTab ? 'true' : 'false');
+    });
+    var accountArea = byId('sosCloudAdminAccountArea'), deviceArea = byId('sosCloudAdminDeviceArea');
+    if (accountArea) accountArea.hidden = state.adminTab !== 'accounts';
+    if (deviceArea) deviceArea.hidden = state.adminTab !== 'devices';
+    var accountFilterWrap = byId('sosCloudAdminAccountFilterWrap'), deviceFilterWrap = byId('sosCloudAdminDeviceFilterWrap');
+    if (accountFilterWrap) accountFilterWrap.hidden = state.adminTab !== 'accounts';
+    if (deviceFilterWrap) deviceFilterWrap.hidden = state.adminTab !== 'devices';
+  }
   function handleAccountPanelClick(event) {
-    var target = event.target;
+    var target = event.target && event.target.closest ? event.target.closest('button') : event.target;
     if (!target || !target.dataset) return;
+    if (target.dataset.adminTab) { state.adminTab = target.dataset.adminTab === 'devices' ? 'devices' : 'accounts'; renderAdminAccounts(state.adminUsers, state.adminDevices); return; }
     if (target.dataset.revokeDevice) { revokeMyDevice(target.dataset.revokeDevice); return; }
     if (target.dataset.adminRevokeDevice) {
       if (!window.confirm('دسترسی این دستگاه لغو شود؟')) return;
@@ -404,6 +508,15 @@
     if (target.dataset.adminRestoreDevice) {
       if (!window.confirm('دسترسی این دستگاه دوباره فعال شود؟')) return;
       edgeRequest('restore_any_device', { deviceId: target.dataset.adminRestoreDevice }).then(function () { note('دسترسی دستگاه دوباره فعال شد.'); return refreshAdminAccounts(); }).catch(function (e) { note('فعال‌سازی مجدد دستگاه انجام نشد: ' + e.message, true); });
+      return;
+    }
+    if (target.dataset.accountRoleAction) {
+      var role = target.dataset.role;
+      var rolePrompt = role === 'manager' ? 'این حساب به مدیر آموزشی ارتقا پیدا کند؟' : 'نقش مدیر آموزشی از این حساب برداشته شود؟';
+      if (!window.confirm(rolePrompt)) return;
+      edgeRequest('set_user_role', { userId: target.dataset.userId, role: role })
+        .then(function () { note(role === 'manager' ? 'نقش مدیر آموزشی فعال شد.' : 'نقش حساب به کاربر عادی تغییر کرد.'); return refreshAdminAccounts(); })
+        .catch(function (e) { note('تغییر نقش حساب انجام نشد: ' + e.message, true); });
       return;
     }
     if (target.dataset.accountAction) {
@@ -943,6 +1056,7 @@
       html.sos-device-tablet #sosCloudPill .sos-cloud-label { display:none!important; }
       @media(max-width:600px){#sosCloudPill{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important}}
     `;
+    css.textContent += "\n      /* v99: dedicated account/device management workspace, responsive and bilingual through the shared DOM translator. */\n      #sosCloudPanel{width:min(570px,calc(100vw - 24px))!important;max-height:min(86vh,900px)!important;padding:17px!important}\n      #sosCloudAdminPanel{display:grid;gap:12px}\n      #sosCloudAdminPanel[hidden]{display:none!important}\n      #sosCloudAdminPanel .sos-admin-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}\n      #sosCloudAdminPanel .sos-admin-heading h4{font-size:15px;margin:0 0 2px}\n      #sosCloudAdminPanel .sos-admin-heading p{margin:0;color:#9eacc4;font-size:11px}\n      #sosCloudAdminPanel .sos-admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}\n      #sosCloudAdminPanel .sos-admin-stat{min-width:0;padding:10px;border:1px solid rgba(134,161,211,.2);border-radius:12px;background:linear-gradient(145deg,#192a43,#142238);display:grid;gap:5px}\n      #sosCloudAdminPanel .sos-admin-stat-label{font-size:10px;color:#aab8cf}\n      #sosCloudAdminPanel .sos-admin-stat-value{font-size:22px;line-height:1.1;font-weight:800;color:#f1f5ff;font-variant-numeric:tabular-nums}\n      #sosCloudAdminPanel .sos-admin-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:11px;border:1px solid rgba(134,161,211,.2);border-radius:14px;background:rgba(7,15,29,.46)}\n      #sosCloudAdminPanel .sos-admin-tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:11px;background:#0d1728}\n      #sosCloudAdminPanel .sos-admin-tabs button{min-height:36px;padding:7px 9px;border:1px solid transparent;background:transparent!important;color:#9eacc4!important;font-size:11px!important}\n      #sosCloudAdminPanel .sos-admin-tabs button.active{background:#263b5d!important;border-color:rgba(126,161,220,.32);color:#fff!important}\n      #sosCloudAdminPanel .sos-admin-toolbar label{display:block;margin:0 0 4px;color:#aab8cf;font-size:10px}\n      #sosCloudAdminPanel .sos-admin-toolbar input,#sosCloudAdminPanel .sos-admin-toolbar select{width:100%;min-width:0;min-height:37px;padding:7px 9px;border:1px solid #354763;border-radius:9px;background:#0b1525;color:#edf3ff;font:inherit;font-size:11px}\n      #sosCloudAdminPanel .sos-admin-search-label{grid-column:1/-1}\n      #sosCloudAdminPanel .sos-admin-record-list{display:grid;gap:8px}\n      #sosCloudAdminPanel .sos-admin-record{display:grid;gap:9px;padding:12px;border:1px solid #344964;border-radius:13px;background:linear-gradient(145deg,#17263b,#122034);min-width:0}\n      #sosCloudAdminPanel .sos-admin-record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}\n      #sosCloudAdminPanel .sos-admin-identity{display:grid;gap:3px;min-width:0}\n      #sosCloudAdminPanel .sos-admin-user-email,#sosCloudAdminPanel .sos-admin-device-name{font-size:12px;color:#f0f4ff;overflow-wrap:anywhere}\n      #sosCloudAdminPanel .sos-admin-user-meta{font-size:10px;color:#9fb0ca;overflow-wrap:anywhere}\n      #sosCloudAdminPanel .sos-admin-record-meta{display:flex;gap:7px 14px;flex-wrap:wrap;color:#aebdd4;font-size:10px}\n      #sosCloudAdminPanel .sos-admin-badge{flex:0 0 auto;padding:4px 8px;border:1px solid rgba(150,170,205,.18);border-radius:999px;background:#23334a;color:#cbd6e8;font-size:9px;font-weight:700}\n      #sosCloudAdminPanel .sos-admin-badge.success{background:rgba(44,139,102,.14);border-color:rgba(73,198,150,.22);color:#83e0bb}\n      #sosCloudAdminPanel .sos-admin-badge.warning{background:rgba(180,135,53,.13);border-color:rgba(224,183,94,.24);color:#f0ce84}\n      #sosCloudAdminPanel .sos-admin-badge.danger{background:rgba(179,66,82,.13);border-color:rgba(221,104,121,.24);color:#ffabb7}\n      #sosCloudAdminPanel .sos-admin-actions{display:flex;gap:7px;flex-wrap:wrap}\n      #sosCloudAdminPanel .sos-admin-actions button{min-height:32px;padding:6px 10px;font-size:10px}\n      #sosCloudAdminPanel .sos-admin-actions button.secondary{background:#2b3c58!important}\n      #sosCloudAdminPanel .sos-cloud-error{color:#ffb5bd}\n      #sosCloudAdminPanel [hidden]{display:none!important}\n      @media(max-width:600px){\n        #sosCloudPanel{width:calc(100vw - 16px)!important;max-height:82vh!important;left:8px!important;right:8px!important}\n        #sosCloudAdminPanel .sos-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}\n        #sosCloudAdminPanel .sos-admin-toolbar{grid-template-columns:1fr}\n        #sosCloudAdminPanel .sos-admin-heading{align-items:flex-start}\n      }\n      html[dir=\"rtl\"] #sosCloudPanel,html[dir=\"rtl\"] #sosCloudPanel *{direction:rtl}\n      html[dir=\"ltr\"] #sosCloudPanel,html[dir=\"ltr\"] #sosCloudPanel *{direction:ltr}\n      html[dir=\"ltr\"] #sosCloudPanel input,html[dir=\"ltr\"] #sosCloudPanel select{direction:ltr;text-align:left}\n      html[dir=\"rtl\"] #sosCloudPanel input[type=\"email\"],html[dir=\"rtl\"] #sosCloudPanel input[type=\"password\"],html[dir=\"rtl\"] #sosCloudPanel input[type=\"url\"],html[dir=\"rtl\"] #sosCloudPanel input[type=\"search\"]{direction:ltr;text-align:left}\n";
     document.head.appendChild(css);
     var markup = '<button id="sosCloudPill" type="button" aria-expanded="false" aria-label="وضع همگام‌سازی"><span id="sosCloudDot" class="sos-cloud-dot"></span><span class="sos-cloud-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 18h9.6a4.4 4.4 0 0 0 .7-8.75 5.7 5.7 0 0 0-11.1 1.2A3.8 3.8 0 0 0 7.2 18Z"/></svg></span></button>' +
       '<section id="sosCloudPanel" hidden aria-label="همگام‌سازی ابری"><div class="sos-cloud-top"><div><h3>همگام‌سازی Study OS</h3><div id="sosCloudStatusText" class="sos-cloud-small">فقط روی این دستگاه</div></div><button id="sosCloudClose" class="secondary" type="button">بستن</button></div>' +
@@ -953,7 +1067,16 @@
       '<div id="sosCloudAuthFields"><label for="sosCloudEmail">ایمیل حساب</label><input id="sosCloudEmail" type="email" autocomplete="username" placeholder="ایمیل حساب"><label for="sosCloudPassword">گذرواژه</label><input id="sosCloudPassword" type="password" autocomplete="current-password" placeholder="گذرواژه"><div class="sos-cloud-actions"><button id="sosCloudLogin" type="button">ورود</button><button id="sosCloudSignup" type="button" class="secondary">درخواست ساخت حساب</button><span class="sos-cloud-small" id="sosCloudInviteOnly">ساخت حساب پس از ثبت درخواست و تأیید مدیر اصلی فعال می‌شود.</span></div></div>' +
       '<div class="sos-cloud-actions"><button id="sosCloudSyncNow" type="button" hidden>همگام‌سازی همین حالا</button><button id="sosCloudLogout" type="button" class="secondary" hidden>خروج از حساب</button></div>' +
       '<section id="sosCloudDevicesPanel" class="sos-cloud-section" hidden><h4>دستگاه‌های این حساب · حداکثر ۳</h4><div id="sosCloudDeviceList"></div></section>' +
-      '<section id="sosCloudAdminPanel" class="sos-cloud-section" hidden><h4>مدیریت حساب‌ها و درخواست‌ها</h4><div class="sos-cloud-actions"><button id="sosCloudAdminRefresh" type="button" class="secondary">به‌روزرسانی فهرست</button></div><div id="sosCloudAdminList"></div></section>' +
+      '<section id="sosCloudAdminPanel" class="sos-cloud-section sos-cloud-admin-v99" hidden>' +
+      '<div class="sos-admin-heading"><div><h4>مرکز مدیریت Study OS</h4><p>مدیریت حساب‌ها، درخواست‌های عضویت و اتصال دستگاه‌ها</p></div><button id="sosCloudAdminRefresh" type="button" class="secondary">به‌روزرسانی</button></div>' +
+      '<div id="sosCloudAdminStats" class="sos-admin-stats"></div>' +
+      '<div class="sos-admin-toolbar"><div class="sos-admin-tabs" role="tablist" aria-label="بخش مدیریت"><button type="button" class="active" data-admin-tab="accounts" aria-pressed="true">حساب‌ها و درخواست‌ها</button><button type="button" data-admin-tab="devices" aria-pressed="false">دستگاه‌ها</button></div>' +
+      '<label class="sos-admin-search-label" for="sosCloudAdminSearch">جست‌وجو</label><input id="sosCloudAdminSearch" type="search" placeholder="ایمیل، نام دستگاه یا بخش فعال">' +
+      '<div id="sosCloudAdminAccountFilterWrap"><label for="sosCloudAdminAccountFilter">وضعیت حساب</label><select id="sosCloudAdminAccountFilter"><option value="all">همهٔ حساب‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option></select></div>' +
+      '<div id="sosCloudAdminDeviceFilterWrap" hidden><label for="sosCloudAdminDeviceFilter">وضعیت دستگاه</label><select id="sosCloudAdminDeviceFilter"><option value="all">همهٔ دستگاه‌ها</option><option value="online">آنلاین</option><option value="offline">آفلاین</option><option value="revoked">دسترسی لغوشده</option></select></div></div>' +
+      '<div id="sosCloudAdminAccountArea" role="tabpanel"><div id="sosCloudAdminAccounts" class="sos-admin-record-list"></div></div>' +
+      '<div id="sosCloudAdminDeviceArea" role="tabpanel" hidden><div id="sosCloudAdminDevices" class="sos-admin-record-list"></div></div>' +
+      '</section>' +
       '<div id="sosCloudChoice" class="sos-cloud-choice" hidden></div><div id="sosCloudNote" class="sos-cloud-note">هنوز به فضای ابری وصل نشده‌ای.</div>' +
       '<div class="sos-cloud-warning">فقط کلید عمومی پروژه را وارد کن؛ کلید service_role محرمانه است و نباید در برنامه قرار بگیرد.</div>' +
       '<div class="sos-cloud-small">هر حساب حداکثر سه دستگاه ثبت‌شده دارد. ساخت حساب با درخواست انجام می‌شود و فعال‌شدن فضای ابری به تأیید مدیر اصلی وابسته است. تغییرات هنگام آفلاین روی دستگاه می‌مانند و پس از برگشت اتصال دوباره ارسال می‌شوند.</div></section>';
@@ -964,7 +1087,10 @@
     byId('sosCloudLogin').onclick = function () { setBusy(true); login().catch(function (e) { note('ورود انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
     byId('sosCloudSignup').onclick = function () { setBusy(true); signup().catch(function (e) { note('ثبت درخواست انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
     byId('sosCloudDeviceList').addEventListener('click', handleAccountPanelClick);
-    byId('sosCloudAdminList').addEventListener('click', handleAccountPanelClick);
+    byId('sosCloudAdminPanel').addEventListener('click', handleAccountPanelClick);
+    byId('sosCloudAdminSearch').addEventListener('input', function () { renderAdminAccounts(state.adminUsers, state.adminDevices); });
+    byId('sosCloudAdminAccountFilter').addEventListener('change', function () { renderAdminAccounts(state.adminUsers, state.adminDevices); });
+    byId('sosCloudAdminDeviceFilter').addEventListener('change', function () { renderAdminAccounts(state.adminUsers, state.adminDevices); });
     byId('sosCloudAdminRefresh').onclick = refreshAdminAccounts;
     byId('sosCloudSyncNow').onclick = function () { runSync(true); };
     byId('sosCloudLogout').onclick = logout;

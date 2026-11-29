@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v98';
+const CACHE = 'study-os-shell-v99';
 const SHELL = [
   './',
   './index.html',
@@ -11,12 +11,12 @@ const SHELL = [
   './study-os-logo-round.png',
   './study-os-wordmark-banner.webp',
   './study-os-mark.svg',
-  './cloud-sync.js?v=97',
+  './cloud-sync.js?v=99',
   './study-os-v93.css?v=95',
   './study-os-v93.js?v=95',
   './spatial-ui-v1.css?v=1',
-  './spatial-ui-v2.css?v=98',
-  './spatial-ui-v2.js?v=98'
+  './spatial-ui-v2.css?v=99',
+  './spatial-ui-v2.js?v=99'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

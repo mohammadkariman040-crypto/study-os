@@ -49,3 +49,13 @@ Study OS v97 — spatial redesign pass (2026-11-29)
 - Added the spatial stylesheet and runtime to the Service Worker shell cache for offline availability.
 - Existing v96 account/device and cloud-sync logic is retained unchanged.
 - This is a private working build. Real-device visual QA, live Supabase migration and publishing have not been performed.
+
+
+Study OS v99 — full bilingual and admin workspace pass (2026-11-29)
+- Added reversible Persian/English localization across static labels, generated panels, prompts, tooltips, placeholders, accessibility attributes, browser alerts/confirmations/prompts and native timer notifications.
+- Added RTL/LTR switching for the answer sheet, Study Space, navigation, cloud panel and administration workspace.
+- Added 14 typeface choices grouped into Persian and Latin fonts, with both-script preview and per-device saved selection.
+- Rebuilt account administration with status cards, account/device tabs, search and status filters, approve/reject actions, device revoke/restore actions, and manager-role promotion/removal restricted to the approved primary administrator.
+- Restricted execution of the internal RLS event-trigger helper from public application roles.
+- Existing study records and local preferences remain in their existing stores; cloud sync still shares only the two educational stores.
+- Live cross-device sync and real-device visual testing remain to be confirmed after deployment.
