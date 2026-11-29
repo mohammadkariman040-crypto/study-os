@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=109','dashboard-v106.js?v=109','cloud-sync.js?v=108','favicon-v108.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=110','dashboard-v106.js?v=110','cloud-sync.js?v=108','favicon-v108.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -25,10 +25,10 @@ test('v106 keeps the current Study OS data model and report API', () => {
 
 test('v106 app shell precaches its versioned assets and prism brand', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v109'));
+  assert.ok(sw.includes('study-os-shell-v110'));
   assert.ok(sw.includes('cloud-sync.js?v=108'));
   for (const asset of [
-    'dashboard-v106.css?v=109','dashboard-v106.js?v=109',
+    'dashboard-v106.css?v=110','dashboard-v106.js?v=110',
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
     'assets-v106/tile-timer.svg','assets-v106/tile-planner.svg','assets-v106/tile-calendar.svg',
     'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-reports.svg','assets-v106/tile-assistant.svg','assets-v106/tile-admin.svg','assets-v106/tile-review.svg','assets-v106/tile-music.svg','assets-v106/tile-cloud.svg',
@@ -79,8 +79,8 @@ test('v107 shows one workspace rail and suppresses the obsolete V67 navigation p
   assert.ok(css.includes('body:not(.study-os-active-v63) .v106-rail{display:none!important;}'),
     'The new rail must remain scoped to the active Study OS workspace');
   const html = read('index.html');
-  assert.ok(html.includes('dashboard-v106.css?v=109'), 'The updated single-rail CSS must bypass the old browser cache');
+  assert.ok(html.includes('dashboard-v106.css?v=110'), 'The updated single-rail CSS must bypass the old browser cache');
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v109'), 'The service-worker cache must advance for installed clients');
-  assert.ok(sw.includes('dashboard-v106.css?v=109'), 'The service worker must precache the corrected CSS URL');
+  assert.ok(sw.includes('study-os-shell-v110'), 'The service-worker cache must advance for installed clients');
+  assert.ok(sw.includes('dashboard-v106.css?v=110'), 'The service worker must precache the corrected CSS URL');
 });
