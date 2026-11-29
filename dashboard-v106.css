@@ -847,3 +847,6 @@ body:not(.study-os-active-v63) > main:not(.sidebar-hidden) #showSidebar {display
   body:not(.study-os-active-v63) #showSidebar:not(.hidden) {right:0!important;top:50%!important;width:15px!important;height:72px!important;min-height:72px!important;}
 }
 
+
+/* v112 keeps the topbar close affordance hidden while restoring Settings. */
+#studyOS .os-top-actions #sClose {display:none!important;}
