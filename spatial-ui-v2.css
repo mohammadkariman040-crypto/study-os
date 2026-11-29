@@ -103,3 +103,54 @@ html[dir="ltr"] #studyOS button{text-align:center!important}
  html[dir="rtl"] #studyOS .scontent{padding:18px 14px 105px!important}
  html[dir="rtl"] #studyNavPortalV67 #sTabs{left:10px!important;right:10px!important}
 }
+
+
+/* v99.1 — the selected typeface is applied to the answer sheet, Study Space, all controls and generated panels. */
+html,body,body button,body input,body select,body textarea,body label,body table,body th,body td,body summary,body option,body [role="button"],body [role="tab"]{font-family:var(--study-font)!important}
+#studyOS *,#sosCloudPanel *,#osFontPanelV97 *{font-family:var(--study-font)!important}
+#studyOS .rail-icon{font-family:"Segoe UI Symbol",Tahoma,sans-serif!important}
+html[dir="rtl"] #studyOS{direction:rtl!important;text-align:right!important}
+html[dir="ltr"] #studyOS{direction:ltr!important;text-align:left!important}
+html[dir="rtl"] #studyOS .os-rail,
+html[dir="rtl"] #studyOS .prism-settings,
+html[dir="rtl"] #studyOS .os-main,
+html[dir="rtl"] #studyOS .scontent,
+html[dir="rtl"] #studyOS .os-topbar,
+html[dir="rtl"] #studyOS .os-brand,
+html[dir="rtl"] #studyOS .os-top-actions,
+html[dir="rtl"] #studyOS .os-card,
+html[dir="rtl"] #studyOS .os-panel{direction:rtl!important;text-align:right!important}
+html[dir="rtl"] #studyOS input[type="number"],
+html[dir="rtl"] #studyOS input[type="date"],
+html[dir="rtl"] #studyOS input[type="time"],
+html[dir="rtl"] #studyOS input[type="email"],
+html[dir="rtl"] #studyOS input[type="password"],
+html[dir="rtl"] #studyOS input[type="url"],
+html[dir="rtl"] #studyOS input[type="search"],
+html[dir="rtl"] #sosCloudPanel input[type="email"],
+html[dir="rtl"] #sosCloudPanel input[type="password"],
+html[dir="rtl"] #sosCloudPanel input[type="url"],
+html[dir="rtl"] #sosCloudPanel input[type="search"]{direction:ltr!important;text-align:left!important}
+html[dir="rtl"] #studyOS input:not([type="number"]):not([type="date"]):not([type="time"]):not([type="email"]):not([type="password"]):not([type="url"]):not([type="search"]),
+html[dir="rtl"] #studyOS textarea,
+html[dir="rtl"] #studyOS select{direction:rtl!important;text-align:right!important}
+html[dir="rtl"] #studyOS button,html[dir="ltr"] #studyOS button{text-align:center!important}
+html[dir="rtl"] #studyOS .os-top-actions{flex-direction:row-reverse!important}
+html[dir="rtl"] #studyOS .scontent{padding-left:clamp(18px,3vw,48px)!important;padding-right:clamp(270px,22vw,330px)!important}
+html[dir="ltr"] #studyOS .scontent{padding-left:clamp(270px,22vw,330px)!important;padding-right:clamp(18px,3vw,48px)!important}
+html[dir="rtl"] #studyNavPortalV67 #sTabs{left:auto!important;right:18px!important;direction:rtl!important}
+html[dir="ltr"] #studyNavPortalV67 #sTabs{left:18px!important;right:auto!important;direction:ltr!important}
+html[dir="rtl"] #studyNavPortalV67 #sTabs button[data-tab]{direction:rtl!important;text-align:right!important;flex-direction:row!important}
+html[dir="rtl"] .answer-app-header-wrap-v63{direction:rtl!important;flex-direction:row-reverse!important}
+html[dir="rtl"] .answer-app-actions-v63{direction:rtl!important;flex-direction:row-reverse!important}
+#osLanguageToggleV98,#answerLanguageToggleV98,#answerFontToggleV99{min-width:36px!important;min-height:36px!important;padding:0 8px!important;display:inline-grid!important;place-items:center!important;font-weight:800!important;letter-spacing:-.04em!important}
+html[dir="rtl"] #osFontPanelV97,html[dir="rtl"] #sosCloudPanel{direction:rtl!important;text-align:right!important}
+html[dir="ltr"] #osFontPanelV97,html[dir="ltr"] #sosCloudPanel{direction:ltr!important;text-align:left!important}
+html[dir="rtl"] #osFontPanelV97 select{direction:ltr!important;text-align:left!important}
+#osFontPanelV97 .font-preview{line-height:1.75;letter-spacing:normal}
+#osFontPanelV97 .font-preview [lang="fa"]{direction:rtl;text-align:right}
+#osFontPanelV97 .font-preview [lang="en"]{direction:ltr;text-align:left}
+@media(max-width:760px){
+ html[dir="rtl"] #studyOS .scontent{padding:18px 14px 105px!important}
+ html[dir="rtl"] #studyNavPortalV67 #sTabs{left:10px!important;right:10px!important}
+}
