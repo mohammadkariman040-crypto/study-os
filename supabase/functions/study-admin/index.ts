@@ -39,38 +39,98 @@ Deno.serve(async (req) => {
   if (callerProfileError) return json({ error: 'Account permissions could not be verified' }, 503);
 
   // The primary admin profile is initialized server-side; no browser flag can promote a user.
-  if (isPrimaryAdmin && (!callerProfile || callerProfile.role !== 'admin' || !callerProfile.approved)) {
-    const { error: primaryProfileWriteError } = await admin.from('study_os_user_profiles').upsert({ user_id: caller.id, email: caller.email || null, role: 'admin', approved: true, updated_at: new Date().toISOString() });
+  if (isPrimaryAdmin && (!callerProfile || callerProfile.role !== 'admin' || !callerProfile.approved || callerProfile.approval_status !== 'approved')) {
+    const { error: primaryProfileWriteError } = await admin.from('study_os_user_profiles').upsert({ user_id: caller.id, email: caller.email || null, role: 'admin', approved: true, approval_status: 'approved', reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() });
     if (primaryProfileWriteError) return json({ error: 'Primary admin profile could not be initialized' }, 503);
   }
-  const isApprovedManager = callerProfile?.role === 'manager' && callerProfile?.approved === true;
-  if (['invite', 'list'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only the configured primary admin can manage invitations and account roles' }, 403);
+  const isApprovedManager = callerProfile?.role === 'manager' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
+  if (['list', 'approve_account', 'reject_account', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only the configured primary admin can manage account approvals and device access' }, 403);
   if (['list_shared', 'view_shared'].includes(action) && !isPrimaryAdmin && !isApprovedManager) return json({ error: 'An approved manager role is required' }, 403);
 
   try {
-    if (action === 'invite') {
-      const email = String(body.email || '').trim().toLowerCase();
-      const role = body.role === 'manager' ? 'manager' : 'user';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: 'A valid email is required' }, 400);
-      const { data, error } = await admin.auth.admin.inviteUserByEmail(email, { redirectTo: `${appOrigin}/study-os/` });
+    if (action === 'account_status') {
+      const { data: profile, error } = await admin.from('study_os_user_profiles')
+        .select('user_id,email,role,approved,approval_status,created_at')
+        .eq('user_id', caller.id).maybeSingle();
       if (error) throw error;
-      const { error: profileWriteError } = await admin.from('study_os_user_profiles').upsert({ user_id: data.user.id, email, role, approved: true, updated_at: new Date().toISOString() });
-      if (profileWriteError) return json({ error: 'Invitation was sent but its access profile could not be saved; check the invited account before retrying.' }, 503);
-      await audit(admin, caller.id, data.user.id, data.user.id, 'invite', { role });
-      return json({ ok: true, email, userId: data.user.id, role });
+      if (!profile) return json({ error: 'Account profile has not been created yet' }, 404);
+      return json({ profile, isPrimaryAdmin });
+    }
+    if (action === 'approve_account' || action === 'reject_account') {
+      const userId = String(body.userId || '');
+      if (!userId || userId === caller.id) return json({ error: 'A different account id is required' }, 400);
+      const approved = action === 'approve_account';
+      const { data: target, error } = await admin.from('study_os_user_profiles')
+        .update({
+          approved,
+          approval_status: approved ? 'approved' : 'rejected',
+          reviewed_at: new Date().toISOString(),
+          reviewed_by: caller.id,
+          rejection_reason: approved ? null : String(body.reason || 'درخواست عضویت تأیید نشد').slice(0, 240),
+          updated_at: new Date().toISOString(),
+        })
+        .eq('user_id', userId).select('user_id,email,role,approved,approval_status,reviewed_at').maybeSingle();
+      if (error) throw error;
+      if (!target) return json({ error: 'Account not found' }, 404);
+      await audit(admin, caller.id, userId, userId, approved ? 'approve_account' : 'reject_account', {});
+      return json({ ok: true, account: target });
+    }
+    if (action === 'list_all_devices') {
+      const { data, error } = await admin.from('study_os_devices')
+        .select('id,user_id,device_label,device_type,status,current_section,activity_state,last_seen_at,online_until,created_at')
+        .order('last_seen_at', { ascending: false }).limit(900);
+      if (error) throw error;
+      return json({ devices: (data || []).map((device: any) => ({
+        ...device,
+        online: device.status === 'active' && Date.parse(device.online_until || '') > Date.now(),
+      })) });
+    }
+    if (action === 'revoke_any_device') {
+      const deviceId = String(body.deviceId || '');
+      if (!deviceId) return json({ error: 'Device id is required' }, 400);
+      const { data, error } = await admin.from('study_os_devices')
+        .update({ status: 'revoked', revoked_at: new Date().toISOString(), online_until: new Date().toISOString(), updated_at: new Date().toISOString() })
+        .eq('id', deviceId).eq('status', 'active').select('id,user_id').maybeSingle();
+      if (error) throw error;
+      if (!data) return json({ error: 'Active device not found' }, 404);
+      await audit(admin, caller.id, data.user_id, data.user_id, 'revoke_device', { deviceId: data.id });
+      return json({ ok: true });
+    }
+    if (action === 'restore_any_device') {
+      const deviceId = String(body.deviceId || '');
+      if (!deviceId) return json({ error: 'Device id is required' }, 400);
+      const { data, error } = await admin.rpc('study_os_admin_restore_device', { p_admin_user_id: caller.id, p_device_id: deviceId });
+      if (error) throw error;
+      const result = Array.isArray(data) ? data[0] : data;
+      if (!result || result.restored !== true) return json({ error: result?.error_code === 'device_limit' ? 'The account already has three active devices' : 'Revoked device could not be restored', code: result?.error_code || 'restore_failed' }, 409);
+      await audit(admin, caller.id, result.owner_user_id, result.owner_user_id, 'restore_device', { deviceId });
+      return json({ ok: true });
+    }
+    if (action === 'invite') {
+      return json({ error: 'Direct invitations are disabled. Users must request an account and await primary-admin approval.' }, 410);
     }
     if (action === 'list') {
-      const { data, error } = await admin.from('study_os_user_profiles').select('user_id,email,role,approved,created_at').order('created_at', { ascending: false }).limit(300);
+      const { data, error } = await admin.from('study_os_user_profiles').select('user_id,email,role,approved,approval_status,created_at,reviewed_at').order('created_at', { ascending: false }).limit(300);
       if (error) throw error;
-      return json({ users: data || [] });
+      const { data: devices, error: deviceError } = await admin.from('study_os_devices')
+        .select('id,user_id,device_label,device_type,status,current_section,activity_state,last_seen_at,online_until')
+        .order('last_seen_at', { ascending: false }).limit(900);
+      if (deviceError) throw deviceError;
+      return json({
+        users: data || [],
+        devices: (devices || []).map((device: any) => ({
+          ...device,
+          online: device.status === 'active' && Date.parse(device.online_until || '') > Date.now(),
+        })),
+      });
     }
     if (action === 'grant_access') {
       const email = String(body.managerEmail || '').trim().toLowerCase();
       const scope = body.scope === 'full' ? 'full' : 'summary';
       if (!email) return json({ error: 'Manager email is required' }, 400);
-      const { data: manager, error } = await admin.from('study_os_user_profiles').select('user_id,email,role,approved').ilike('email', email).maybeSingle();
+      const { data: manager, error } = await admin.from('study_os_user_profiles').select('user_id,email,role,approved,approval_status').ilike('email', email).maybeSingle();
       if (error) throw error;
-      if (!manager || manager.role !== 'manager' || !manager.approved) return json({ error: 'This account is not an approved manager. Ask the primary admin to invite it as a manager first.' }, 404);
+      if (!manager || manager.role !== 'manager' || !manager.approved || manager.approval_status !== 'approved') return json({ error: 'This account is not an approved manager. Ask the primary admin to invite it as a manager first.' }, 404);
       const { data: grant, error: saveError } = await admin.from('study_os_access_grants').upsert({ owner_id: caller.id, manager_id: manager.user_id, scope, active: true, revoked_at: null }, { onConflict: 'owner_id,manager_id' }).select('*').single();
       if (saveError) throw saveError;
       await audit(admin, caller.id, caller.id, manager.user_id, 'grant_access', { scope, grantId: grant.id });

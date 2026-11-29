@@ -1,0 +1,24 @@
+Study OS v97 — Spatial Edition QA
+Date: 2026-11-29
+
+Automated tests
+- Node test suites: 85
+- Passed: 84
+- Failed: 0
+- Skipped: 1
+
+Static validation
+- JavaScript files and test files: node --check passed.
+- Spatial UI stylesheet: CSS parser found 98 top-level rules and 0 syntax errors.
+- PWA manifest: valid JSON; English language and LTR direction.
+- Service Worker: v97 cache name; precaches spatial CSS/JS and cloud-sync v97.
+- Service Worker registration URL: sw.js?v=97.
+- English/LTR contract: document, manifest and standalone PDF report templates verified.
+- Calendar compatibility: Solar Hijri calendar retained; legacy Saturday-first weekday keys retained for old data migration.
+- New tests cover desktop rail/mobile dock, 3D depth styles, typography choices, English labels, dynamic time/count labels, print reports, offline asset precache and calendar compatibility.
+
+Not verified in this workspace
+- Visual browser rendering could not be completed because the browser launch was blocked by the environment (ERR_BLOCKED_BY_ADMINISTRATOR).
+- Real laptop/tablet/phone layout and touch testing still needs to be performed on the user's devices.
+- Supabase migration and Edge Function deployment were not performed; v96 account/device features still need those deployment steps before they work on the live service.
+- GitHub Pages was not updated. This is a private working package, not a live release.

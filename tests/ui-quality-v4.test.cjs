@@ -50,11 +50,13 @@ test('report export labels provide a large hit area while native checkbox indica
   assert.match(css, /input\[type="checkbox"\][\s\S]*width: 18px !important/);
 });
 
-test('release manifest and service worker stay at the v95 baseline until final consolidation', () => {
+test('release manifest identifies the English Spatial Edition and the service-worker shell moves to v97', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-  assert.match(sw, /v95/);
-  assert.match(manifest.name, /^Study OS v95/);
+  assert.match(sw, /study-os-shell-v97/);
+  assert.equal(manifest.name, 'Study OS — Spatial Edition');
+  assert.equal(manifest.lang, 'en');
+  assert.equal(manifest.dir, 'ltr');
 });
 
 test('answer-sheet library controls preserve 44px touch targets on portrait and landscape tablets', () => {

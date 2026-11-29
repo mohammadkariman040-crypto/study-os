@@ -45,11 +45,13 @@ test('mobile book drawer and overlays expose accessible expanded/hidden state', 
   assert.match(css, /#studyOSMoreBackdrop/);
 });
 
-test('redesign remains a separate additive layer and does not modify service-worker release metadata', () => {
+test('legacy redesign layer remains present beneath the final v97 spatial override', () => {
   assert.match(html, /ui-redesign-v1\.css/);
   assert.match(html, /ui-redesign-v1\.js/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-  assert.match(sw, /v95/);
-  assert.match(manifest.name, /^Study OS v95/);
+  assert.match(sw, /study-os-shell-v97/);
+  assert.equal(manifest.name, 'Study OS — Spatial Edition');
+  assert.equal(manifest.lang, 'en');
+  assert.equal(manifest.dir, 'ltr');
 });

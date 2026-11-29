@@ -1,0 +1,41 @@
+Study OS v96 — account/device and reconnect verification
+Date: 2026-11-29
+Build: private working master based on v95 app identity
+
+AUTOMATED TEST RESULTS
+- `node --test tests/*.test.cjs`: 76 test entries; 75 passed, 0 failed, 1 skipped.
+- Account/device/reconnect contract checks: 11 passed, 0 failed.
+- Recovery IndexedDB checks: 8 passed, 0 failed.
+- Recovery validation/restore checks: 25 passed, 0 failed.
+- Storage/cloud-sync contract checks: 10 passed, 0 failed.
+- The single skipped test compares timer formatting byte-for-byte against a standalone v91 reference file that is not present in this workspace.
+- The test suite also parses inline HTML scripts and verifies local asset references.
+
+V96 BEHAVIOUR ADDED
+- Signup creates a pending account request. Cloud read/write stays blocked until primary-admin approval.
+- Direct invitation through the `study-admin` endpoint is disabled; users request an account themselves and wait for approval.
+- Admin can approve/reject requests, revoke devices and explicitly restore revoked devices. Account owners can also restore their own revoked devices from another authorized device. Restores re-check the three-device cap under a database lock.
+- Admin can inspect online status, active Study OS section and activity state for registered devices. The UI discloses this monitoring to the account user.
+- Account/device registry enforces up to three active browser installations through a serialized database RPC.
+- Device registration, heartbeat, revoke and cloud snapshot read/write/version endpoints validate account approval and active device membership. A revoked device identity cannot silently reactivate on next login; it must be restored explicitly from another authorized session.
+- Successful snapshot writes emit a payload-free Realtime signal on the device row. Other devices fetch the current snapshot through the secured RPC; an 8-second version-marker check is the recovery path.
+- Browser reconnect reruns account/profile lookup, device registration and sync startup. Startup failures and snapshot failures have separate bounded exponential retries.
+- PWA cache identity and cloud-sync script query were raised to v96 for installed clients.
+
+NOT VERIFIED IN THIS WORKSPACE
+- SQL migration execution against the actual Supabase project.
+- Deployment and live execution of the `study-admin` Edge Function.
+- GitHub Pages publication or Service Worker activation on the actual hosted origin.
+- Live Realtime authorization/publication behaviour against Supabase.
+- Physical laptop/tablet/phone tests, including a long offline interval and reconnect after multiple local edits.
+- Real concurrent edits on three authenticated devices and the fourth-device rejection path.
+- Actual sign-up email confirmation configuration and primary-admin approval in Supabase Auth.
+
+IMPORTANT
+The v96 code is prepared in this package only. No live Supabase data, user account, GitHub branch or deployed website was changed. Run the new SQL migration and deploy the Edge Function in a test project first; take a database backup before applying it to the real project.
+
+DEVICE LIMIT SCOPE
+The cap is enforced on registered browser/PWA storage identities, not hardware attestation. Clearing a browser's local storage or using a new browser profile can create a new device identity. A user/admin can revoke stale device registrations from another authorized device.
+
+REAL-TIME / PRIVACY SCOPE
+The system reports whether a registered Study OS client is online, its current Study OS section, and whether it is active, idle, or in the background. It does not capture screenshots, keystrokes, webcam, microphone, or activity outside Study OS.

@@ -36,3 +36,11 @@ RELEASE POLICY
 - No production or Supabase action has been performed.
 - sw.js, manifest.webmanifest, study-os-v93.js and v95 cache identity are unchanged.
 - Final release must add study-os-recovery-v1.js to the explicit Service Worker shell list and bump cache/registration metadata together, after manual tests and user approval.
+
+
+افزودهٔ v96 (2026-11-29)
+- اتصال مجدد پس از online شدن به‌جای یک درخواست، startup کامل حساب/دستگاه/sync را اجرا می‌کند.
+- زمان‌بندی retry برای handshake حساب و برای sync داده جداست و backoff پلکانی تا ۶۰ ثانیه دارد.
+- شناسه و عضویت دستگاه در سمت پایگاه‌داده اعتبارسنجی می‌شود؛ read/write/version snapshot بدون دستگاه فعال تأییدشده رد می‌شوند.
+- برای جلوگیری از مجوز مستقیم خواندن snapshot، جدول اصلی sync در دسترس مستقیم REST/Realtime نیست؛ سیگنال بدون محتوا از جدول دستگاه‌ها تغییر را به‌صورت زنده اعلام می‌کند و RPC نسخه‌سنج هر ۸ ثانیه مسیر پشتیبان است.
+- تست Node برای قرارداد v96 اضافه شده است؛ این آزمون‌ها اثبات اتصال واقعی Supabase یا PWA فیزیکی نیستند.

@@ -72,11 +72,13 @@ check('cloud metadata quota failures do not throw through the primary study-data
   assert.match(cloud, /try \{ writeJSON\(META_KEY, m\); state\.metaPersistFailed = false; return true; \}/);
   assert.match(cloud, /state\.metaPersistFailed = true; state\.dirty = true/);
 });
-check('PWA release/cache identity remains intentionally unchanged in the working branch', () => {
-  assert.match(sw, /study-os-shell-v95/);
-  assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=95/);
+check('PWA shell cache identity is bumped for account/sync code', () => {
+  assert.match(sw, /study-os-shell-v97/);
+  assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=97/);
   const parsed = JSON.parse(manifest);
-  assert.equal(parsed.name, 'Study OS v95 | سامانهٔ مطالعه');
+  assert.equal(parsed.name, 'Study OS — Spatial Edition');
+  assert.equal(parsed.lang, 'en');
+  assert.equal(parsed.dir, 'ltr');
 });
 check('offline shell continues caching successful same-origin GET assets dynamically', () => {
   assert.match(sw, /caches\.match\(req\)\.then\(hit => hit \|\| fetch\(req\)/);
