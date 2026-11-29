@@ -154,3 +154,8 @@ html[dir="rtl"] #osFontPanelV97 select{direction:ltr!important;text-align:left!i
  html[dir="rtl"] #studyOS .scontent{padding:18px 14px 105px!important}
  html[dir="rtl"] #studyNavPortalV67 #sTabs{left:10px!important;right:10px!important}
 }
+
+#osFontPanelV97 .font-preview{display:grid;gap:8px}
+#osFontPanelV97 .font-preview [lang="fa"]{font-size:1.04rem;line-height:1.8}
+#osFontPanelV97 .font-preview [lang="en"]{font-size:1.01rem;line-height:1.55}
+#osFontPanelV97 optgroup{font-weight:750;color:var(--os-muted)}
