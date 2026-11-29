@@ -276,7 +276,7 @@
       // A deployment may still be on the previous Edge Function; fall back to the self-read RLS profile.
       var uid = currentUserId();
       if (!uid) throw edgeError;
-      return api('/rest/v1/study_os_user_profiles?select=user_id,email,role,approved,approval_status&user_id=eq.' + encodeURIComponent(uid) + '&limit=1', { method: 'GET' })
+      return api('/rest/v1/study_os_user_profiles?select=user_id,email,role,approved,approval_status,access_suspended,suspended_at&user_id=eq.' + encodeURIComponent(uid) + '&limit=1', { method: 'GET' })
         .then(function (rows) { if (!rows || !rows.length) throw edgeError; return rows[0]; });
     });
   }
@@ -326,7 +326,7 @@
     return 'داخل سامانه';
   }
   function heartbeatDevice() {
-    if (!getSession() || !state.profile || state.profile.approved !== true || state.deviceAccessRevoked || !navigator.onLine) return Promise.resolve();
+    if (!getSession() || !state.profile || state.profile.approved !== true || state.profile.access_suspended === true || state.deviceAccessRevoked || !navigator.onLine) return Promise.resolve();
     var activity = document.visibilityState === 'hidden' ? 'background' : (Date.now() - (state.lastInteractionAt || Date.now()) > 120000 ? 'idle' : 'active');
     return api('/rest/v1/rpc/study_os_device_heartbeat', {
       method: 'POST',
@@ -350,7 +350,7 @@
     state.deviceHeartbeatTimer = null;
   }
   function refreshMyDevices() {
-    if (!getSession() || !state.profile || state.profile.approved !== true) return Promise.resolve();
+    if (!getSession() || !state.profile || state.profile.approved !== true || state.profile.access_suspended === true) return Promise.resolve();
     var uid = currentUserId(); if (!uid) return Promise.resolve();
     return api('/rest/v1/study_os_devices?select=device_key,device_label,device_type,status,current_section,activity_state,last_seen_at,online_until,created_at&user_id=eq.' + encodeURIComponent(uid) + '&order=created_at.asc', { method: 'GET' })
       .then(function (rows) { renderMyDevices(rows || []); return rows || []; }).catch(function () {});
@@ -444,12 +444,14 @@
     if (!accountsHost || !devicesHost || !statsHost) return;
     accountsHost.textContent = ''; devicesHost.textContent = ''; statsHost.textContent = '';
     var allUsers = state.adminUsers, allDevices = state.adminDevices;
-    var pendingCount = allUsers.filter(function (u) { return u.approval_status === 'pending' || (!u.approval_status && !u.approved); }).length;
+    var pendingCount = allUsers.filter(function (u) { return u.access_suspended !== true && (u.approval_status === 'pending' || (!u.approval_status && !u.approved)); }).length;
+    var suspendedCount = allUsers.filter(function (u) { return u.access_suspended === true; }).length;
     var activeDevices = allDevices.filter(function (d) { return d.status === 'active'; });
     var onlineDevices = activeDevices.filter(function (d) { return d.online === true; });
     [
       ['حساب‌ها', allUsers.length],
       ['در انتظار بررسی', pendingCount],
+      ['تعلیق‌شده', suspendedCount],
       ['دستگاه‌های فعال', activeDevices.length],
       ['آنلاین', onlineDevices.length]
     ].forEach(function (item) {
@@ -463,16 +465,16 @@
     var deviceFilter = byId('sosCloudAdminDeviceFilter') ? byId('sosCloudAdminDeviceFilter').value : 'all';
     var emailById = new Map(allUsers.map(function (u) { return [u.user_id, u.email || u.user_id]; }));
     var filteredUsers = allUsers.filter(function (user) {
-      var status = user.approval_status || (user.approved ? 'approved' : 'pending');
-      var matchesStatus = accountFilter === 'all' || (accountFilter === 'pending' ? status === 'pending' : accountFilter === 'approved' ? status === 'approved' : status === 'rejected');
+      var status = user.access_suspended === true ? 'suspended' : (user.approval_status || (user.approved ? 'approved' : 'pending'));
+      var matchesStatus = accountFilter === 'all' || (accountFilter === 'pending' ? status === 'pending' : accountFilter === 'approved' ? status === 'approved' : accountFilter === 'suspended' ? status === 'suspended' : status === 'rejected');
       var email = String(user.email || user.user_id || '').toLowerCase();
       var deviceText = allDevices.filter(function (d) { return d.user_id === user.user_id; }).map(function (d) { return d.device_label || ''; }).join(' ').toLowerCase();
       return matchesStatus && (!query || email.indexOf(query) !== -1 || deviceText.indexOf(query) !== -1);
     });
     if (!filteredUsers.length) appendText(accountsHost, 'div', 'sos-cloud-empty', allUsers.length ? 'با این جست‌وجو یا فیلتر حسابی پیدا نشد.' : 'هنوز حسابی ثبت نشده است.');
     filteredUsers.forEach(function (user) {
-      var status = user.approval_status || (user.approved ? 'approved' : 'pending');
-      var pending = status === 'pending', rejected = status === 'rejected';
+      var status = user.access_suspended === true ? 'suspended' : (user.approval_status || (user.approved ? 'approved' : 'pending'));
+      var pending = status === 'pending', rejected = status === 'rejected', suspended = status === 'suspended';
       var userDevices = allDevices.filter(function (d) { return d.user_id === user.user_id; });
       var activeForUser = userDevices.filter(function (d) { return d.status === 'active'; });
       var onlineForUser = activeForUser.filter(function (d) { return d.online === true; });
@@ -482,7 +484,7 @@
       appendText(identity, 'strong', 'sos-admin-user-email user-content', user.email || user.user_id);
       appendText(identity, 'span', 'sos-admin-user-meta', (user.role === 'admin' ? 'مدیر اصلی' : user.role === 'manager' ? 'مدیر آموزشی' : 'کاربر') + ' · ' + activeForUser.length + ' از ۳ دستگاه');
       head.appendChild(identity);
-      head.appendChild(adminBadge(pending ? 'در انتظار بررسی' : rejected ? 'رد شده' : 'تأییدشده', pending ? 'warning' : rejected ? 'danger' : 'success'));
+      head.appendChild(adminBadge(suspended ? 'دسترسی تعلیق‌شده' : pending ? 'در انتظار بررسی' : rejected ? 'رد شده' : 'تأییدشده', suspended || rejected ? 'danger' : pending ? 'warning' : 'success'));
       card.appendChild(head);
       var detail = document.createElement('div'); detail.className = 'sos-admin-record-meta';
       appendText(detail, 'span', '', 'دستگاه‌های آنلاین: ' + onlineForUser.length + ' از ' + activeForUser.length);
@@ -492,10 +494,15 @@
       if (pending) {
         appendAdminAction(actions, 'تأیید حساب', 'approve', { accountAction: 'approve_account', userId: user.user_id }, false);
         appendAdminAction(actions, 'رد درخواست', 'reject', { accountAction: 'reject_account', userId: user.user_id }, true);
-      } else if (!rejected && user.role !== 'admin') {
+      } else if (suspended) {
+        appendAdminAction(actions, 'بازگرداندن دسترسی حساب', 'restore-account', { accountAction: 'restore_account', userId: user.user_id }, false);
+      } else if (rejected) {
+        appendAdminAction(actions, 'تأیید دوباره حساب', 'approve', { accountAction: 'approve_account', userId: user.user_id }, false);
+      } else if (user.role !== 'admin') {
         var nextRole = user.role === 'manager' ? 'user' : 'manager';
         var roleLabel = user.role === 'manager' ? 'برداشتن نقش مدیر آموزشی' : 'ارتقا به مدیر آموزشی';
         appendAdminAction(actions, roleLabel, 'role', { accountRoleAction: 'set_user_role', userId: user.user_id, role: nextRole }, true);
+        appendAdminAction(actions, 'تعلیق دسترسی حساب', 'suspend-account', { accountAction: 'suspend_account', userId: user.user_id }, true);
       }
       if (actions.children.length) card.appendChild(actions);
       accountsHost.appendChild(card);
@@ -568,8 +575,10 @@
     }
     if (target.dataset.accountAction) {
       var action = target.dataset.accountAction;
-      if (action === 'reject_account' && !window.confirm('درخواست این حساب رد شود؟')) return;
-      edgeRequest(action, { userId: target.dataset.userId }).then(function () { note(action === 'approve_account' ? 'حساب تأیید شد.' : 'درخواست حساب رد شد.'); return refreshAdminAccounts(); })
+      if (action === 'reject_account' && !window.confirm('درخواست عضویت این حساب رد شود؟')) return;
+      if (action === 'suspend_account' && !window.confirm('دسترسی این حساب قطع شود؟ اطلاعات آزمون و مطالعه حذف نمی‌شوند و بعداً می‌توانی دسترسی را بازگردانی.')) return;
+      if (action === 'restore_account' && !window.confirm('دسترسی این حساب دوباره فعال شود؟')) return;
+      edgeRequest(action, { userId: target.dataset.userId }).then(function () { note(action === 'approve_account' ? 'حساب تأیید شد.' : action === 'suspend_account' ? 'دسترسی حساب قطع شد؛ اطلاعات آموزشی حفظ شده‌اند.' : action === 'restore_account' ? 'دسترسی حساب بازگردانده شد.' : 'درخواست حساب رد شد.'); return refreshAdminAccounts(); })
         .catch(function (e) { note('تغییر وضعیت حساب انجام نشد: ' + e.message, true); });
     }
   }
@@ -999,10 +1008,11 @@
       if (!profile || profile.approved !== true || profile.approval_status !== 'approved') {
         stopDeviceHeartbeat();
         if (state.approvalCheckTimer) clearInterval(state.approvalCheckTimer);
-        state.approvalCheckTimer = setInterval(function () { loadAccountStatus().then(function (latest) { if (latest && latest.approved === true && latest.approval_status === 'approved') { clearInterval(state.approvalCheckTimer); state.approvalCheckTimer = null; startSync(false).catch(function () {}); } else { state.profile = latest; refreshAccountUI(); } }).catch(function () {}); }, 20000);
+        state.approvalCheckTimer = setInterval(function () { loadAccountStatus().then(function (latest) { if (latest && latest.access_suspended !== true && latest.approved === true && latest.approval_status === 'approved') { clearInterval(state.approvalCheckTimer); state.approvalCheckTimer = null; startSync(false).catch(function () {}); } else { state.profile = latest; refreshAccountUI(); } }).catch(function () {}); }, 20000);
+        var suspended = profile && profile.access_suspended === true;
         var rejected = profile && profile.approval_status === 'rejected';
-        setStatus(rejected ? 'درخواست حساب رد شده' : 'در انتظار تأیید مدیر', 'warn');
-        note(rejected ? 'درخواست ساخت حساب تأیید نشده است. برای پیگیری با مدیر Study OS تماس بگیر.' : 'حساب ساخته شد، اما تا تأیید مدیر اصلی هیچ داده‌ای از فضای ابری دریافت یا ارسال نمی‌شود.');
+        setStatus(suspended ? 'دسترسی حساب تعلیق شده' : rejected ? 'درخواست حساب رد شده' : 'در انتظار تأیید مدیر', suspended ? 'error' : 'warn');
+        note(suspended ? 'دسترسی این حساب توسط مدیر تعلیق شده است. داده‌های آموزشی این دستگاه حذف نشده‌اند؛ برای بازگشت دسترسی با مدیر اصلی تماس بگیر.' : rejected ? 'درخواست ساخت حساب تأیید نشده است. برای پیگیری با مدیر Study OS تماس بگیر.' : 'حساب ساخته شد، اما تا تأیید مدیر اصلی هیچ داده‌ای از فضای ابری دریافت یا ارسال نمی‌شود.', suspended || rejected);
         return null;
       }
       return registerCurrentDevice().then(function (registration) {
@@ -1040,6 +1050,11 @@
   function queueSync() {
     if (state.applying) return;
     if (!getSession()) return;
+    if (!state.profile || state.profile.approved !== true || state.profile.access_suspended === true) {
+      state.dirty = true;
+      setMeta({ dirty: true, lastLocalChangeAt: Date.now() });
+      return;
+    }
     var metaBeforeQueue = getMeta();
     if (metaBeforeQueue.initialized && payloadEqual(snapshot(), normalizeSyncPayload(metaBeforeQueue.basePayload || {}))) return;
     state.localRevision += 1;
@@ -1091,10 +1106,11 @@
     if (logout) logout.hidden = !logged;
     if (login) login.hidden = logged;
     if (signup) signup.hidden = logged;
-    if (sync) sync.hidden = !(logged && state.profile && state.profile.approved === true && state.currentDeviceId && !state.deviceAccessRevoked);
-    if (devices) devices.hidden = !(logged && state.profile && state.profile.approved === true);
-    if (adminPanel) adminPanel.hidden = !(logged && state.profile && state.profile.role === 'admin' && state.profile.approved === true);
-    if (logged && state.profile && state.profile.approved !== true) setStatus(state.profile.approval_status === 'rejected' ? 'درخواست رد شده' : 'در انتظار تأیید مدیر', 'warn');
+    if (sync) sync.hidden = !(logged && state.profile && state.profile.approved === true && state.profile.access_suspended !== true && state.currentDeviceId && !state.deviceAccessRevoked);
+    if (devices) devices.hidden = !(logged && state.profile && state.profile.approved === true && state.profile.access_suspended !== true);
+    if (adminPanel) adminPanel.hidden = !(logged && state.profile && state.profile.role === 'admin' && state.profile.approved === true && state.profile.access_suspended !== true);
+    if (logged && state.profile && state.profile.access_suspended === true) setStatus('دسترسی حساب تعلیق شده', 'error');
+    else if (logged && state.profile && state.profile.approved !== true) setStatus(state.profile.approval_status === 'rejected' ? 'درخواست رد شده' : 'در انتظار تأیید مدیر', 'warn');
     else if (logged) setStatus('حساب متصل', 'ok'); else setStatus('فقط روی این دستگاه', 'idle');
   }
   function logout() {
@@ -1194,7 +1210,7 @@
       '<div id="sosCloudAdminStats" class="sos-admin-stats"></div>' +
       '<div class="sos-admin-toolbar"><div class="sos-admin-tabs" role="tablist" aria-label="بخش مدیریت"><button type="button" class="active" data-admin-tab="accounts" aria-pressed="true">حساب‌ها و درخواست‌ها</button><button type="button" data-admin-tab="devices" aria-pressed="false">دستگاه‌ها</button></div>' +
       '<label class="sos-admin-search-label" for="sosCloudAdminSearch">جست‌وجو</label><input id="sosCloudAdminSearch" type="search" placeholder="ایمیل، نام دستگاه یا بخش فعال">' +
-      '<div id="sosCloudAdminAccountFilterWrap"><label for="sosCloudAdminAccountFilter">وضعیت حساب</label><select id="sosCloudAdminAccountFilter"><option value="all">همهٔ حساب‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option></select></div>' +
+      '<div id="sosCloudAdminAccountFilterWrap"><label for="sosCloudAdminAccountFilter">وضعیت حساب</label><select id="sosCloudAdminAccountFilter"><option value="all">همهٔ حساب‌ها</option><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="suspended">دسترسی تعلیق‌شده</option><option value="rejected">ردشده</option></select></div>' +
       '<div id="sosCloudAdminDeviceFilterWrap" hidden><label for="sosCloudAdminDeviceFilter">وضعیت دستگاه</label><select id="sosCloudAdminDeviceFilter"><option value="all">همهٔ دستگاه‌ها</option><option value="online">آنلاین</option><option value="offline">آفلاین</option><option value="revoked">دسترسی لغوشده</option></select></div></div>' +
       '<div id="sosCloudAdminAccountArea" role="tabpanel"><div id="sosCloudAdminAccounts" class="sos-admin-record-list"></div></div>' +
       '<div id="sosCloudAdminDeviceArea" role="tabpanel" hidden><div id="sosCloudAdminDevices" class="sos-admin-record-list"></div></div>' +
@@ -1264,7 +1280,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=106', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=108', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
@@ -1311,4 +1327,16 @@
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.StudyOSCloudV108 = {
+    openAdminConsole: function () {
+      state.adminTab = 'accounts';
+      showPanel(true);
+      if (state.profile && state.profile.role === 'admin' && state.profile.approved === true && state.profile.access_suspended !== true) {
+        refreshAdminAccounts();
+      } else if (!getSession()) {
+        note('برای مدیریت حساب‌ها ابتدا با حساب مدیر اصلی وارد شو. درخواست‌های عضویت پس از ورود مدیر در همین صفحه نمایش داده می‌شوند.');
+      }
+      return true;
+    }
+  };
 })();

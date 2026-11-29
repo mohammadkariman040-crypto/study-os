@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v107';
+const CACHE = 'study-os-shell-v108';
 const SHELL = [
   './',
   './index.html',
@@ -6,19 +6,22 @@ const SHELL = [
   './study-os-logo-round.png',
   './study-os-wordmark-banner.webp',
   './study-os-mark.svg',
-  './cloud-sync.js?v=106',
+  './cloud-sync.js?v=108',
   './study-os-recovery-v1.js?v=1',
   './study-os-v93.css?v=95',
   './study-os-v93.js?v=95',
   './spatial-ui-v1.css?v=1',
   './spatial-ui-v2.css?v=99',
   './spatial-ui-v2.js?v=99',
-  './favicon-v106.svg',
-  './app-icon-v106.svg',
+  './favicon-v108.svg',
+  './app-icon-v108.svg',
   './study-os-wordmark-banner.svg',
-  './dashboard-v106.css?v=107',
-  './dashboard-v106.js?v=106',
+  './dashboard-v106.css?v=108',
+  './dashboard-v106.js?v=108',
+  './assets-v106/hero-v108.svg',
   './assets-v106/hero.svg',
+  './assets-v106/tile-test-center-v108.svg',
+  './assets-v106/tile-library-v108.svg',
   './assets-v106/tile-test-center.svg',
   './assets-v106/tile-library.svg',
   './assets-v106/tile-timer.svg',
@@ -26,7 +29,13 @@ const SHELL = [
   './assets-v106/tile-calendar.svg',
   './assets-v106/tile-tasks.svg',
   './assets-v106/plan-plant.svg',
-  './assets-v106/daily-motivation.svg'
+  './assets-v106/daily-motivation.svg',
+  './assets-v106/tile-reports.svg',
+  './assets-v106/tile-assistant.svg',
+  './assets-v106/tile-admin.svg',
+  './assets-v106/tile-review.svg',
+  './assets-v106/tile-music.svg',
+  './assets-v106/tile-cloud.svg'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, preview/v106-neon-workspace]
+    branches: [main, preview/v106-neon-workspace, preview/v108-study-os-complete-redesign]
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,7 @@ jobs:
           tests/storage-sync-v1.test.cjs
           tests/cloud-auth-refresh-v101.test.cjs
           tests/account-device-v96.test.cjs
+          tests/account-suspension-v108.test.cjs
           tests/recovery-v1.test.cjs
           tests/recovery-indexeddb-v1.test.cjs
           tests/study-data-identity-v104.test.cjs
@@ -35,5 +36,5 @@ jobs:
           node --check dashboard-v106.js
           node --check sw.js
           node --check cloud-sync.js
-          node --test tests/dashboard-v106.test.cjs
+          node --test tests/dashboard-v106.test.cjs tests/dashboard-v108.test.cjs
           node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"

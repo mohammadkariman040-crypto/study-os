@@ -29,7 +29,7 @@
     {id:"tasks",tab:"tasks",icon:"☷",fa:"کارها",en:"Tasks",group:"study"},
     {id:"stopwatch",tab:"stopwatch",icon:"◷",fa:"زمان‌سنج",en:"Timer",group:"study"},
     {id:"review",tab:"review",icon:"✦",fa:"مرور",en:"Review",group:"study"},
-    {id:"manual",tab:"manual",icon:"＋",fa:"ثبت آزمون",en:"Register Test",group:"tools"},
+    {id:"settings",icon:"⚙",fa:"تنظیمات و پشتیبانی",en:"Settings & Support",group:"tools"},
     {id:"assistant",tab:"assistant",icon:"✧",fa:"هوش مصنوعی",en:"AI Assistant",group:"tools"},
     {id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"},
     {id:"cloud",icon:"☁",fa:"فضای ابری",en:"Cloud",group:"tools"},
@@ -92,6 +92,9 @@
     setActive(id); setPageTheme(id);
     if (id === "home") { route="home"; API?.setTab("dash"); queue(); return; }
     if (id === "library") { route="library"; renderLibrary(); return; }
+    if (id === "settings") { route="settings"; renderSettings(); return; }
+    if (id === "admin") { route="admin"; window.StudyOSCloudV108?.openAdminConsole?.(); return; }
+    if (id === "manual") { route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
     if (id === "test") { route="test"; hideWorkspace(); return; }
     if (id === "cloud") { route="cloud"; $("sosCloudPill")?.click(); return; }
     if (id === "music") { route="music"; $("v93MusicNavButton")?.click(); return; }
@@ -116,6 +119,8 @@
     }).join("");
     rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-mark.svg" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span></div>';
     document.body.appendChild(rail);
+    const railBrand=one(".v106-rail-brand",rail);
+    if(railBrand){railBrand.setAttribute("role","button");railBrand.setAttribute("tabindex","0");railBrand.setAttribute("aria-label",tr("بازگشت به خانه","Return home"));railBrand.addEventListener("click",()=>go("home"));railBrand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
     rail.addEventListener("click",event=>{
       const button=event.target.closest("[data-v106-route]");
       if(button)go(button.dataset.v106Route);
@@ -135,12 +140,18 @@
     const profile=document.createElement("button");
     profile.type="button"; profile.id="v106Profile"; profile.className="os-icon-btn v106-profile";
     profile.innerHTML='<img src="study-os-mark.svg" alt="" width="25" height="25">';
-    profile.title=tr("تنظیمات و پشتیبان","Settings and backup"); profile.setAttribute("aria-label",profile.title);
+    profile.title=tr("تنظیمات و پشتیبانی","Settings and support"); profile.setAttribute("aria-label",profile.title);
+    const clock=document.createElement("div"); clock.id="v108ClockDock"; clock.className="v108-clock-dock";
+    clock.innerHTML='<span>'+tr("زمان محلی","LOCAL TIME")+'</span><b id="v108Clock">--:--</b><small id="v108Date">--</small>';
     const close=$("sClose");
     actions.insertBefore(notice,close||null);
     actions.insertBefore(profile,close||null);
+    actions.insertBefore(clock,close||null);
     notice.addEventListener("click",openNotifications);
-    profile.addEventListener("click",openProfile);
+    profile.addEventListener("click",()=>go("settings"));
+    const brandMark=one("#studyOS .os-brand-mark-v95");
+    if(brandMark){brandMark.setAttribute("role","button");brandMark.setAttribute("tabindex","0");brandMark.setAttribute("aria-label",tr("بازگشت به صفحه اصلی","Go to home"));brandMark.style.cursor="pointer";brandMark.addEventListener("click",()=>go("home"));brandMark.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
+    mountExternalTestShortcut();
     $("v106SearchInput").addEventListener("keydown",event=>{
       if(event.key==="Enter"){event.preventDefault();searchRoute(event.currentTarget.value);}
     });
@@ -156,12 +167,12 @@
       ["stopwatch",["timer","stopwatch","زمان‌سنج","تایمر"]],
       ["calendar",["calendar","تقویم"]],
       ["review",["review","مرور","اشتباه"]],
-      ["manual",["register","ثبت آزمون","آزمون بیرونی"]],
       ["assistant",["assistant","ai","هوش مصنوعی","دستیار"]],
       ["music",["music","موسیقی"]],
       ["cloud",["cloud","فضای ابری","همگام‌سازی"]],
       ["reports",["report","گزارش"]],
-      ["admin",["admin","مدیریت"]]
+      ["admin",["admin","مدیریت"]],
+      ["settings",["settings","تنظیمات","پشتیبانی"]]
     ];
     const hit=entries.find(x=>x[1].some(term=>q.includes(term)));
     go(hit?hit[0]:"library");
@@ -179,8 +190,8 @@
     const planRows=plan.length?plan.map(p=>'<div class="v106-item-row"><span class="v106-item-state '+(p.done?"done":"")+'">'+(p.done?"✓":"○")+'</span><span class="v106-item-copy"><b>'+esc(p.title||tr("فعالیت مطالعه","Study session"))+'</b><small>'+esc(p.timeFlexible?tr("بدون ساعت","Flexible"):p.start||"")+' · '+esc(p.subject||tr("عمومی","General"))+'</small></span><strong>'+esc(p.minutes||0)+' '+tr("دقیقه","min")+'</strong></div>').join(""):'<div class="v106-empty">'+tr("برای امروز هنوز برنامه‌ای ثبت نشده است.","No plan has been added for today yet.")+'</div>';
     const taskRows=tasks.length?tasks.map(x=>'<div class="v106-item-row"><span class="v106-item-state '+(x.done?"done":"")+'">'+(x.done?"✓":"○")+'</span><span class="v106-item-copy"><b>'+esc(x.title||tr("کار جدید","New task"))+'</b><small>'+esc(x.subject||tr("عمومی","General"))+'</small></span><strong>'+(x.done?tr("تمام شد","Done"):tr("در انتظار","Pending"))+'</strong></div>').join(""):'<div class="v106-empty">'+tr("فهرست کارهای امروز خالی است.","Your task list is clear.")+'</div>';
     const cards=[
-      ["test","assets-v106/tile-test-center.svg",tr("مرکز آزمون","Test Center"),tr("پاسخ‌برگ و آزمون‌ها","Answer sheet & exams"),"blue"],
-      ["library","assets-v106/tile-library.svg",tr("کتابخانه","Library"),tr("منابع و فصل‌های تو","Your books & chapters"),"violet"],
+      ["test","assets-v106/tile-test-center-v108.svg",tr("مرکز آزمون","Test Center"),tr("پاسخ‌برگ و آزمون‌ها","Answer sheet & exams"),"blue"],
+      ["library","assets-v106/tile-library-v108.svg",tr("کتابخانه","Library"),tr("منابع و فصل‌های تو","Your books & chapters"),"violet"],
       ["stopwatch","assets-v106/tile-timer.svg",tr("زمان‌سنج","Timer"),tr("تمرکز و زمان مطالعه","Focus & study time"),"cyan"],
       ["planner","assets-v106/tile-planner.svg",tr("برنامه‌ریزی","Planner"),tr("نقشه‌ی روز و هفته","Plan your day & week"),"amber"],
       ["calendar","assets-v106/tile-calendar.svg",tr("تقویم","Calendar"),tr("تقویم شمسی و رویدادها","Persian dates & events"),"mint"],
@@ -202,9 +213,8 @@
             '<div class="v106-hero-actions"><span class="v106-date-chip">'+esc(dateLabel(today()))+'</span><button type="button" data-v106-route="test" class="v106-start-button">'+tr("شروع آزمون","Start a test")+' ↗</button></div>'+
           '</div>'+
           '<div class="v106-hero-emblem"><img src="study-os-mark.svg" alt="Study OS" width="100" height="100"></div>'+
-          '<div class="v106-clock"><small>'+tr("زمان محلی","LOCAL TIME")+'</small><b id="v106Clock">--:--</b><span id="v106Date">'+esc(dateLabel(today()))+'</span><i>'+tr("تقویم شمسی و میلادی","Persian & Gregorian")+'</i></div>'+
         '</section>'+
-        '<section class="v106-modules">'+cards.map(c=>'<button type="button" data-v106-route="'+c[0]+'" class="v106-module '+c[4]+'"><span class="v106-module-art"><img src="'+c[1]+'" alt="" loading="eager"></span><span class="v106-module-info"><b>'+c[2]+'</b><small>'+c[3]+'</small></span><span class="v106-module-arrow">↗</span></button>').join("")+'</section>'+
+        '<section class="v106-modules">'+cards.map(c=>'<button type="button" data-v106-route="'+c[0]+'" class="v106-module '+c[4]+'"><span class="v106-module-art"><img src="'+c[1]+'" alt="" loading="eager"></span><span class="v106-module-info"><b>'+c[2]+'</b><small>'+c[3]+'</small></span></button>').join("")+'</section>'+
         '<section class="v106-dashboard-lower">'+
           '<article class="v106-panel v106-progress"><header><span class="v106-panel-icon">▥</span><div><h2>'+tr("پیشرفت تو","Your progress")+'</h2><small>'+tr("هدف روزانه","DAILY TARGET")+'</small></div></header>'+
             '<div class="v106-progress-content"><div class="v106-ring" style="--v106-progress:'+s.progress+'%"><div><b>'+s.progress+'%</b><small>'+tr("از هدف","of goal")+'</small></div></div><div class="v106-stat-list">'+statLabels.map(x=>'<div><i class="'+x[3]+'">'+x[2]+'</i><span>'+x[1]+'</span><b>'+esc(x[0])+'</b></div>').join("")+'</div></div>'+
@@ -224,10 +234,11 @@
   }
 
   function updateClock() {
-    const clock=$("v106Clock"), day=$("v106Date"); if(!clock||!day)return;
-    const now=new Date();
-    clock.textContent=new Intl.DateTimeFormat(fa()?"fa-IR":"en-GB",{hour:"2-digit",minute:"2-digit",hour12:false}).format(now);
-    day.textContent=dateLabel(today());
+    const clock=$("v108Clock"), day=$("v108Date");
+    const legacyClock=$("v106Clock"), legacyDate=$("v106Date");
+    const now=new Date(), time=new Intl.DateTimeFormat(fa()?"fa-IR":"en-GB",{hour:"2-digit",minute:"2-digit",hour12:false}).format(now), date=dateLabel(today());
+    if(clock)clock.textContent=time; if(day)day.textContent=date;
+    if(legacyClock)legacyClock.textContent=time; if(legacyDate)legacyDate.textContent=date;
   }
   function bindDashboard() {
     all("[data-v106-route]",$("sPanel")).forEach(button=>button.addEventListener("click",()=>go(button.dataset.v106Route)));
@@ -243,7 +254,7 @@
       return '<article class="v106-book"><div class="v106-book-icon">▤</div><div class="v106-book-head"><b>'+esc(book.name||tr("منبع بدون نام","Untitled resource"))+'</b><small>'+esc(subjectName(book.subject))+' · '+chapters.length+' '+tr("فصل","chapters")+'</small></div><details><summary>'+tr("نمایش فصل‌ها","Show chapters")+'</summary><div>'+chapters.map(ch=>'<p><span>'+esc(ch.name||tr("فصل","Chapter"))+'</span><small>'+(Array.isArray(ch.exams)?ch.exams.length:0)+' '+tr("آزمون","tests")+'</small></p>').join("")+'</div></details></article>';
     }).join("");
     route="library"; setActive("library"); setPageTheme("library");
-    panel.innerHTML='<section class="v106-library"><header><div><small>'+tr("فضای مطالعه","STUDY SPACE")+'</small><h1>'+tr("کتابخانه‌ی تو","Your library")+'</h1><p>'+tr("منابع، فصل‌ها و آزمون‌ها؛ در یک فضای آرام و منظم.","Your books, chapters and tests in one calm, organized space.")+'</p></div><img src="study-os-mark.svg" alt="" width="70" height="70"></header><div class="v106-library-metrics"><div><b>'+books.length+'</b><small>'+tr("منبع","Books")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).length,0)+'</b><small>'+tr("فصل","Chapters")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).reduce((m,c)=>m+(c.exams||[]).length,0),0)+'</b><small>'+tr("آزمون","Tests")+'</small></div></div><div class="v106-library-toolbar"><input id="v106LibrarySearch" type="search" placeholder="'+tr("جست‌وجوی منبع یا فصل…","Search books or chapters…")+'"><button type="button" class="v106-primary" data-v106-route="test">'+tr("ورود به مرکز آزمون","Open Test Center")+' ↗</button><button type="button" class="v106-secondary" data-v106-route="manual">'+tr("ثبت آزمون بیرونی","Register external test")+' +</button></div><div class="v106-books-grid" id="v106BooksGrid">'+(bookCards||'<div class="v106-library-empty"><img src="study-os-mark.svg" alt="" width="74"><b>'+tr("کتابخانه هنوز خالی است.","Your library is waiting for its first book.")+'</b><p>'+tr("برای افزودن منابع، از مرکز آزمون یک درس، منبع و فصل بساز.","Create a subject, book and chapter in the Test Center to get started.")+'</p></div>')+'</div></section>';
+    panel.innerHTML='<section class="v106-library"><header><div><small>'+tr("فضای مطالعه","STUDY SPACE")+'</small><h1>'+tr("کتابخانه‌ی تو","Your library")+'</h1><p>'+tr("منابع، فصل‌ها و آزمون‌ها؛ در یک فضای آرام و منظم.","Your books, chapters and tests in one calm, organized space.")+'</p></div><img src="study-os-mark.svg" alt="" width="70" height="70"></header><div class="v106-library-metrics"><div><b>'+books.length+'</b><small>'+tr("منبع","Books")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).length,0)+'</b><small>'+tr("فصل","Chapters")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).reduce((m,c)=>m+(c.exams||[]).length,0),0)+'</b><small>'+tr("آزمون","Tests")+'</small></div></div><div class="v106-library-toolbar"><input id="v106LibrarySearch" type="search" placeholder="'+tr("جست‌وجوی منبع یا فصل…","Search books or chapters…")+'"><button type="button" class="v106-primary" data-v106-route="test">'+tr("ورود به مرکز آزمون","Open Test Center")+' ↗</button></div><div class="v106-books-grid" id="v106BooksGrid">'+(bookCards||'<div class="v106-library-empty"><img src="study-os-mark.svg" alt="" width="74"><b>'+tr("کتابخانه هنوز خالی است.","Your library is waiting for its first book.")+'</b><p>'+tr("برای افزودن منابع، از مرکز آزمون یک درس، منبع و فصل بساز.","Create a subject, book and chapter in the Test Center to get started.")+'</p></div>')+'</div></section>';
     all("[data-v106-route]",panel).forEach(button=>button.addEventListener("click",()=>go(button.dataset.v106Route)));
     $("v106LibrarySearch")?.addEventListener("input",event=>{
       const q=event.target.value.trim().toLowerCase();
@@ -252,7 +263,7 @@
   }
 
   function quickAction(action) {
-    if(action==="focus") { $("studyOS")?.classList.toggle("v106-focus-mode"); toast(tr("حالت تمرکز تغییر کرد.","Focus mode toggled.")); }
+    if(action==="focus") { $("studyOS")?.classList.add("v108-focus-active"); go("stopwatch"); toast(tr("فضای تمرکز باز شد؛ جلسه را از زمان‌سنج شروع کن.","Focus workspace opened. Start your session from the timer.")); }
     if(action==="fullscreen") {
       if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
       else document.exitFullscreen?.();
@@ -274,10 +285,104 @@
     const box=modal(tr("یادداشت سریع","Quick notes"),'<textarea id="v106Note" rows="8" placeholder="'+tr("ایده‌ها و نکته‌هایت را اینجا بنویس…","Capture a thought or reminder…")+'">'+esc(saved)+'</textarea>','<button type="button" id="v106NoteSave" class="v106-primary">'+tr("ذخیره یادداشت","Save note")+'</button>');
     $("v106NoteSave").onclick=()=>{try{localStorage.setItem(NOTE_KEY,$("v106Note").value);}catch(_){}box.remove();toast(tr("یادداشت روی این دستگاه ذخیره شد.","Note saved on this device."));};
   }
+  function evaluateCalculatorExpression(inputExpression, degrees) {
+    const source=String(inputExpression||"").trim();
+    if(!source||source.length>180)throw new Error("Invalid expression");
+    const tokens=[];let cursor=0;
+    while(cursor<source.length){
+      const tail=source.slice(cursor);
+      if(/\s/.test(tail[0])){cursor++;continue;}
+      const numberToken=/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?/i.exec(tail);
+      if(numberToken){tokens.push(numberToken[0]);cursor+=numberToken[0].length;continue;}
+      const nameToken=/^(?:asin|acos|atan|sqrt|sin|cos|tan|log|ln|abs|pi|π|e)/i.exec(tail);
+      if(nameToken){tokens.push(nameToken[0]);cursor+=nameToken[0].length;continue;}
+      if("()+-*/%^!".includes(tail[0])){tokens.push(tail[0]);cursor++;continue;}
+      throw new Error("Invalid token");
+    }
+    let position=0;
+    const peek=()=>tokens[position];
+    const take=expected=>{if(peek()===expected){position++;return true;}return false;};
+    const finite=value=>{if(!Number.isFinite(value))throw new Error("Math range");return value;};
+    const factorial=value=>{
+      if(!Number.isInteger(value)||value<0||value>170)throw new Error("Factorial range");
+      let result=1;for(let i=2;i<=value;i++)result*=i;return result;
+    };
+    function primary(){
+      const token=peek();if(token===undefined)throw new Error("Unexpected end");position++;
+      let value;
+      if(token==="("){value=expression();if(!take(")"))throw new Error("Missing closing parenthesis");}
+      else if(/^\d/.test(token)||/^\.\d/.test(token))value=Number(token);
+      else if(token.toLowerCase()==="pi"||token==="π")value=Math.PI;
+      else if(token.toLowerCase()==="e")value=Math.E;
+      else if(/^(sqrt|sin|cos|tan|asin|acos|atan|log|ln|abs)$/i.test(token)){
+        if(!take("("))throw new Error("Function needs parentheses");
+        const arg=expression();if(!take(")"))throw new Error("Missing function parenthesis");
+        const name=token.toLowerCase(),toRadians=degrees?Math.PI/180:1,fromRadians=degrees?180/Math.PI:1;
+        if(name==="sqrt")value=Math.sqrt(arg);
+        else if(name==="sin")value=Math.sin(arg*toRadians);
+        else if(name==="cos")value=Math.cos(arg*toRadians);
+        else if(name==="tan")value=Math.tan(arg*toRadians);
+        else if(name==="asin")value=Math.asin(arg)*fromRadians;
+        else if(name==="acos")value=Math.acos(arg)*fromRadians;
+        else if(name==="atan")value=Math.atan(arg)*fromRadians;
+        else if(name==="log")value=Math.log10(arg);
+        else if(name==="ln")value=Math.log(arg);
+        else value=Math.abs(arg);
+      }else throw new Error("Unknown value");
+      while(take("!"))value=factorial(value);
+      while(take("%"))value=finite(value/100);
+      return finite(value);
+    }
+    function unary(){if(take("+"))return unary();if(take("-"))return -unary();return power();}
+    function power(){let value=primary();if(take("^"))value=finite(Math.pow(value,unary()));return value;}
+    function term(){let value=unary();while(peek()==="*"||peek()==="/"){const op=tokens[position++],right=unary();if(op==="/"&&right===0)throw new Error("Division by zero");value=finite(op==="*"?value*right:value/right);}return value;}
+    function expression(){let value=term();while(peek()==="+"||peek()==="-"){const op=tokens[position++],right=term();value=finite(op==="+"?value+right:value-right);}return value;}
+    const result=expression();if(position!==tokens.length)throw new Error("Unexpected token");return finite(result);
+  }
+
   function openCalculator() {
-    const box=modal(tr("ماشین‌حساب","Calculator"),'<div class="v106-calc"><label>'+tr("عدد اول","First number")+'<input id="v106A" type="number" step="any" value="0"></label><label>'+tr("عملگر","Operator")+'<select id="v106Op"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select></label><label>'+tr("عدد دوم","Second number")+'<input id="v106B" type="number" step="any" value="0"></label><output id="v106Result">0</output></div>','<button type="button" id="v106CalcRun" class="v106-primary">'+tr("محاسبه","Calculate")+'</button>');
-    const run=()=>{const a=Number($("v106A").value),b=Number($("v106B").value),op=$("v106Op").value;const v=op==="+"?a+b:op==="-"?a-b:op==="*"?a*b:(b===0?NaN:a/b);$("v106Result").textContent=Number.isFinite(v)?String(Number(v.toPrecision(10))):tr("تعریف‌نشده","Undefined");};
-    $("v106CalcRun").onclick=run;["v106A","v106B","v106Op"].forEach(id=>$(id)?.addEventListener("input",run));
+    const labels=[
+      ["sin(","sin"],["cos(","cos"],["tan(","tan"],["sqrt(","√"],["log(","log"],["ln(","ln"],
+      ["asin(","sin⁻¹"],["acos(","cos⁻¹"],["atan(","tan⁻¹"],["abs(","|x|"],["π","π"],["e","e"],
+      ["(","("],[")",")"],["^","xʸ"],["!","!"],["%","%"],["/","÷"],
+      ["7","7"],["8","8"],["9","9"],["*","×"],
+      ["4","4"],["5","5"],["6","6"],["-","−"],
+      ["1","1"],["2","2"],["3","3"],["+","+"],
+      ["0","0"],[".","."],["00","00"],["=","="]
+    ];
+    const buttons=labels.map(([value,label])=>'<button type="button" class="v108-calc-key" data-calc-key="'+value.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'">'+label+'</button>').join("");
+    const box=modal(tr("ماشین‌حساب علمی","Scientific calculator"),
+      '<div class="v108-calculator">'+
+        '<div class="v108-calc-screen"><div class="v108-calc-screen-top"><span>'+tr("محاسبه","CALCULATOR")+'</span><button type="button" id="v108Angle" aria-pressed="true">DEG</button></div>'+
+        '<input id="v108CalcExpression" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="'+tr("عبارت ریاضی","Math expression")+'" placeholder="0">'+
+        '<output id="v108CalcResult" aria-live="polite">0</output></div>'+
+        '<div class="v108-calc-toolbar"><button type="button" id="v108CalcClear">AC</button><button type="button" id="v108CalcDelete">DEL</button><span>'+tr("محاسبات علمی · پرانتز · توان","Scientific · parentheses · powers")+'</span></div>'+
+        '<div class="v108-calc-grid">'+buttons+'</div>'+
+        '<details class="v108-calc-history" id="v108CalcHistory"><summary>'+tr("تاریخچه محاسبات","Calculation history")+'</summary><div id="v108CalcHistoryRows"></div></details>'+
+      '</div>');
+    const input=$("v108CalcExpression"),output=$("v108CalcResult"),history=$("v108CalcHistoryRows");
+    let degrees=true,historyRows=[];
+    const update=()=>{output.dataset.error="false";if(!input.value.trim()){output.textContent="0";return;}try{const value=evaluateCalculatorExpression(input.value,degrees);output.textContent=Number(value.toPrecision(12)).toString();}catch(_){output.textContent="";}};
+    const calculate=()=>{
+      try{
+        const value=evaluateCalculatorExpression(input.value,degrees),formatted=Number(value.toPrecision(12)).toString();
+        output.textContent=formatted;output.dataset.error="false";historyRows.unshift({expression:input.value,result:formatted});historyRows=historyRows.slice(0,12);
+        history.innerHTML=historyRows.map((item,index)=>'<button type="button" data-calc-history="'+index+'"><span>'+item.expression.replace(/</g,"&lt;").replace(/>/g,"&gt;")+'</span><b>'+item.result+'</b></button>').join("");
+      }catch(error){output.textContent=error.message==="Division by zero"?tr("تقسیم بر صفر تعریف نشده است","Division by zero is undefined"):tr("عبارت ریاضی معتبر نیست","Invalid expression");output.dataset.error="true";}
+    };
+    box.querySelectorAll("[data-calc-key]").forEach(button=>button.addEventListener("click",()=>{
+      const key=button.dataset.calcKey;if(key==="="){calculate();return;}
+      const start=input.selectionStart??input.value.length,end=input.selectionEnd??input.value.length;
+      input.setRangeText(key,start,end,"end");input.focus();update();
+    }));
+    $("v108CalcClear").onclick=()=>{input.value="";output.textContent="0";output.dataset.error="false";input.focus();};
+    $("v108CalcDelete").onclick=()=>{const start=input.selectionStart??input.value.length,end=input.selectionEnd??input.value.length;if(start!==end)input.setRangeText("",start,end,"end");else if(start>0)input.setRangeText("",start-1,start,"end");input.focus();update();};
+    $("v108Angle").onclick=()=>{degrees=!degrees;$("v108Angle").textContent=degrees?"DEG":"RAD";$("v108Angle").setAttribute("aria-pressed",String(degrees));update();};
+    input.addEventListener("input",update);
+    input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();calculate();}else if(event.key==="Escape"){input.value="";update();}});
+    history.addEventListener("click",event=>{const button=event.target.closest("[data-calc-history]");if(!button)return;const item=historyRows[Number(button.dataset.calcHistory)];if(item){input.value=item.expression;update();}});
+    box.addEventListener("keydown",event=>{if(event.key==="Escape")box.remove();});
+    input.focus();
   }
   function openNotifications() {
     const s=getStats(), pending=s.tasks.filter(x=>!x.done).length;
@@ -289,12 +394,31 @@
     ];
     modal(tr("نمای کلی امروز","Today at a glance"),'<div class="v106-notices">'+rows.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>');
   }
-  function openProfile() {
-    const box=modal(tr("تنظیمات Study OS","Study OS settings"),'<div class="v106-profile-actions"><button type="button" id="v106Theme">◐ '+tr("تغییر پوسته","Toggle theme")+'</button><button type="button" id="v106Font">Aa '+tr("قلم و نوشتار","Typography")+'</button><button type="button" id="v106Export">↓ '+tr("پشتیبان کامل","Full backup")+'</button><button type="button" id="v106Restore">↥ '+tr("بازیابی پشتیبان","Restore backup")+'</button></div>');
-    $("v106Theme").onclick=()=>{$("themeMode")?.click();box.remove();};
-    $("v106Font").onclick=()=>{$("osFontToggle")?.click();box.remove();};
-    $("v106Export").onclick=()=>{$("sExport")?.click();box.remove();};
-    $("v106Restore").onclick=()=>{$("sRestore")?.click();box.remove();};
+  function renderSettings() {
+    const panel=$("sPanel"); if(!panel)return;
+    route="settings";setActive("settings");setPageTheme("settings");
+    panel.innerHTML='<section class="v108-settings v106-library"><header><div><small>'+tr("مرکز تنظیمات","CONTROL CENTER")+'</small><h1>'+tr("تنظیمات و پشتیبانی","Settings & Support")+'</h1><p>'+tr("همه‌ی تنظیمات مهم، پشتیبان‌ها و راهنمای سامانه در یک جای مرتب.","Your preferences, backups and help in one organized place.")+'</p></div><img src="study-os-mark.svg" alt="" width="72" height="72"></header><div class="v108-settings-grid"><section class="v108-settings-card"><span class="v108-settings-icon">◐</span><div><b>'+tr("نمایش و ظاهر","Display & appearance")+'</b><small>'+tr("حالت روشن/تاریک و قلم نوشتار","Light/dark mode and typography")+'</small></div><button type="button" data-v108-setting="theme">'+tr("پوسته","Theme")+'</button><button type="button" data-v108-setting="font">'+tr("قلم و نوشتار","Typography")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">文</span><div><b>'+tr("زبان سامانه","Workspace language")+'</b><small>'+tr("تغییر یکپارچه‌ی زبان و جهت نوشتار","Change the entire interface language and direction")+'</small></div><button type="button" data-v108-setting="language">'+tr("تغییر زبان","Change language")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">↥</span><div><b>'+tr("پشتیبان و بازیابی","Backup & recovery")+'</b><small>'+tr("خروجی کامل اطلاعات و بازیابی امن","Export all records and safely restore a backup")+'</small></div><button type="button" data-v108-setting="export">'+tr("ساخت پشتیبان","Create backup")+'</button><button type="button" data-v108-setting="restore">'+tr("بازیابی پشتیبان","Restore backup")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">☁</span><div><b>'+tr("حساب و فضای ابری","Account & cloud")+'</b><small>'+tr("ورود، وضعیت اتصال و همگام‌سازی دستگاه‌ها","Sign-in, connection and device sync")+'</small></div><button type="button" data-v108-setting="cloud">'+tr("بازکردن فضای ابری","Open cloud space")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">ⓘ</span><div><b>'+tr("راهنما و پشتیبانی","Help & support")+'</b><small>'+tr("راهنمای استفاده، نگهداری داده و گزارش مشکل","Usage, data safety and issue reporting")+'</small></div><p>'+tr("اطلاعات آزمون و مطالعه روی همین دستگاه ذخیره می‌شود و همگام‌سازی ابری فقط با حساب تأییدشده فعال است. پیش از بازیابی، پشتیبان فعلی را دریافت کن.","Study records remain on this device; cloud sync requires an approved account. Export a backup before restoring.")+'</p></section></div></section>';
+    all("[data-v108-setting]",panel).forEach(button=>button.addEventListener("click",()=>{
+      const action=button.dataset.v108Setting;
+      if(action==="theme")$("themeMode")?.click();
+      if(action==="font")$("osFontToggle")?.click();
+      if(action==="language"){const toggle=$("osLanguageToggleV98")||$("languageToggleV98");if(toggle)toggle.click();else toast(tr("کنترل زبان در این نسخه در دسترس نیست.","Language control is unavailable in this build."));}
+      if(action==="export")$("sExport")?.click();
+      if(action==="restore")$("sRestore")?.click();
+      if(action==="cloud")$("sosCloudPill")?.click();
+    }));
+  }
+  function openProfile() { go("settings"); }
+
+  function mountExternalTestShortcut(){
+    const sidebar=$("sidebarPanel");if(!sidebar||$("v108ExternalTestShortcut"))return;
+    const button=document.createElement("button");button.type="button";button.id="v108ExternalTestShortcut";button.className="v108-external-test-shortcut";
+    button.innerHTML='<span aria-hidden="true">＋</span><span>'+tr("ثبت آزمون خارجی","Register an external test")+'</span>';
+    const daily=one("#dailyTestPanel",sidebar);if(daily)daily.insertAdjacentElement("afterend",button);else sidebar.prepend(button);
+    button.addEventListener("click",()=>{
+      if(document.body.classList.contains("study-os-active-v63")){go("manual");return;}
+      $("studyOSBtn")?.click();setTimeout(()=>go("manual"),90);
+    });
   }
   function toast(message) {
     let el=$("v106Toast");if(!el){el=document.createElement("div");el.id="v106Toast";el.className="v106-toast";document.body.appendChild(el);}
@@ -306,6 +430,7 @@
     if(route==="home" && selectedTab()==="dash") {
       if(!one(".v106-dashboard",$("sPanel")))mountDashboard();
     } else if(route==="library" && !one(".v106-library",$("sPanel")))renderLibrary();
+    else if(route==="settings" && !one(".v108-settings",$("sPanel")))renderSettings();
   }
   function queue() {
     if(scheduled)return;scheduled=true;
@@ -336,6 +461,7 @@
       if(profile){profile.title=tr("تنظیمات و پشتیبان","Settings and backup");profile.setAttribute("aria-label",profile.title);}
       if(route==="home") { const p=$("sPanel");if(p)p.innerHTML="";queue(); }
       else if(route==="library")renderLibrary();
+      else if(route==="settings")renderSettings();
     });
     window.addEventListener("storage",event=>{if(event.key===STUDY_KEY||event.key===EXAM_KEY)queue();});
     document.addEventListener("study-os-external-tests-updated",queue);
@@ -344,7 +470,7 @@
   }
   function buildRailRefresh(){ $("v106Rail")?.remove();buildRail();setActive(route==="native"?nav.find(x=>x.tab===selectedTab())?.id||route:route); }
   function boot() {
-    buildTopbar();buildRail();observe();
+    buildTopbar();buildRail();mountExternalTestShortcut();observe();updateClock();
     // Re-opening the study workspace from the launcher always returns to the dashboard.
     document.addEventListener("click",event=>{
       if(!event.target.closest("#studyOSBtn"))return;

@@ -35,18 +35,19 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ error: 'Invalid JSON body' }, 400); }
   const action = String(body.action || '');
   const { data: callerProfile, error: callerProfileError } = await admin.from('study_os_user_profiles').select('*').eq('user_id', caller.id).maybeSingle();
-  const isPrimaryAdmin = callerProfile?.role === 'admin' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
+  const isPrimaryAdmin = callerProfile?.role === 'admin' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved' && callerProfile?.access_suspended !== true;
   if (callerProfileError) return json({ error: 'Account permissions could not be verified' }, 503);
 
   // Admin privilege is assigned only by trusted database migration/administration, never by browser input.
-  const isApprovedManager = callerProfile?.role === 'manager' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved';
-  if (['list', 'approve_account', 'reject_account', 'set_user_role', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only an approved Study OS admin can manage account approvals and device access' }, 403);
+  const isApprovedManager = callerProfile?.role === 'manager' && callerProfile?.approved === true && callerProfile?.approval_status === 'approved' && callerProfile?.access_suspended !== true;
+  if (callerProfile?.access_suspended === true && action !== 'account_status') return json({ error: 'This account access has been suspended by the primary administrator' }, 403);
+  if (['list', 'approve_account', 'reject_account', 'set_user_role', 'suspend_account', 'restore_account', 'list_all_devices', 'revoke_any_device', 'restore_any_device'].includes(action) && !isPrimaryAdmin) return json({ error: 'Only an approved Study OS admin can manage account approvals and device access' }, 403);
   if (['list_shared', 'view_shared'].includes(action) && !isPrimaryAdmin && !isApprovedManager) return json({ error: 'An approved manager role is required' }, 403);
 
   try {
     if (action === 'account_status') {
       const { data: profile, error } = await admin.from('study_os_user_profiles')
-        .select('user_id,email,role,approved,approval_status,created_at')
+        .select('user_id,email,role,approved,approval_status,access_suspended,suspended_at,created_at')
         .eq('user_id', caller.id).maybeSingle();
       if (error) throw error;
       if (!profile) return json({ error: 'Account profile has not been created yet' }, 404);
@@ -55,6 +56,14 @@ Deno.serve(async (req) => {
     if (action === 'approve_account' || action === 'reject_account') {
       const userId = String(body.userId || '');
       if (!userId || userId === caller.id) return json({ error: 'A different account id is required' }, 400);
+      const { data: existing, error: existingError } = await admin.from('study_os_user_profiles')
+        .select('user_id,role,approved,approval_status,access_suspended')
+        .eq('user_id', userId).maybeSingle();
+      if (existingError) throw existingError;
+      if (!existing) return json({ error: 'Account not found' }, 404);
+      if (existing.role === 'admin') return json({ error: 'The primary administrator cannot be changed from this panel' }, 403);
+      if (existing.access_suspended === true) return json({ error: 'Use restore_account to restore this suspended account' }, 409);
+      if (action === 'reject_account' && existing.approved === true && existing.approval_status === 'approved') return json({ error: 'Use suspend_account for an approved account; educational data will be preserved' }, 409);
       const approved = action === 'approve_account';
       const { data: target, error } = await admin.from('study_os_user_profiles')
         .update({
@@ -70,6 +79,69 @@ Deno.serve(async (req) => {
       if (!target) return json({ error: 'Account not found' }, 404);
       await audit(admin, caller.id, userId, userId, approved ? 'approve_account' : 'reject_account', {});
       return json({ ok: true, account: target });
+    }
+    if (action === 'suspend_account') {
+      const userId = String(body.userId || '');
+      if (!userId || userId === caller.id) return json({ error: 'A different account id is required' }, 400);
+      const { data: existing, error: lookupError } = await admin.from('study_os_user_profiles')
+        .select('user_id,role,approved,approval_status,access_suspended')
+        .eq('user_id', userId).maybeSingle();
+      if (lookupError) throw lookupError;
+      if (!existing) return json({ error: 'Account not found' }, 404);
+      if (existing.role === 'admin') return json({ error: 'The primary administrator cannot be suspended here' }, 403);
+      if (existing.access_suspended === true) return json({ error: 'Account is already suspended' }, 409);
+      if (existing.approved !== true || existing.approval_status !== 'approved') return json({ error: 'Only an approved account can be suspended' }, 409);
+
+      const now = new Date().toISOString();
+      const { error: banError } = await admin.auth.admin.updateUserById(userId, { ban_duration: '876000h' });
+      if (banError) throw banError;
+
+      const { data: target, error: updateError } = await admin.from('study_os_user_profiles')
+        .update({ approved: false, access_suspended: true, suspended_at: now, suspended_by: caller.id, updated_at: now })
+        .eq('user_id', userId).eq('approved', true)
+        .select('user_id,email,role,approved,approval_status,access_suspended,suspended_at')
+        .maybeSingle();
+      if (updateError || !target) {
+        await admin.auth.admin.updateUserById(userId, { ban_duration: 'none' });
+        if (updateError) throw updateError;
+        return json({ error: 'Account changed before suspension; refresh the list and try again' }, 409);
+      }
+      // Existing device records and educational cloud snapshots are intentionally retained.
+      const { error: deviceError } = await admin.from('study_os_devices')
+        .update({ online_until: now, updated_at: now }).eq('user_id', userId);
+      if (deviceError) throw deviceError;
+      await audit(admin, caller.id, userId, userId, 'suspend_account', { preservedEducationalData: true });
+      return json({ ok: true, account: target, educationalDataPreserved: true });
+    }
+    if (action === 'restore_account') {
+      const userId = String(body.userId || '');
+      if (!userId || userId === caller.id) return json({ error: 'A different account id is required' }, 400);
+      const { data: existing, error: lookupError } = await admin.from('study_os_user_profiles')
+        .select('user_id,role,approved,approval_status,access_suspended')
+        .eq('user_id', userId).maybeSingle();
+      if (lookupError) throw lookupError;
+      if (!existing) return json({ error: 'Account not found' }, 404);
+      if (existing.role === 'admin') return json({ error: 'The primary administrator cannot be restored from this panel' }, 403);
+      if (existing.access_suspended !== true) return json({ error: 'Account is not suspended' }, 409);
+
+      const now = new Date().toISOString();
+      const { data: target, error: updateError } = await admin.from('study_os_user_profiles')
+        .update({ approved: true, approval_status: 'approved', access_suspended: false, suspended_at: null, suspended_by: null, rejection_reason: null, reviewed_at: now, reviewed_by: caller.id, updated_at: now })
+        .eq('user_id', userId).eq('access_suspended', true)
+        .select('user_id,email,role,approved,approval_status,access_suspended')
+        .maybeSingle();
+      if (updateError) throw updateError;
+      if (!target) return json({ error: 'Account changed before restoration; refresh the list and try again' }, 409);
+      const { error: unbanError } = await admin.auth.admin.updateUserById(userId, { ban_duration: 'none' });
+      if (unbanError) {
+        // Keep the profile closed if Auth could not lift the ban.
+        await admin.from('study_os_user_profiles')
+          .update({ approved: false, access_suspended: true, suspended_at: now, suspended_by: caller.id, updated_at: now })
+          .eq('user_id', userId);
+        throw unbanError;
+      }
+      await audit(admin, caller.id, userId, userId, 'restore_account', { preservedEducationalData: true });
+      return json({ ok: true, account: target, educationalDataPreserved: true });
     }
     if (action === 'set_user_role') {
       const userId = String(body.userId || '');
@@ -127,7 +199,7 @@ Deno.serve(async (req) => {
       return json({ error: 'Direct invitations are disabled. Users must request an account and await primary-admin approval.' }, 410);
     }
     if (action === 'list') {
-      const { data, error } = await admin.from('study_os_user_profiles').select('user_id,email,role,approved,approval_status,created_at,reviewed_at').order('created_at', { ascending: false }).limit(300);
+      const { data, error } = await admin.from('study_os_user_profiles').select('user_id,email,role,approved,approval_status,access_suspended,suspended_at,created_at,reviewed_at').order('created_at', { ascending: false }).limit(300);
       if (error) throw error;
       const { data: devices, error: deviceError } = await admin.from('study_os_devices')
         .select('id,user_id,device_label,device_type,status,current_section,activity_state,last_seen_at,online_until')
