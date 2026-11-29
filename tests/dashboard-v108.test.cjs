@@ -28,6 +28,8 @@ test('v108 scientific calculator evaluates precedence, grouping, powers and fact
   assert.equal(calc('(2+3)^2',true),25);
   assert.equal(calc('2^3^2',true),512);
   assert.equal(calc('5!',true),120);
+  assert.equal(calc('50%',true),.5);
+  assert.equal(calc('(25+25)%',true),.5);
   assert.equal(calc('-4+2',true),-2);
   assert.equal(calc('sqrt(81)+log(100)+ln(e)',true),12);
   assert.ok(Math.abs(calc('sin(30)',true)-.5)<1e-12);
@@ -74,7 +76,27 @@ test('v108 automatic navigation, light-theme contrast and reduced-motion support
   assert.match(css,/body\.study-os-active-v63:has\(\.v106-rail:hover\)/);
 });
 
-test('v108 service worker and online shell use one matching cache generation',()=>{
+test('v108 focus mode can be exited and hides navigation distractions',()=>{
+  assert.match(html,/id="v108FocusModeToggle"/);
+  assert.match(css,/#studyOS\.v108-focus-active \.stopwatch-v51-options/);
+  assert.match(css,/body:has\(#studyOS\.v108-focus-active\) \.v106-rail/);
+});
+
+test('v108 answer-sheet sidebar auto-expands on hover and keyboard focus',()=>{
+  assert.match(css,/main:has\(> #sidebarPanel:hover\)/);
+  assert.match(css,/main:has\(> #sidebarPanel:focus-within\)/);
+  assert.match(css,/#sidebarPanel:not\(:hover\):not\(:focus-within\)/);
+});
+
+test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
+  for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
+  assert.match(html,/favicon-v108\.svg/);
+  assert.match(html,/app-icon-v108\.svg/);
+  assert.match(sw,/favicon-v108\.svg/);
+  assert.match(sw,/app-icon-v108\.svg/);
+});
+
+test('v108 service worker and online shell use one matching cache generation',()=>
   assert.match(sw,/study-os-shell-v108/);
   assert.match(sw,/dashboard-v106\.css\?v=108/);
   assert.match(sw,/dashboard-v106\.js\?v=108/);

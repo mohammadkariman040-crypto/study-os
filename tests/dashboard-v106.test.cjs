@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=108','dashboard-v106.js?v=108','cloud-sync.js?v=108','favicon-v106.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=108','dashboard-v106.js?v=108','cloud-sync.js?v=108','favicon-v108.svg','study-os-mark.svg','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -31,8 +31,8 @@ test('v106 app shell precaches its versioned assets and prism brand', () => {
     'dashboard-v106.css?v=108','dashboard-v106.js?v=108',
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
     'assets-v106/tile-timer.svg','assets-v106/tile-planner.svg','assets-v106/tile-calendar.svg',
-    'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg',
-    'study-os-mark.svg','favicon-v106.svg','app-icon-v106.svg'
+    'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-reports.svg','assets-v106/tile-assistant.svg','assets-v106/tile-admin.svg','assets-v106/tile-review.svg','assets-v106/tile-music.svg','assets-v106/tile-cloud.svg',
+    'study-os-mark.svg','favicon-v108.svg','app-icon-v108.svg'
   ]) {
     assert.ok(sw.includes(asset), 'Not precached: ' + asset);
     assert.ok(fs.existsSync(path.join(ROOT, asset.split('?')[0])), 'Missing file: ' + asset);
@@ -41,12 +41,12 @@ test('v106 app shell precaches its versioned assets and prism brand', () => {
 
 test('v106 uses the prism identity and preserves the existing native modules', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v106.svg'));
-  assert.ok(manifest.icons.some(icon => icon.src === 'favicon-v106.svg'));
-  assert.deepEqual([...new Set(manifest.icons.map(icon => icon.src))].sort(), ['app-icon-v106.svg','favicon-v106.svg'].sort());
+  assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v108.svg'));
+  assert.ok(manifest.icons.some(icon => icon.src === 'favicon-v108.svg'));
+  assert.deepEqual([...new Set(manifest.icons.map(icon => icon.src))].sort(), ['app-icon-v108.svg','favicon-v108.svg'].sort());
   assert.ok(read('study-os-mark.svg').includes('linearGradient'));
-  assert.doesNotMatch(read('app-icon-v106.svg'), /<image\\b[^>]*href=/);
-  assert.ok(read('index.html').includes('apple-touch-icon" href="app-icon-v106.svg'));
+  assert.doesNotMatch(read('app-icon-v108.svg'), /<image\\b[^>]*href=/);
+  assert.ok(read('index.html').includes('apple-touch-icon" href="app-icon-v108.svg'));
   assert.doesNotMatch(read('index.html'), /favicon-(32|48)\\.png/);
   assert.doesNotMatch(read('sw.js'), /favicon-(32|48)\\.png|icon-(192|512)\\.png|apple-touch-icon\\.png/);
   const v93 = read('study-os-v93.js');

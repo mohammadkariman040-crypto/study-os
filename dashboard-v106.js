@@ -288,7 +288,7 @@
   function evaluateCalculatorExpression(expression, degrees) {
     const source=String(expression||"").trim();
     if(!source||source.length>180)throw new Error("Invalid expression");
-    const tokenRe=/\\s*((?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?|(asin|acos|atan|sqrt|sin|cos|tan|log|ln|abs|pi|π|e)|[()+\\-*/%^!])/igy;
+    const tokenRe=/\s*((?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|(asin|acos|atan|sqrt|sin|cos|tan|log|ln|abs|pi|π|e)|[()+*/%^!-])/igy;
     const tokens=[];let cursor=0,match;
     while(cursor<source.length){
       tokenRe.lastIndex=cursor;match=tokenRe.exec(source);
@@ -307,7 +307,7 @@
       const token=peek();if(token===undefined)throw new Error("Unexpected end");position++;
       let value;
       if(token==="("){value=expression();if(!take(")"))throw new Error("Missing closing parenthesis");}
-      else if(/^\\d/.test(token)||/^\\.\\d/.test(token))value=Number(token);
+      else if(/^\d/.test(token)||/^\.\d/.test(token))value=Number(token);
       else if(token.toLowerCase()==="pi"||token==="π")value=Math.PI;
       else if(token.toLowerCase()==="e")value=Math.E;
       else if(/^(sqrt|sin|cos|tan|asin|acos|atan|log|ln|abs)$/i.test(token)){
@@ -326,11 +326,12 @@
         else value=Math.abs(arg);
       }else throw new Error("Unknown value");
       while(take("!"))value=factorial(value);
+      while(take("%"))value=finite(value/100);
       return finite(value);
     }
     function unary(){if(take("+"))return unary();if(take("-"))return -unary();return power();}
     function power(){let value=primary();if(take("^"))value=finite(Math.pow(value,unary()));return value;}
-    function term(){let value=unary();while(peek()==="*"||peek()==="/"||peek()==="%"){const op=tokens[position++],right=unary();if((op==="/"||op==="%")&&right===0)throw new Error("Division by zero");value=finite(op==="*"?value*right:op==="/"?value/right:value%right);}return value;}
+    function term(){let value=unary();while(peek()==="*"||peek()==="/"){const op=tokens[position++],right=unary();if(op==="/"&&right===0)throw new Error("Division by zero");value=finite(op==="*"?value*right:value/right);}return value;}
     function expression(){let value=term();while(peek()==="+"||peek()==="-"){const op=tokens[position++],right=term();value=finite(op==="+"?value+right:value-right);}return value;}
     const result=expression();if(position!==tokens.length)throw new Error("Unexpected token");return finite(result);
   }
