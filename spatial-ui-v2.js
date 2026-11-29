@@ -1,8 +1,8 @@
 /* Study OS — reversible Persian/English interface + multilingual typography. */
 (()=>{
   'use strict';
-  if(window.__studyOsSpatialUiV97)return;
-  window.__studyOsSpatialUiV97=true;
+  if(window.__studyOsSpatialUiV98)return;
+  window.__studyOsSpatialUiV98=true;
 
   const $=id=>document.getElementById(id);
   const FONT_KEY='studyOSFontFamilyV97';
