@@ -1,4 +1,4 @@
-/* Study OS cloud sync v100 — cache recovery and account/device controls — production: educational data sync only; device-local preferences retained locally. */
+/* Study OS cloud sync v101 — cache recovery and account/device controls — production: educational data sync only; device-local preferences retained locally. */
 (function () {
   'use strict';
   // Production compatibility: retain the existing v79 config/session/meta keys so current accounts stay signed in.
@@ -161,9 +161,32 @@
   function parseResponse(res) {
     return res.text().then(function (txt) {
       var body = {}; try { body = txt ? JSON.parse(txt) : {}; } catch (e) { body = { message: txt }; }
-      if (!res.ok) { var msg = body.msg || body.message || body.error_description || body.error || ('HTTP ' + res.status); throw new Error(msg); }
+      if (!res.ok) {
+        var msg = body.msg || body.message || body.error_description || body.error || ('HTTP ' + res.status);
+        var err = new Error(msg);
+        err.status = res.status;
+        err.code = body.code || body.error_code || '';
+        var retryAfter = Number(res.headers && res.headers.get ? res.headers.get('Retry-After') : 0);
+        if (retryAfter > 0) err.retryAfter = retryAfter;
+        throw err;
+      }
       return body;
     });
+  }
+  function requireFreshLogin(error) {
+    var current = getSession();
+    if (!current) return;
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+    state.session = null; state.profile = null; state.currentDeviceId = null;
+    state.deviceAccessRevoked = false; state.queuedRemote = null;
+    stopRealtime(); stopDeviceHeartbeat(); clearStartupRetry();
+    if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer); state.syncRetryTimer = null;
+    if (state.poll) clearInterval(state.poll); state.poll = null;
+    if (state.approvalCheckTimer) clearInterval(state.approvalCheckTimer); state.approvalCheckTimer = null;
+    state.dirty = true; setMeta({ dirty: true });
+    refreshAccountUI();
+    setStatus('ورود دوباره لازم است', 'warn');
+    note('نشست ابری دیگر معتبر نیست. اطلاعات آموزشی این دستگاه پاک نشده‌اند؛ برای ادامهٔ همگام‌سازی با همان حساب دوباره وارد شو.' + (error && error.message ? ' (' + error.message + ')' : ''), true);
   }
   function api(path, options, retry) {
     var c = getConfig(), s = getSession();
@@ -175,8 +198,12 @@
     if (options.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
     options.headers = headers;
     return fetch(c.url + path, options).then(function (res) {
-      if (res.status === 401 && retry !== false && s && s.refresh_token) {
-        return refreshSession().then(function () { return api(path, options, false); });
+      if (res.status === 401 && retry !== false && s) {
+        if (!s.refresh_token) { requireFreshLogin(new Error('نشست منقضی شده است.')); return parseResponse(res); }
+        return refreshSession().then(function () { return api(path, options, false); }).catch(function (error) {
+          if (error.status === 400 || error.status === 401 || /invalid.*refresh|refresh.*(not found|expired|used)/i.test(error.message || '')) requireFreshLogin(error);
+          throw error;
+        });
       }
       return parseResponse(res);
     });
@@ -196,6 +223,15 @@
       return data;
     }, function (error) {
       state.refreshPromise = null;
+      // Another open tab may have rotated the one-time refresh token first.
+      // Adopt its newer session instead of treating a valid account as signed out.
+      var latest = getSession();
+      if (latest && latest.access_token && latest.refresh_token &&
+          latest.refresh_token !== s.refresh_token) {
+        state.session = latest;
+        return latest;
+      }
+      if (error.status === 400 || /invalid.*refresh|refresh.*(not found|expired|used)/i.test(error.message || '')) requireFreshLogin(error);
       throw error;
     });
     return state.refreshPromise;
@@ -767,7 +803,13 @@
     if (!navigator.onLine) { state.dirty = true; setMeta({ dirty: true }); setStatus('آفلاین؛ اطلاعات محلی محفوظ است', 'warn'); return Promise.resolve(); }
     state.syncing = true; setStatus('در حال بررسی…', 'busy');
     return getRemote().then(function (remote) { return reconcileRemote(remote, 0); })
-      .catch(function (err) { state.dirty = true; setMeta({ dirty: true }); setStatus(navigator.onLine ? 'خطا در همگام‌سازی؛ تلاش دوباره زمان‌بندی شد' : 'آفلاین؛ اطلاعات محلی محفوظ است', navigator.onLine ? 'error' : 'warn'); note('همگام‌سازی انجام نشد: ' + err.message + '؛ اطلاعات محلی محفوظ است و دوباره تلاش می‌کنیم.', true); if (navigator.onLine) scheduleSyncRetry(); })
+      .catch(function (err) {
+        state.dirty = true; setMeta({ dirty: true });
+        if (!getSession()) { setStatus('برای همگام‌سازی دوباره وارد شو', 'warn'); return; }
+        setStatus(navigator.onLine ? 'خطا در همگام‌سازی؛ تلاش دوباره زمان‌بندی شد' : 'آفلاین؛ اطلاعات محلی محفوظ است', navigator.onLine ? 'error' : 'warn');
+        note('همگام‌سازی انجام نشد: ' + err.message + '؛ اطلاعات محلی محفوظ است و دوباره تلاش می‌کنیم.', true);
+        if (navigator.onLine) scheduleSyncRetry(err.status === 429 ? Math.max(12000, Math.min(60000, (err.retryAfter || 15) * 1000)) : undefined);
+      })
       .then(finishSync);
   }
   function handleRemoteRow(row) {
@@ -868,9 +910,9 @@
       scheduleRealtimeReconnect();
     };
   }
-  function scheduleStartupRetry() {
+  function scheduleStartupRetry(delayOverride) {
     if (state.startupRetryTimer || !getSession() || !navigator.onLine || state.deviceAccessRevoked) return;
-    var delay = Math.min(60000, 2500 * Math.pow(1.8, state.startupRetryAttempt++));
+    var delay = Number(delayOverride) || Math.min(60000, 2500 * Math.pow(1.8, state.startupRetryAttempt++));
     state.startupRetryTimer = setTimeout(function () {
       state.startupRetryTimer = null;
       if (getSession() && navigator.onLine && !state.deviceAccessRevoked) startSync(false).catch(function () {});
@@ -920,9 +962,10 @@
         refreshAccountUI(); refreshMyDevices(); if (state.profile && state.profile.role === 'admin') refreshAdminAccounts();
         throw err;
       }
+      if (!getSession()) throw err;
       setStatus('اتصال حساب نیاز به بررسی دارد', 'error');
       note('شروع همگام‌سازی انجام نشد: ' + err.message + '؛ داده‌های محلی دست‌نخورده باقی ماندند و اتصال دوباره تلاش می‌شود.', true);
-      scheduleStartupRetry();
+      scheduleStartupRetry(err.status === 429 ? Math.max(12000, Math.min(60000, (err.retryAfter || 15) * 1000)) : undefined);
       throw err;
     });
   }
@@ -1124,7 +1167,26 @@
       if (this === localStorage && !state.applying && DATA_KEYS.indexOf(String(key)) !== -1) queueSync();
     };
     window.addEventListener('storage', function (event) {
-      if (event.storageArea === localStorage && event.key && DATA_KEYS.indexOf(String(event.key)) !== -1) queueSync();
+      if (event.storageArea !== localStorage) return;
+      if (event.key && DATA_KEYS.indexOf(String(event.key)) !== -1) { queueSync(); return; }
+      if (event.key === SESSION_KEY) {
+        var latestSession = getSession();
+        if (latestSession && latestSession.access_token) {
+          state.session = latestSession;
+          if (state.realtime && state.realtime.readyState === 1 && state.realtimeTopic) {
+            try { state.realtime.send(JSON.stringify({ topic: state.realtimeTopic, event: 'access_token', payload: { access_token: latestSession.access_token }, ref: String(Date.now()), join_ref: state.joinRef || null })); } catch (e) {}
+          }
+          refreshAccountUI();
+          if (!state.profile) startSync(false).catch(function () {});
+        } else {
+          state.session = null; state.profile = null; state.currentDeviceId = null;
+          stopRealtime(); stopDeviceHeartbeat(); clearStartupRetry();
+          if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer); state.syncRetryTimer = null;
+          if (state.poll) clearInterval(state.poll); state.poll = null;
+          if (state.approvalCheckTimer) clearInterval(state.approvalCheckTimer); state.approvalCheckTimer = null;
+          refreshAccountUI(); setStatus('فقط روی این دستگاه', 'idle');
+        }
+      }
     });
     window.addEventListener('offline', function () { state.dirty = true; setMeta({ dirty: true }); setStatus('آفلاین؛ تغییرات روی همین دستگاه محفوظ‌اند', 'warn'); if (state.syncRetryTimer) clearTimeout(state.syncRetryTimer); state.syncRetryTimer = null; });
     window.addEventListener('online', function () { if (getSession()) { state.syncRetryAttempt = 0; note('اینترنت وصل شد؛ اتصال حساب، دستگاه و تغییرات معوق دوباره بررسی می‌شوند.'); startSync(false).catch(function () {}); } });
@@ -1134,7 +1196,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=100', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=101', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
