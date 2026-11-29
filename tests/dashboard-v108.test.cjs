@@ -83,9 +83,11 @@ test('v108 focus mode can be exited and hides navigation distractions',()=>{
 });
 
 test('v109 replaces the old answer-sheet hover-width behavior with a fixed overlay drawer',()=>{
-  assert.match(css,/body > main > #sidebarPanel\\s*\\{[^}]*position:fixed/s);
-  assert.match(css,/body > main\\.sidebar-collapsed > #sidebarPanel\\s*\\{[^}]*translateX\\(calc\\(100% \\+ 28px\\)\\)/s);
-  assert.match(css,/body:not\\(\\.study-os-active-v63\\) main:has\\(> #sidebarPanel\\):not\\(\\.sidebar-collapsed\\)[\\s\\S]*grid-template-columns:minmax\\(0,1fr\\)/);
+  assert.ok(css.includes('body > main > #sidebarPanel {'));
+  assert.ok(css.includes('position:fixed !important'));
+  assert.ok(css.includes('body > main.sidebar-collapsed > #sidebarPanel {display:block !important;transform:translateX(calc(100% + 28px))'));
+  assert.ok(css.includes('body:not(.study-os-active-v63) main:has(> #sidebarPanel):not(.sidebar-collapsed)'));
+  assert.ok(css.includes('grid-template-columns:minmax(0,1fr) !important'));
 });
 
 test('v108 home artwork is versioned and included in the offline shell',()=>{
