@@ -1,23 +1,21 @@
-const CACHE = 'study-os-shell-v111';
+const CACHE = 'study-os-shell-v112';
 const SHELL = [
   './',
   './index.html',
-  './manifest.webmanifest?v=111',
+  './manifest.webmanifest?v=112',
   './study-os-logo-round.png',
   './study-os-wordmark-banner.webp',
-  './study-os-mark.svg?v=111',
-  './cloud-sync.js?v=108',
+  './study-os-symbol-v112.png?v=112',
+  './cloud-sync.js?v=112',
   './study-os-recovery-v1.js?v=1',
   './study-os-v93.css?v=95',
   './study-os-v93.js?v=95',
   './spatial-ui-v1.css?v=1',
   './spatial-ui-v2.css?v=99',
   './spatial-ui-v2.js?v=99',
-  './favicon-v108.svg?v=111',
-  './app-icon-v108.svg?v=111',
   './study-os-wordmark-banner.svg',
-  './dashboard-v106.css?v=111',
-  './dashboard-v106.js?v=111',
+  './dashboard-v106.css?v=112',
+  './dashboard-v106.js?v=112',
   './assets-v106/hero-v110.svg',
   './assets-v106/hero.svg',
   './assets-v106/tile-test-center-v108.svg',
@@ -42,7 +40,6 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('study-os-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
-});
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
@@ -57,4 +54,3 @@ self.addEventListener('fetch', event => {
     if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(cache => cache.put(req, copy)); }
     return res;
   })));
-});
