@@ -84,3 +84,12 @@ Study OS v103 — conflict-safe cloud reconciliation (2026-11-29)
 - Adds focused regression tests for independent edits/additions, delete-versus-edit conflicts, and duplicate keys.
 - Adds a GitHub Actions workflow for critical sync, auth, and recovery regression tests.
 - Bumps the cloud-sync asset and Service Worker shell to v103.
+
+ 
+Study OS v104 — deterministic legacy record identity repair (2026-11-29)
+- Keeps the existing deterministic IDs for legacy tasks, plans, and sessions, and repairs duplicate task/plan IDs deterministically instead of generating different random IDs on each device.
+- Stops silently discarding every repeated session ID: byte-for-byte equivalent logical records are deduplicated, while conflicting records are preserved under deterministic repair IDs.
+- Assigns deterministic IDs to legacy external-test, external-review, calendar-event, and recurring-class records so keyed cloud reconciliation can identify them.
+- Adds regression coverage for repeatable migrations, duplicate identities, session preservation, and auxiliary collection IDs.
+- Bumps the Service Worker shell and registration URL to v104 so installed clients receive the updated identity migration.
+- No cloud payload schema, database rows, or existing user data are changed by this code-only migration; IDs are normalized locally and persist on the next normal save.
