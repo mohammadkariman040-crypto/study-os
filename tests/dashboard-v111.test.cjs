@@ -68,11 +68,13 @@ test('v111 restores the four-colour open-book/orbit identity across website and 
   assert.ok(html.includes('study-os-mark.svg?v=111'));
   assert.ok(html.includes('favicon-v108.svg?v=111'));
   assert.ok(html.includes('app-icon-v108.svg?v=111'));
+  assert.ok(html.includes('apple-touch-icon.png?v=111'));
   assert.ok(manifest.icons.some(icon => icon.src === 'app-icon-v108.svg?v=111'));
   assert.ok(manifest.icons.some(icon => icon.src === 'favicon-v108.svg?v=111'));
   assert.ok(sw.includes('study-os-shell-v111'));
   assert.ok(sw.includes('study-os-mark.svg?v=111'));
   assert.ok(sw.includes('app-icon-v108.svg?v=111'));
+  assert.ok(sw.includes('apple-touch-icon.png?v=111'));
 });
 
 test('v111 cache-busts the changed cloud and service-worker client code', () => {
