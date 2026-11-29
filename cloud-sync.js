@@ -618,9 +618,19 @@
     for (var i = 0; i < keys.length; i++) if (item[keys[i]] !== undefined && item[keys[i]] !== null) return keys[i] + ':' + String(item[keys[i]]);
     return null;
   }
+  function hasUniqueArrayKeys(items) {
+    var seen = new Set();
+    for (var i = 0; i < (items || []).length; i++) {
+      var key = arrayKey(items[i]);
+      if (key === null || seen.has(key)) return false;
+      seen.add(key);
+    }
+    return true;
+  }
   function mergeArray(base, local, remote, localTime, remoteTime) {
     var sample = (local || []).concat(remote || [], base || []).filter(function (x) { return x !== undefined; });
-    var keyed = sample.length && sample.every(function (x) { return arrayKey(x) !== null; });
+    // Never collapse distinct records just because a fallback field (for example date) is shared.
+    var keyed = sample.length && hasUniqueArrayKeys(base || []) && hasUniqueArrayKeys(local || []) && hasUniqueArrayKeys(remote || []);
     if (keyed) {
       var bm = new Map(), lm = new Map(), rm = new Map(), order = [];
       (base || []).forEach(function (x) { var k = arrayKey(x); bm.set(k, x); if (order.indexOf(k) < 0) order.push(k); });
@@ -648,6 +658,10 @@
     return (localTime || 0) >= (remoteTime || 0) ? (local || []) : (remote || []);
   }
   function mergeNode(base, local, remote, localTime, remoteTime) {
+    // When one device deletes a record while the other edits it, preserve the edit.
+    // A deletion still wins when the other side left the base record unchanged.
+    if (local === undefined && remote !== undefined) return equalValue(remote, base) ? undefined : remote;
+    if (remote === undefined && local !== undefined) return equalValue(local, base) ? undefined : local;
     if (equalValue(local, remote)) return local;
     if (equalValue(local, base)) return remote;
     if (equalValue(remote, base)) return local;
