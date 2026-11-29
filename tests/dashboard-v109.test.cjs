@@ -43,7 +43,7 @@ test('v109 artwork and navigation use the official prism mark and the new shell 
   assert.match(css, /background:url\("study-os-mark\.svg"\) center\/contain no-repeat/);
   assert.match(html, /dashboard-v106\.css\?v=109/);
   assert.match(html, /dashboard-v106\.js\?v=109/);
-  assert.match(sw, /study-os-shell-v109/);
+  assert.match(sw, /study-os-shell-v110/);
   assert.match(sw, /dashboard-v106\.css\?v=109/);
   assert.match(sw, /dashboard-v106\.js\?v=109/);
 });
