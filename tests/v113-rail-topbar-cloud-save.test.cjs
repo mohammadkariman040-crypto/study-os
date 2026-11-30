@@ -9,10 +9,10 @@ const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const cloud = fs.readFileSync(path.join(root, 'cloud-sync.js'), 'utf8');
 const migration = fs.readFileSync(path.join(root, 'supabase/migrations/202611300001_fix_sync_save_updated_at_ambiguity.sql'), 'utf8');
 
-test('v114 transparent logo and offline resources are versioned together', () => {
+test('v115 temporary emblem and offline resources are versioned together', () => {
   assert.match(html, /study-os-mark\.svg\?v=114/);
   assert.match(html, /study-os-symbol-v114\.png\?v=114/);
-  assert.match(sw, /study-os-shell-v114/);
+  assert.match(sw, /study-os-shell-v115/);
   assert.match(cloud, /sw\.js\?v=114/);
 });
 
