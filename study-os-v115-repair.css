@@ -16,3 +16,13 @@
 #studyOS .rgb-test-surface-v63::before,#studyOS .rgb-test-surface-v63::after,#answerWorkspace.rgb-test-surface-v63::before,#answerWorkspace.rgb-test-surface-v63::after,#subtestManager.rgb-test-surface-v63::before,#subtestManager.rgb-test-surface-v63::after{display:none!important;animation:none!important}
 #studyOS .os-card:not(.metric)::before,#studyOS .review-stat-v53::before,#studyOS .review-subject-v53::before,#studyOS .review-book-v53::before,#studyOS .review-chapter-v53::before,#studyOS .review-question-v53::before,#studyOS .os-card:not(.metric)::after{animation:none!important}
 @media(prefers-reduced-motion:reduce){#studyOS .os-topbar,#studyOS .v106-rail{transition-duration:.01ms!important}}
+
+/* v116: remove the remaining static RGB edge, bloom and hover-glint layers completely. */
+#studyOS .os-card.metric::before,#studyOS .os-card.metric::after,
+#studyOS .os-card:not(.metric)::before,#studyOS .os-card:not(.metric)::after,
+#studyOS .review-stat-v53::before,#studyOS .review-subject-v53::before,
+#studyOS .review-book-v53::before,#studyOS .review-chapter-v53::before,
+#studyOS .review-question-v53::before{
+ display:none!important;animation:none!important;filter:none!important;box-shadow:none!important;
+}
+#studyOS .os-card:hover{box-shadow:0 16px 34px rgba(0,0,0,.2)!important;}

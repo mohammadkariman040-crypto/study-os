@@ -18,6 +18,7 @@ const SHELL = [
   './dashboard-v106.css?v=115',
   './dashboard-v106.js?v=115',
   './study-os-v115-repair.css?v=115',
+  './study-os-v115-repair.css?v=116',
   './study-os-v115-repair.js?v=115',
   './assets-v106/hero-v110.svg',
   './assets-v106/hero.svg',
