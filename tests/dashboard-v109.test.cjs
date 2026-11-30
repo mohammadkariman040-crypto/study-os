@@ -35,21 +35,12 @@ test('v109 cloud and admin open their containing More menu before showing the ac
   assert.match(dashboard, /const pill = \$\("sosCloudPill"\), panel = \$\("sosCloudPanel"\)/);
 });
 
-test('v115 dashboard uses text-only navigation and the temporary four-colour emblem', () => {
-  const start = dashboard.indexOf('const nav = [');
-  const end = dashboard.indexOf('];', start);
-  const icons = [...dashboard.slice(start,end).matchAll(/icon:"([^"]+)"/g)].map(x=>x[1]);
-  assert.ok(icons.length >= 14);
-  assert.equal(new Set(icons).size, icons.length);
-  assert.ok(dashboard.includes('<i class="v109-nav-mark" aria-hidden="true">\'+esc(x.icon)+\'</i>'));
-  assert.match(dashboard, /v106-rail-brand"><img src="study-os-mark\.svg\?v=114/);
-  assert.match(dashboard, /moduleIcons=\{test:"▣",library:"▤"/);
-  assert.match(dashboard, /esc\(moduleIcons\[c\[0\]\]/);
-  assert.match(css, /\.v109-module-emblem\{font-size:/);
-  assert.match(html, /study-os-mark\.svg\?v=114/);
-  assert.match(html, /dashboard-v106\.css\?v=114/);
-  assert.match(html, /dashboard-v106\.js\?v=114/);
-  assert.match(sw, /study-os-shell-v115/);
-  assert.match(sw, /dashboard-v106\.css\?v=114/);
-  assert.match(sw, /dashboard-v106\.js\?v=114/);
+test('v115 dashboard uses text-only navigation and the temporary four-colour emblem',()=>{
+  const start=dashboard.indexOf('const nav = ['),end=dashboard.indexOf('];',start),icons=[...dashboard.slice(start,end).matchAll(/icon:"([^"]+)"/g)].map(x=>x[1]);
+  assert.ok(icons.length>=14);assert.equal(new Set(icons).size,icons.length);
+  const a=dashboard.indexOf('function buildRail()'),b=dashboard.indexOf('function buildTopbar()',a),rail=dashboard.slice(a,b);
+  assert.ok(!rail.includes('v109-nav-mark'));assert.ok(!rail.includes('x.icon'));assert.ok(rail.includes('study-os-four-drops.svg?v=115'));
+  assert.match(dashboard,/moduleIcons=\\{test:"▣",library:"▤"/);assert.match(dashboard,/esc\\(moduleIcons\\[c\\[0\\]\\]/);
+  assert.ok(html.includes('study-os-four-drops.svg?v=115'));assert.ok(sw.includes('study-os-shell-v115'));
+  assert.ok(html.includes('dashboard-v106.css?v=115'));assert.ok(html.includes('dashboard-v106.js?v=115'));
 });
