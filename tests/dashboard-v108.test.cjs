@@ -103,13 +103,13 @@ test('v108 home artwork remains available while secondary tiles use lazy caching
   assert.ok(!sw.includes('tile-library-v108.svg'));
 });
 
-test('v118 illustrated sections use on-demand secondary artwork and the selected PWA emblem',()=>{
+test('v120 illustrated sections use on-demand secondary artwork and the selected PWA emblem',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.ok(fs.existsSync(path.join(ROOT,'assets-v106',name)),name);assert.ok(sw.includes('cache.put(req, copy)'));
-  assert.ok(html.includes('study-os-symbol-v118.png?v=118'));
-  assert.ok(manifest.icons.some(icon=>icon.src==='study-os-symbol-v118.png'));
-  assert.ok(sw.includes('study-os-symbol-v118.png?v=118'));
+  assert.ok(html.includes('study-os-symbol-v120.png?v=118'));
+  assert.ok(manifest.icons.some(icon=>icon.src==='study-os-symbol-v120.png?v=120'));
+  assert.ok(sw.includes('study-os-symbol-v120.png?v=118'));
 });
-test('v118 service worker cache generation matches versioned dashboard assets',()=>{
-  assert.ok(sw.includes('study-os-shell-v118'));assert.ok(sw.includes('dashboard-v106.css?v=118'));assert.ok(sw.includes('dashboard-v106.js?v=118'));
+test('v120 service worker cache generation matches versioned dashboard assets',()=>{
+  assert.ok(sw.includes('study-os-shell-v120'));assert.ok(sw.includes('dashboard-v106.css?v=118'));assert.ok(sw.includes('dashboard-v106.js?v=118'));
   assert.ok(html.includes('dashboard-v106.css?v=118'));assert.ok(html.includes('dashboard-v106.js?v=118'));
 });
