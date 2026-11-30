@@ -12,18 +12,15 @@ const cloud = fs.readFileSync(path.join(root, 'cloud-sync.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
 const icon = fs.readFileSync(path.join(root, 'study-os-symbol-v114.png'));
 
-test('all brand placements use the transparent vector identity and PWA icon has alpha', () => {
-  assert.match(html, /study-os-mark\.svg\?v=114/);
-  assert.match(dashboard, /study-os-mark\.svg\?v=114/);
-  assert.doesNotMatch(dashboard, /study-os-symbol-v112\.png/);
-  assert.match(html, /background:transparent url\("\.\/study-os-mark\.svg\?v=114"\)/);
-  assert.equal(icon.toString('hex', 0, 8), '89504e470d0a1a0a');
-  assert.equal(icon.readUInt32BE(16), 192);
-  assert.equal(icon.readUInt32BE(20), 192);
-  assert.equal(icon[25], 6, 'PNG must retain an alpha channel');
+test('temporary four-colour brand mark is used and the original logo file is preserved', () => {
+  assert.match(html, /study-os-four-drops\\.svg\\?v=115/);
+  assert.match(dashboard, /study-os-four-drops\\.svg\\?v=115/);
+  assert.match(html, /study-os-four-drops\\.svg\\?v=115/);
+  assert.ok(fs.existsSync(path.join(root, 'study-os-four-drops.svg')));
+  assert.ok(fs.existsSync(path.join(root, 'study-os-logo-round.png')));
 });
 
-test('the live dashboard rail renders distinct icons rather than repeating the logo', () => {
+test('the live dashboard rail uses clean text navigation without repeated icons', () => {
   const start = dashboard.indexOf('const nav = [');
   const end = dashboard.indexOf('];', start);
   const navBlock = dashboard.slice(start, end);
@@ -77,13 +74,13 @@ test('dashboard data refresh updates visible values without rebuilding the compl
   assert.match(dashboard, /if\(document\.hidden\)\{stopLiveTimers\(\);return;\}/);
 });
 
-test('Service Worker, manifest and cloud registration are on the same v114 shell', () => {
-  assert.match(sw, /study-os-shell-v114/);
+test('Service Worker, manifest and cloud registration are on the same v115 shell', () => {
+  assert.match(sw, /study-os-shell-v115/);
   assert.match(sw, /study-os-mark\.svg\?v=114/);
   assert.match(sw, /study-os-symbol-v114\.png\?v=114/);
   assert.match(sw, /dashboard-v106\.css\?v=114/);
   assert.match(sw, /dashboard-v106\.js\?v=114/);
   assert.match(cloud, /sw\.js\?v=114/);
-  assert.ok(manifest.icons.every(x => x.src === 'study-os-symbol-v114.png?v=114'));
+  assert.ok(manifest.icons.every(x => x.src === 'study-os-four-drops.svg?v=115'));
   assert.ok(manifest.icons.every(x => x.sizes === '192x192'));
 });
