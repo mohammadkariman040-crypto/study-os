@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=112','dashboard-v106.js?v=112','cloud-sync.js?v=112','study-os-symbol-v112.png','study-os-symbol-v112.png','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=114','dashboard-v106.js?v=114','cloud-sync.js?v=114','study-os-symbol-v114','study-os-symbol-v114','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -23,34 +23,35 @@ test('v106 keeps the current Study OS data model and report API', () => {
   assert.ok(js.includes('id === "manual"'), 'External test registration must remain reachable inside the Test Center');
 });
 
-test('v113 app shell precaches its versioned assets and prism brand', () => {
+test('v114 app shell precaches its versioned assets and prism brand', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v113'));
-  assert.ok(sw.includes('cloud-sync.js?v=112'));
+  assert.ok(sw.includes('study-os-shell-v114'));
+  assert.ok(sw.includes('cloud-sync.js?v=114'));
   for (const asset of [
-    'dashboard-v106.css?v=112','dashboard-v106.js?v=112',
+    'dashboard-v106.css?v=114','dashboard-v106.js?v=114',
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
     'assets-v106/tile-timer.svg','assets-v106/tile-planner.svg','assets-v106/tile-calendar.svg',
     'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-reports.svg','assets-v106/tile-assistant.svg','assets-v106/tile-admin.svg','assets-v106/tile-review.svg','assets-v106/tile-music.svg','assets-v106/tile-cloud.svg',
-    'study-os-symbol-v112.png','study-os-symbol-v112.png','study-os-symbol-v112.png'
+    'study-os-symbol-v114','study-os-symbol-v114','study-os-symbol-v114'
   ]) {
     assert.ok(sw.includes(asset), 'Not precached: ' + asset);
     assert.ok(fs.existsSync(path.join(ROOT, asset.split('?')[0])), 'Missing file: ' + asset);
   }
 });
 
-test('v112 uses the exact user emblem for the website and installed-app icon', () => {
+test('v114 uses the exact user emblem for the website and installed-app icon', () => {
   const html = read('index.html');
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  const png = fs.readFileSync(path.join(ROOT, 'study-os-symbol-v112.png'));
+  const png = fs.readFileSync(path.join(ROOT, 'study-os-symbol-v114'));
   assert.deepEqual(Array.from(png.subarray(0,8)), [137,80,78,71,13,10,26,10]);
-  assert.equal(png.readUInt32BE(16),384);
-  assert.equal(png.readUInt32BE(20),384);
-  assert.ok(html.includes('study-os-symbol-v112.png?v=112'));
-  assert.deepEqual([...new Set(manifest.icons.map(icon=>icon.src))], ['study-os-symbol-v112.png?v=112']);
-  assert.ok(manifest.icons.every(icon=>icon.type==='image/png'&&icon.sizes==='384x384'));
-  assert.ok(read('index.html').includes('apple-touch-icon" href="study-os-symbol-v112.png?v=112'));
-  assert.ok(read('sw.js').includes('study-os-symbol-v112.png?v=112'));
+  assert.equal(png.readUInt32BE(16),192);
+  assert.equal(png.readUInt32BE(20),192);
+  assert.equal(png[25],6,'Installed-app PNG keeps transparent alpha');
+  assert.ok(html.includes('study-os-symbol-v114?v=112'));
+  assert.deepEqual([...new Set(manifest.icons.map(icon=>icon.src))], ['study-os-symbol-v114?v=112']);
+  assert.ok(manifest.icons.every(icon=>icon.type==='image/png'&&icon.sizes==='192x192'));
+  assert.ok(read('index.html').includes('apple-touch-icon" href="study-os-symbol-v114?v=112'));
+  assert.ok(read('sw.js').includes('study-os-symbol-v114?v=112'));
   assert.doesNotMatch(read('index.html'), /favicon-(32|48)\\.png/);
   assert.doesNotMatch(read('sw.js'), /favicon-(32|48)\\.png|icon-(192|512)\\.png/);
   const v93 = read('study-os-v93.js');
@@ -75,7 +76,7 @@ test('v106 dashboard styles include RTL mirroring and responsive layouts', () =>
 });
 
 
-test('v113 keeps the workspace rail and suppresses the obsolete V67 navigation portal', () => {
+test('v114 keeps the workspace rail and suppresses the obsolete V67 navigation portal', () => {
   const css = read('dashboard-v106.css');
   assert.ok(css.includes('.v106-rail{position:fixed;'), 'The new V106 rail must remain available');
   const portalRule = css.slice(css.indexOf('body.study-os-active-v63 #studyNavPortalV67 {'));
@@ -84,8 +85,8 @@ test('v113 keeps the workspace rail and suppresses the obsolete V67 navigation p
   assert.ok(css.includes('body:not(.study-os-active-v63) .v106-rail{display:none!important;}'),
     'The new rail must remain scoped to the active Study OS workspace');
   const html = read('index.html');
-  assert.ok(html.includes('dashboard-v106.css?v=112'), 'The updated single-rail CSS must bypass the old browser cache');
+  assert.ok(html.includes('dashboard-v106.css?v=114'), 'The updated single-rail CSS must bypass the old browser cache');
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v113'), 'The service-worker cache must advance for installed clients');
-  assert.ok(sw.includes('dashboard-v106.css?v=112'), 'The service worker must precache the corrected CSS URL');
+  assert.ok(sw.includes('study-os-shell-v114'), 'The service-worker cache must advance for installed clients');
+  assert.ok(sw.includes('dashboard-v106.css?v=114'), 'The service worker must precache the corrected CSS URL');
 });
