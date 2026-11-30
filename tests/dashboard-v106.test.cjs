@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 test('v106 dashboard is loaded by the current v105 application shell', () => {
   const html = read('index.html');
-  for (const token of ['dashboard-v106.css?v=114','dashboard-v106.js?v=114','cloud-sync.js?v=114','study-os-symbol-v114','study-os-symbol-v114','spatial-ui-v2.js?v=99']) {
+  for (const token of ['dashboard-v106.css?v=114','dashboard-v106.js?v=114','cloud-sync.js?v=114','study-os-symbol-v114.png','study-os-symbol-v114.png','spatial-ui-v2.js?v=99']) {
     assert.ok(html.includes(token), 'Missing shell integration: ' + token);
   }
 });
@@ -32,7 +32,7 @@ test('v114 app shell precaches its versioned assets and prism brand', () => {
     'assets-v106/hero.svg','assets-v106/tile-test-center.svg','assets-v106/tile-library.svg',
     'assets-v106/tile-timer.svg','assets-v106/tile-planner.svg','assets-v106/tile-calendar.svg',
     'assets-v106/tile-tasks.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-reports.svg','assets-v106/tile-assistant.svg','assets-v106/tile-admin.svg','assets-v106/tile-review.svg','assets-v106/tile-music.svg','assets-v106/tile-cloud.svg',
-    'study-os-symbol-v114','study-os-symbol-v114','study-os-symbol-v114'
+    'study-os-symbol-v114.png?v=114'
   ]) {
     assert.ok(sw.includes(asset), 'Not precached: ' + asset);
     assert.ok(fs.existsSync(path.join(ROOT, asset.split('?')[0])), 'Missing file: ' + asset);
@@ -42,16 +42,16 @@ test('v114 app shell precaches its versioned assets and prism brand', () => {
 test('v114 uses the exact user emblem for the website and installed-app icon', () => {
   const html = read('index.html');
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  const png = fs.readFileSync(path.join(ROOT, 'study-os-symbol-v114'));
+  const png = fs.readFileSync(path.join(ROOT, 'study-os-symbol-v114.png'));
   assert.deepEqual(Array.from(png.subarray(0,8)), [137,80,78,71,13,10,26,10]);
   assert.equal(png.readUInt32BE(16),192);
   assert.equal(png.readUInt32BE(20),192);
   assert.equal(png[25],6,'Installed-app PNG keeps transparent alpha');
-  assert.ok(html.includes('study-os-symbol-v114?v=112'));
-  assert.deepEqual([...new Set(manifest.icons.map(icon=>icon.src))], ['study-os-symbol-v114?v=112']);
+  assert.ok(html.includes('study-os-symbol-v114.png?v=114'));
+  assert.deepEqual([...new Set(manifest.icons.map(icon=>icon.src))], ['study-os-symbol-v114.png?v=114']);
   assert.ok(manifest.icons.every(icon=>icon.type==='image/png'&&icon.sizes==='192x192'));
-  assert.ok(read('index.html').includes('apple-touch-icon" href="study-os-symbol-v114?v=112'));
-  assert.ok(read('sw.js').includes('study-os-symbol-v114?v=112'));
+  assert.ok(read('index.html').includes('apple-touch-icon" href="study-os-symbol-v114.png?v=114'));
+  assert.ok(read('sw.js').includes('study-os-symbol-v114.png?v=114'));
   assert.doesNotMatch(read('index.html'), /favicon-(32|48)\\.png/);
   assert.doesNotMatch(read('sw.js'), /favicon-(32|48)\\.png|icon-(192|512)\\.png/);
   const v93 = read('study-os-v93.js');
