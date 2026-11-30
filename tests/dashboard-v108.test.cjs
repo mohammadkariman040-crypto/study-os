@@ -35,7 +35,7 @@ test('v108 scientific calculator evaluates precedence, grouping, powers and fact
   assert.equal(calc('sqrt(81)+log(100)+ln(e)',true),12);
   assert.ok(Math.abs(calc('sin(30)',true)-.5)<1e-12);
   assert.ok(Math.abs(calc('sin(pi/2)',false)-1)<1e-12);
-  assert.equal(calc('abs(-7)',true),7);
+  assert.equal(calc('abs(-7)',true),7);\n  assert.equal(calc('2(3+4)',true),14);\n  assert.ok(Math.abs(calc('2pi',false)-2*Math.PI)<1e-12);\n  assert.ok(Math.abs(calc('3sin(30)',true)-1.5)<1e-12);
 });
 
 test('v108 calculator rejects malformed and unsafe expressions without evaluating code',()=>{
