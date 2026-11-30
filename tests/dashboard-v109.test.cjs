@@ -41,7 +41,7 @@ test('v114 dashboard uses distinct section glyphs and transparent brand artwork'
   const icons = [...dashboard.slice(start,end).matchAll(/icon:"([^"]+)"/g)].map(x=>x[1]);
   assert.ok(icons.length >= 14);
   assert.equal(new Set(icons).size, icons.length);
-  assert.match(dashboard, /v109-nav-mark" aria-hidden="true">\'+esc\(x\.icon\)/);
+  assert.ok(dashboard.includes('<i class="v109-nav-mark" aria-hidden="true">\'+esc(x.icon)+\'</i>'));
   assert.match(dashboard, /v106-rail-brand"><img src="study-os-mark\.svg\?v=114/);
   assert.match(dashboard, /moduleIcons=\{test:"▣",library:"▤"/);
   assert.match(dashboard, /esc\(moduleIcons\[c\[0\]\]/);
