@@ -35,14 +35,21 @@ test('v109 cloud and admin open their containing More menu before showing the ac
   assert.match(dashboard, /const pill = \$\("sosCloudPill"\), panel = \$\("sosCloudPanel"\)/);
 });
 
-test('v109 dashboard artwork keeps the official prism mark and the v113 shell is cache-busted', () => {
-  assert.match(dashboard, /class="v109-nav-mark" aria-hidden="true"><img src="study-os-symbol-v112\.png\?v=112"/);
-  assert.match(dashboard, /class="v109-module-emblem" aria-hidden="true"><img src="study-os-symbol-v112\.png\?v=112"/);
-  assert.match(css, /\.v109-module-emblem img/);
-  assert.match(css, /background:url\("study-os-symbol-v112\.png\?v=112"\) center\/contain no-repeat/);
-  assert.match(html, /dashboard-v106\.css\?v=112/);
-  assert.match(html, /dashboard-v106\.js\?v=112/);
-  assert.match(sw, /study-os-shell-v113/);
-  assert.match(sw, /dashboard-v106\.css\?v=112/);
-  assert.match(sw, /dashboard-v106\.js\?v=112/);
+test('v114 dashboard uses distinct section glyphs and transparent brand artwork', () => {
+  const start = dashboard.indexOf('const nav = [');
+  const end = dashboard.indexOf('];', start);
+  const icons = [...dashboard.slice(start,end).matchAll(/icon:"([^"]+)"/g)].map(x=>x[1]);
+  assert.ok(icons.length >= 14);
+  assert.equal(new Set(icons).size, icons.length);
+  assert.ok(dashboard.includes('<i class="v109-nav-mark" aria-hidden="true">\'+esc(x.icon)+\'</i>'));
+  assert.match(dashboard, /v106-rail-brand"><img src="study-os-mark\.svg\?v=114/);
+  assert.match(dashboard, /moduleIcons=\{test:"▣",library:"▤"/);
+  assert.match(dashboard, /esc\(moduleIcons\[c\[0\]\]/);
+  assert.match(css, /\.v109-module-emblem\{font-size:/);
+  assert.match(html, /study-os-mark\.svg\?v=114/);
+  assert.match(html, /dashboard-v106\.css\?v=114/);
+  assert.match(html, /dashboard-v106\.js\?v=114/);
+  assert.match(sw, /study-os-shell-v114/);
+  assert.match(sw, /dashboard-v106\.css\?v=114/);
+  assert.match(sw, /dashboard-v106\.js\?v=114/);
 });

@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Study OS"/>
-<link rel="manifest" href="manifest.webmanifest?v=112"/>
-<link rel="icon" href="study-os-mark.svg?v=113" type="image/svg+xml"/>
-<link rel="apple-touch-icon" href="study-os-symbol-v112.png?v=112"/>
-<link rel="preload" as="image" href="study-os-mark.svg?v=113" fetchpriority="high"/>
+<link rel="manifest" href="manifest.webmanifest?v=114"/>
+<link rel="icon" href="study-os-mark.svg?v=114" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="study-os-symbol-v114.png?v=114"/>
+<link rel="preload" as="image" href="study-os-mark.svg?v=114" fetchpriority="high"/>
 <title>Study OS — Spatial Edition</title>
 <style>
 
@@ -803,14 +803,14 @@ html.study-os-booting-v112 #studyNavPortalV67 {visibility:hidden!important;point
 html.study-os-booting-v112 #studyOS {display:block!important;visibility:hidden!important}
 html.study-os-booting-v112 body::before {
  content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;
- background:transparent url("./study-os-mark.svg?v=113") center/76px no-repeat;
+ background:transparent url("./study-os-mark.svg?v=114") center/76px no-repeat;
 }
 </style>
 </head>
 <body>
 <header class="answer-app-header-v63"><div class="wrap answer-app-header-wrap-v63"><h1>پاسخ‌برگ دیجیتال کنکور</h1>
 <div class="answer-brand-signature" aria-label="Study OS">
-  <img src="study-os-mark.svg?v=113" alt="" width="42" height="42" decoding="async"/>
+  <img src="study-os-mark.svg?v=114" alt="" width="42" height="42" decoding="async"/>
   <span><strong>Study OS</strong><small>LEARN · PLAN · ACHIEVE</small></span>
 </div>
 <div class="answer-app-actions-v63"><button aria-label="نورپردازی: روشن" aria-pressed="true" class="answer-rgb-icon-v63 answer-prism-power-v65" id="answerPrismPowerToggle" title="خاموش کردن نورپردازی" type="button"> <svg data-power-icon-v90 aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v8"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg></button><button aria-label="حرکت نور رنگی" aria-pressed="true" class="answer-rgb-icon-v63" id="answerPrismMotionToggle" title="حرکت نور" type="button">≈</button><button aria-label="تنظیم نورپردازی" aria-expanded="false" class="answer-rgb-icon-v63" id="answerPrismSettingsToggle" title="تنظیم نور" type="button">◉</button><div class="device-profile-picker-v85" id="deviceProfilePickerV85">
@@ -1985,12 +1985,12 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 </style>
 
 <button aria-label="باز کردن محیط مطالعه" class="os-launch" id="studyOSBtn" title="محیط مطالعه" type="button">
-<img class="launch-mark-v95" src="study-os-mark.svg?v=113" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
+<img class="launch-mark-v95" src="study-os-mark.svg?v=114" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
 </button>
 <div aria-label="محیط مطالعه" id="studyOS" role="application">
 <header class="os-topbar">
 <div class="os-brand">
-  <img class="os-brand-mark-v95" src="study-os-mark.svg?v=113" alt="" width="42" height="42" decoding="async"/>
+  <img class="os-brand-mark-v95" src="study-os-mark.svg?v=114" alt="" width="42" height="42" decoding="async"/>
   <span class="os-brand-copy-v95"><strong>Study OS</strong><small>محیط مطالعه · LEARN · PLAN · ACHIEVE</small></span>
   <span class="os-save" id="osSaveStatus"><i></i> ذخیره شد</span>
 </div>
@@ -2473,9 +2473,7 @@ function fullBackup(){const examDB=getExamDB();const pack={app:'PasokhBargStudyO
 function restoreBackup(file){const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);if(!p||typeof p!=='object')throw Error('invalid');let nextStudy=null,nextExam=null;if(p.app==='PasokhBargStudyOS'){nextStudy=p.studyData;nextExam=p.examDB}else if(Array.isArray(p.sessions)&&p.tasks){nextStudy=p}else if(Array.isArray(p.books)){nextExam=p}else throw Error('format');if(nextStudy&&!Array.isArray(nextStudy.sessions))throw Error('study');if(nextExam&&!Array.isArray(nextExam.books))throw Error('exam');if(!nextStudy&&!nextExam)throw Error('empty backup');try{localStorage.setItem(STORAGE+'_before_restore',JSON.stringify(data));localStorage.setItem(EXAM_STORAGE+'_before_restore',localStorage.getItem(EXAM_STORAGE)||'{}')}catch(e){alert('پشتیبان موقت ساخته نشد؛ بازیابی لغو شد تا اطلاعات فعلی امن بماند.');return}if(!confirm('اطلاعات انتخاب‌شده جایگزین اطلاعات فعلی شود؟ قبل از جایگزینی یک پشتیبان موقت ساخته شده است.'))return;if(nextStudy)data=normalizeData(nextStudy);if(nextExam)localStorage.setItem(EXAM_STORAGE,JSON.stringify(nextExam));if(p.theme==='dark'||p.theme==='light')applyTheme(p.theme==='dark');if(p.localSettings&&typeof p.localSettings==='object'){const syncKeys=['pasokhBargDigitalV2','pasokhBargStudyOS_v2','pasokhBargLiveCorrectMode','pasokhBargTheme','pasokhBargSidebarCollapsed','pasokhBargAmbientMotion_v1','pasokhBargPrismModeV60','pasokhBargPrismStrengthV60','pasokhBargPrismSpeedV60','pasokhBargPrismPaletteV61','pasokhBargPrismHoverV61','pasokhBargPrismLiftV61','pasokhBargPrismPaletteV63','pasokhBargPrismCustomV63','pasokhBargPrismThicknessV63','pasokhBargPrismGlowV63','pasokhBargPrismPowerV65'];syncKeys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(p.localSettings,k))localStorage.setItem(k,String(p.localSettings[k]));else localStorage.removeItem(k)})}save();alert('بازیابی انجام شد. صفحه دوباره بارگذاری می‌شود.');location.reload()}catch(e){alert('فایل پشتیبان معتبر یا قابل‌شناسایی نیست.')}finally{$('sRestoreFile').value=''}};reader.readAsText(file,'utf-8')}
 function render(){if(activeTab==='dash')renderDash();else if(activeTab==='planner')renderPlanner();else if(activeTab==='tasks')renderTasks();else if(activeTab==='stopwatch')renderStopwatch();else if(activeTab==='reports')renderReports();else if(activeTab==='review')renderReview();else if(['calendar','manual','assistant','admin'].includes(activeTab))window.StudyOSV93?.renderTab(activeTab)}
 const osRoot=$('studyOS');
-let navAutoCloseTimerV113=0;
 function setNavOpen(open){
- clearTimeout(navAutoCloseTimerV113);
  osRoot.classList.toggle('nav-open',!!open);
  document.body.classList.toggle('study-nav-open-v67',!!open);
  $('osNavToggle').setAttribute('aria-expanded',String(!!open));
@@ -2483,26 +2481,6 @@ function setNavOpen(open){
 $('osNavToggle').onclick=()=>setNavOpen(!osRoot.classList.contains('nav-open'));
 $('osNavClose').onclick=()=>setNavOpen(false);
 $('osNavBackdrop').onclick=()=>setNavOpen(false);
-const navRailV113=$('sTabs'),navToggleV113=$('osNavToggle');
-function scheduleNavAutoCloseV113(delay=850){
- clearTimeout(navAutoCloseTimerV113);
- if(!osRoot.classList.contains('nav-open')||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
- navAutoCloseTimerV113=setTimeout(()=>{
-  const focus=document.activeElement;
-  if(!osRoot.classList.contains('nav-open'))return;
-  if(navRailV113.matches(':hover')||navToggleV113.matches(':hover')||navRailV113.contains(focus)||navToggleV113.contains(focus))return;
-  setNavOpen(false);
- },delay);
-}
-navRailV113.addEventListener('pointerenter',()=>clearTimeout(navAutoCloseTimerV113));
-navRailV113.addEventListener('pointerleave',()=>scheduleNavAutoCloseV113());
-navRailV113.addEventListener('focusin',()=>clearTimeout(navAutoCloseTimerV113));
-navRailV113.addEventListener('focusout',()=>scheduleNavAutoCloseV113(1000));
-document.addEventListener('pointermove',ev=>{
- if(!osRoot.classList.contains('nav-open')){clearTimeout(navAutoCloseTimerV113);return;}
- if(navRailV113.contains(ev.target)||navToggleV113.contains(ev.target))clearTimeout(navAutoCloseTimerV113);
- else scheduleNavAutoCloseV113();
-},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&osRoot.classList.contains('nav-open')){setNavOpen(false);$('osNavToggle').focus();}});
 function enterStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);osRoot.classList.remove('study-transition-out-v63','study-transition-in-v63');osRoot.classList.add('study-transition-pre-v63');osRoot.style.display='block';document.body.classList.add('study-os-active-v63');document.documentElement.classList.remove('study-os-booting-v112');setNavOpen(false);render();requestAnimationFrame(()=>requestAnimationFrame(()=>{osRoot.classList.remove('study-transition-pre-v63');osRoot.classList.add('study-transition-in-v63');clearTimeout(osRoot._transitionInFinishV66);osRoot._transitionInFinishV66=setTimeout(()=>osRoot.classList.remove('study-transition-in-v63'),380)}));}
 function leaveStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);setNavOpen(false);osRoot.classList.remove('study-transition-in-v63','study-transition-pre-v63');osRoot.classList.add('study-transition-out-v63');document.body.classList.remove('study-os-active-v63');osRoot._transitionTimerV63=setTimeout(()=>{if(osRoot.classList.contains('study-transition-out-v63')){osRoot.style.display='none';osRoot.classList.remove('study-transition-out-v63')}if(window.__refreshExamAfterCloudV89)window.__refreshExamAfterCloudV89();},320);}
@@ -4645,7 +4623,7 @@ html#studyOsPrismRootV67.prism-power-off-v65.rgb-v63-active .rgb-test-surface-v6
  root.id='studyOsPrismRootV67';
  let portal=$('studyNavPortalV67');
  if(!portal){portal=document.createElement('div');portal.id='studyNavPortalV67';body.appendChild(portal);}
- ['osNavBackdrop','osNavToggle','sTabs','osTopbarPeekV65'].forEach(id=>{const node=$(id);if(node&&node.parentElement!==portal)portal.appendChild(node)});
+ ['osNavBackdrop','osNavToggle','sTabs'].forEach(id=>{const node=$(id);if(node&&node.parentElement!==portal)portal.appendChild(node)});
  const sync=()=>{
   const navOpen=study.classList.contains('nav-open');
   const topHidden=study.classList.contains('os-topbar-hidden-v65');
@@ -5526,68 +5504,56 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 }
 @media(prefers-reduced-motion:reduce){.question.marked-for-review.unanswered,.question.marked-for-review.wrong,#answerWorkspace .question.marked-for-review.unanswered,#answerWorkspace .question.marked-for-review.wrong{animation:none!important}}
 </style>
-<script id="study-os-v68-topbar-auto-hide">
+<script id="study-os-v114-topbar-direction-controller">
 (()=>{
  const study=document.getElementById('studyOS');
  const bar=study?.querySelector('.os-topbar');
  const peek=document.getElementById('osTopbarPeekV65');
  const settings=document.getElementById('osPrismSettings');
  if(!study||!bar||!peek)return;
- study.classList.add('os-topbar-auto-v68');
- let hideTimer=0,lastTop=0,lastDirection=0;
+ study.classList.add('os-topbar-auto-v114');
+ let hideTimer=0,lastTop=Math.max(0,Number(study.scrollTop)||0),direction=0;
  const active=()=>document.body.classList.contains('study-os-active-v63');
- const scrollTop=()=>Math.max(
-  Number(study.scrollTop)||0,
-  Number(document.scrollingElement?.scrollTop)||0,
-  Number(window.scrollY)||0
- );
- lastTop=scrollTop();
+ const atTop=()=>Math.max(0,Number(study.scrollTop)||0);
+ const protectedByFocus=()=>bar.matches(':hover')||bar.contains(document.activeElement)||
+   !!(settings&&!settings.hidden)||study.classList.contains('v108-focus-active');
  const show=()=>{
   clearTimeout(hideTimer);
-  study.classList.remove('os-topbar-hidden-v68','os-topbar-hidden-v65');
+  study.classList.remove('os-topbar-hidden-v114','os-topbar-hidden-v65');
  };
- const scheduleHide=(delay=280,expectedTop=scrollTop())=>{
+ const hide=()=>{
+  if(!active()||atTop()<20||direction!==1||protectedByFocus())return;
+  study.classList.add('os-topbar-hidden-v114','os-topbar-hidden-v65');
+ };
+ const scheduleHide=(delay=260)=>{
   clearTimeout(hideTimer);
-  if(!active()||scrollTop()<20||lastDirection!==1||bar.matches(':hover')||
-     bar.contains(document.activeElement)||(settings&&!settings.hidden))return;
-  hideTimer=setTimeout(()=>{
-   const now=scrollTop();
-   if(active()&&now>=20&&now>=expectedTop-4&&lastDirection===1&&
-      !bar.matches(':hover')&&!bar.contains(document.activeElement)&&
-      (!settings||settings.hidden)){
-    study.classList.add('os-topbar-hidden-v68','os-topbar-hidden-v65');
-   }
-  },delay);
+  if(!active()||atTop()<20||direction!==1||protectedByFocus())return;
+  hideTimer=setTimeout(hide,delay);
  };
  const onScroll=()=>{
-  const now=scrollTop(),delta=now-lastTop;
-  if(now<20){lastDirection=0;show();}
-  else if(delta>1){lastDirection=1;scheduleHide(280,now);}
-  else if(delta<-1){lastDirection=-1;show();}
+  const now=atTop(),delta=now-lastTop;
+  if(now<20){direction=0;show();}
+  else if(delta>1.5){direction=1;scheduleHide(260);}
+  else if(delta<-1.5){direction=-1;show();}
   lastTop=now;
  };
  study.addEventListener('scroll',onScroll,{passive:true});
- window.addEventListener('scroll',onScroll,{passive:true});
  bar.addEventListener('pointerenter',show);
- bar.addEventListener('pointerleave',()=>{if(lastDirection===1)scheduleHide(900);});
+ bar.addEventListener('pointerleave',()=>scheduleHide(620));
  bar.addEventListener('focusin',show);
- bar.addEventListener('focusout',()=>setTimeout(()=>{
-  if(!bar.contains(document.activeElement)&&lastDirection===1)scheduleHide(650);
- },0));
+ bar.addEventListener('focusout',()=>setTimeout(()=>scheduleHide(420),0));
  peek.addEventListener('pointerenter',show);
- peek.addEventListener('click',()=>{
-  show();
-  if(scrollTop()>20){lastDirection=1;scheduleHide(3200,scrollTop());}
- });
+ peek.addEventListener('click',show);
+ settings?.addEventListener('toggle',()=>{if(!settings.hidden)show();});
  document.addEventListener('pointermove',ev=>{
-  if(!active())return;
-  if(ev.clientY<=12){show();return;}
-  if(lastDirection===1&&scrollTop()>20&&!bar.contains(ev.target)&&!peek.contains(ev.target)){
-   scheduleHide(700,scrollTop());
-  }
+  if(active()&&ev.clientY<=10&&study.classList.contains('os-topbar-hidden-v114'))show();
  },{passive:true});
+ document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden')clearTimeout(hideTimer);
+  else lastTop=atTop();
+ });
  document.addEventListener('keydown',ev=>{if(bar.contains(ev.target))show();});
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clearTimeout(hideTimer);});
+ window.addEventListener('resize',()=>{lastTop=atTop();},{passive:true});
 })();
 </script>
 
@@ -5727,7 +5693,7 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 </style>
 
 <!-- v103 account approval, device registry and conflict-safe cloud sync. -->
-<script src="./cloud-sync.js?v=112"></script>
+<script src="./cloud-sync.js?v=114"></script>
 
 
 <script id="study-os-v84-theme-portal-sync">
@@ -5808,8 +5774,40 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 <link rel="stylesheet" href="./spatial-ui-v1.css?v=1">
 <script src="./spatial-ui-v2.js?v=99"></script>
 <link rel="stylesheet" href="./spatial-ui-v2.css?v=99">
-<link rel="stylesheet" href="./dashboard-v106.css?v=112">
-<script src="./dashboard-v106.js?v=112"></script>
+<link rel="stylesheet" href="./dashboard-v106.css?v=114">
+<script src="./dashboard-v106.js?v=114"></script>
+<style id="study-os-v114-topbar-motion">
+#studyOS.os-topbar-auto-v114 .os-topbar{
+ position:sticky!important;top:0!important;z-index:90!important;
+ transform:translate3d(0,0,0)!important;opacity:1!important;pointer-events:auto!important;
+ transition:transform .28s cubic-bezier(.2,.78,.22,1),opacity .22s ease!important;
+ will-change:transform;
+}
+#studyOS.os-topbar-auto-v114.os-topbar-hidden-v114 .os-topbar{
+ transform:translate3d(0,calc(-100% - 8px),0)!important;opacity:.06!important;pointer-events:none!important;
+}
+#studyOS.os-topbar-auto-v114 #osTopbarPeekV65{
+ position:fixed!important;top:0!important;left:50%!important;z-index:100020!important;
+ width:64px!important;height:16px!important;min-height:16px!important;padding:0!important;
+ display:grid!important;place-items:center!important;border:1px solid color-mix(in srgb,var(--os-line,#34415c) 75%,transparent)!important;
+ border-top:0!important;border-radius:0 0 12px 12px!important;
+ background:color-mix(in srgb,var(--os-panel,#172137) 94%,transparent)!important;
+ box-shadow:0 5px 16px rgba(2,8,22,.18)!important;
+ transform:translate3d(-50%,-125%,0)!important;opacity:0!important;pointer-events:none!important;
+ transition:transform .25s ease,opacity .2s ease!important;
+}
+#studyOS.os-topbar-auto-v114.os-topbar-hidden-v114 #osTopbarPeekV65{
+ transform:translate3d(-50%,0,0)!important;opacity:.94!important;pointer-events:auto!important;
+}
+#studyOS.os-topbar-auto-v114.os-topbar-hidden-v114 #osTopbarPeekV65:hover{height:20px!important;opacity:1!important;}
+#studyOS.os-topbar-auto-v114 #osTopbarPeekV65 span{
+ width:27px!important;height:3px!important;border-radius:9px!important;
+ background:linear-gradient(90deg,var(--os-blue,#75c7ed),var(--os-purple,#a99af6),var(--os-pink,#e5a0c8))!important;
+}
+@media(prefers-reduced-motion:reduce){
+ #studyOS.os-topbar-auto-v114 .os-topbar,#studyOS.os-topbar-auto-v114 #osTopbarPeekV65{transition-duration:.01ms!important;}
+}
+</style>
 </body>
 </html>
 

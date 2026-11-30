@@ -850,3 +850,52 @@ body:not(.study-os-active-v63) > main:not(.sidebar-hidden) #showSidebar {display
 
 /* v112 keeps the topbar close affordance hidden while restoring Settings. */
 #studyOS .os-top-actions #sClose {display:none!important;}
+
+/* v114 — the live dashboard rail is an edge-revealing drawer, not a permanently expanded column. */
+.v106-nav-group button .v109-nav-mark{
+ display:grid!important;place-items:center!important;font-size:1.02rem!important;line-height:1!important;
+ font-style:normal!important;font-weight:800!important;color:#a9d8ff!important;
+}
+.v106-nav-group button[data-v106-route="home"] .v109-nav-mark{color:#c6b8ff!important}
+.v106-nav-group button[data-v106-route="library"] .v109-nav-mark{color:#c7a8ff!important}
+.v106-nav-group button[data-v106-route="test"] .v109-nav-mark{color:#7edcff!important}
+.v106-nav-group button[data-v106-route="planner"] .v109-nav-mark{color:#91baff!important}
+.v106-nav-group button[data-v106-route="calendar"] .v109-nav-mark{color:#72e0df!important}
+.v106-nav-group button[data-v106-route="tasks"] .v109-nav-mark{color:#85d9b2!important}
+.v106-nav-group button[data-v106-route="stopwatch"] .v109-nav-mark{color:#ffd18b!important}
+.v106-nav-group button[data-v106-route="review"] .v109-nav-mark{color:#ffe28e!important}
+.v106-nav-group button[data-v106-route="cloud"] .v109-nav-mark{color:#91d9f6!important}
+.v106-nav-group button[data-v106-route="reports"] .v109-nav-mark{color:#eaa9cb!important}
+.v106-nav-group button[data-v106-route="admin"] .v109-nav-mark{color:#c0b5ff!important}
+.v106-module-art .v109-module-emblem{font-size:1.08rem!important;line-height:1!important;font-weight:850!important;color:#edf5ff!important;}
+.v109-library-chapter-mark,.v109-library-exam-mark{font-size:1rem!important;line-height:1!important;font-weight:800!important;color:#a9d8ff!important;}
+@media(min-width:901px){
+ body.study-os-active-v63 .v106-rail{
+  width:218px!important;max-width:min(218px,calc(100vw - 20px))!important;
+  transform:translate3d(calc(100% - 10px),0,0)!important;
+  opacity:.46!important;pointer-events:auto!important;
+  transition:transform .32s cubic-bezier(.2,.78,.22,1),opacity .22s ease!important;
+  will-change:auto!important;backdrop-filter:blur(15px) saturate(125%)!important;
+  -webkit-backdrop-filter:blur(15px) saturate(125%)!important;
+ }
+ body.study-os-active-v63 .v106-rail:hover,
+ body.study-os-active-v63 .v106-rail:focus-within{
+  transform:translate3d(0,0,0)!important;opacity:1!important;
+ }
+ html[dir="rtl"] body.study-os-active-v63 .v106-rail{transform:translate3d(calc(-100% + 10px),0,0)!important;}
+ html[dir="rtl"] body.study-os-active-v63 .v106-rail:hover,
+ html[dir="rtl"] body.study-os-active-v63 .v106-rail:focus-within{transform:translate3d(0,0,0)!important;}
+ body.study-os-active-v63 .v106-rail::after{
+  content:"";position:absolute;top:calc(50% - 23px);right:3px;width:3px;height:46px;
+  border-radius:4px;background:linear-gradient(180deg,#66d9ff,#a99af6,#f0bd78);
+  opacity:.9;pointer-events:none;
+ }
+ html[dir="rtl"] body.study-os-active-v63 .v106-rail::after{right:auto;left:3px;}
+ body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-rail-brand span,
+ body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-nav-group>small,
+ body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-nav-group button span,
+ body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-rail-foot span:last-child{display:none!important;}
+}
+@media(prefers-reduced-motion:reduce){
+ body.study-os-active-v63 .v106-rail{transition-duration:.01ms!important;}
+}
