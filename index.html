@@ -11,9 +11,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Study OS"/>
 <link rel="manifest" href="manifest.webmanifest?v=112"/>
-<link rel="icon" href="study-os-symbol-v112.png?v=112" type="image/png" sizes="384x384"/>
+<link rel="icon" href="study-os-mark.svg?v=113" type="image/svg+xml"/>
 <link rel="apple-touch-icon" href="study-os-symbol-v112.png?v=112"/>
-<link rel="preload" as="image" href="study-os-symbol-v112.png?v=112" fetchpriority="high"/>
+<link rel="preload" as="image" href="study-os-mark.svg?v=113" fetchpriority="high"/>
 <title>Study OS — Spatial Edition</title>
 <style>
 
@@ -773,13 +773,13 @@ html body .device-profile-picker-v85[data-device-profile-locked="true"]{display:
 <style id="study-os-brand-identity-v95">
 /* Study OS identity system — v95. Purely presentational; no study data or sync keys touched. */
 .answer-brand-signature{display:inline-flex;align-items:center;gap:9px;flex:0 0 auto;padding:4px 11px 4px 5px;border:1px solid rgba(255,255,255,.18);border-radius:15px;background:linear-gradient(120deg,rgba(255,255,255,.14),rgba(255,255,255,.055));box-shadow:0 7px 22px rgba(4,12,35,.18);color:#fff;min-width:0}
-.answer-brand-signature img{display:block;width:40px;height:40px;flex:none;object-fit:cover;border-radius:12px;box-shadow:0 0 18px rgba(85,155,255,.2)}
+.answer-brand-signature img{display:block;width:40px;height:40px;flex:none;object-fit:contain;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 3px 7px rgba(85,155,255,.24))}
 .answer-brand-signature span{display:grid;gap:1px;line-height:1.2;text-align:left;direction:ltr}
 .answer-brand-signature strong{font:800 .78rem/1.25 'Segoe UI',Tahoma,sans-serif;letter-spacing:.1px;color:#fff}
 .answer-brand-signature small{font:600 .47rem/1.4 'Segoe UI',Tahoma,sans-serif;letter-spacing:1.1px;color:#d9e7ff;white-space:nowrap}
-#studyOSBtn .launch-mark-v95{display:block;width:30px;height:30px;flex:none;object-fit:cover;border-radius:9px;box-shadow:0 0 15px rgba(93,171,255,.28)}
+#studyOSBtn .launch-mark-v95{display:block;width:30px;height:30px;flex:none;object-fit:contain;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 3px 7px rgba(93,171,255,.24))}
 #studyOS .os-brand{gap:10px!important}
-#studyOS .os-brand-mark-v95{display:block;width:42px;height:42px;flex:none;object-fit:cover;border-radius:13px;box-shadow:0 5px 19px rgba(40,104,220,.28);animation:none!important;background:none!important}
+#studyOS .os-brand-mark-v95{display:block;width:42px;height:42px;flex:none;object-fit:contain;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 8px rgba(40,104,220,.28));animation:none!important;background:transparent!important}
 #studyOS .os-brand-copy-v95{display:grid;gap:2px;min-width:0;line-height:1.2;direction:ltr;text-align:left}
 #studyOS .os-brand-copy-v95 strong{font:800 .88rem/1.2 'Segoe UI',Tahoma,sans-serif;letter-spacing:.1px;color:var(--os-text)}
 #studyOS .os-brand-copy-v95 small{font:600 .51rem/1.4 'Segoe UI',Tahoma,sans-serif;letter-spacing:.55px;color:var(--os-muted);white-space:nowrap}
@@ -789,7 +789,7 @@ html body .device-profile-picker-v85[data-device-profile-locked="true"]{display:
 #studyOS .os-brand-ribbon-v95 img{display:block;width:100%;height:auto;max-height:190px;object-fit:cover;object-position:center 52%;}
 #studyOS .os-brand-ribbon-v95:after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(90deg,rgba(4,10,28,.05),transparent 22%,transparent 78%,rgba(4,10,28,.08));}
 @media(max-width:760px){#studyOS .os-brand-mark-v95{width:36px;height:36px;border-radius:11px}#studyOS .os-brand-copy-v95 small{display:none}#studyOS .os-brand-copy-v95 strong{font-size:.8rem}#studyOS .os-brand-ribbon-v95{border-radius:13px;margin-bottom:12px}#studyOS .os-brand-ribbon-v95 img{height:88px;max-height:88px;object-fit:cover;object-position:center center}}
-@media(max-width:600px){.answer-brand-signature{padding:3px 8px 3px 4px;gap:6px;border-radius:12px}.answer-brand-signature img{width:34px;height:34px;border-radius:10px}.answer-brand-signature small{display:none}.answer-brand-signature strong{font-size:.72rem}#studyOSBtn .launch-mark-v95{width:26px;height:26px}}
+@media(max-width:600px){.answer-brand-signature{padding:3px 8px 3px 4px;gap:6px;border-radius:12px}.answer-brand-signature img{width:34px;height:34px;border-radius:0}.answer-brand-signature small{display:none}.answer-brand-signature strong{font-size:.72rem}#studyOSBtn .launch-mark-v95{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.answer-brand-signature img,#studyOS .os-brand-mark-v95{animation:none!important;transition:none!important}}
 </style>
 
@@ -803,14 +803,14 @@ html.study-os-booting-v112 #studyNavPortalV67 {visibility:hidden!important;point
 html.study-os-booting-v112 #studyOS {display:block!important;visibility:hidden!important}
 html.study-os-booting-v112 body::before {
  content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;
- background:#07122b url("./study-os-symbol-v112.png?v=112") center/76px no-repeat;
+ background:transparent url("./study-os-mark.svg?v=113") center/76px no-repeat;
 }
 </style>
 </head>
 <body>
 <header class="answer-app-header-v63"><div class="wrap answer-app-header-wrap-v63"><h1>پاسخ‌برگ دیجیتال کنکور</h1>
 <div class="answer-brand-signature" aria-label="Study OS">
-  <img src="study-os-symbol-v112.png?v=112" alt="" width="42" height="42" decoding="async"/>
+  <img src="study-os-mark.svg?v=113" alt="" width="42" height="42" decoding="async"/>
   <span><strong>Study OS</strong><small>LEARN · PLAN · ACHIEVE</small></span>
 </div>
 <div class="answer-app-actions-v63"><button aria-label="نورپردازی: روشن" aria-pressed="true" class="answer-rgb-icon-v63 answer-prism-power-v65" id="answerPrismPowerToggle" title="خاموش کردن نورپردازی" type="button"> <svg data-power-icon-v90 aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v8"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg></button><button aria-label="حرکت نور رنگی" aria-pressed="true" class="answer-rgb-icon-v63" id="answerPrismMotionToggle" title="حرکت نور" type="button">≈</button><button aria-label="تنظیم نورپردازی" aria-expanded="false" class="answer-rgb-icon-v63" id="answerPrismSettingsToggle" title="تنظیم نور" type="button">◉</button><div class="device-profile-picker-v85" id="deviceProfilePickerV85">
@@ -1985,12 +1985,12 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 </style>
 
 <button aria-label="باز کردن محیط مطالعه" class="os-launch" id="studyOSBtn" title="محیط مطالعه" type="button">
-<img class="launch-mark-v95" src="study-os-symbol-v112.png?v=112" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
+<img class="launch-mark-v95" src="study-os-mark.svg?v=113" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
 </button>
 <div aria-label="محیط مطالعه" id="studyOS" role="application">
 <header class="os-topbar">
 <div class="os-brand">
-  <img class="os-brand-mark-v95" src="study-os-symbol-v112.png?v=112" alt="" width="42" height="42" decoding="async"/>
+  <img class="os-brand-mark-v95" src="study-os-mark.svg?v=113" alt="" width="42" height="42" decoding="async"/>
   <span class="os-brand-copy-v95"><strong>Study OS</strong><small>محیط مطالعه · LEARN · PLAN · ACHIEVE</small></span>
   <span class="os-save" id="osSaveStatus"><i></i> ذخیره شد</span>
 </div>
@@ -2021,7 +2021,7 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 </div>
 </header>
 <button aria-label="نمایش نوار ابزار" id="osTopbarPeekV65" title="نمایش نوار ابزار" type="button"><span></span></button>
-<div aria-hidden="true" id="osNavBackdrop"></div><button aria-expanded="false" aria-label="بازکردن فهرست بخش‌ها" id="osNavToggle" title="فهرست بخش‌ها" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><nav aria-label="بخش‌ها" class="os-rail" id="sTabs"><div class="rail-head"><span class="rail-brand-v95"><img src="study-os-symbol-v112.png?v=112" alt="" width="30" height="30" decoding="async"/><span>بخش‌ها</span></span><button aria-label="بستن فهرست" id="osNavClose" title="بستن فهرست" type="button">•••</button></div>
+<div aria-hidden="true" id="osNavBackdrop"></div><button aria-expanded="false" aria-label="بازکردن فهرست بخش‌ها" id="osNavToggle" title="فهرست بخش‌ها" type="button"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button><nav aria-label="بخش‌ها" class="os-rail" id="sTabs"><div class="rail-head"><span class="rail-section-title-v113">بخش‌ها</span><button aria-label="بستن فهرست" id="osNavClose" title="بستن فهرست" type="button">×</button></div>
 
 <button aria-label="خانه" class="activeTab" data-tab="dash" data-tip="خانه" title="خانه" type="button"><svg aria-hidden="true" class="rail-svg" viewbox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg><span class="rail-label">خانه</span></button>
 <button aria-label="برنامه" data-tab="planner" data-tip="برنامه" title="برنامه" type="button"><svg aria-hidden="true" class="rail-svg" viewbox="0 0 24 24"><rect height="17" rx="2" width="18" x="3" y="4"></rect><path d="M16 2v4M8 2v4M3 9h18M8 13h3M8 17h3M15 13h2M15 17h2"></path></svg><span class="rail-label">برنامه</span></button>
@@ -2473,10 +2473,36 @@ function fullBackup(){const examDB=getExamDB();const pack={app:'PasokhBargStudyO
 function restoreBackup(file){const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);if(!p||typeof p!=='object')throw Error('invalid');let nextStudy=null,nextExam=null;if(p.app==='PasokhBargStudyOS'){nextStudy=p.studyData;nextExam=p.examDB}else if(Array.isArray(p.sessions)&&p.tasks){nextStudy=p}else if(Array.isArray(p.books)){nextExam=p}else throw Error('format');if(nextStudy&&!Array.isArray(nextStudy.sessions))throw Error('study');if(nextExam&&!Array.isArray(nextExam.books))throw Error('exam');if(!nextStudy&&!nextExam)throw Error('empty backup');try{localStorage.setItem(STORAGE+'_before_restore',JSON.stringify(data));localStorage.setItem(EXAM_STORAGE+'_before_restore',localStorage.getItem(EXAM_STORAGE)||'{}')}catch(e){alert('پشتیبان موقت ساخته نشد؛ بازیابی لغو شد تا اطلاعات فعلی امن بماند.');return}if(!confirm('اطلاعات انتخاب‌شده جایگزین اطلاعات فعلی شود؟ قبل از جایگزینی یک پشتیبان موقت ساخته شده است.'))return;if(nextStudy)data=normalizeData(nextStudy);if(nextExam)localStorage.setItem(EXAM_STORAGE,JSON.stringify(nextExam));if(p.theme==='dark'||p.theme==='light')applyTheme(p.theme==='dark');if(p.localSettings&&typeof p.localSettings==='object'){const syncKeys=['pasokhBargDigitalV2','pasokhBargStudyOS_v2','pasokhBargLiveCorrectMode','pasokhBargTheme','pasokhBargSidebarCollapsed','pasokhBargAmbientMotion_v1','pasokhBargPrismModeV60','pasokhBargPrismStrengthV60','pasokhBargPrismSpeedV60','pasokhBargPrismPaletteV61','pasokhBargPrismHoverV61','pasokhBargPrismLiftV61','pasokhBargPrismPaletteV63','pasokhBargPrismCustomV63','pasokhBargPrismThicknessV63','pasokhBargPrismGlowV63','pasokhBargPrismPowerV65'];syncKeys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(p.localSettings,k))localStorage.setItem(k,String(p.localSettings[k]));else localStorage.removeItem(k)})}save();alert('بازیابی انجام شد. صفحه دوباره بارگذاری می‌شود.');location.reload()}catch(e){alert('فایل پشتیبان معتبر یا قابل‌شناسایی نیست.')}finally{$('sRestoreFile').value=''}};reader.readAsText(file,'utf-8')}
 function render(){if(activeTab==='dash')renderDash();else if(activeTab==='planner')renderPlanner();else if(activeTab==='tasks')renderTasks();else if(activeTab==='stopwatch')renderStopwatch();else if(activeTab==='reports')renderReports();else if(activeTab==='review')renderReview();else if(['calendar','manual','assistant','admin'].includes(activeTab))window.StudyOSV93?.renderTab(activeTab)}
 const osRoot=$('studyOS');
-function setNavOpen(open){osRoot.classList.toggle('nav-open',!!open);document.body.classList.toggle('study-nav-open-v67',!!open);$('osNavToggle').setAttribute('aria-expanded',String(!!open));}
+let navAutoCloseTimerV113=0;
+function setNavOpen(open){
+ clearTimeout(navAutoCloseTimerV113);
+ osRoot.classList.toggle('nav-open',!!open);
+ document.body.classList.toggle('study-nav-open-v67',!!open);
+ $('osNavToggle').setAttribute('aria-expanded',String(!!open));
+}
 $('osNavToggle').onclick=()=>setNavOpen(!osRoot.classList.contains('nav-open'));
 $('osNavClose').onclick=()=>setNavOpen(false);
 $('osNavBackdrop').onclick=()=>setNavOpen(false);
+const navRailV113=$('sTabs'),navToggleV113=$('osNavToggle');
+function scheduleNavAutoCloseV113(delay=850){
+ clearTimeout(navAutoCloseTimerV113);
+ if(!osRoot.classList.contains('nav-open')||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+ navAutoCloseTimerV113=setTimeout(()=>{
+  const focus=document.activeElement;
+  if(!osRoot.classList.contains('nav-open'))return;
+  if(navRailV113.matches(':hover')||navToggleV113.matches(':hover')||navRailV113.contains(focus)||navToggleV113.contains(focus))return;
+  setNavOpen(false);
+ },delay);
+}
+navRailV113.addEventListener('pointerenter',()=>clearTimeout(navAutoCloseTimerV113));
+navRailV113.addEventListener('pointerleave',()=>scheduleNavAutoCloseV113());
+navRailV113.addEventListener('focusin',()=>clearTimeout(navAutoCloseTimerV113));
+navRailV113.addEventListener('focusout',()=>scheduleNavAutoCloseV113(1000));
+document.addEventListener('pointermove',ev=>{
+ if(!osRoot.classList.contains('nav-open')){clearTimeout(navAutoCloseTimerV113);return;}
+ if(navRailV113.contains(ev.target)||navToggleV113.contains(ev.target))clearTimeout(navAutoCloseTimerV113);
+ else scheduleNavAutoCloseV113();
+},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&osRoot.classList.contains('nav-open')){setNavOpen(false);$('osNavToggle').focus();}});
 function enterStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);osRoot.classList.remove('study-transition-out-v63','study-transition-in-v63');osRoot.classList.add('study-transition-pre-v63');osRoot.style.display='block';document.body.classList.add('study-os-active-v63');document.documentElement.classList.remove('study-os-booting-v112');setNavOpen(false);render();requestAnimationFrame(()=>requestAnimationFrame(()=>{osRoot.classList.remove('study-transition-pre-v63');osRoot.classList.add('study-transition-in-v63');clearTimeout(osRoot._transitionInFinishV66);osRoot._transitionInFinishV66=setTimeout(()=>osRoot.classList.remove('study-transition-in-v63'),380)}));}
 function leaveStudyOSV63(){clearTimeout(osRoot._transitionTimerV63);setNavOpen(false);osRoot.classList.remove('study-transition-in-v63','study-transition-pre-v63');osRoot.classList.add('study-transition-out-v63');document.body.classList.remove('study-os-active-v63');osRoot._transitionTimerV63=setTimeout(()=>{if(osRoot.classList.contains('study-transition-out-v63')){osRoot.style.display='none';osRoot.classList.remove('study-transition-out-v63')}if(window.__refreshExamAfterCloudV89)window.__refreshExamAfterCloudV89();},320);}
@@ -3353,6 +3379,16 @@ body{line-height:1.72!important}
 #studyOS .rail-svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #studyOS .rail-caption{font-size:0;padding:0;margin:2px}
 #studyOS .rail-bottom{margin-top:auto}
+
+#studyOS .rail-section-title-v113{display:flex;align-items:center;min-height:32px;padding:0 9px;color:var(--os-text);font-size:.84rem;font-weight:750;letter-spacing:0}
+#studyOS #sTabs button[data-tab="dash"] .rail-svg{color:#9b91ff}
+#studyOS #sTabs button[data-tab="planner"] .rail-svg{color:#69b9ef}
+#studyOS #sTabs button[data-tab="tasks"] .rail-svg{color:#63cfa8}
+#studyOS #sTabs button[data-tab="stopwatch"] .rail-svg{color:#f0bf75}
+#studyOS #sTabs button[data-tab="reports"] .rail-svg{color:#e49ac0}
+#studyOS #sTabs button[data-tab="review"] .rail-svg{color:#80a8ed}
+#studyOS #sTabs button.activeTab .rail-svg{color:#fff!important}
+
 #studyOS .scontent{padding-right:clamp(18px,2.8vw,42px);padding-left:clamp(18px,2.8vw,42px)}
 #studyOS .os-topbar{padding-inline:clamp(14px,2.8vw,42px);background:color-mix(in srgb,var(--os-bg) 90%,transparent);backdrop-filter:blur(24px)}
 #studyOS .os-brand{font-size:.9rem}
@@ -5365,11 +5401,10 @@ html body .device-profile-picker-v85[data-device-profile-locked="true"],
 
 <script id="study-os-v65-edge-dock-controller">
 (()=>{
- const $=id=>document.getElementById(id),study=$('studyOS'),topbar=study?.querySelector('.os-topbar');
- const topPeek=$('osTopbarPeekV65'),navToggle=$('osNavToggle'),panel=$('osPrismSettings');
+ const $=id=>document.getElementById(id),study=$('studyOS'),navToggle=$('osNavToggle');
  const powerButtons=[$('osPrismPowerToggle'),$('answerPrismPowerToggle')].filter(Boolean);
  const POWER_KEY='pasokhBargPrismPowerV65';
- const POWER_ICON_SVG='<svg data-power-icon-v90 aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 3v8\"/><path d=\"M6.3 6.8a8 8 0 1 0 11.4 0\"/></svg>';
+ const POWER_ICON_SVG='<svg data-power-icon-v90 aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/></svg>';
  const read=(key,fallback)=>{try{return localStorage.getItem(key)??fallback}catch(e){return fallback}};
  const write=(key,value)=>{try{localStorage.setItem(key,value)}catch(e){}};
  let rgbOn=read(POWER_KEY,'on')!=='off';
@@ -5391,50 +5426,26 @@ html body .device-profile-picker-v85[data-device-profile-locked="true"],
  powerButtons.forEach(btn=>btn.addEventListener('click',()=>setPower(!rgbOn)));
  window.addEventListener('resize',()=>powerButtons.forEach(renderPowerGlyph),{passive:true});
  setPower(rgbOn,false);
- if(!study||!topbar||!topPeek)return;
+ if(!study)return;
  const canAutoHide=()=>window.matchMedia('(hover:hover) and (pointer:fine)').matches;
- let hideTimer=0,edgeTimer=0;
- function showTopbar(){clearTimeout(hideTimer);study.classList.remove('os-topbar-hidden-v65')}
- function hideTopbarSoon(delay=620){
-  clearTimeout(hideTimer);
-  const keyboardFocus=study.classList.contains('os-keyboard-focus-v65')&&topbar.contains(document.activeElement);
-  if(!canAutoHide()||study.scrollTop<28||topbar.matches(':hover')||keyboardFocus||(!panel?.hidden))return;
-  hideTimer=setTimeout(()=>{
-   const keepForKeys=study.classList.contains('os-keyboard-focus-v65')&&topbar.contains(document.activeElement);
-   if(study.scrollTop>=28&&!topbar.matches(':hover')&&!keepForKeys&&(!panel||panel.hidden))study.classList.add('os-topbar-hidden-v65');
-  },delay);
- }
- study.addEventListener('scroll',()=>{
-  if(study.scrollTop<18)showTopbar();
-  else hideTopbarSoon(850);
- },{passive:true});
- topbar.addEventListener('pointerenter',showTopbar);
- topbar.addEventListener('pointerleave',()=>hideTopbarSoon(900));
- topbar.addEventListener('focusin',showTopbar);
- topbar.addEventListener('focusout',()=>setTimeout(()=>{if(!topbar.contains(document.activeElement)){study.classList.remove('os-keyboard-focus-v65');hideTopbarSoon(700)}},0));
- document.addEventListener('keydown',ev=>{if(topbar.contains(ev.target)){study.classList.add('os-keyboard-focus-v65');showTopbar()}});
- document.addEventListener('pointerdown',()=>study.classList.remove('os-keyboard-focus-v65'),{passive:true});
- topPeek.addEventListener('pointerenter',showTopbar);
- topPeek.addEventListener('click',()=>{showTopbar();hideTopbarSoon(2600)});
- document.addEventListener('pointermove',ev=>{
-  if(!document.body.classList.contains('study-os-active-v63'))return;
-  if(topPeek.contains(ev.target))return;
-  if(ev.clientY<=12){showTopbar();return;}
-  if(study.scrollTop>28&&!topbar.contains(ev.target))hideTopbarSoon(700);
- },{passive:true});
- // Auto-hide the edge hamburger until the pointer approaches the right edge.
+ let edgeTimer=0;
  document.addEventListener('pointermove',ev=>{
   if(!document.body.classList.contains('study-os-active-v63')||!canAutoHide()||study.classList.contains('nav-open'))return;
-  if(ev.clientX>=window.innerWidth-18){clearTimeout(edgeTimer);study.classList.add('nav-edge-near-v65');study.classList.add('nav-edge-near');}
-  else if(ev.clientX<window.innerWidth-76){clearTimeout(edgeTimer);edgeTimer=setTimeout(()=>study.classList.remove('nav-edge-near-v65','nav-edge-near'),420);}
+  if(ev.clientX>=window.innerWidth-18){
+   clearTimeout(edgeTimer);
+   study.classList.add('nav-edge-near-v65','nav-edge-near');
+  }else if(ev.clientX<window.innerWidth-76){
+   clearTimeout(edgeTimer);
+   edgeTimer=setTimeout(()=>study.classList.remove('nav-edge-near-v65','nav-edge-near'),420);
+  }
  },{passive:true});
  navToggle?.addEventListener('focus',()=>study.classList.add('nav-edge-near'));
  navToggle?.addEventListener('blur',()=>study.classList.remove('nav-edge-near'));
- const navObserver=new MutationObserver(()=>{if(!study.classList.contains('nav-open'))return;const c=study.classList;if(c.contains('nav-edge-near')||c.contains('nav-edge-near-v65'))c.remove('nav-edge-near','nav-edge-near-v65')});
+ const navObserver=new MutationObserver(()=>{
+  if(!study.classList.contains('nav-open'))return;
+  study.classList.remove('nav-edge-near','nav-edge-near-v65');
+ });
  navObserver.observe(study,{attributes:true,attributeFilter:['class']});
- // Opening the settings popover keeps the toolbar accessible until it is dismissed.
- const settingsButtons=[$('osPrismSettingsToggle'),$('answerPrismSettingsToggle')].filter(Boolean);
- settingsButtons.forEach(btn=>btn.addEventListener('click',()=>{if(panel&&!panel.hidden)showTopbar()}));
 })();
 </script>
 
@@ -5517,31 +5528,66 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 </style>
 <script id="study-os-v68-topbar-auto-hide">
 (()=>{
- const study=document.getElementById('studyOS'),bar=study?.querySelector('.os-topbar'),peek=document.getElementById('osTopbarPeekV65');
+ const study=document.getElementById('studyOS');
+ const bar=study?.querySelector('.os-topbar');
+ const peek=document.getElementById('osTopbarPeekV65');
+ const settings=document.getElementById('osPrismSettings');
  if(!study||!bar||!peek)return;
  study.classList.add('os-topbar-auto-v68');
- let hideTimer=0,lastTop=0;
+ let hideTimer=0,lastTop=0,lastDirection=0;
  const active=()=>document.body.classList.contains('study-os-active-v63');
- const show=()=>{clearTimeout(hideTimer);study.classList.remove('os-topbar-hidden-v68','os-topbar-hidden-v65')};
- const scheduleHide=(delay=760)=>{
+ const scrollTop=()=>Math.max(
+  Number(study.scrollTop)||0,
+  Number(document.scrollingElement?.scrollTop)||0,
+  Number(window.scrollY)||0
+ );
+ lastTop=scrollTop();
+ const show=()=>{
   clearTimeout(hideTimer);
-  if(!active()||bar.matches(':hover')||bar.contains(document.activeElement))return;
-  if(!study.scrollTop&&!(document.scrollingElement?.scrollTop||0))return;
-  hideTimer=setTimeout(()=>{if(active()&&!bar.matches(':hover')&&!bar.contains(document.activeElement))study.classList.add('os-topbar-hidden-v68','os-topbar-hidden-v65')},delay);
+  study.classList.remove('os-topbar-hidden-v68','os-topbar-hidden-v65');
  };
- study.addEventListener('scroll',()=>{
-  const top=study.scrollTop;
-  if(top<20){show();lastTop=top;return;}
-  if(top>lastTop+1)scheduleHide(280);
-  else if(top<lastTop-1){show();scheduleHide(1150)}
-  lastTop=top;
+ const scheduleHide=(delay=280,expectedTop=scrollTop())=>{
+  clearTimeout(hideTimer);
+  if(!active()||scrollTop()<20||lastDirection!==1||bar.matches(':hover')||
+     bar.contains(document.activeElement)||(settings&&!settings.hidden))return;
+  hideTimer=setTimeout(()=>{
+   const now=scrollTop();
+   if(active()&&now>=20&&now>=expectedTop-4&&lastDirection===1&&
+      !bar.matches(':hover')&&!bar.contains(document.activeElement)&&
+      (!settings||settings.hidden)){
+    study.classList.add('os-topbar-hidden-v68','os-topbar-hidden-v65');
+   }
+  },delay);
+ };
+ const onScroll=()=>{
+  const now=scrollTop(),delta=now-lastTop;
+  if(now<20){lastDirection=0;show();}
+  else if(delta>1){lastDirection=1;scheduleHide(280,now);}
+  else if(delta<-1){lastDirection=-1;show();}
+  lastTop=now;
+ };
+ study.addEventListener('scroll',onScroll,{passive:true});
+ window.addEventListener('scroll',onScroll,{passive:true});
+ bar.addEventListener('pointerenter',show);
+ bar.addEventListener('pointerleave',()=>{if(lastDirection===1)scheduleHide(900);});
+ bar.addEventListener('focusin',show);
+ bar.addEventListener('focusout',()=>setTimeout(()=>{
+  if(!bar.contains(document.activeElement)&&lastDirection===1)scheduleHide(650);
+ },0));
+ peek.addEventListener('pointerenter',show);
+ peek.addEventListener('click',()=>{
+  show();
+  if(scrollTop()>20){lastDirection=1;scheduleHide(3200,scrollTop());}
+ });
+ document.addEventListener('pointermove',ev=>{
+  if(!active())return;
+  if(ev.clientY<=12){show();return;}
+  if(lastDirection===1&&scrollTop()>20&&!bar.contains(ev.target)&&!peek.contains(ev.target)){
+   scheduleHide(700,scrollTop());
+  }
  },{passive:true});
- window.addEventListener('scroll',()=>{if(window.scrollY>25)scheduleHide(300);else show()},{passive:true});
- bar.addEventListener('pointerenter',show);bar.addEventListener('pointerleave',()=>scheduleHide(900));
- bar.addEventListener('focusin',show);bar.addEventListener('focusout',()=>setTimeout(()=>{if(!bar.contains(document.activeElement))scheduleHide(650)},0));
- peek.addEventListener('pointerenter',show);peek.addEventListener('click',()=>{show();scheduleHide(3200)});
- document.addEventListener('pointermove',ev=>{if(!active()||!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;if(ev.clientY<=12){show();return;}if(study.scrollTop>20&&!bar.contains(ev.target)&&!peek.contains(ev.target))scheduleHide(700)},{passive:true});
- document.addEventListener('keydown',ev=>{if(bar.contains(ev.target))show()});
+ document.addEventListener('keydown',ev=>{if(bar.contains(ev.target))show();});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clearTimeout(hideTimer);});
 })();
 </script>
 

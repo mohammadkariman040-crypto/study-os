@@ -23,9 +23,9 @@ test('v106 keeps the current Study OS data model and report API', () => {
   assert.ok(js.includes('id === "manual"'), 'External test registration must remain reachable inside the Test Center');
 });
 
-test('v106 app shell precaches its versioned assets and prism brand', () => {
+test('v113 app shell precaches its versioned assets and prism brand', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v112'));
+  assert.ok(sw.includes('study-os-shell-v113'));
   assert.ok(sw.includes('cloud-sync.js?v=112'));
   for (const asset of [
     'dashboard-v106.css?v=112','dashboard-v106.js?v=112',
@@ -75,7 +75,7 @@ test('v106 dashboard styles include RTL mirroring and responsive layouts', () =>
 });
 
 
-test('v107 shows one workspace rail and suppresses the obsolete V67 navigation portal', () => {
+test('v113 keeps the workspace rail and suppresses the obsolete V67 navigation portal', () => {
   const css = read('dashboard-v106.css');
   assert.ok(css.includes('.v106-rail{position:fixed;'), 'The new V106 rail must remain available');
   const portalRule = css.slice(css.indexOf('body.study-os-active-v63 #studyNavPortalV67 {'));
@@ -86,6 +86,6 @@ test('v107 shows one workspace rail and suppresses the obsolete V67 navigation p
   const html = read('index.html');
   assert.ok(html.includes('dashboard-v106.css?v=112'), 'The updated single-rail CSS must bypass the old browser cache');
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v112'), 'The service-worker cache must advance for installed clients');
+  assert.ok(sw.includes('study-os-shell-v113'), 'The service-worker cache must advance for installed clients');
   assert.ok(sw.includes('dashboard-v106.css?v=112'), 'The service worker must precache the corrected CSS URL');
 });
