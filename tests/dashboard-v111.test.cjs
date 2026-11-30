@@ -60,7 +60,7 @@ test('v112 removes northeast arrows from live site content',()=>{
  assert.ok(!dashboard.includes('↗'));
 });
 
-test('v112 uses the exact supplied transparent four-colour emblem in the website and installed-app icon',()=>{
+test('v113 uses the transparent SVG brand mark in the website and retains the exact raster installed-app icon',()=>{
  const png=fs.readFileSync(path.join(ROOT,'study-os-symbol-v112.png'));
  assert.deepEqual(Array.from(png.subarray(0,8)),[137,80,78,71,13,10,26,10]);
  assert.equal(png.readUInt32BE(16),384);
@@ -71,13 +71,13 @@ test('v112 uses the exact supplied transparent four-colour emblem in the website
  assert.ok(sw.includes('study-os-symbol-v112.png?v=112'));
 });
 
-test('v112 cache-busts the app shell, styles, scripts and service-worker registration together',()=>{
+test('v113 cache-busts the app shell and service-worker registration while preserving versioned dashboard bundles',()=>{
  for(const source of [html,sw]){
   assert.ok(source.includes('manifest.webmanifest?v=112'));
   assert.ok(source.includes('dashboard-v106.css?v=112'));
   assert.ok(source.includes('dashboard-v106.js?v=112'));
   assert.ok(source.includes('cloud-sync.js?v=112'));
  }
- assert.ok(sw.includes('study-os-shell-v112'));
- assert.ok(cloud.includes("register('./sw.js?v=112'"));
+ assert.ok(sw.includes('study-os-shell-v113'));
+ assert.ok(cloud.includes("register('./sw.js?v=113'"));
 });
