@@ -1,11 +1,11 @@
-const CACHE = 'study-os-shell-v114';
+const CACHE = 'study-os-shell-v115';
 const SHELL = [
   './',
   './index.html',
-  './manifest.webmanifest?v=114',
+  './manifest.webmanifest?v=115',
   './study-os-logo-round.png',
-  './study-os-mark.svg?v=114',
-  './study-os-symbol-v114.png?v=114',
+  './study-os-four-drops.svg?v=115',
+  './study-os-four-drops.svg?v=115',
   './study-os-wordmark-banner.webp',
   './study-os-symbol-v112.png?v=112',
   './cloud-sync.js?v=114',
@@ -16,8 +16,10 @@ const SHELL = [
   './spatial-ui-v2.css?v=99',
   './spatial-ui-v2.js?v=99',
   './study-os-wordmark-banner.svg',
-  './dashboard-v106.css?v=114',
-  './dashboard-v106.js?v=114',
+  './dashboard-v106.css?v=115',
+  './dashboard-v106.js?v=115',
+  './study-os-v115-repair.css?v=115',
+  './study-os-v115-repair.js?v=115',
   './assets-v106/hero-v110.svg',
   './assets-v106/hero.svg',
   './assets-v106/tile-test-center-v108.svg',
