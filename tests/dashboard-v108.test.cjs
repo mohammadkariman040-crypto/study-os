@@ -102,16 +102,16 @@ test('v108 home artwork is versioned and included in the offline shell',()=>{
 
 test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
-  assert.match(html,/study-os-symbol-v112\.png/);
-  assert.ok(manifest.icons.some(icon => icon.src === 'study-os-symbol-v112.png?v=112'));
-  assert.match(sw,/study-os-symbol-v112\.png/);
-  assert.match(sw,/study-os-symbol-v112\.png/);
+  assert.match(html,/study-os-symbol-v114\.png/);
+  assert.ok(manifest.icons.some(icon => icon.src === 'study-os-symbol-v114.png?v=114'));
+  assert.match(sw,/study-os-symbol-v114\.png/);
+  assert.match(sw,/study-os-symbol-v114\.png/);
 });
 
-test('v113 service worker cache generation is current while versioned dashboard assets remain compatible',()=>{
-  assert.match(sw,/study-os-shell-v113/);
-  assert.match(sw,/dashboard-v106\.css\?v=112/);
-  assert.match(sw,/dashboard-v106\.js\?v=112/);
-  assert.match(html,/dashboard-v106\.css\?v=112/);
-  assert.match(html,/dashboard-v106\.js\?v=112/);
+test('v114 service worker cache generation is current while versioned dashboard assets remain compatible',()=>{
+  assert.match(sw,/study-os-shell-v114/);
+  assert.match(sw,/dashboard-v106\.css\?v=114/);
+  assert.match(sw,/dashboard-v106\.js\?v=114/);
+  assert.match(html,/dashboard-v106\.css\?v=114/);
+  assert.match(html,/dashboard-v106\.js\?v=114/);
 });
