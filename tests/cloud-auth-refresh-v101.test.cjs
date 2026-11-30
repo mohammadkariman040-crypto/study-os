@@ -37,10 +37,10 @@ const checks = [
     assert.match(cloud, /scheduleStartupRetry\(delayOverride\)/);
   }],
   ['installed clients receive the v101 cloud and Service Worker assets', () => {
-    assert.match(html, /cloud-sync\.js\?v=118/);
-    assert.match(cloud, /sw\.js\?v=118/);
+    assert.match(html, /cloud-sync\.js\?v=120/);
+    assert.match(cloud, /sw\.js\?v=120/);
     assert.match(sw, /study-os-shell-v120/);
-    assert.match(sw, /cloud-sync\.js\?v=118/);
+    assert.match(sw, /cloud-sync\.js\?v=120/);
   }],
 ];
 let failed = 0;
