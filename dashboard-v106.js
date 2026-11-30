@@ -21,18 +21,18 @@
   const today = () => API && typeof API.today === "function" ? API.today() : new Date().toISOString().slice(0,10);
   const selectedTab = () => one("#sTabs [data-tab].activeTab")?.dataset.tab || "dash";
   const nav = [
-    {id:"home",tab:"dash",fa:"خانه",en:"Home",group:"main"},
-    {id:"library",fa:"کتابخانه",en:"Library",group:"main"},
-    {id:"test",fa:"مرکز آزمون",en:"Test Center",group:"main"},
-    {id:"planner",tab:"planner",fa:"برنامه‌ریزی",en:"Planner",group:"study"},
-    {id:"calendar",tab:"calendar",fa:"تقویم",en:"Calendar",group:"study"},
-    {id:"tasks",tab:"tasks",fa:"کارها",en:"Tasks",group:"study"},
-    {id:"stopwatch",tab:"stopwatch",fa:"زمان‌سنج",en:"Timer",group:"study"},
-    {id:"review",tab:"review",fa:"مرور",en:"Review",group:"study"},
-    {id:"settings",fa:"تنظیمات و پشتیبانی",en:"Settings & Support",group:"tools"},
-    {id:"assistant",tab:"assistant",fa:"هوش مصنوعی",en:"AI Assistant",group:"tools"},
-    {id:"music",fa:"موسیقی",en:"Music",group:"tools"},
-    {id:"cloud",fa:"فضای ابری",en:"Cloud",group:"tools"},
+    {id:"home",tab:"dash",icon:"⌂",fa:"خانه",en:"Home",group:"main"},
+    {id:"library",icon:"▤",fa:"کتابخانه",en:"Library",group:"main"},
+    {id:"test",icon:"▣",fa:"مرکز آزمون",en:"Test Center",group:"main"},
+    {id:"planner",tab:"planner",icon:"▦",fa:"برنامه‌ریزی",en:"Planner",group:"study"},
+    {id:"calendar",tab:"calendar",icon:"▧",fa:"تقویم",en:"Calendar",group:"study"},
+    {id:"tasks",tab:"tasks",icon:"☷",fa:"کارها",en:"Tasks",group:"study"},
+    {id:"stopwatch",tab:"stopwatch",icon:"◷",fa:"زمان‌سنج",en:"Timer",group:"study"},
+    {id:"review",tab:"review",icon:"✦",fa:"مرور",en:"Review",group:"study"},
+    {id:"settings",icon:"⚙",fa:"تنظیمات و پشتیبانی",en:"Settings & Support",group:"tools"},
+    {id:"assistant",tab:"assistant",icon:"✧",fa:"هوش مصنوعی",en:"AI Assistant",group:"tools"},
+    {id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"},
+    {id:"cloud",icon:"☁",fa:"فضای ابری",en:"Cloud",group:"tools"},
     {id:"reports",tab:"reports",icon:"▥",fa:"گزارش‌ها",en:"Reports",group:"tools"},
     {id:"admin",tab:"admin",icon:"⬡",fa:"مدیریت",en:"Admin",group:"tools"}
   ];
