@@ -35,7 +35,7 @@ test('v109 cloud and admin open their containing More menu before showing the ac
   assert.match(dashboard, /const pill = \$\("sosCloudPill"\), panel = \$\("sosCloudPanel"\)/);
 });
 
-test('v114 dashboard uses distinct section glyphs and transparent brand artwork', () => {
+test('v115 dashboard uses text-only navigation and the temporary four-colour emblem', () => {
   const start = dashboard.indexOf('const nav = [');
   const end = dashboard.indexOf('];', start);
   const icons = [...dashboard.slice(start,end).matchAll(/icon:"([^"]+)"/g)].map(x=>x[1]);
@@ -49,7 +49,7 @@ test('v114 dashboard uses distinct section glyphs and transparent brand artwork'
   assert.match(html, /study-os-mark\.svg\?v=114/);
   assert.match(html, /dashboard-v106\.css\?v=114/);
   assert.match(html, /dashboard-v106\.js\?v=114/);
-  assert.match(sw, /study-os-shell-v114/);
+  assert.match(sw, /study-os-shell-v115/);
   assert.match(sw, /dashboard-v106\.css\?v=114/);
   assert.match(sw, /dashboard-v106\.js\?v=114/);
 });
