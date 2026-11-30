@@ -1,20 +1,26 @@
-const CACHE = 'study-os-shell-v119';
-// Keep installation/update light: essential app code and the first-screen artwork only.
+const CACHE = 'study-os-shell-v120';
+// Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
 const SHELL = [
   './',
   './index.html',
-  './manifest.webmanifest?v=119',
-  './study-os-four-drops.svg?v=119',
-  './cloud-sync.js?v=118',
+  './manifest.webmanifest?v=120',
+  './study-os-four-drops.svg?v=120',
+  './study-os-symbol-v120.png?v=120',
+  './apple-touch-icon.png?v=120',
+  './favicon-v106.svg?v=120',
+  './app-icon-v106.svg?v=120',
+  './study-os-mark.svg?v=120',
+  './study-os-wordmark-banner.svg?v=120',
+  './cloud-sync.js?v=120',
   './study-os-recovery-v1.js?v=1',
   './study-os-v93.css?v=95',
   './study-os-v93.js?v=95',
   './spatial-ui-v1.css?v=1',
   './spatial-ui-v2.css?v=99',
   './spatial-ui-v2.js?v=99',
-  './dashboard-v106.css?v=118',
-  './dashboard-v106.js?v=118',
+  './dashboard-v106.css?v=120',
+  './dashboard-v106.js?v=120',
   './study-os-v115-repair.css?v=116',
   './study-os-v115-repair.js?v=115',
   './assets-v106/hero-v110.svg'

@@ -250,7 +250,7 @@ test('all inline scripts parse and required local assets are included', () => {
   const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/(?:src\s*=)/i.test(m[1]) && m[2].trim());
   assert.equal(blocks.length, 16);
   blocks.forEach((m, i) => new vm.Script(m[2], { filename: `inline-${i + 1}.js` }));
-  const assets = ['cloud-sync.js', 'study-os-v93.css', 'study-os-v93.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'study-os-mark.svg', 'apple-touch-icon.png', 'favicon-32.png', 'favicon-48.png', 'study-os-logo-round.png', 'study-os-wordmark-banner.webp'];
+  const assets = ['cloud-sync.js', 'study-os-v93.css', 'study-os-v93.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'study-os-four-drops.svg', 'study-os-mark.svg', 'apple-touch-icon.png', 'favicon-32.png', 'favicon-48.png', 'study-os-logo-round.png', 'study-os-wordmark-banner.svg'];
   for (const name of assets) assert.ok(fs.existsSync(path.join(ROOT, name)), `Missing asset ${name}`);
   assert.doesNotThrow(() => JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')));
 });

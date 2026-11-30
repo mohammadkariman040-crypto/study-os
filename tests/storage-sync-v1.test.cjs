@@ -73,7 +73,7 @@ check('cloud metadata quota failures do not throw through the primary study-data
   assert.match(cloud, /state\.metaPersistFailed = true; state\.dirty = true/);
 });
 check('PWA shell cache identity is bumped for account/sync code', () => {
-  assert.match(sw, /study-os-shell-v118/);
+  assert.match(sw, /study-os-shell-v120/);
   assert.match(html, /cloud-sync\.js\?v=118/);
   assert.match(sw, /cloud-sync\.js\?v=118/);
   assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=118/);

@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <meta name="apple-mobile-web-app-title" content="Study OS"/>
-<link rel="manifest" href="manifest.webmanifest?v=118"/>
-<link rel="icon" href="study-os-four-drops.svg?v=119" type="image/png"/>
-<link rel="apple-touch-icon" href="study-os-four-drops.svg"/>
-<link rel="preload" as="image" href="study-os-four-drops.svg?v=119" fetchpriority="high"/>
+<link rel="manifest" href="manifest.webmanifest?v=120"/>
+<link rel="icon" href="favicon-v106.svg?v=120" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=120"/>
+<link rel="preload" as="image" href="study-os-four-drops.svg?v=120" fetchpriority="high"/>
 <title>Study OS — Spatial Edition</title>
 <style>
 
@@ -803,14 +803,14 @@ html.study-os-booting-v112 #studyNavPortalV67 {visibility:hidden!important;point
 html.study-os-booting-v112 #studyOS {display:block!important;visibility:hidden!important}
 html.study-os-booting-v112 body::before {
  content:"";position:fixed;inset:0;z-index:2147483647;pointer-events:none;
- background:transparent url("./study-os-four-drops.svg?v=119") center/76px no-repeat;
+ background:transparent url("./study-os-four-drops.svg?v=120") center/76px no-repeat;
 }
 </style>
 </head>
 <body>
 <header class="answer-app-header-v63"><div class="wrap answer-app-header-wrap-v63"><h1>پاسخ‌برگ دیجیتال کنکور</h1>
 <div class="answer-brand-signature" aria-label="Study OS">
-  <img src="study-os-four-drops.svg?v=119" alt="" width="42" height="42" decoding="async"/>
+  <img src="study-os-four-drops.svg?v=120" alt="" width="42" height="42" decoding="async"/>
   <span><strong>Study OS</strong><small>LEARN · PLAN · ACHIEVE</small></span>
 </div>
 <div class="answer-app-actions-v63"><button aria-label="نورپردازی: روشن" aria-pressed="true" class="answer-rgb-icon-v63 answer-prism-power-v65" id="answerPrismPowerToggle" title="خاموش کردن نورپردازی" type="button"> <svg data-power-icon-v90 aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v8"></path><path d="M6.3 6.8a8 8 0 1 0 11.4 0"></path></svg></button><button aria-label="حرکت نور رنگی" aria-pressed="true" class="answer-rgb-icon-v63" id="answerPrismMotionToggle" title="حرکت نور" type="button">≈</button><button aria-label="تنظیم نورپردازی" aria-expanded="false" class="answer-rgb-icon-v63" id="answerPrismSettingsToggle" title="تنظیم نور" type="button">◉</button><div class="device-profile-picker-v85" id="deviceProfilePickerV85">
@@ -1985,12 +1985,12 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 </style>
 
 <button aria-label="باز کردن محیط مطالعه" class="os-launch" id="studyOSBtn" title="محیط مطالعه" type="button">
-<img class="launch-mark-v95" src="study-os-four-drops.svg?v=119" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
+<img class="launch-mark-v95" src="study-os-four-drops.svg?v=120" alt="" width="30" height="30" decoding="async"/><span>محیط مطالعه</span>
 </button>
 <div aria-label="محیط مطالعه" id="studyOS" role="application">
 <header class="os-topbar">
 <div class="os-brand">
-  <img class="os-brand-mark-v95" src="study-os-four-drops.svg?v=119" alt="" width="42" height="42" decoding="async"/>
+  <img class="os-brand-mark-v95" src="study-os-four-drops.svg?v=120" alt="" width="42" height="42" decoding="async"/>
   <span class="os-brand-copy-v95"><strong>Study OS</strong><small>محیط مطالعه · LEARN · PLAN · ACHIEVE</small></span>
   <span class="os-save" id="osSaveStatus"><i></i> ذخیره شد</span>
 </div>
@@ -2288,7 +2288,7 @@ function renderDash(){
  const weekBars=week.map(d=>({label:dayName(d),short:dayName(d).slice(0,2),value:(sessionsByDay.get(d)||[]).reduce((a,s)=>a+s.duration,0)}));
  const subjectRows=Object.entries(subj).sort((a,b)=>b[1]-a[1]).map(([label,value])=>({label,value}));
  panel.innerHTML=`<div class="page-head"><div><span class="eyebrow">OVERVIEW</span><h2>امروز</h2><p>${dateFull(date)}</p></div><div class="quick-row"><input type="date" id="dashDate" value="${date}" aria-label="انتخاب روز" style="width:auto"><button class="os-btn primary" id="dashStart">شروع مطالعه</button></div></div>
- <div class="os-brand-ribbon-v95 os-brand-ribbon-v118" aria-label="Study OS — Learn, Plan, Achieve"><div class="os-brand-banner-v118"><img src="study-os-four-drops.svg?v=119" alt="" width="86" height="86" decoding="async"/><div><strong>Study OS</strong><span>LEARN · PLAN · ACHIEVE</span></div></div></div>
+ <div class="os-brand-ribbon-v95 os-brand-ribbon-v118" aria-label="Study OS — Learn, Plan, Achieve"><div class="os-brand-banner-v118"><img src="study-os-four-drops.svg?v=120" alt="" width="86" height="86" decoding="async"/><div><strong>Study OS</strong><span>LEARN · PLAN · ACHIEVE</span></div></div></div>
  <div class="metric-grid">${metric('زمان مطالعه',fmt(sec),'امروز','◷','#74c8ee')}${metric('جلسه‌ها',fa(logs.length+(live?1:0)),live?'یک جلسه در حال ثبت است':'امروز','▤','#a99af6')}${metric('تست‌ها',fa(tests.count),`درست ${fa(tests.statuses.correct)} · غلط ${fa(tests.statuses.wrong)} · نزده ${fa(tests.statuses.blank)}`,'✓','#62d3a6')}${metric('کارهای انجام‌شده',`${fa(done)} از ${fa(tasks.length)}`,'چک‌لیست امروز','☷','#e8bf76')}</div>
  <div class="split-grid"><section class="os-card"><div class="section-head"><h3>مطالعه در هفته</h3><small>${minuteText(Math.round(weekTotal/60))}</small></div>${bars(weekBars)}</section><section class="os-card"><div class="section-head"><h3>تقسیم زمان بین درس‌ها</h3><small>۷ روز اخیر</small></div>${donut(subjectRows,fmt(weekTotal),'زمان مطالعه','هنوز زمان مطالعه‌ای ثبت نشده.')}</section></div>
  <div class="split-grid"><section class="os-card"><div class="section-head"><h3>برنامهٔ امروز</h3><button class="os-btn subtle" data-go="planner">برنامه</button></div>${plans.length?plans.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(p=>`<div class="session-row"><span>${p.timeFlexible?'بدون ساعت':$safe(p.start)} · ${$safe(p.title)}</span><strong>${p.done?'✓':minuteText(p.minutes)}</strong></div>`).join(''):'<div class="empty-state">برای امروز برنامه‌ای ثبت نشده.</div>'}</section><section class="os-card"><div class="section-head"><h3>کارهای امروز</h3><button class="os-btn subtle" data-go="tasks">چک‌لیست</button></div>${tasks.length?tasks.slice(0,5).map(t=>`<div class="session-row"><span>${$safe(t.title)}</span><strong>${t.done?'✓':'○'}</strong></div>`).join(''):'<div class="empty-state">فهرست امروز خالی است.</div>'}</section></div>
@@ -5693,7 +5693,7 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 </style>
 
 <!-- v103 account approval, device registry and conflict-safe cloud sync. -->
-<script src="./cloud-sync.js?v=118"></script>
+<script src="./cloud-sync.js?v=120"></script>
 
 
 <script id="study-os-v84-theme-portal-sync">
@@ -5774,8 +5774,8 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 <link rel="stylesheet" href="./spatial-ui-v1.css?v=1">
 <script src="./spatial-ui-v2.js?v=99"></script>
 <link rel="stylesheet" href="./spatial-ui-v2.css?v=99">
-<link rel="stylesheet" href="./dashboard-v106.css?v=118">
-<script src="./dashboard-v106.js?v=118"></script>
+<link rel="stylesheet" href="./dashboard-v106.css?v=120">
+<script src="./dashboard-v106.js?v=120"></script>
 <style id="study-os-v114-topbar-motion">
 #studyOS.os-topbar-auto-v114 .os-topbar{
  position:sticky!important;top:0!important;z-index:90!important;

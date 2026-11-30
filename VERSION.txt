@@ -143,3 +143,12 @@ Study OS v119 — restore the original four-drop identity (2026-11-30)
 - Restored the exact original blue, violet, amber and teal four-drop SVG mark throughout the active app, dashboard, browser icon and PWA manifest.
 - Updated the Service Worker shell and cloud-sync registration to v119 to refresh installed clients.
 - No study data, account/authentication logic, Supabase schema or cloud payload contract was changed.
+
+
+Study OS v120 — full four-drop identity refresh (2026-11-30)
+- Replaced remaining legacy book/orbit app marks with the original user-selected four-drop emblem.
+- Aligned browser SVG favicon, Apple touch icon, installable PWA icons, application icon aliases, standalone mark and wordmark banner with the same four-drop visual identity.
+- Removed superseded book-based raster and WebP icon variants from the active repository; retained the SVG wordmark and current four-drop source.
+- Bumped the app shell, manifest, cloud-sync registration and dashboard asset URLs to v120 so installed clients can receive the complete icon set.
+- Updated branding and regression tests to validate the current icon files and version-aligned offline shell.
+- No study data, account/authentication logic, Supabase schema or cloud payload contract was changed.
