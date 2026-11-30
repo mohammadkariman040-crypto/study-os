@@ -25,7 +25,7 @@
     {id:"library",icon:"▤",fa:"کتابخانه",en:"Library",group:"main"},
     {id:"test",icon:"▣",fa:"مرکز آزمون",en:"Test Center",group:"main"},
     {id:"planner",tab:"planner",icon:"▦",fa:"برنامه‌ریزی",en:"Planner",group:"study"},
-    {id:"calendar",tab:"calendar",icon:"▣",fa:"تقویم",en:"Calendar",group:"study"},
+    {id:"calendar",tab:"calendar",icon:"▧",fa:"تقویم",en:"Calendar",group:"study"},
     {id:"tasks",tab:"tasks",icon:"☷",fa:"کارها",en:"Tasks",group:"study"},
     {id:"stopwatch",tab:"stopwatch",icon:"◷",fa:"زمان‌سنج",en:"Timer",group:"study"},
     {id:"review",tab:"review",icon:"✦",fa:"مرور",en:"Review",group:"study"},
@@ -130,16 +130,16 @@
     const groupLabels = {main:tr("فضای کار","WORKSPACE"),study:tr("مطالعه و برنامه","STUDY"),tools:tr("ابزارها","TOOLS")};
     const groups = ["main","study","tools"].map(group => {
       return '<section class="v106-nav-group"><small>'+groupLabels[group]+'</small>'+nav.filter(x=>x.group===group).map(x=>{
-        return '<button type="button" data-v106-route="'+x.id+'" class="'+(x.id==="home"?"active":"")+'" title="'+(fa()?x.fa:x.en)+'"><i class="v109-nav-mark" aria-hidden="true"><img src="study-os-symbol-v112.png?v=112" alt=""></i><span>'+ (fa()?x.fa:x.en) +'</span></button>';
+        return '<button type="button" data-v106-route="'+x.id+'" class="'+(x.id==="home"?"active":"")+'" title="'+(fa()?x.fa:x.en)+'"><i class="v109-nav-mark" aria-hidden="true">'+esc(x.icon)+'</i><span>'+ (fa()?x.fa:x.en) +'</span></button>';
       }).join("")+'</section>';
     }).join("");
-    rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-symbol-v112.png?v=112" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span></div>';
+    rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-mark.svg?v=114" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span></div>';
     document.body.appendChild(rail);
     const railBrand=one(".v106-rail-brand",rail);
     if(railBrand){railBrand.setAttribute("role","button");railBrand.setAttribute("tabindex","0");railBrand.setAttribute("aria-label",tr("بازگشت به خانه","Return home"));railBrand.addEventListener("click",()=>go("home"));railBrand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
     rail.addEventListener("click",event=>{
       const button=event.target.closest("[data-v106-route]");
-      if(button)go(button.dataset.v106Route);
+      if(button){go(button.dataset.v106Route);if(event.detail>0)button.blur();}
     });
   }
 
@@ -155,7 +155,7 @@
     notice.textContent="♧"; notice.title=tr("نمای کلی امروز","Today at a glance"); notice.setAttribute("aria-label",notice.title);
     const profile=document.createElement("button");
     profile.type="button"; profile.id="v106Profile"; profile.className="os-icon-btn v106-profile";
-    profile.innerHTML='<img src="study-os-symbol-v112.png?v=112" alt="" width="25" height="25">';
+    profile.innerHTML='<img src="study-os-mark.svg?v=114" alt="" width="25" height="25">';
     profile.title=tr("تنظیمات و پشتیبانی","Settings and support"); profile.setAttribute("aria-label",profile.title);
     const clock=document.createElement("div"); clock.id="v108ClockDock"; clock.className="v108-clock-dock";
     clock.innerHTML='<span>'+tr("زمان محلی","LOCAL TIME")+'</span><b id="v108Clock">--:--</b><small id="v108Date">--</small>';
@@ -194,6 +194,15 @@
     go(hit?hit[0]:"library");
   }
 
+  function renderPlanRows(items) {
+    const plan=items.slice().sort((a,b)=>String(a.start||"23:59").localeCompare(String(b.start||"23:59"))).slice(0,4);
+    return plan.length?plan.map(p=>'<div class="v106-item-row"><span class="v106-item-state '+(p.done?"done":"")+'">'+(p.done?"✓":"○")+'</span><span class="v106-item-copy"><b>'+esc(p.title||tr("فعالیت مطالعه","Study session"))+'</b><small>'+esc(p.timeFlexible?tr("بدون ساعت","Flexible"):p.start||"")+' · '+esc(p.subject||tr("عمومی","General"))+'</small></span><strong>'+esc(p.minutes||0)+' '+tr("دقیقه","min")+'</strong></div>').join(""):'<div class="v106-empty">'+tr("برای امروز هنوز برنامه‌ای ثبت نشده است.","No plan has been added for today yet.")+'</div>';
+  }
+  function renderTaskRows(items) {
+    const tasks=items.slice(0,4);
+    return tasks.length?tasks.map(x=>'<div class="v106-item-row"><span class="v106-item-state '+(x.done?"done":"")+'">'+(x.done?"✓":"○")+'</span><span class="v106-item-copy"><b>'+esc(x.title||tr("کار جدید","New task"))+'</b><small>'+esc(x.subject||tr("عمومی","General"))+'</small></span><strong>'+(x.done?tr("تمام شد","Done"):tr("در انتظار","Pending"))+'</strong></div>').join(""):'<div class="v106-empty">'+tr("فهرست کارهای امروز خالی است.","Your task list is clear")+'</div>';
+  }
+
   function mountDashboard() {
     const panel=$("sPanel");
     if(!panel||!document.body.classList.contains("study-os-active-v63")||route!=="home"||selectedTab()!=="dash")return;
@@ -201,10 +210,9 @@
     const s=getStats(),hour=new Date().getHours();
     const greeting=hour<12?tr("صبح بخیر","Good morning"):hour<17?tr("روز بخیر","Good afternoon"):tr("عصر بخیر","Good evening");
     const quote=quoteSet[(new Date().getDate()+new Date().getMonth())%quoteSet.length];
-    const plan=s.plans.slice().sort((a,b)=>String(a.start||"23:59").localeCompare(String(b.start||"23:59"))).slice(0,4);
-    const tasks=s.tasks.slice(0,4);
-    const planRows=plan.length?plan.map(p=>'<div class="v106-item-row"><span class="v106-item-state '+(p.done?"done":"")+'">'+(p.done?"✓":"○")+'</span><span class="v106-item-copy"><b>'+esc(p.title||tr("فعالیت مطالعه","Study session"))+'</b><small>'+esc(p.timeFlexible?tr("بدون ساعت","Flexible"):p.start||"")+' · '+esc(p.subject||tr("عمومی","General"))+'</small></span><strong>'+esc(p.minutes||0)+' '+tr("دقیقه","min")+'</strong></div>').join(""):'<div class="v106-empty">'+tr("برای امروز هنوز برنامه‌ای ثبت نشده است.","No plan has been added for today yet.")+'</div>';
-    const taskRows=tasks.length?tasks.map(x=>'<div class="v106-item-row"><span class="v106-item-state '+(x.done?"done":"")+'">'+(x.done?"✓":"○")+'</span><span class="v106-item-copy"><b>'+esc(x.title||tr("کار جدید","New task"))+'</b><small>'+esc(x.subject||tr("عمومی","General"))+'</small></span><strong>'+(x.done?tr("تمام شد","Done"):tr("در انتظار","Pending"))+'</strong></div>').join(""):'<div class="v106-empty">'+tr("فهرست کارهای امروز خالی است.","Your task list is clear.")+'</div>';
+    const planRows=renderPlanRows(s.plans);
+    const taskRows=renderTaskRows(s.tasks);
+    const moduleIcons={test:"▣",library:"▤",stopwatch:"◷",planner:"▦",calendar:"▧",tasks:"☷",review:"✦",cloud:"☁",reports:"▥",admin:"⬡"};
     const cards=[
       ["test","assets-v106/tile-test-center-v108.svg",tr("مرکز آزمون","Test Center"),tr("پاسخ‌برگ و آزمون‌ها","Answer sheet & exams"),"blue"],
       ["library","assets-v106/tile-library-v108.svg",tr("کتابخانه","Library"),tr("منابع و فصل‌های تو","Your books & chapters"),"violet"],
@@ -232,12 +240,12 @@
             '<blockquote><b>“</b><span>'+quote[fa()?0:1]+'</span><small>— '+quote[2]+'</small></blockquote>'+
             '<div class="v106-hero-actions"><span class="v106-date-chip">'+esc(dateLabel(today()))+'</span><button type="button" data-v106-route="test" class="v106-start-button">'+tr("شروع آزمون","Start a test")+' </button></div>'+
           '</div>'+
-          '<div class="v106-hero-emblem"><img src="study-os-symbol-v112.png?v=112" alt="Study OS" width="100" height="100"></div>'+
+          '<div class="v106-hero-emblem"><img src="study-os-mark.svg?v=114" alt="Study OS" width="100" height="100"></div>'+
         '</section>'+
-        '<section class="v106-modules">'+cards.map(c=>'<button type="button" data-v106-route="'+c[0]+'" class="v106-module '+c[4]+'"><span class="v106-module-art"><img class="v106-module-illustration" src="'+c[1]+'" alt="" loading="eager"><span class="v109-module-emblem" aria-hidden="true"><img src="study-os-symbol-v112.png?v=112" alt=""></span></span><span class="v106-module-info"><b>'+c[2]+'</b><small>'+c[3]+'</small></span></button>').join("")+'</section>'+
+        '<section class="v106-modules">'+cards.map(c=>'<button type="button" data-v106-route="'+c[0]+'" class="v106-module '+c[4]+'"><span class="v106-module-art"><img class="v106-module-illustration" src="'+c[1]+'" alt="" loading="lazy" decoding="async"><span class="v109-module-emblem" aria-hidden="true">'+esc(moduleIcons[c[0]]||"◈")+'</span></span><span class="v106-module-info"><b>'+c[2]+'</b><small>'+c[3]+'</small></span></button>').join("")+'</section>'+
         '<section class="v106-dashboard-lower">'+
           '<article class="v106-panel v106-progress"><header><span class="v106-panel-icon">▥</span><div><h2>'+tr("پیشرفت تو","Your progress")+'</h2><small>'+tr("هدف روزانه","DAILY TARGET")+'</small></div></header>'+
-            '<div class="v106-progress-content"><div class="v106-ring" style="--v106-progress:'+s.progress+'%"><div><b>'+s.progress+'%</b><small>'+tr("از هدف","of goal")+'</small></div></div><div class="v106-stat-list">'+statLabels.map(x=>'<div><i class="'+x[3]+'"><img src="study-os-symbol-v112.png?v=112" alt=""></i><span>'+x[1]+'</span><b>'+esc(x[0])+'</b></div>').join("")+'</div></div>'+
+            '<div class="v106-progress-content"><div class="v106-ring" style="--v106-progress:'+s.progress+'%"><div><b>'+s.progress+'%</b><small>'+tr("از هدف","of goal")+'</small></div></div><div class="v106-stat-list">'+statLabels.map(x=>'<div><i class="'+x[3]+'" aria-hidden="true">'+esc(x[2])+'</i><span>'+x[1]+'</span><b>'+esc(x[0])+'</b></div>').join("")+'</div></div>'+
             '<footer><span>'+tr("هدف","Goal")+': '+fmtTime(s.target)+'</span><span>'+fmtTime(s.seconds)+' / '+fmtTime(s.target)+'</span></footer>'+
           '</article>'+
           '<article class="v106-panel v106-today"><header><span class="v106-panel-icon">▦</span><div><h2>'+tr("برنامه امروز","Today’s plan")+'</h2><small>'+s.plans.length+' '+tr("فعالیت برنامه‌ریزی‌شده","planned activities")+'</small></div><button type="button" data-v106-route="planner">'+tr("مشاهده همه","View all")+' </button></header>'+
@@ -253,12 +261,44 @@
     updateClock();
   }
 
+  function refreshDashboard() {
+    const panel=$("sPanel");
+    if(!panel||route!=="home"||selectedTab()!=="dash")return;
+    const root=one(".v106-dashboard",panel);
+    if(!root){mountDashboard();return;}
+    const s=getStats();
+    const ring=one(".v106-ring",root);
+    if(ring){ring.style.setProperty("--v106-progress",s.progress+"%");const value=one("b",ring);if(value)value.textContent=s.progress+"%";}
+    const statValues=[fmtTime(s.seconds),String(s.tested),String(s.plans.length),String(s.tasks.filter(x=>x.done).length)+" / "+String(s.tasks.length)];
+    all(".v106-stat-list>div>b",root).forEach((el,i)=>{if(statValues[i]!=null)el.textContent=statValues[i];});
+    const progressFooter=all(".v106-progress>footer>span",root);
+    if(progressFooter[0])progressFooter[0].textContent=tr("هدف","Goal")+": "+fmtTime(s.target);
+    if(progressFooter[1])progressFooter[1].textContent=fmtTime(s.seconds)+" / "+fmtTime(s.target);
+    const planLabel=one(".v106-today>header>div>small",root);
+    if(planLabel)planLabel.textContent=s.plans.length+" "+tr("فعالیت برنامه‌ریزی‌شده","planned activities");
+    const taskCount=one(".v106-today>footer>b",root);
+    if(taskCount)taskCount.textContent=s.tasks.filter(x=>x.done).length+" / "+s.tasks.length;
+    const planList=one(".v106-plan-list",root);
+    if(planList)planList.innerHTML=renderPlanRows(s.plans);
+    const taskList=one(".v106-task-list",root);
+    if(taskList)taskList.innerHTML=renderTaskRows(s.tasks);
+  }
+
   function updateClock() {
     const clock=$("v108Clock"), day=$("v108Date");
     const legacyClock=$("v106Clock"), legacyDate=$("v106Date");
     const now=new Date(), time=new Intl.DateTimeFormat(fa()?"fa-IR":"en-GB",{hour:"2-digit",minute:"2-digit",hour12:false}).format(now), date=dateLabel(today());
     if(clock)clock.textContent=time; if(day)day.textContent=date;
     if(legacyClock)legacyClock.textContent=time; if(legacyDate)legacyDate.textContent=date;
+  }
+  function startLiveTimers() {
+    if(document.hidden)return;
+    if(!clockTimer)clockTimer=setInterval(()=>{if(!document.hidden)updateClock();},15000);
+    if(!statsTimer)statsTimer=setInterval(()=>{if(!document.hidden&&route==="home"&&document.body.classList.contains("study-os-active-v63"))refreshDashboard();},60000);
+  }
+  function stopLiveTimers() {
+    if(clockTimer){clearInterval(clockTimer);clockTimer=0;}
+    if(statsTimer){clearInterval(statsTimer);statsTimer=0;}
   }
   function bindDashboard() {
     all("[data-v106-route]",$("sPanel")).forEach(button=>button.addEventListener("click",()=>go(button.dataset.v106Route)));
@@ -276,18 +316,18 @@
         const testButtons=tests.map(test=>{
           const questionCount=Array.isArray(test.questions)?test.questions.length:Math.max(0,(Number(test.end)||0)-(Number(test.start)||1)+1);
           return '<button type="button" class="v109-library-exam" data-v109-open-exam="'+esc(test.id)+'" title="'+tr("بازکردن این آزمون در مرکز آزمون","Open this test in Test Center")+'">'+
-            '<span class="v109-library-exam-mark" aria-hidden="true"><img src="study-os-symbol-v112.png?v=112" alt=""></span>'+
+            '<span class="v109-library-exam-mark" aria-hidden="true">▤</span>'+
             '<span class="v109-library-exam-copy"><b>'+esc(test.name||tr("آزمون بدون نام","Untitled test"))+'</b><small>'+esc(fa(questionCount))+' '+tr("سؤال","questions")+(test.start!=null&&test.end!=null?' · '+esc(fa(test.start))+'–'+esc(fa(test.end)):'')+'</small></span>'+
             '</button>';
         }).join("");
-        return '<details class="v109-library-chapter"><summary><span class="v109-library-chapter-mark" aria-hidden="true"><img src="study-os-symbol-v112.png?v=112" alt=""></span><b>'+esc(chapter.name||tr("فصل","Chapter"))+'</b><small>'+esc(fa(tests.length))+' '+tr("آزمون","tests")+'</small></summary>'+
+        return '<details class="v109-library-chapter"><summary><span class="v109-library-chapter-mark" aria-hidden="true">▰</span><b>'+esc(chapter.name||tr("فصل","Chapter"))+'</b><small>'+esc(fa(tests.length))+' '+tr("آزمون","tests")+'</small></summary>'+
           '<div class="v109-library-exams">'+(testButtons||'<p class="v109-library-empty">'+tr("هنوز آزمونی در این فصل ثبت نشده است.","No tests in this chapter yet.")+'</p>')+'</div></details>';
       }).join("");
-      return '<article class="v106-book"><div class="v106-book-icon"><img src="study-os-symbol-v112.png?v=112" alt=""></div><div class="v106-book-head"><b>'+esc(book.name||tr("منبع بدون نام","Untitled resource"))+'</b><small>'+esc(subjectName(book.subject))+' · '+esc(fa(chapters.length))+' '+tr("فصل","chapters")+'</small></div>'+
+      return '<article class="v106-book"><div class="v106-book-icon"><img src="study-os-mark.svg?v=114" alt=""></div><div class="v106-book-head"><b>'+esc(book.name||tr("منبع بدون نام","Untitled resource"))+'</b><small>'+esc(subjectName(book.subject))+' · '+esc(fa(chapters.length))+' '+tr("فصل","chapters")+'</small></div>'+
         '<details class="v109-book-chapters"><summary>'+tr("نمایش فصل‌ها و آزمون‌ها","Show chapters and tests")+'</summary><div class="v109-library-chapters">'+(chapterRows||'<p class="v109-library-empty">'+tr("هنوز فصلی ثبت نشده است.","No chapters have been added yet.")+'</p>')+'</div></details></article>';
     }).join("");
     route="library"; setActive("library"); setPageTheme("library");
-    panel.innerHTML='<section class="v106-library"><header><div><small>'+tr("فضای مطالعه","STUDY SPACE")+'</small><h1>'+tr("کتابخانه‌ی تو","Your library")+'</h1><p>'+tr("منابع، فصل‌ها و آزمون‌ها؛ در یک فضای آرام و منظم.","Your books, chapters and tests in one calm, organized space.")+'</p></div><img src="study-os-symbol-v112.png?v=112" alt="" width="70" height="70"></header><div class="v106-library-metrics"><div><b>'+books.length+'</b><small>'+tr("منبع","Books")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).length,0)+'</b><small>'+tr("فصل","Chapters")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).reduce((m,c)=>m+(c.exams||[]).length,0),0)+'</b><small>'+tr("آزمون","Tests")+'</small></div></div><div class="v106-library-toolbar"><input id="v106LibrarySearch" type="search" placeholder="'+tr("جست‌وجوی منبع، فصل یا آزمون…","Search books, chapters or tests…")+'"><button type="button" class="v106-primary" data-v106-route="test">'+tr("ورود به مرکز آزمون","Open Test Center")+' </button></div><div class="v106-books-grid" id="v106BooksGrid">'+(bookCards||'<div class="v106-library-empty"><img src="study-os-symbol-v112.png?v=112" alt="" width="74"><b>'+tr("کتابخانه هنوز خالی است.","Your library is waiting for its first book.")+'</b><p>'+tr("برای افزودن منابع، از مرکز آزمون یک درس، منبع و فصل بساز.","Create a subject, book and chapter in the Test Center to get started.")+'</p></div>')+'</div></section>';
+    panel.innerHTML='<section class="v106-library"><header><div><small>'+tr("فضای مطالعه","STUDY SPACE")+'</small><h1>'+tr("کتابخانه‌ی تو","Your library")+'</h1><p>'+tr("منابع، فصل‌ها و آزمون‌ها؛ در یک فضای آرام و منظم.","Your books, chapters and tests in one calm, organized space.")+'</p></div><img src="study-os-mark.svg?v=114" alt="" width="70" height="70"></header><div class="v106-library-metrics"><div><b>'+books.length+'</b><small>'+tr("منبع","Books")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).length,0)+'</b><small>'+tr("فصل","Chapters")+'</small></div><div><b>'+books.reduce((n,b)=>n+(b.chapters||[]).reduce((m,c)=>m+(c.exams||[]).length,0),0)+'</b><small>'+tr("آزمون","Tests")+'</small></div></div><div class="v106-library-toolbar"><input id="v106LibrarySearch" type="search" placeholder="'+tr("جست‌وجوی منبع، فصل یا آزمون…","Search books, chapters or tests…")+'"><button type="button" class="v106-primary" data-v106-route="test">'+tr("ورود به مرکز آزمون","Open Test Center")+' </button></div><div class="v106-books-grid" id="v106BooksGrid">'+(bookCards||'<div class="v106-library-empty"><img src="study-os-mark.svg?v=114" alt="" width="74"><b>'+tr("کتابخانه هنوز خالی است.","Your library is waiting for its first book.")+'</b><p>'+tr("برای افزودن منابع، از مرکز آزمون یک درس، منبع و فصل بساز.","Create a subject, book and chapter in the Test Center to get started.")+'</p></div>')+'</div></section>';
     all("[data-v106-route]",panel).forEach(button=>button.addEventListener("click",()=>go(button.dataset.v106Route)));
     all("[data-v109-open-exam]",panel).forEach(button=>button.addEventListener("click",()=>{
       const id=button.dataset.v109OpenExam;
@@ -436,7 +476,7 @@
   function renderSettings() {
     const panel=$("sPanel"); if(!panel)return;
     route="settings";setActive("settings");setPageTheme("settings");
-    panel.innerHTML='<section class="v108-settings v106-library"><header><div><small>'+tr("مرکز تنظیمات","CONTROL CENTER")+'</small><h1>'+tr("تنظیمات و پشتیبانی","Settings & Support")+'</h1><p>'+tr("همه‌ی تنظیمات مهم، پشتیبان‌ها و راهنمای سامانه در یک جای مرتب.","Your preferences, backups and help in one organized place.")+'</p></div><img src="study-os-symbol-v112.png?v=112" alt="" width="72" height="72"></header><div class="v108-settings-grid"><section class="v108-settings-card"><span class="v108-settings-icon">◐</span><div><b>'+tr("نمایش و ظاهر","Display & appearance")+'</b><small>'+tr("حالت روشن/تاریک و قلم نوشتار","Light/dark mode and typography")+'</small></div><button type="button" data-v108-setting="theme">'+tr("پوسته","Theme")+'</button><button type="button" data-v108-setting="font">'+tr("قلم و نوشتار","Typography")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">文</span><div><b>'+tr("زبان سامانه","Workspace language")+'</b><small>'+tr("تغییر یکپارچه‌ی زبان و جهت نوشتار","Change the entire interface language and direction")+'</small></div><button type="button" data-v108-setting="language">'+tr("تغییر زبان","Change language")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">↥</span><div><b>'+tr("پشتیبان و بازیابی","Backup & recovery")+'</b><small>'+tr("خروجی کامل اطلاعات و بازیابی امن","Export all records and safely restore a backup")+'</small></div><button type="button" data-v108-setting="export">'+tr("ساخت پشتیبان","Create backup")+'</button><button type="button" data-v108-setting="restore">'+tr("بازیابی پشتیبان","Restore backup")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">☁</span><div><b>'+tr("حساب و فضای ابری","Account & cloud")+'</b><small>'+tr("ورود، وضعیت اتصال و همگام‌سازی دستگاه‌ها","Sign-in, connection and device sync")+'</small></div><button type="button" data-v108-setting="cloud">'+tr("بازکردن فضای ابری","Open cloud space")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">ⓘ</span><div><b>'+tr("راهنما و پشتیبانی","Help & support")+'</b><small>'+tr("راهنمای استفاده، نگهداری داده و گزارش مشکل","Usage, data safety and issue reporting")+'</small></div><p>'+tr("اطلاعات آزمون و مطالعه روی همین دستگاه ذخیره می‌شود و همگام‌سازی ابری فقط با حساب تأییدشده فعال است. پیش از بازیابی، پشتیبان فعلی را دریافت کن.","Study records remain on this device; cloud sync requires an approved account. Export a backup before restoring.")+'</p></section></div></section>';
+    panel.innerHTML='<section class="v108-settings v106-library"><header><div><small>'+tr("مرکز تنظیمات","CONTROL CENTER")+'</small><h1>'+tr("تنظیمات و پشتیبانی","Settings & Support")+'</h1><p>'+tr("همه‌ی تنظیمات مهم، پشتیبان‌ها و راهنمای سامانه در یک جای مرتب.","Your preferences, backups and help in one organized place.")+'</p></div><img src="study-os-mark.svg?v=114" alt="" width="72" height="72"></header><div class="v108-settings-grid"><section class="v108-settings-card"><span class="v108-settings-icon">◐</span><div><b>'+tr("نمایش و ظاهر","Display & appearance")+'</b><small>'+tr("حالت روشن/تاریک و قلم نوشتار","Light/dark mode and typography")+'</small></div><button type="button" data-v108-setting="theme">'+tr("پوسته","Theme")+'</button><button type="button" data-v108-setting="font">'+tr("قلم و نوشتار","Typography")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">文</span><div><b>'+tr("زبان سامانه","Workspace language")+'</b><small>'+tr("تغییر یکپارچه‌ی زبان و جهت نوشتار","Change the entire interface language and direction")+'</small></div><button type="button" data-v108-setting="language">'+tr("تغییر زبان","Change language")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">↥</span><div><b>'+tr("پشتیبان و بازیابی","Backup & recovery")+'</b><small>'+tr("خروجی کامل اطلاعات و بازیابی امن","Export all records and safely restore a backup")+'</small></div><button type="button" data-v108-setting="export">'+tr("ساخت پشتیبان","Create backup")+'</button><button type="button" data-v108-setting="restore">'+tr("بازیابی پشتیبان","Restore backup")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">☁</span><div><b>'+tr("حساب و فضای ابری","Account & cloud")+'</b><small>'+tr("ورود، وضعیت اتصال و همگام‌سازی دستگاه‌ها","Sign-in, connection and device sync")+'</small></div><button type="button" data-v108-setting="cloud">'+tr("بازکردن فضای ابری","Open cloud space")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">ⓘ</span><div><b>'+tr("راهنما و پشتیبانی","Help & support")+'</b><small>'+tr("راهنمای استفاده، نگهداری داده و گزارش مشکل","Usage, data safety and issue reporting")+'</small></div><p>'+tr("اطلاعات آزمون و مطالعه روی همین دستگاه ذخیره می‌شود و همگام‌سازی ابری فقط با حساب تأییدشده فعال است. پیش از بازیابی، پشتیبان فعلی را دریافت کن.","Study records remain on this device; cloud sync requires an approved account. Export a backup before restoring.")+'</p></section></div></section>';
     all("[data-v108-setting]",panel).forEach(button=>button.addEventListener("click",()=>{
       const action=button.dataset.v108Setting;
       if(action==="theme")$("themeMode")?.click();
@@ -505,11 +545,14 @@
     window.addEventListener("storage",event=>{if(event.key===STUDY_KEY||event.key===EXAM_KEY)queue();});
     document.addEventListener("study-os-external-tests-updated",queue);
     document.addEventListener("study-os-cloud-sync-complete",queue);
-    document.addEventListener("visibilitychange",()=>{if(!document.hidden)queue();});
+    document.addEventListener("visibilitychange",()=>{
+      if(document.hidden){stopLiveTimers();return;}
+      updateClock();refreshDashboard();startLiveTimers();queue();
+    });
   }
   function buildRailRefresh(){ $("v106Rail")?.remove();buildRail();setActive(route==="native"?nav.find(x=>x.tab===selectedTab())?.id||route:route); }
   function boot() {
-    buildTopbar();buildRail();mountExternalTestShortcut();observe();updateClock();
+    buildTopbar();buildRail();mountExternalTestShortcut();observe();updateClock();startLiveTimers();
     // Re-opening the study workspace from the launcher always returns to the dashboard.
     document.addEventListener("click",event=>{
       if(!event.target.closest("#studyOSBtn"))return;
@@ -520,10 +563,6 @@
         }
       },0);
     },true);
-    if(clockTimer)clearInterval(clockTimer);
-    clockTimer=setInterval(()=>{updateClock();},15000);
-    if(statsTimer)clearInterval(statsTimer);
-    statsTimer=setInterval(()=>{if(route==="home" && document.body.classList.contains("study-os-active-v63")){const p=$("sPanel");if(p&&one(".v106-dashboard",p)){p.innerHTML="";mountDashboard();}}},60000);
     const start=()=>{
       if(API)API.setTab("dash");
       route="home";setActive("home");setPageTheme("home");
