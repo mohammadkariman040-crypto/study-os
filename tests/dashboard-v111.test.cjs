@@ -80,10 +80,10 @@ test('v114 uses a transparent vector brand mark and transparent installed-app ic
 test('v114 cache-busts the app shell and service-worker registration while preserving versioned dashboard bundles',()=>{
   for(const source of [html,sw]){
    assert.ok(source.includes('manifest.webmanifest?v=114'));
-   assert.ok(source.includes('dashboard-v106.css?v=114'));
-   assert.ok(source.includes('dashboard-v106.js?v=114'));
-   assert.ok(source.includes('cloud-sync.js?v=114'));
+   assert.ok(source.includes('dashboard-v106.css?v=115'));
+   assert.ok(source.includes('dashboard-v106.js?v=115'));
+   assert.ok(source.includes('cloud-sync.js?v=115'));
   }
-  assert.ok(sw.includes('study-os-shell-v114'));
-  assert.ok(cloud.includes("register('./sw.js?v=114'"));
+  assert.ok(sw.includes('study-os-shell-v115'));
+  assert.ok(cloud.includes("register('./sw.js?v=115'"));
 });
