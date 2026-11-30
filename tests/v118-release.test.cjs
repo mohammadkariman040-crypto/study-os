@@ -43,7 +43,7 @@ test('v120 PWA manifest has matching SVG and PNG four-drop icons', () => {
 test('v120 Service Worker precaches existing, unique identity and shell assets', () => {
   const sw = read('sw.js');
   assert.ok(sw.includes('study-os-shell-v120'));
-  const assets = [...sw.matchAll(/^\\s*'\\.\\/([^']+)'[,]?$/gm)].map(match => match[1].split('?')[0]);
+  const assets = [...sw.matchAll(/^\s*'\.\/([^']+)'[,]?$/gm)].map(match => match[1].split('?')[0]);
   assert.equal(new Set(assets).size, assets.length);
   for (const asset of assets) assert.ok(fs.existsSync(path.join(root, asset)), asset);
 });
