@@ -34,7 +34,8 @@ test('the live dashboard rail renders distinct icons rather than repeating the l
   const railEnd = dashboard.indexOf('function buildTopbar()', railStart);
   const rail = dashboard.slice(railStart, railEnd);
   assert.match(rail, /esc\(x\.icon\)/);
-  assert.doesNotMatch(rail, /<img[^>]+study-os-mark\.svg/);
+  assert.doesNotMatch(rail, /v109-nav-mark"[^>]*><img/);
+  assert.match(rail, /v106-rail-brand"><img src="study-os-mark\.svg\?v=114/);
   assert.match(rail, /if\(event\.detail>0\)button\.blur\(\)/);
 });
 
