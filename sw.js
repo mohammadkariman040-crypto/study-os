@@ -7,7 +7,7 @@ const SHELL = [
   './study-os-four-drops.svg?v=115',
   './study-os-wordmark-banner.webp',
   './study-os-symbol-v112.png?v=112',
-  './cloud-sync.js?v=114',
+  './cloud-sync.js?v=115',
   './study-os-recovery-v1.js?v=1',
   './study-os-v93.css?v=95',
   './study-os-v93.js?v=95',
