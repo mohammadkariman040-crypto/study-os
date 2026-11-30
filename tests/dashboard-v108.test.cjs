@@ -108,8 +108,8 @@ test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
   assert.match(sw,/study-os-symbol-v112\.png/);
 });
 
-test('v108 service worker and online shell use one matching cache generation',()=>{
-  assert.match(sw,/study-os-shell-v112/);
+test('v113 service worker cache generation is current while versioned dashboard assets remain compatible',()=>{
+  assert.match(sw,/study-os-shell-v113/);
   assert.match(sw,/dashboard-v106\.css\?v=112/);
   assert.match(sw,/dashboard-v106\.js\?v=112/);
   assert.match(html,/dashboard-v106\.css\?v=112/);
