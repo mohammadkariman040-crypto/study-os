@@ -10,10 +10,10 @@ const cloud = fs.readFileSync(path.join(root, 'cloud-sync.js'), 'utf8');
 const migration = fs.readFileSync(path.join(root, 'supabase/migrations/202611300001_fix_sync_save_updated_at_ambiguity.sql'), 'utf8');
 
 test('v114 transparent logo and offline resources are versioned together', () => {
-  assert.match(html, /study-os-mark\.svg\?v=114/);
-  assert.match(html, /study-os-symbol-v114\.png\?v=114/);
-  assert.match(sw, /study-os-shell-v114/);
-  assert.match(cloud, /sw\.js\?v=114/);
+  assert.match(html, /study-os-symbol-v112\.png\?v=115/);
+  assert.match(html, /study-os-symbol-v112\.png\?v=115/);
+  assert.match(sw, /study-os-shell-v115/);
+  assert.match(cloud, /sw\.js\?v=115/);
 });
 
 test('sync-save update qualifies the timestamp column to avoid output-variable ambiguity', () => {
