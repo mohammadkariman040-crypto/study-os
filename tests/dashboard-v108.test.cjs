@@ -36,6 +36,9 @@ test('v108 scientific calculator evaluates precedence, grouping, powers and fact
   assert.ok(Math.abs(calc('sin(30)',true)-.5)<1e-12);
   assert.ok(Math.abs(calc('sin(pi/2)',false)-1)<1e-12);
   assert.equal(calc('abs(-7)',true),7);
+  assert.equal(calc('2(3+4)',true),14);
+  assert.ok(Math.abs(calc('2pi',false)-2*Math.PI)<1e-12);
+  assert.ok(Math.abs(calc('3sin(30)',true)-1.5)<1e-12);
 });
 
 test('v108 calculator rejects malformed and unsafe expressions without evaluating code',()=>{
@@ -100,18 +103,13 @@ test('v108 home artwork is versioned and included in the offline shell',()=>{
   assert.ok(sw.includes('tile-library-v108.svg'));
 });
 
-test('v108 illustrated sections and prism PWA assets are refreshed',()=>{
+test('v115 illustrated sections and temporary four-colour PWA emblem are refreshed',()=>{
   for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
-  assert.match(html,/study-os-symbol-v114\.png/);
-  assert.ok(manifest.icons.some(icon => icon.src === 'study-os-symbol-v114.png?v=114'));
-  assert.match(sw,/study-os-symbol-v114\.png/);
-  assert.match(sw,/study-os-symbol-v114\.png/);
+  assert.ok(html.includes('study-os-four-drops.svg?v=115'));
+  assert.ok(manifest.icons.some(icon=>icon.src==='study-os-four-drops.svg?v=115'));
+  assert.ok(sw.includes('study-os-four-drops.svg?v=115'));
 });
-
-test('v114 service worker cache generation is current while versioned dashboard assets remain compatible',()=>{
-  assert.match(sw,/study-os-shell-v114/);
-  assert.match(sw,/dashboard-v106\.css\?v=114/);
-  assert.match(sw,/dashboard-v106\.js\?v=114/);
-  assert.match(html,/dashboard-v106\.css\?v=114/);
-  assert.match(html,/dashboard-v106\.js\?v=114/);
+test('v115 service worker cache generation matches versioned dashboard assets',()=>{
+  assert.ok(sw.includes('study-os-shell-v115'));assert.ok(sw.includes('dashboard-v106.css?v=115'));assert.ok(sw.includes('dashboard-v106.js?v=115'));
+  assert.ok(html.includes('dashboard-v106.css?v=115'));assert.ok(html.includes('dashboard-v106.js?v=115'));
 });

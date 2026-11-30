@@ -1,23 +1,5 @@
 'use strict';
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
-const cloud = fs.readFileSync(path.join(root, 'cloud-sync.js'), 'utf8');
-const migration = fs.readFileSync(path.join(root, 'supabase/migrations/202611300001_fix_sync_save_updated_at_ambiguity.sql'), 'utf8');
-
-test('v114 transparent logo and offline resources are versioned together', () => {
-  assert.match(html, /study-os-mark\.svg\?v=114/);
-  assert.match(html, /study-os-symbol-v114\.png\?v=114/);
-  assert.match(sw, /study-os-shell-v114/);
-  assert.match(cloud, /sw\.js\?v=114/);
-});
-
-test('sync-save update qualifies the timestamp column to avoid output-variable ambiguity', () => {
-  assert.match(migration, /UPDATE public\.study_os_sync AS sync_row/i);
-  assert.match(migration, /sync_row\.updated_at\s*=\s*p_expected_updated_at/i);
-  assert.doesNotMatch(migration, /WHERE\s+user_id\s*=\s*v_user_id\s+AND\s+updated_at\s*=\s*p_expected_updated_at/i);
-});
+const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'..');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8'),cloud=fs.readFileSync(path.join(root,'cloud-sync.js'),'utf8');
+test('v115 temporary emblem and offline resources are versioned together',()=>{assert.ok(html.includes('study-os-four-drops.svg?v=115'));assert.ok(sw.includes('study-os-shell-v115'));assert.ok(cloud.includes('sw.js?v=115'));});
+test('sync-save update qualifies the timestamp column to avoid output-variable ambiguity',()=>{const migration=fs.readFileSync(path.join(root,'supabase/migrations/202611300001_fix_sync_save_updated_at_ambiguity.sql'),'utf8');assert.ok(migration.includes('UPDATE public.study_os_sync AS sync_row'));assert.ok(migration.includes('sync_row.updated_at = p_expected_updated_at'));assert.ok(!migration.includes('WHERE user_id = v_user_id AND updated_at = p_expected_updated_at'));});
