@@ -13,16 +13,10 @@
   "theme_color": "#0b1c42",
   "icons": [
     {
-      "src": "study-os-symbol-v114.png?v=114",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "study-os-symbol-v114.png?v=114",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
+      "src": "study-os-four-drops.svg?v=115",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     }
   ]
 }
