@@ -62,18 +62,18 @@ test('v112 removes northeast arrows from live site content',()=>{
  assert.ok(!dashboard.includes('↗'));
 });
 
-test('v115 uses the temporary four-colour emblem while preserving original logo artwork',()=>{
-  assert.ok(html.includes('study-os-four-drops.svg?v=115'));assert.ok(dashboard.includes('study-os-four-drops.svg?v=115'));assert.ok(sw.includes('study-os-four-drops.svg?v=115'));
-  assert.deepEqual([...new Set(manifest.icons.map(icon=>icon.src))],['study-os-four-drops.svg?v=115']);assert.ok(fs.existsSync(path.join(ROOT,'study-os-logo-round.png')));
+test('v118 uses the selected four-colour emblem while preserving original logo artwork',()=>{
+  assert.ok(html.includes('study-os-symbol-v118.png?v=118'));assert.ok(dashboard.includes('study-os-symbol-v118.png?v=118'));assert.ok(sw.includes('study-os-symbol-v118.png?v=118'));
+  assert.deepEqual([...new Set(manifest.icons.map(icon=>icon.src))],['study-os-symbol-v118.png']);assert.ok(fs.existsSync(path.join(ROOT,'study-os-logo-round.png')));
 });
 
-test('v114 cache-busts the app shell and service-worker registration while preserving versioned dashboard bundles',()=>{
+test('v118 cache-busts the app shell and service-worker registration while preserving versioned dashboard bundles',()=>{
   for(const source of [html,sw]){
-   assert.ok(source.includes('manifest.webmanifest?v=115'));
-   assert.ok(source.includes('dashboard-v106.css?v=115'));
-   assert.ok(source.includes('dashboard-v106.js?v=115'));
-   assert.ok(source.includes('cloud-sync.js?v=115'));
+   assert.ok(source.includes('manifest.webmanifest?v=118'));
+   assert.ok(source.includes('dashboard-v106.css?v=118'));
+   assert.ok(source.includes('dashboard-v106.js?v=118'));
+   assert.ok(source.includes('cloud-sync.js?v=118'));
   }
-  assert.ok(sw.includes('study-os-shell-v115'));
-  assert.ok(cloud.includes("register('./sw.js?v=115'"));
+  assert.ok(sw.includes('study-os-shell-v118'));
+  assert.ok(cloud.includes("register('./sw.js?v=118'"));
 });

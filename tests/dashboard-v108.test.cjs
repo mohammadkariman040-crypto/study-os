@@ -94,22 +94,22 @@ test('v109 replaces the old answer-sheet hover-width behavior with a fixed overl
   assert.ok(css.includes('grid-template-columns:minmax(0,1fr) !important'));
 });
 
-test('v108 home artwork is versioned and included in the offline shell',()=>{
+test('v108 home artwork remains available while secondary tiles use lazy caching',()=>{
   assert.ok(css.includes('assets-v106/hero-v110.svg'));
   assert.ok(dashboard.includes('tile-test-center-v108.svg'));
   assert.ok(dashboard.includes('tile-library-v108.svg'));
   assert.ok(sw.includes('hero-v110.svg'));
-  assert.ok(sw.includes('tile-test-center-v108.svg'));
-  assert.ok(sw.includes('tile-library-v108.svg'));
+  assert.ok(!sw.includes('tile-test-center-v108.svg'));
+  assert.ok(!sw.includes('tile-library-v108.svg'));
 });
 
-test('v115 illustrated sections and temporary four-colour PWA emblem are refreshed',()=>{
-  for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.match(sw,new RegExp(name));
-  assert.ok(html.includes('study-os-four-drops.svg?v=115'));
-  assert.ok(manifest.icons.some(icon=>icon.src==='study-os-four-drops.svg?v=115'));
-  assert.ok(sw.includes('study-os-four-drops.svg?v=115'));
+test('v118 illustrated sections use on-demand secondary artwork and the selected PWA emblem',()=>{
+  for(const name of ['tile-reports.svg','tile-assistant.svg','tile-admin.svg','tile-review.svg','tile-music.svg','tile-cloud.svg']) assert.ok(fs.existsSync(path.join(ROOT,'assets-v106',name)),name);assert.ok(sw.includes('cache.put(req, copy)'));
+  assert.ok(html.includes('study-os-symbol-v118.png?v=118'));
+  assert.ok(manifest.icons.some(icon=>icon.src==='study-os-symbol-v118.png'));
+  assert.ok(sw.includes('study-os-symbol-v118.png?v=118'));
 });
-test('v115 service worker cache generation matches versioned dashboard assets',()=>{
-  assert.ok(sw.includes('study-os-shell-v115'));assert.ok(sw.includes('dashboard-v106.css?v=115'));assert.ok(sw.includes('dashboard-v106.js?v=115'));
-  assert.ok(html.includes('dashboard-v106.css?v=115'));assert.ok(html.includes('dashboard-v106.js?v=115'));
+test('v118 service worker cache generation matches versioned dashboard assets',()=>{
+  assert.ok(sw.includes('study-os-shell-v118'));assert.ok(sw.includes('dashboard-v106.css?v=118'));assert.ok(sw.includes('dashboard-v106.js?v=118'));
+  assert.ok(html.includes('dashboard-v106.css?v=118'));assert.ok(html.includes('dashboard-v106.js?v=118'));
 });
