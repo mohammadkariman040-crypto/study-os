@@ -378,6 +378,13 @@
       if("()+-*/%^!".includes(tail[0])){tokens.push(tail[0]);cursor++;continue;}
       throw new Error("Invalid token");
     }
+    // v115: implicit multiplication (2π, 2(3+4), (2+1)(4), 3sin(30)).
+    for(let i=tokens.length-1;i>0;i--){
+      const left=tokens[i-1],right=tokens[i];
+      const leftEnds=/^(?:\d|\.|pi$|π$|e$|\)|!|%)$/i.test(left);
+      const rightStarts=/^(?:\d|\.|pi$|π$|e$|\(|asin$|acos$|atan$|sqrt$|sin$|cos$|tan$|log$|ln$|abs$)/i.test(right);
+      if(leftEnds&&rightStarts)tokens.splice(i,0,"*");
+    }
     let position=0;
     const peek=()=>tokens[position];
     const take=expected=>{if(peek()===expected){position++;return true;}return false;};
