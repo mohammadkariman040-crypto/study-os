@@ -35,14 +35,14 @@ test('v109 cloud and admin open their containing More menu before showing the ac
   assert.match(dashboard, /const pill = \$\("sosCloudPill"\), panel = \$\("sosCloudPanel"\)/);
 });
 
-test('v109 artwork and navigation use the official prism mark and the new shell is cache-busted', () => {
+test('v109 dashboard artwork keeps the official prism mark and the v113 shell is cache-busted', () => {
   assert.match(dashboard, /class="v109-nav-mark" aria-hidden="true"><img src="study-os-symbol-v112\.png\?v=112"/);
   assert.match(dashboard, /class="v109-module-emblem" aria-hidden="true"><img src="study-os-symbol-v112\.png\?v=112"/);
   assert.match(css, /\.v109-module-emblem img/);
   assert.match(css, /background:url\("study-os-symbol-v112\.png\?v=112"\) center\/contain no-repeat/);
   assert.match(html, /dashboard-v106\.css\?v=112/);
   assert.match(html, /dashboard-v106\.js\?v=112/);
-  assert.match(sw, /study-os-shell-v112/);
+  assert.match(sw, /study-os-shell-v113/);
   assert.match(sw, /dashboard-v106\.css\?v=112/);
   assert.match(sw, /dashboard-v106\.js\?v=112/);
 });
