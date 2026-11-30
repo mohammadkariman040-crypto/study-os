@@ -48,10 +48,10 @@ const checks = [
     assert.match(cloud, /window\.StudyOSCloudV108/);
   }],
   ['v108 cloud client and service worker share the same cache generation', () => {
-    assert.match(html, /cloud-sync\.js\?v=115/);
-    assert.match(cloud, /sw\.js\?v=115/);
-    assert.match(sw, /cloud-sync\.js\?v=115/);
-    assert.match(sw, /study-os-shell-v115/);
+    assert.match(html, /cloud-sync\.js\?v=118/);
+    assert.match(cloud, /sw\.js\?v=118/);
+    assert.match(sw, /cloud-sync\.js\?v=118/);
+    assert.match(sw, /study-os-shell-v118/);
   }]
 ];
 let failed = 0;
