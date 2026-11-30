@@ -741,7 +741,7 @@ body > main > section.card {display:block !important;grid-column:auto !important
 #studyOS[data-v106-section="review"] .page-head::after,#studyOS[data-v106-section="stopwatch"] .page-head::after,#studyOS[data-v106-section="planner"] .page-head::after,
 #studyOS[data-v106-section="manual"] .page-head::after {
   content:"" !important;position:absolute !important;z-index:2 !important;right:18px !important;top:50% !important;width:40px !important;height:40px !important;
-  transform:translateY(-50%) !important;pointer-events:none !important;background:url("study-os-four-drops.svg?v=115") center/contain no-repeat !important;filter:drop-shadow(0 0 9px rgba(78,168,255,.55)) !important;
+  transform:translateY(-50%) !important;pointer-events:none !important;background:url("study-os-symbol-v118.png?v=118") center/contain no-repeat !important;filter:drop-shadow(0 0 9px rgba(78,168,255,.55)) !important;
 }
 /* Library hierarchy: book → chapter → clickable exam. */
 .v106-book-icon img {display:block;width:38px;height:38px;object-fit:contain;filter:drop-shadow(0 0 8px rgba(88,165,255,.35));}
@@ -899,3 +899,12 @@ body:not(.study-os-active-v63) > main:not(.sidebar-hidden) #showSidebar {display
 @media(prefers-reduced-motion:reduce){
  body.study-os-active-v63 .v106-rail{transition-duration:.01ms!important;}
 }
+
+/* v118 user-selected prism identity */
+#studyOS .os-brand-ribbon-v118{background:radial-gradient(ellipse at 18% 0%,rgba(32,135,245,.28),transparent 45%),radial-gradient(ellipse at 92% 100%,rgba(124,69,218,.22),transparent 42%),linear-gradient(135deg,#07132d,#0c1d40 58%,#102b43)!important;}
+#studyOS .os-brand-banner-v118{display:flex;align-items:center;gap:20px;min-height:112px;padding:17px 25px;direction:ltr;color:#f4f7ff;}
+#studyOS .os-brand-banner-v118>img{display:block;width:82px;height:82px;flex:0 0 82px;object-fit:contain;filter:drop-shadow(0 8px 16px rgba(0,0,0,.24));}
+#studyOS .os-brand-banner-v118>div{display:flex;flex-direction:column;gap:3px;}
+#studyOS .os-brand-banner-v118 strong{font-size:clamp(1.25rem,3vw,1.9rem);font-weight:850;letter-spacing:-.045em;line-height:1.15;}
+#studyOS .os-brand-banner-v118 span{font-size:.59rem;letter-spacing:.19em;font-weight:800;color:#9dbde9;}
+@media(max-width:600px){#studyOS .os-brand-banner-v118{min-height:90px;gap:14px;padding:13px 17px;}#studyOS .os-brand-banner-v118>img{width:66px;height:66px;flex-basis:66px;}#studyOS .os-brand-banner-v118 span{font-size:.51rem;letter-spacing:.13em;}}

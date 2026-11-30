@@ -65,3 +65,10 @@ Study OS v96 — حساب/دستگاه و بازیابی اتصال (2026-11-29)
 - برای اجتناب از افشای snapshot در Realtime، فقط جدول کم‌حساسیت دستگاه‌ها رویداد زنده دارد؛ هر ذخیرهٔ موفق، نشانگر بدون محتوای `sync_signal_at` را روی رکورد دستگاه نویسنده تغییر می‌دهد و دستگاه‌های دیگر با دریافت این سیگنال snapshot را از RPC محافظت‌شده می‌خوانند. نشانگر نسخهٔ snapshot هر ۸ ثانیه نیز مسیر پشتیبان است.
 - برای اتصال کامل، مهاجرت `202611290001_account_devices_approval.sql` و Edge Function به‌روزشدهٔ `study-admin` باید در پروژهٔ Supabase نصب شوند.
 - اجرای SQL، Deploy به Supabase، انتشار GitHub Pages و آزمون فیزیکی چند دستگاه در این محیط انجام نشده است.
+
+
+V118 FINAL RELEASE CHECK (2026-11-30)
+- The user-selected four-colour symbol is stored as a 192×192 PNG and reused for browser, Apple touch and PWA identity. Dashboard branding uses the same image.
+- Focused v118 release checks are included in the repository workflow; they have not yet run on GitHub Actions.
+- Full historical suite from the local release workspace: 195 tests; 150 passed, 42 failed, 3 skipped. Failures are mixed; legacy expectations and behavior/security checks need triage. The entire suite is not green.
+- Local JavaScript syntax, CSS parsing and manifest checks passed. Physical browser rendering, real PWA installation/offline update, live Supabase and multi-device verification are not claimed.

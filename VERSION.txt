@@ -129,3 +129,11 @@ Study OS v112 — exact four-colour symbol, restored Settings shortcut, and hide
 - Keep the topbar close control hidden and preserve its automatic hide/reveal behavior.
 - Replace the test-library collapse/expand affordance with one auto-revealing edge drawer, hidden by default and opened by pointer, focus or touch.
 - Preserve the test engine, study records, local data, account settings, Supabase configuration and cloud-sync payloads.
+
+
+Study OS v118 — User-selected brand and lighter offline shell (2026-11-30)
+- Replaced active app, dashboard, library, launcher and browser icon branding with the user-provided four-colour prism mark.
+- Added one optimized 192×192 PNG icon, used consistently for browser favicon, Apple touch icon and installable PWA identity. The dashboard brand ribbon is built from the same mark and CSS.
+- Updated index, dashboard, cloud-sync registration, manifest and Service Worker to v118; reduced the first-install shell to essential assets.
+- No Supabase schema, cloud payload, authentication contract or educational data model was changed.
+- v118 release checks: 5 focused checks prepared. Full historical suite: 195 tests; 150 passed, 42 failed, 3 skipped; failures require triage. Browser/PWA physical-device and live Supabase checks are not claimed.
