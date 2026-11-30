@@ -5,7 +5,6 @@ const SHELL = [
   './manifest.webmanifest?v=115',
   './study-os-logo-round.png',
   './study-os-four-drops.svg?v=115',
-  './study-os-four-drops.svg?v=115',
   './study-os-wordmark-banner.webp',
   './study-os-symbol-v112.png?v=112',
   './cloud-sync.js?v=114',
