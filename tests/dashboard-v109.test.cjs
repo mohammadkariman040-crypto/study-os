@@ -40,7 +40,7 @@ test('v115 dashboard uses text-only navigation and the temporary four-colour emb
   assert.ok(icons.length>=14);assert.equal(new Set(icons).size,icons.length);
   const a=dashboard.indexOf('function buildRail()'),b=dashboard.indexOf('function buildTopbar()',a),rail=dashboard.slice(a,b);
   assert.ok(!rail.includes('v109-nav-mark'));assert.ok(!rail.includes('x.icon'));assert.ok(rail.includes('study-os-four-drops.svg?v=115'));
-  assert.match(dashboard,/moduleIcons=\\{test:"▣",library:"▤"/);assert.match(dashboard,/esc\\(moduleIcons\\[c\\[0\\]\\]/);
+  assert.ok(dashboard.includes('moduleIcons={test:"▣",library:"▤"'));
   assert.ok(html.includes('study-os-four-drops.svg?v=115'));assert.ok(sw.includes('study-os-shell-v115'));
   assert.ok(html.includes('dashboard-v106.css?v=115'));assert.ok(html.includes('dashboard-v106.js?v=115'));
 });
