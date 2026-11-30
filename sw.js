@@ -1,11 +1,11 @@
-const CACHE = 'study-os-shell-v118';
+const CACHE = 'study-os-shell-v119';
 // Keep installation/update light: essential app code and the first-screen artwork only.
 // Module illustrations are cached automatically as they are requested.
 const SHELL = [
   './',
   './index.html',
-  './manifest.webmanifest?v=118',
-  './study-os-symbol-v118.png?v=118',
+  './manifest.webmanifest?v=119',
+  './study-os-four-drops.svg?v=119',
   './cloud-sync.js?v=118',
   './study-os-recovery-v1.js?v=1',
   './study-os-v93.css?v=95',

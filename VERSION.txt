@@ -137,3 +137,9 @@ Study OS v118 — User-selected brand and lighter offline shell (2026-11-30)
 - Updated index, dashboard, cloud-sync registration, manifest and Service Worker to v118; reduced the first-install shell to essential assets.
 - No Supabase schema, cloud payload, authentication contract or educational data model was changed.
 - v118 release checks: 5 focused checks prepared. Full historical suite: 195 tests; 150 passed, 42 failed, 3 skipped; failures require triage. Browser/PWA physical-device and live Supabase checks are not claimed.
+
+
+Study OS v119 — restore the original four-drop identity (2026-11-30)
+- Restored the exact original blue, violet, amber and teal four-drop SVG mark throughout the active app, dashboard, browser icon and PWA manifest.
+- Updated the Service Worker shell and cloud-sync registration to v119 to refresh installed clients.
+- No study data, account/authentication logic, Supabase schema or cloud payload contract was changed.

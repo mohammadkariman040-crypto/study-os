@@ -13,9 +13,9 @@
   "theme_color": "#10234a",
   "icons": [
     {
-      "src": "study-os-symbol-v118.png",
-      "sizes": "192x192",
-      "type": "image/png",
+      "src": "study-os-four-drops.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
