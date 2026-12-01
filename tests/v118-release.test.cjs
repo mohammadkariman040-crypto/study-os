@@ -42,7 +42,7 @@ test('v120 PWA manifest has matching SVG and PNG four-drop icons', () => {
 
 test('v120 Service Worker precaches existing, unique identity and shell assets', () => {
   const sw = read('sw.js');
-  assert.ok(/const CACHE = 'study-os-shell-v\\d+'/.test(sw));
+  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
   const assets = [...sw.matchAll(/^\s*'\.\/([^']+)'[,]?$/gm)].map(match => match[1].split('?')[0]);
   assert.equal(new Set(assets).size, assets.length);
   for (const asset of assets) assert.ok(fs.existsSync(path.join(root, asset)), asset);
@@ -56,8 +56,8 @@ test('v120 script and manifest cache versions are aligned', () => {
     assert.ok(html.includes(token), token);
     assert.ok(sw.includes(token), token);
   }
-  const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\\d+)'/) || [])[1] || 0);
-  const registrationVersion = Number((cloud.match(/sw\\.js\\?v=(\\d+)/) || [])[1] || 0);
+  const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
+  const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
   assert.ok(shellVersion >= 124);
   assert.equal(registrationVersion, shellVersion);
 });
