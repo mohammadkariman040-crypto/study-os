@@ -123,26 +123,31 @@
   }
   function go(id) {
     setActive(id); setPageTheme(id);
-    if (id === "home") { route="home"; API?.setTab("dash"); queue(); return; }
+    if (id === "home") {
+      if(!document.body.classList.contains("study-os-active-v63")) $("studyOSBtn")?.click();
+      route="home"; API?.setTab("dash"); queue(); return;
+    }
     if (id === "library") { route="library"; renderLibrary(); return; }
     if (id === "settings") { route="settings"; renderSettings(); return; }
     if (id === "admin") {
-      route="admin";
-      revealMoreThen(() => window.StudyOSCloudV108?.openAdminConsole?.());
+      route="admin"; setPageTheme("admin");
+      window.StudyOSCloudV108?.openAdminConsole?.();
       return;
     }
-    if (id === "manual") { route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
+    if (id === "manual") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
     if (id === "test") { route="test"; hideWorkspace(); return; }
     if (id === "cloud") {
-      route="cloud";
-      revealMoreThen(() => {
-        const pill = $("sosCloudPill"), panel = $("sosCloudPanel");
-        if (pill && (!panel || panel.hidden)) pill.click();
-      });
+      route="cloud"; setPageTheme("cloud");
+      if(window.StudyOSCloudV108?.openCloudPanel) window.StudyOSCloudV108.openCloudPanel();
+      else {
+        const pill=$("sosCloudPill"),panel=$("sosCloudPanel");
+        if(pill&&(!panel||panel.hidden))pill.click();
+      }
       return;
     }
     if (id === "music") { route="music"; $("v93MusicNavButton")?.click(); return; }
     if (id === "reports" || id === "planner" || id === "tasks" || id === "stopwatch" || id === "review" || id === "calendar" || id === "manual" || id === "assistant") {
+      if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();
       route="native";
       API?.setTab(id);
       setPageTheme(id);
