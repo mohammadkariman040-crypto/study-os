@@ -32,6 +32,7 @@ const SHELL = [
   './study-os-inline-atelier-v124.css?v=124',
   './study-os-inline-edge-v124.css?v=124',
   './study-os-inline-tail-v124.css?v=124',
+  './dashboard-v106.css?v=120',
   './dashboard-v106.js?v=120',
   './study-os-v115-repair.css?v=116',
   './study-os-v115-repair.js?v=115',
