@@ -70,3 +70,30 @@ test('v137 captures cloud and management clicks globally and keeps both controls
  assert.match(dashboard,/go\(button\.id==="v133Cloud"\?"cloud":"admin"\)/);
  assert.match(css,/\.v134-global-topbar #v133Management\{display:inline-flex!important/);
 });
+
+
+test('v138 exposes separately named Cloud and Management workspaces without changing protected admin actions',()=>{
+ const dashboard=read('dashboard-v106.js');
+ const html=read('index.html');
+ const cloud=read('cloud-sync.js');
+ const navigation=read('study-os-navigation-v138.js');
+ const navigationCss=read('study-os-navigation-v138.css');
+ const sw=read('sw.js');
+ assert.match(dashboard,/v138-action-label/);
+ assert.match(dashboard,/tr\("فضای ابری","Cloud"\)/);
+ assert.match(dashboard,/tr\("مدیریت","Management"\)/);
+ assert.ok(html.includes('study-os-navigation-v138.js?v=138'));
+ assert.ok(html.includes('study-os-navigation-v138.css?v=138'));
+ assert.match(navigation,/openAdminConsole\s*=\s*function/);
+ assert.match(navigation,/sosCloudAdminPanel/);
+ assert.match(navigation,/v138ManagementAdminMount/);
+ assert.match(navigation,/api\.openCloudPanel\(\)/);
+ assert.match(cloud,/if \(adminPanel\) adminPanel\.hidden = false/);
+ assert.match(navigationCss,/v138-management-shell/);
+ assert.match(navigationCss,/v138-action-label/);
+ assert.ok(sw.includes('study-os-shell-v138'));
+ assert.ok(sw.includes('study-os-navigation-v138.js?v=138'));
+ assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
+ assert.ok(sw.includes('dashboard-v106.js?v=138'));
+ assert.ok(cloud.includes('sw.js?v=138'));
+});
