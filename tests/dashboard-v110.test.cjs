@@ -23,5 +23,5 @@ test('v110 home artwork remains cached by the v120 offline shell', () => {
   assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
   assert.ok(sw.includes('assets-v106/hero-v110.svg'));
   assert.ok(html.includes('dashboard-v106.css?v=120'));
-  assert.ok(html.includes('dashboard-v106.js?v=133'));
+  assert.ok(html.includes('dashboard-v106.js?v=134'));
 });
