@@ -17,7 +17,7 @@ test('v127 global layer is the final responsive stylesheet and cached offline',(
   assert.ok(html.includes('./study-os-refresh-v127.css?v=127'));
   assert.ok(sw.includes("'./study-os-refresh-v127.css?v=127'"));
   assert.match(sw,/study-os-shell-v138/);
-  assert.match(cloud,/sw\.js\?v=137/);
+  assert.match(cloud,/sw\.js\?v=138/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
   assert.match(links.at(-1),/study-os-polish-v137\.css\?v=137/);
   assert.ok(mobile130.includes('display:none!important'));
