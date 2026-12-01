@@ -131,17 +131,30 @@
     if (id === "settings") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="settings"; renderSettings(); return; }
     if (id === "admin") {
       route="admin"; setPageTheme("admin");
-      window.StudyOSCloudV108?.openAdminConsole?.();
+      const cloudAPI=window.StudyOSCloudV108;
+      if (typeof cloudAPI?.openAdminConsole === "function") {
+        cloudAPI.openAdminConsole();
+      } else {
+        // Safe fallback: reveal the cloud account panel, but never bypass admin authorization.
+        const panel=$("sosCloudPanel"), pill=$("sosCloudPill");
+        if(panel){panel.hidden=false;panel.scrollTop=0;pill?.setAttribute("aria-expanded","true");}
+        else pill?.click();
+        const note=$("sosCloudNote");
+        if(note)note.textContent=tr("بخش مدیریت هنوز آماده نشده است؛ صفحه را یک‌بار تازه‌سازی کن.","Management is still initializing. Please refresh the page once.");
+      }
       return;
     }
     if (id === "manual") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
     if (id === "test") { route="test"; hideWorkspace(); return; }
     if (id === "cloud") {
       route="cloud"; setPageTheme("cloud");
-      if(window.StudyOSCloudV108?.openCloudPanel) window.StudyOSCloudV108.openCloudPanel();
-      else {
-        const pill=$("sosCloudPill"),panel=$("sosCloudPanel");
-        if(pill&&(!panel||panel.hidden))pill.click();
+      const cloudAPI=window.StudyOSCloudV108;
+      if (typeof cloudAPI?.openCloudPanel === "function") {
+        cloudAPI.openCloudPanel();
+      } else {
+        const panel=$("sosCloudPanel"),pill=$("sosCloudPill");
+        if(panel){panel.hidden=false;panel.scrollTop=0;pill?.setAttribute("aria-expanded","true");}
+        else pill?.click();
       }
       return;
     }
