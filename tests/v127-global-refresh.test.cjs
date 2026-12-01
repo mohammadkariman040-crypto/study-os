@@ -1,0 +1,62 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+
+const html=read('index.html');
+const js=read('dashboard-v106.js');
+const cloud=read('cloud-sync.js');
+const css=read('study-os-refresh-v127.css');
+const sw=read('sw.js');
+
+test('v127 global layer is the final responsive stylesheet and cached offline',()=>{
+  assert.ok(html.includes('./study-os-refresh-v127.css?v=127'));
+  assert.ok(sw.includes("'./study-os-refresh-v127.css?v=127'"));
+  assert.match(sw,/study-os-shell-v127/);
+  assert.match(cloud,/sw\.js\?v=127/);
+  const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
+  assert.match(links.at(-1),/study-os-refresh-v127\.css\?v=127/);
+});
+
+test('primary navigation removes duplicate cloud, music and admin destinations without deleting their integrations',()=>{
+  const nav=js.slice(js.indexOf('const nav = ['),js.indexOf('const quoteSet'));
+  for(const id of ['home','library','test','planner','calendar','tasks','stopwatch','review','settings','assistant','reports'])assert.ok(nav.includes('id:"'+id+'"')||nav.includes('tab:"'+id+'"'),id);
+  for(const id of ['music','cloud','admin'])assert.ok(!nav.includes('id:"'+id+'"'),id);
+  assert.ok(js.includes('openAdminConsole'));
+  assert.ok(js.includes('sosCloudPill'));
+  assert.ok(js.includes('v93MusicNavButton'));
+});
+
+test('quick notes now live inside the synced study data store with one-time legacy migration',()=>{
+  assert.ok(js.includes('legacy.studyOSQuickNotesV127'));
+  assert.ok(js.includes('API?.save'));
+  assert.ok(js.includes('localStorage.getItem(NOTE_KEY)'));
+  assert.ok(js.includes('localStorage.removeItem(NOTE_KEY)'));
+  assert.ok(cloud.includes("'pasokhBargStudyOS_v2'"));
+  assert.ok(cloud.includes('یادداشت‌های سریع'));
+  assert.ok(!cloud.includes('studyOSQuickNotesV106'));
+});
+
+test('device preferences stay local while the shared academic workspace sync scope is explicit',()=>{
+  assert.ok(cloud.includes('تمام داده‌های آموزشی مشترک'));
+  for(const term of ['آزمون‌ها','پاسخ‌ها','برنامه‌ها','تقویم','کارها','مرورها','جلسه‌های مطالعه','یادداشت‌های سریع'])assert.ok(cloud.includes(term),term);
+  assert.ok(cloud.includes('تنظیمات ظاهری، قلم، اعلان‌ها و چیدمان هر دستگاه جداگانه باقی می‌مانند'));
+});
+
+test('calm desktop and mobile layout reduces chrome and keeps key actions reachable',()=>{
+  for(const id of ['osPrismPowerToggle','osMotionToggle','osPrismSettingsToggle','themeMode','osFontToggle','sExport','sRestore'])assert.ok(css.includes('#'+id),id);
+  assert.match(css,/v106-nav-group button\[data-v106-route="library"\]/);
+  assert.match(css,/v106-nav-group button\[data-v106-route="reports"\]/);
+  assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css,/hero-v110\.svg/);
+  assert.match(css,/plan-plant\.svg/);
+  assert.match(css,/daily-motivation\.svg/);
+  assert.match(css,/prefers-reduced-motion/);
+});
+
+test('new stylesheet and reused illustrations exist in the offline-capable repository',()=>{
+  for(const asset of ['study-os-refresh-v127.css','assets-v106/hero-v110.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-assistant.svg'])assert.ok(fs.existsSync(path.join(root,asset)),asset);
+});
