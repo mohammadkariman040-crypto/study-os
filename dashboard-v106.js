@@ -178,6 +178,14 @@
     search.id="v106Search"; search.className="v106-search";
     search.innerHTML='<span aria-hidden="true">⌕</span><input id="v106SearchInput" type="search" autocomplete="off" placeholder="'+tr("جست‌وجو در همه‌جا…","Search anywhere…")+'" aria-label="'+tr("جست‌وجو","Search")+'"><kbd>↵</kbd>';
     brand.insertAdjacentElement("afterend",search);
+    const cloud=document.createElement("button");
+    cloud.type="button"; cloud.id="v133Cloud"; cloud.className="os-icon-btn v133-top-action v133-cloud-action";
+    cloud.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18h9.6a4.4 4.4 0 0 0 .7-8.75 5.7 5.7 0 0 0-11.1 1.2A3.8 3.8 0 0 0 7.2 18Z"/></svg>';
+    cloud.title=tr("فضای ابری و همگام‌سازی","Cloud space & sync"); cloud.setAttribute("aria-label",cloud.title);
+    const management=document.createElement("button");
+    management.type="button"; management.id="v133Management"; management.className="os-icon-btn v133-top-action v133-management-action";
+    management.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h3M8 16h8M16 11v2"/></svg>';
+    management.title=tr("مدیریت سامانه","System management"); management.setAttribute("aria-label",management.title);
     const notice=document.createElement("button");
     notice.type="button"; notice.id="v106Notifications"; notice.className="os-icon-btn v106-top-action";
     notice.textContent="♧"; notice.title=tr("نمای کلی امروز","Today at a glance"); notice.setAttribute("aria-label",notice.title);
@@ -188,9 +196,17 @@
     const clock=document.createElement("div"); clock.id="v108ClockDock"; clock.className="v108-clock-dock";
     clock.innerHTML='<span>'+tr("زمان محلی","LOCAL TIME")+'</span><b id="v108Clock">--:--</b><small id="v108Date">--</small>';
     const close=$("sClose");
+    actions.insertBefore(cloud,close||null);
+    actions.insertBefore(management,close||null);
     actions.insertBefore(notice,close||null);
     actions.insertBefore(profile,close||null);
     actions.insertBefore(clock,close||null);
+    cloud.addEventListener("click",()=>{
+      const pill=$("sosCloudPill"),panel=$("sosCloudPanel");
+      if(pill&&(!panel||panel.hidden))pill.click();
+      else if(pill&&panel?.hidden===false)pill.click();
+    });
+    management.addEventListener("click",()=>window.StudyOSCloudV108?.openAdminConsole?.());
     notice.addEventListener("click",openNotifications);
     profile.addEventListener("click",()=>go("settings"));
     const brandMark=one("#studyOS .os-brand-mark-v95");
@@ -577,9 +593,11 @@
         $("v106SearchInput").placeholder=tr("جست‌وجو در همه‌جا…","Search anywhere…");
         $("v106SearchInput").setAttribute("aria-label",tr("جست‌وجو","Search"));
       }
-      const notice=$("v106Notifications"), profile=$("v106Profile");
+      const notice=$("v106Notifications"), profile=$("v106Profile"), cloud=$("v133Cloud"), management=$("v133Management");
       if(notice){notice.title=tr("نمای کلی امروز","Today at a glance");notice.setAttribute("aria-label",notice.title);}
       if(profile){profile.title=tr("تنظیمات و پشتیبانی","Settings and support");profile.setAttribute("aria-label",profile.title);}
+      if(cloud){cloud.title=tr("فضای ابری و همگام‌سازی","Cloud space & sync");cloud.setAttribute("aria-label",cloud.title);}
+      if(management){management.title=tr("مدیریت سامانه","System management");management.setAttribute("aria-label",management.title);}
       if(route==="home") { const p=$("sPanel");if(p)p.innerHTML="";queue(); }
       else if(route==="library")renderLibrary();
       else if(route==="settings")renderSettings();
