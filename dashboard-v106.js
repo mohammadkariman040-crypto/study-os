@@ -31,10 +31,8 @@
     {id:"review",tab:"review",icon:"✦",fa:"مرور",en:"Review",group:"study"},
     {id:"settings",icon:"⚙",fa:"تنظیمات و پشتیبانی",en:"Settings & Support",group:"tools"},
     {id:"assistant",tab:"assistant",icon:"✧",fa:"هوش مصنوعی",en:"AI Assistant",group:"tools"},
-    {id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"},
-    {id:"cloud",icon:"☁",fa:"فضای ابری",en:"Cloud",group:"tools"},
     {id:"reports",tab:"reports",icon:"▥",fa:"گزارش‌ها",en:"Reports",group:"tools"},
-    {id:"admin",tab:"admin",icon:"⬡",fa:"مدیریت",en:"Admin",group:"tools"}
+    
   ];
   const quoteSet = [
     ["آینده از آنِ کسانی است که به زیبایی رؤیاهایشان ایمان دارند.","The future belongs to those who believe in the beauty of their dreams.","Eleanor Roosevelt"],
@@ -184,10 +182,7 @@
       ["calendar",["calendar","تقویم"]],
       ["review",["review","مرور","اشتباه"]],
       ["assistant",["assistant","ai","هوش مصنوعی","دستیار"]],
-      ["music",["music","موسیقی"]],
-      ["cloud",["cloud","فضای ابری","همگام‌سازی"]],
       ["reports",["report","گزارش"]],
-      ["admin",["admin","مدیریت"]],
       ["settings",["settings","تنظیمات","پشتیبانی"]]
     ];
     const hit=entries.find(x=>x[1].some(term=>q.includes(term)));
@@ -212,7 +207,7 @@
     const quote=quoteSet[(new Date().getDate()+new Date().getMonth())%quoteSet.length];
     const planRows=renderPlanRows(s.plans);
     const taskRows=renderTaskRows(s.tasks);
-    const moduleIcons={test:"▣",library:"▤",stopwatch:"◷",planner:"▦",calendar:"▧",tasks:"☷",review:"✦",cloud:"☁",reports:"▥",admin:"⬡"};
+    const moduleIcons={test:"▣",library:"▤",stopwatch:"◷",planner:"▦",calendar:"▧",tasks:"☷",review:"✦",assistant:"✧",reports:"▥"};
     const cards=[
       ["test","assets-v106/tile-test-center-v108.svg",tr("مرکز آزمون","Test Center"),tr("پاسخ‌برگ و آزمون‌ها","Answer sheet & exams"),"blue"],
       ["library","assets-v106/tile-library-v108.svg",tr("کتابخانه","Library"),tr("منابع و فصل‌های تو","Your books & chapters"),"violet"],
@@ -221,9 +216,8 @@
       ["calendar","assets-v106/tile-calendar.svg",tr("تقویم","Calendar"),tr("تقویم شمسی و رویدادها","Persian dates & events"),"mint"],
       ["tasks","assets-v106/tile-tasks.svg",tr("کارها","Tasks"),tr("پیگیری و انجام کارها","Track what matters"),"indigo"],
       ["review","assets-v106/tile-review.svg",tr("مرور","Review"),tr("بازبینی و تثبیت یادگیری","Review and reinforce"),"violet"],
-      ["cloud","assets-v106/tile-cloud.svg",tr("فضای ابری","Cloud"),tr("حساب و همگام‌سازی","Account and sync"),"cyan"],
-      ["reports","assets-v106/tile-reports.svg",tr("گزارش‌ها","Reports"),tr("تحلیل روند پیشرفت","Progress analytics"),"blue"],
-      ["admin","assets-v106/tile-admin.svg",tr("مدیریت","Admin"),tr("مدیریت حساب‌ها","Account administration"),"indigo"]
+      ["assistant","assets-v106/tile-assistant.svg",tr("دستیار مطالعه","Study assistant"),tr("کمک برای فهم و یادگیری","Help with understanding & learning"),"violet"],
+      ["reports","assets-v106/tile-reports.svg",tr("گزارش‌ها","Reports"),tr("تحلیل روند پیشرفت","Progress analytics"),"blue"]
     ];
     const statLabels=[
       [fmtTime(s.seconds),tr("زمان مطالعه امروز","Study time today"),"◷","cyan"],
@@ -255,7 +249,7 @@
           '</article>'+
           '<article class="v106-panel v106-inspiration"><header><span class="v106-panel-icon">☼</span><h2>'+tr("انگیزه امروز","Daily inspiration")+'</h2></header><div class="v106-inspiration-art"><img src="assets-v106/daily-motivation.svg" alt=""><div>'+tr("قدم‌های کوچک، تغییرهای بزرگ می‌سازند.","Small steps make big changes.")+'</div></div><footer><span>'+tr("ادامه بده؛ مسیر در حال ساخته‌شدن است.","Keep going. Your path is taking shape.")+'</span></footer></article>'+
         '</section>'+
-        '<footer class="v106-quick-access"><b>'+tr("دسترسی سریع","Quick access")+'</b><button type="button" data-v106-quick="notes">▤ '+tr("یادداشت‌ها","Notes")+'</button><button type="button" data-v106-quick="calculator">▦ '+tr("ماشین‌حساب","Calculator")+'</button><button type="button" data-v106-quick="focus">✧ '+tr("حالت تمرکز","Focus mode")+'</button><button type="button" data-v106-quick="fullscreen">⛶ '+tr("تمام‌صفحه","Fullscreen")+'</button><span><i></i>'+tr("فضای کار آماده است","Workspace ready")+'</span></footer>'+
+        '<footer class="v106-quick-access"><b>'+tr("دسترسی سریع","Quick access")+'</b><button type="button" data-v106-quick="notes">▤ '+tr("یادداشت‌ها","Notes")+'</button><button type="button" data-v106-quick="focus">✧ '+tr("حالت تمرکز","Focus mode")+'</button><span><i></i>'+tr("فضای کار آماده است","Workspace ready")+'</span></footer>'+
       '</section>';
     bindDashboard();
     updateClock();
@@ -360,9 +354,14 @@
     return el;
   }
   function openNotes() {
-    let saved="";try{saved=localStorage.getItem(NOTE_KEY)||"";}catch(_){}
-    const box=modal(tr("یادداشت سریع","Quick notes"),'<textarea id="v106Note" rows="8" placeholder="'+tr("ایده‌ها و نکته‌هایت را اینجا بنویس…","Capture a thought or reminder…")+'">'+esc(saved)+'</textarea>','<button type="button" id="v106NoteSave" class="v106-primary">'+tr("ذخیره یادداشت","Save note")+'</button>');
-    $("v106NoteSave").onclick=()=>{try{localStorage.setItem(NOTE_KEY,$("v106Note").value);}catch(_){}box.remove();toast(tr("یادداشت روی این دستگاه ذخیره شد.","Note saved on this device."));};
+    const data=study(), legacy=data.legacy||(data.legacy={});
+    if(typeof legacy.studyOSQuickNotesV127!=="string"){
+      try{legacy.studyOSQuickNotesV127=localStorage.getItem(NOTE_KEY)||"";}catch(_){legacy.studyOSQuickNotesV127="";}
+      if(API?.save)API.save();
+    }
+    const saved=legacy.studyOSQuickNotesV127;
+    const box=modal(tr("یادداشت‌های سریع","Quick notes"),'<textarea id="v106Note" rows="8" placeholder="'+tr("ایده‌ها و نکته‌هایت را اینجا بنویس…","Capture a thought or reminder…")+'">'+esc(saved)+'</textarea><small class="v127-note-sync">'+tr("این یادداشت همراه داده‌های مطالعه در حساب ابری همگام می‌شود.","These notes sync with your study data across approved devices.")+'</small>','<button type="button" id="v106NoteSave" class="v106-primary">'+tr("ذخیره یادداشت","Save note")+'</button>');
+    $("v106NoteSave").onclick=()=>{data.legacy.studyOSQuickNotesV127=$("v106Note").value;if(API?.save)API.save();try{localStorage.removeItem(NOTE_KEY);}catch(_){}box.remove();toast(tr("یادداشت ذخیره و برای همگام‌سازی آماده شد.","Note saved and queued for cloud sync."));};
   }
   function evaluateCalculatorExpression(inputExpression, degrees) {
     const source=String(inputExpression||"").trim();
