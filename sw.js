@@ -49,6 +49,7 @@ const SHELL = [
   './study-os-polish-v131.css?v=131',
   './study-os-polish-v133.css?v=133',
   './study-os-polish-v134.css?v=134',
+  './study-os-polish-v136.css?v=136',
   './study-os-polish-v137.css?v=137',
 
   './dashboard-v106.js?v=137',
