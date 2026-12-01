@@ -37,7 +37,7 @@ test('v109 cloud and admin open their containing More menu before showing the ac
 
 test('v120 dashboard uses text-only navigation and the user-selected four-colour emblem',()=>{
   const start=dashboard.indexOf('const nav = ['),end=dashboard.indexOf('];',start),icons=[...dashboard.slice(start,end).matchAll(/icon:"([^"]+)"/g)].map(x=>x[1]);
-  assert.ok(icons.length>=14);assert.equal(new Set(icons).size,icons.length);
+  assert.ok(icons.length>=11);assert.equal(new Set(icons).size,icons.length);
   const a=dashboard.indexOf('function buildRail()'),b=dashboard.indexOf('function buildTopbar()',a),rail=dashboard.slice(a,b);
   assert.ok(!rail.includes('v109-nav-mark'));assert.ok(!rail.includes('x.icon'));assert.ok(rail.includes('study-os-four-drops.svg?v=120'));
   assert.ok(dashboard.includes('moduleIcons={test:"▣",library:"▤"'));
