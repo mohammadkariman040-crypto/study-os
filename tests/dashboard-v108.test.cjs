@@ -111,6 +111,6 @@ test('v120 illustrated sections use on-demand secondary artwork and the selected
   assert.ok(sw.includes('study-os-symbol-v120.png?v=120'));
 });
 test('v120 service worker cache generation matches versioned dashboard assets',()=>{
-  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));assert.ok(sw.includes('dashboard-v106.css?v=120'));assert.ok(sw.includes('dashboard-v106.js?v=137'));
-  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=137'));
+  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));assert.ok(sw.includes('dashboard-v106.css?v=120'));assert.ok(sw.includes('dashboard-v106.js?v=138'));
+  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=138'));
 });
