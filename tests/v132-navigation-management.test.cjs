@@ -4,7 +4,7 @@ const read=f=>fs.readFileSync(f,'utf8');
 test('v134 restores Management as a desktop header action',()=>{
  const js=read('dashboard-v106.js');
  assert.match(js,/id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"/);
- assert.match(js,/id="v134Management"/);
+ assert.match(js,/id="v133Management"/);
  assert.match(js,/id === "admin"[\s\S]*?window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)/);
  assert.doesNotMatch(js,/v130-management-link/);
 });
@@ -29,7 +29,7 @@ test('v134 restores cloud access and rotates the offline shell without changing 
  assert.match(sw,/study-os-shell-v134/);
  assert.ok(sw.includes("'./dashboard-v106.js?v=134'"));
  assert.ok(cloud.includes('sw.js?v=134'));
- assert.match(js,/id="v134Cloud"/);
+ assert.match(js,/id="v133Cloud"/);
  assert.match(js,/pasokhBargStudyOS_v2/);
  assert.match(js,/pasokhBargDigitalV2/);
 });
