@@ -5,15 +5,15 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const start = html.indexOf('function stableIdentityCanonical(');
-const end = html.indexOf('function migrateOldData()', start);
+const source = fs.readFileSync(path.join(__dirname, '..', 'study-space-core-v122.js'), 'utf8');
+const start = source.indexOf('function stableIdentityCanonical(');
+const end = source.indexOf('function migrateOldData()', start);
 assert.ok(start >= 0 && end > start, 'Study OS data normalization helpers must remain discoverable');
 const sandbox = {
   today: () => '2026-11-29',
   makeId: () => { throw new Error('Legacy identity repair must not use random IDs'); }
 };
-vm.runInNewContext(html.slice(start, end) + '\nthis.normalizeData = normalizeData;', sandbox);
+vm.runInNewContext(source.slice(start, end) + '\nthis.normalizeData = normalizeData;', sandbox);
 const normalizeData = sandbox.normalizeData;
 const plain = value => JSON.parse(JSON.stringify(value));
 
