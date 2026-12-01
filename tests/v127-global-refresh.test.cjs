@@ -52,8 +52,8 @@ test('calm desktop and mobile layout reduces chrome and keeps key actions reacha
   assert.match(css,/v106-nav-group button\[data-v106-route="reports"\]/);
   assert.match(css,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
   assert.match(css,/hero-v110\.svg/);
-  assert.match(css,/plan-plant\.svg/);
-  assert.match(css,/daily-motivation\.svg/);
+  assert.match(js,/plan-plant\.svg/);
+  assert.match(js,/daily-motivation\.svg/);
   assert.match(css,/prefers-reduced-motion/);
 });
 
