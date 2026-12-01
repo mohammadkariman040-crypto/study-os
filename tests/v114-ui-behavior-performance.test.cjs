@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const root=path.resolve(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),dashboard=fs.readFileSync(path.join(root,'dashboard-v106.js'),'utf8'),dashboardCss=fs.readFileSync(path.join(root,'dashboard-v106.css'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8'),cloud=fs.readFileSync(path.join(root,'cloud-sync.js'),'utf8'),manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8'),uiControls=fs.readFileSync(path.join(root,'study-os-ui-controls-v122.js'),'utf8'),dashboard=fs.readFileSync(path.join(root,'dashboard-v106.js'),'utf8'),dashboardCss=fs.readFileSync(path.join(root,'dashboard-v106.css'),'utf8'),sw=fs.readFileSync(path.join(root,'sw.js'),'utf8'),cloud=fs.readFileSync(path.join(root,'cloud-sync.js'),'utf8'),manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest'),'utf8'));
 test('the selected four-drop emblem is used by the active shell and dashboard',()=>{
   assert.ok(html.includes('study-os-four-drops.svg?v=120'));
   assert.ok(dashboard.includes('study-os-four-drops.svg?v=120'));
@@ -32,7 +32,7 @@ test('mobile answer options have larger touch targets',()=>{
   assert.ok(fix.includes('min-height:48px!important'));assert.ok(fix.includes('min-width:44px!important'));
 });
 test('topbar has a direction-aware controller and observes content scrollers',()=>{
-  assert.ok(html.includes('study-os-v114-topbar-direction-controller'));
+  assert.ok(uiControls.includes('study-os-v114-topbar-direction-controller'));
   const fix=fs.readFileSync(path.join(root,'study-os-v115-repair.js'),'utf8');
   assert.ok(fix.includes('.scontent,[data-scroll-container]'));assert.ok(fix.includes('delta<-2'));assert.ok(fix.includes('delta>2'));
 });
@@ -43,7 +43,9 @@ test('ambient lighting controls are retired without blanket-disabling interface 
 });
 test('calculator supports implicit multiplication',()=>{assert.ok(dashboard.includes('implicit multiplication'));assert.ok(dashboard.includes('tokens.splice(i,0,"*")'));});
 test('offline shell, cloud registration and the manifest share v120 while retaining repair assets',()=>{
-  assert.ok(sw.includes('study-os-shell-v120'));assert.ok(sw.includes('study-os-v115-repair.css?v=116'));
-  assert.ok(cloud.includes('sw.js?v=120'));assert.ok(sw.includes('cloud-sync.js?v=120'));
+  const shellVersion=Number((sw.match(/const CACHE = 'study-os-shell-v(\\d+)'/)||[])[1]||0);
+  const registrationVersion=Number((cloud.match(/sw\\.js\\?v=(\\d+)/)||[])[1]||0);
+  assert.ok(shellVersion>=124);assert.equal(registrationVersion,shellVersion);
+  assert.ok(sw.includes('study-os-v115-repair.css?v=116'));assert.ok(sw.includes('cloud-sync.js?v=120'));
 });
 test('dashboard still refreshes data without a full DOM rebuild each minute',()=>{assert.ok(dashboard.includes('function refreshDashboard()'));assert.ok(dashboard.includes('function stopLiveTimers()'));});
