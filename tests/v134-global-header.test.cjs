@@ -7,7 +7,7 @@ const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const dashboard=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
 const html=read('index.html');
-const css=read('study-os-polish-v134.css');
+const css=read('study-os-polish-v134.css')+'\n'+read('study-os-polish-v136.css');
 const sw=read('sw.js');
 
 test('v136 keeps the main Study OS header mounted globally across workspace and test routes',()=>{
