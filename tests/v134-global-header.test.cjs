@@ -45,13 +45,13 @@ test('v137 polishes the mobile exam drawer and moves desktop content inward from
 
 test('v137 loads and precaches the current global header assets without changing study storage keys',()=>{
  assert.ok(html.includes('study-os-polish-v137.css?v=137'));
- assert.ok(html.includes('dashboard-v106.js?v=137'));
+ assert.ok(html.includes('dashboard-v106.js?v=138'));
  assert.ok(html.includes('cloud-sync.js?v=137'));
- assert.ok(sw.includes('study-os-shell-v137'));
+ assert.ok(sw.includes('study-os-shell-v138'));
  assert.ok(sw.includes('cloud-sync.js?v=137'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
- assert.ok(sw.includes('dashboard-v106.js?v=137'));
- assert.ok(cloud.includes('sw.js?v=137'));
+ assert.ok(sw.includes('dashboard-v106.js?v=138'));
+ assert.ok(cloud.includes('sw.js?v=138'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
 });
