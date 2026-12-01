@@ -34,7 +34,7 @@ const styleOrder = [
   'study-os-inline-atelier-v124.css?v=124','study-os-inline-edge-v124.css?v=124','study-os-layer-v121.css?v=121',
   'study-os-v93.css?v=95','ui-redesign-v1.css?v=1','ui-quality-v2.css?v=2','ui-quality-v3.css?v=3',
   'ui-quality-v4.css?v=4','ui-quality-v5.css?v=5','ui-quality-v6.css?v=6','ui-quality-v7.css?v=7','ui-quality-v8.css?v=8',
-  'spatial-ui-v2.css?v=99','dashboard-v106.css?v=120','study-os-inline-tail-v124.css?v=124','study-os-v115-repair.css?v=116','study-os-mobile-v126.css?v=126','study-os-refresh-v127.css?v=127','study-os-mobile-v129.css?v=129','study-os-polish-v131.css?v=131','study-os-polish-v134.css?v=134','study-os-polish-v137.css?v=137'
+  'spatial-ui-v2.css?v=99','dashboard-v106.css?v=120','study-os-inline-tail-v124.css?v=124','study-os-v115-repair.css?v=116','study-os-mobile-v126.css?v=126','study-os-refresh-v127.css?v=127','study-os-mobile-v129.css?v=129','study-os-polish-v131.css?v=131','study-os-polish-v134.css?v=134','study-os-navigation-v138.css?v=138','study-os-polish-v137.css?v=137'
 ];
 let previousIndex = -1;
 for (const ref of styleOrder) {
