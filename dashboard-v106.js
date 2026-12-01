@@ -206,16 +206,14 @@
     actions.insertBefore(notice,close||null);
     actions.insertBefore(profile,close||null);
     actions.insertBefore(clock,close||null);
-    cloud.addEventListener("click",()=>{
-      const pill=$("sosCloudPill"),panel=$("sosCloudPanel");
-      if(pill&&(!panel||panel.hidden))pill.click();
-      else if(pill&&panel?.hidden===false)pill.click();
-    });
-    management.addEventListener("click",()=>window.StudyOSCloudV108?.openAdminConsole?.());
+    cloud.addEventListener("click",()=>go("cloud"));
+    management.addEventListener("click",()=>go("admin"));
     notice.addEventListener("click",openNotifications);
     profile.addEventListener("click",()=>go("settings"));
     const brandMark=one("#studyOS .os-brand-mark-v95");
     if(brandMark){brandMark.setAttribute("role","button");brandMark.setAttribute("tabindex","0");brandMark.setAttribute("aria-label",tr("بازگشت به صفحه اصلی","Go to home"));brandMark.style.cursor="pointer";brandMark.addEventListener("click",()=>go("home"));brandMark.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
+    top.classList.add("v134-global-topbar");
+    document.body.insertBefore(top,document.body.firstChild);
     mountExternalTestShortcut();
     $("v106SearchInput").addEventListener("keydown",event=>{
       if(event.key==="Enter"){event.preventDefault();searchRoute(event.currentTarget.value);}
