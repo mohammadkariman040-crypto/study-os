@@ -5,7 +5,7 @@ test('v134 restores Management as a desktop header action',()=>{
  const js=read('dashboard-v106.js');
  assert.match(js,/id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"/);
  assert.match(js,/id="v133Management"/);
- assert.match(js,/id === "admin"[\s\S]*?window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)/);
+ assert.match(js,/id === "admin"[\s\S]*?typeof cloudAPI\?\.openAdminConsole === "function"/);
  assert.doesNotMatch(js,/v130-management-link/);
 });
 test('v134 restores the main header and removes the desktop right rail',()=>{
@@ -26,9 +26,9 @@ test('v134 removes the test header and lighting while preserving the answer tool
 });
 test('v134 restores cloud access and rotates the offline shell without changing study schemas',()=>{
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),js=read('dashboard-v106.js');
- assert.match(sw,/study-os-shell-v134/);
+ assert.match(sw,/study-os-shell-v135/);
  assert.ok(sw.includes("'./dashboard-v106.js?v=134'"));
- assert.ok(cloud.includes('sw.js?v=134'));
+ assert.ok(cloud.includes('sw.js?v=135'));
  assert.match(js,/id="v133Cloud"/);
  assert.match(js,/pasokhBargStudyOS_v2/);
  assert.match(js,/pasokhBargDigitalV2/);

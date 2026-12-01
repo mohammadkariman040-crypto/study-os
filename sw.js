@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v134';
+const CACHE = 'study-os-shell-v135';
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
 const SHELL = [
@@ -12,7 +12,7 @@ const SHELL = [
   './app-icon-v106.svg?v=120',
   './study-os-mark.svg?v=120',
   './study-os-wordmark-banner.svg?v=120',
-  './cloud-sync.js?v=120',
+  './cloud-sync.js?v=135',
   './ui-redesign-v1.js?v=1',
   './ui-quality-v2.js?v=2',
   './ui-quality-v3.js?v=3',
