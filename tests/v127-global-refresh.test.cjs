@@ -10,7 +10,7 @@ const html=read('index.html');
 const js=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
 const css=read('study-os-refresh-v127.css');
-const mobile129=read('study-os-mobile-v129.css');
+const mobile129=read('study-os-polish-v130.css');
 const sw=read('sw.js');
 
 test('v127 global layer is the final responsive stylesheet and cached offline',()=>{
