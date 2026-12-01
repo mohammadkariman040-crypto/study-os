@@ -10,15 +10,17 @@ const html=read('index.html');
 const js=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
 const css=read('study-os-refresh-v127.css');
+const mobile129=read('study-os-mobile-v129.css');
 const sw=read('sw.js');
 
 test('v127 global layer is the final responsive stylesheet and cached offline',()=>{
   assert.ok(html.includes('./study-os-refresh-v127.css?v=127'));
   assert.ok(sw.includes("'./study-os-refresh-v127.css?v=127'"));
-  assert.match(sw,/study-os-shell-v128/);
-  assert.match(cloud,/sw\.js\?v=128/);
+  assert.match(sw,/study-os-shell-v129/);
+  assert.match(cloud,/sw\.js\?v=129/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
-  assert.match(links.at(-1),/study-os-refresh-v127\.css\?v=127/);
+  assert.match(links.at(-1),/study-os-mobile-v129\.css\?v=129/);
+  assert.ok(mobile129.includes('display: none !important'));
 });
 
 test('primary navigation removes duplicate cloud, music and admin destinations without deleting their integrations',()=>{
