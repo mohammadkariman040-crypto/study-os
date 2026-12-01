@@ -251,7 +251,7 @@
 
 /* v128 — app-like mobile shell with no persistent navigation bars. */
 @media(max-width:900px){
-#studyOS .v106-rail,#studyOS #sTabs,#studyOS .os-tabs,#studyOS .study-tabs,#studyOS [data-study-navigation="tabs"]{display:none!important}
+.v106-rail,#studyOS #sTabs,#studyOS .os-tabs,#studyOS .study-tabs,#studyOS [data-study-navigation="tabs"]{display:none!important}
 #studyOS .scontent{padding:12px 12px calc(34px + env(safe-area-inset-bottom,0px))!important}
 #studyOS .os-topbar{position:relative!important;top:auto!important;min-height:55px!important;margin:6px 9px 0!important;padding:6px 9px!important;border-radius:17px!important}
 #studyOS .v106-search,#studyOS #v106Notifications,#studyOS #v108ClockDock{display:none!important}
