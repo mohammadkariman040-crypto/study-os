@@ -4,7 +4,7 @@ const read=f=>fs.readFileSync(f,'utf8');
 test('v130 removes the Study OS header on desktop and phone while retaining desktop Management route',()=>{
  const css=read('study-os-polish-v130.css'),js=read('dashboard-v106.js');
  assert.match(css,/#studyOS>\.os-topbar/);assert.match(css,/display:none!important/);
- assert.match(js,/id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"/);
+ assert.match(js,/data-v106-route="admin" class="v130-management-link"/);
  assert.match(js,/id === "admin"/);
 });
 test('v130 mobile navigation exposes Cloud space without replacing existing destinations',()=>{
