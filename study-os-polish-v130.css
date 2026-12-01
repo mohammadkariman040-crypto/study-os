@@ -81,3 +81,13 @@
 @media(prefers-reduced-motion:reduce){
   #studyOS .v106-dashboard-lower *{scroll-behavior:auto!important;transition-duration:.01ms!important;}
 }
+
+/* Keep the system Management console available without restoring the old header. */
+#studyOS .v106-rail-foot{flex-wrap:wrap;}
+#studyOS .v130-management-link{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  min-height:38px;margin-top:7px;padding:7px 10px;border:1px solid rgba(149,179,255,.2);
+  border-radius:11px;background:rgba(79,108,181,.14);color:#cbdcff;
+  font:600 .76rem/1.3 inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
+}
+#studyOS .v130-management-link:hover{background:rgba(105,133,211,.24);border-color:rgba(149,179,255,.42);transform:translateY(-1px);}
