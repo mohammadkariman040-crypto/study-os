@@ -1,7 +1,7 @@
 /* Study OS v130 — native-feeling mobile navigation with cloud access. */
 (() => {
 "use strict";
-if(window.__studyOSMobileV130)return;window.__studyOSMobileV128=true;
+if(window.__studyOSMobileV130)return;window.__studyOSMobileV130=true;
 const app=window.StudyOSDashboardV106;if(!app||typeof app.go!=="function")return;
 const fa=()=>((document.documentElement.lang||"fa").toLowerCase().startsWith("fa"));
 const items=[
