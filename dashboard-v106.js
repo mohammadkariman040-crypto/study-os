@@ -183,7 +183,7 @@
       ["review",["review","مرور","اشتباه"]],
       ["assistant",["assistant","ai","هوش مصنوعی","دستیار"]],
       ["reports",["report","گزارش"]],
-      ["settings",["settings","تنظیمات","پشتیبانی"]]
+      ["settings",["settings","تنظیمات","پشتیبانی","cloud","فضای ابری","همگام‌سازی"]]
     ];
     const hit=entries.find(x=>x[1].some(term=>q.includes(term)));
     go(hit?hit[0]:"library");
