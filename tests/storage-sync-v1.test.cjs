@@ -77,8 +77,8 @@ check('PWA shell cache identity is bumped for account/sync code', () => {
   const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
   assert.ok(shellVersion >= 130);
   assert.equal(registrationVersion, shellVersion);
-  assert.match(html, /cloud-sync\.js\?v=120/);
-  assert.match(sw, /cloud-sync\.js\?v=120/);
+  assert.match(html, /cloud-sync\.js\?v=135/);
+  assert.match(sw, /cloud-sync\.js\?v=135/);
   assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=134/);
   const parsed = JSON.parse(manifest);
   assert.equal(parsed.name, 'Study OS — محیط هوشمند مطالعه و کنکور');
