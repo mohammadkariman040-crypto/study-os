@@ -290,6 +290,12 @@
     const root=one(".v106-dashboard",panel);
     if(!root){mountDashboard();return;}
     const s=getStats();
+    const quote=dailyQuote();
+    const inspiration=one(".v106-inspiration-art",root);
+    const quoteText=inspiration&&one("div",inspiration);
+    const quoteAuthor=inspiration&&one(".v130-quote-author",inspiration);
+    if(quoteText)quoteText.textContent=quote[fa()?0:1];
+    if(quoteAuthor)quoteAuthor.textContent="— "+quote[2];
     const ring=one(".v106-ring",root);
     if(ring){ring.style.setProperty("--v106-progress",s.progress+"%");const value=one("b",ring);if(value)value.textContent=s.progress+"%";}
     const statValues=[fmtTime(s.seconds),String(s.tested),String(s.plans.length),String(s.tasks.filter(x=>x.done).length)+" / "+String(s.tasks.length)];

@@ -88,6 +88,12 @@
   display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
   min-height:38px;margin-top:7px;padding:7px 10px;border:1px solid rgba(149,179,255,.2);
   border-radius:11px;background:rgba(79,108,181,.14);color:#cbdcff;
-  font:600 .76rem/1.3 inherit;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
+  font-family:inherit;font-size:.76rem;font-weight:600;line-height:1.3;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
 }
 #studyOS .v130-management-link:hover{background:rgba(105,133,211,.24);border-color:rgba(149,179,255,.42);transform:translateY(-1px);}
+
+@keyframes v130InspirationDrift{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes v130QuoteReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#studyOS .v106-inspiration-art img{animation:v130InspirationDrift 24s ease-in-out infinite alternate;transform-origin:center;}
+#studyOS .v106-inspiration-art>div{animation:v130QuoteReveal .55s cubic-bezier(.2,.7,.2,1) both;}
+@media(prefers-reduced-motion:reduce){#studyOS .v106-inspiration-art img,#studyOS .v106-inspiration-art>div{animation:none!important;transform:none!important;}}
