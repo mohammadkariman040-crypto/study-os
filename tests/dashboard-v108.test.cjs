@@ -61,7 +61,7 @@ test('v108 unifies settings, keeps external registration in the Test Center, and
   assert.doesNotMatch(dashboard,/id:"manual",tab:"manual"/);
   assert.match(dashboard,/function mountExternalTestShortcut\(\)/);
   assert.match(dashboard,/id === "manual"/);
-  assert.match(dashboard,/brandMark\.addEventListener\("click",\(\)=>go\("home"\)\)/);
+  assert.match(dashboard,/brandMark\.onclick=\(\)=>go\("home"\)/);
   assert.match(dashboard,/railBrand\.addEventListener\("click",\(\)=>go\("home"\)\)/);
   assert.doesNotMatch(dashboard,/v106-module-arrow/);
 });
