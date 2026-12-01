@@ -30,19 +30,21 @@ for (let i = 1; i < scriptOrder.length; i++) {
   assert.ok(scriptRefs.indexOf('./' + scriptOrder[i - 1]) < scriptRefs.indexOf('./' + scriptOrder[i]), 'script execution order changed');
 }
 const styleOrder = [
-  'study-os-inline-shell-v124.css?v=124',
-  'spatial-ui-v1.css?v=1',
-  'study-os-inline-theme-v124.css?v=124',
-  'study-os-inline-atelier-v124.css?v=124',
-  'study-os-inline-edge-v124.css?v=124',
-  'study-os-layer-v121.css?v=121',
-  'study-os-inline-tail-v124.css?v=124',
-  'study-os-v115-repair.css?v=116'
+  'study-os-inline-shell-v124.css?v=124','spatial-ui-v1.css?v=1','study-os-inline-theme-v124.css?v=124',
+  'study-os-inline-atelier-v124.css?v=124','study-os-inline-edge-v124.css?v=124','study-os-layer-v121.css?v=121',
+  'study-os-v93.css?v=95','ui-redesign-v1.css?v=1','ui-quality-v2.css?v=2','ui-quality-v3.css?v=3',
+  'ui-quality-v4.css?v=4','ui-quality-v5.css?v=5','ui-quality-v6.css?v=6','ui-quality-v7.css?v=7','ui-quality-v8.css?v=8',
+  'spatial-ui-v2.css?v=99','dashboard-v106.css?v=120','study-os-inline-tail-v124.css?v=124','study-os-v115-repair.css?v=116'
 ];
-for (let i = 0; i < styleOrder.length; i++) {
-  assert.equal(styleRefs[i], './' + styleOrder[i], 'stylesheet cascade order changed');
-  assert.ok(preloadRefs.includes('./' + styleOrder[i]), 'stylesheet should be preloaded: ' + styleOrder[i]);
-  assert.ok(sw.includes("'" + './' + styleOrder[i] + "'"), 'stylesheet missing from offline shell: ' + styleOrder[i]);
+let previousIndex = -1;
+for (const ref of styleOrder) {
+  const currentIndex = styleRefs.indexOf('./' + ref);
+  assert.ok(currentIndex > previousIndex, 'stylesheet cascade order changed at ' + ref);
+  previousIndex = currentIndex;
+}
+for (const ref of styleRefs) {
+  assert.ok(preloadRefs.includes(ref), 'stylesheet should be preloaded: ' + ref);
+  assert.ok(sw.includes("'" + ref + "'"), 'stylesheet missing from offline shell: ' + ref);
 }
 for (const ref of scriptRefs) {
   assert.ok(sw.includes("'" + ref + "'"), 'script missing from offline shell: ' + ref);
