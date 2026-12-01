@@ -234,7 +234,9 @@
       ["review",["review","مرور","اشتباه"]],
       ["assistant",["assistant","ai","هوش مصنوعی","دستیار"]],
       ["reports",["report","گزارش"]],
-      ["settings",["settings","تنظیمات","پشتیبانی","cloud","فضای ابری","همگام‌سازی"]]
+      ["cloud",["cloud","فضای ابری","همگام‌سازی"]],
+      ["admin",["management","admin","مدیریت"]],
+      ["settings",["settings","تنظیمات","پشتیبانی"]]
     ];
     const hit=entries.find(x=>x[1].some(term=>q.includes(term)));
     go(hit?hit[0]:"library");
