@@ -10,7 +10,7 @@ const html=read('index.html');
 const css=read('study-os-polish-v134.css');
 const sw=read('sw.js');
 
-test('v135 keeps the main Study OS header mounted globally across workspace and test routes',()=>{
+test('v136 keeps the main Study OS header mounted globally across workspace and test routes',()=>{
  assert.match(dashboard,/top\.classList\.add\("v134-global-topbar"\)/);
  assert.match(dashboard,/document\.body\.insertBefore\(top,document\.body\.firstChild\)/);
  assert.match(css,/\.v134-global-topbar\s*\{[^}]*position:fixed/s);
@@ -19,9 +19,9 @@ test('v135 keeps the main Study OS header mounted globally across workspace and 
  assert.match(css,/body:not\(\.study-os-active-v63\)>main\s*\{[^}]*margin-top:var\(--v134-global-offset\)/s);
 });
 
-test('v135 cloud and management actions open their own panels instead of toggling a hidden floating button',()=>{
- assert.match(dashboard,/cloud\.addEventListener\("click",\(\)=>go\("cloud"\)\)/);
- assert.match(dashboard,/management\.addEventListener\("click",\(\)=>go\("admin"\)\)/);
+test('v136 cloud and management actions open their own panels instead of toggling a hidden floating button',()=>{
+ assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
+ assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
  assert.match(dashboard,/typeof cloudAPI\?\.openCloudPanel === "function"/);
  assert.match(dashboard,/typeof cloudAPI\?\.openAdminConsole === "function"/);
  assert.match(dashboard,/Management is still initializing/);
@@ -30,28 +30,36 @@ test('v135 cloud and management actions open their own panels instead of togglin
  assert.match(cloud,/if \(adminPanel\) adminPanel\.hidden = false/);
 });
 
-test('v135 mobile answer fullscreen removes the extra title strip while retaining answer controls',()=>{
+test('v136 mobile answer fullscreen removes the extra title strip while retaining answer controls',()=>{
  assert.match(css,/#answerWorkspace\.answer-fullscreen \.answer-fullscreen-topbar-v75\{display:contents!important;\}/);
  assert.match(css,/#answerWorkspace\.answer-fullscreen \.answer-workspace-head\{display:none!important;\}/);
  assert.match(css,/#answerWorkspace\.answer-fullscreen #answerToolbar\{[^}]*top:0!important/s);
  assert.match(css,/#answerWorkspace\.answer-fullscreen\{[^}]*top:var\(--v134-global-offset\)/s);
 });
 
-test('v135 polishes the mobile exam drawer and moves desktop content inward from the clipped left edge',()=>{
+test('v136 polishes the mobile exam drawer and moves desktop content inward from the clipped left edge',()=>{
  assert.match(css,/html\.sos-device-phone #showSidebar:not\(\.hidden\)\{[^}]*border-radius:15px/s);
  assert.match(css,/html\.sos-device-phone #showSidebar:not\(\.hidden\)::before/);
  assert.match(css,/@media\(min-width:901px\)[\s\S]*padding-left:clamp\(34px,3vw,50px\)/);
 });
 
-test('v135 loads and precaches the current global header assets without changing study storage keys',()=>{
- assert.ok(html.includes('study-os-polish-v134.css?v=134'));
- assert.ok(html.includes('dashboard-v106.js?v=134'));
+test('v136 loads and precaches the current global header assets without changing study storage keys',()=>{
+ assert.ok(html.includes('study-os-polish-v136.css?v=136'));
+ assert.ok(html.includes('dashboard-v106.js?v=136'));
  assert.ok(html.includes('cloud-sync.js?v=135'));
- assert.ok(sw.includes('study-os-shell-v135'));
- assert.ok(sw.includes('cloud-sync.js?v=135'));
- assert.ok(sw.includes('study-os-polish-v134.css?v=134'));
- assert.ok(sw.includes('dashboard-v106.js?v=134'));
- assert.ok(cloud.includes('sw.js?v=135'));
+ assert.ok(sw.includes('study-os-shell-v136'));
+ assert.ok(sw.includes('cloud-sync.js?v=136'));
+ assert.ok(sw.includes('study-os-polish-v136.css?v=136'));
+ assert.ok(sw.includes('dashboard-v106.js?v=136'));
+ assert.ok(cloud.includes('sw.js?v=136'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
+});
+
+
+test('v136 keeps both cloud and management buttons visible and interactive on mobile',()=>{
+ assert.match(css,/\.v134-global-topbar #v133Management\{display:inline-flex!important/);
+ assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
+ assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
+ assert.match(dashboard,/const mount=\(id,make\)=>/);
 });
