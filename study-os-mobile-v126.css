@@ -601,3 +601,67 @@ html.sos-device-phone #studyNavPortalV67 #sTabs .rail-label {
   font-size: .56rem !important;
   line-height: 1.15 !important;
 }
+
+
+/* Bind the phone drawer to the existing v111 controller state:
+   main.sidebar-hidden + #showSidebar is the sole source of truth. */
+html.sos-device-phone body > main {
+  position: relative !important;
+  isolation: isolate !important;
+}
+html.sos-device-phone body > main.sidebar-hidden > #sidebarPanel {
+  display: none !important;
+}
+html.sos-device-phone body > main:not(.sidebar-hidden) > #sidebarPanel {
+  display: block !important;
+  transform: translate3d(0, 0, 0) !important;
+  -webkit-transform: translate3d(0, 0, 0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+html[dir="ltr"].sos-device-phone body > main:not(.sidebar-hidden) > #sidebarPanel {
+  transform: translate3d(0, 0, 0) !important;
+  -webkit-transform: translate3d(0, 0, 0) !important;
+}
+html.sos-device-phone body > main:not(.sidebar-hidden)::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 100250 !important;
+  background: rgba(7, 13, 27, .48) !important;
+  pointer-events: auto !important;
+}
+html.sos-device-phone #showSidebar:not(.hidden) {
+  position: fixed !important;
+  z-index: 100400 !important;
+  top: calc(58px + env(safe-area-inset-top, 0px)) !important;
+  right: 10px !important;
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid var(--ui-line, var(--line, #dce5ef)) !important;
+  border-radius: 13px !important;
+  background: var(--ui-panel, var(--card, #fff)) !important;
+  color: var(--ui-text, var(--ink, #1d2a3a)) !important;
+  box-shadow: 0 7px 22px rgba(6, 14, 33, .18) !important;
+  font-size: 0 !important;
+  touch-action: manipulation !important;
+}
+html[dir="ltr"].sos-device-phone #showSidebar:not(.hidden) {
+  right: auto !important;
+  left: 10px !important;
+}
+html.sos-device-phone #showSidebar:not(.hidden)::before {
+  content: "☷" !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+}
+html.sos-device-phone body > main:not(.sidebar-hidden) > section.card {
+  position: relative !important;
+  z-index: 0 !important;
+}
