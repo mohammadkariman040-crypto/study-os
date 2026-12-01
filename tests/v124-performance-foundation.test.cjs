@@ -23,7 +23,7 @@ const scriptOrder = [
   'answer-sheet-core-v122.js?v=122',
   'study-space-core-v122.js?v=122',
   'study-os-ui-controls-v122.js?v=122',
-  'cloud-sync.js?v=120',
+  'cloud-sync.js?v=135',
   'study-os-ui-late-v122.js?v=122'
 ];
 for (let i = 1; i < scriptOrder.length; i++) {
