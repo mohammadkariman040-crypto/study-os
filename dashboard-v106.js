@@ -211,21 +211,27 @@
     const cloud=mount("v133Cloud",()=>{
       const node=document.createElement("button");
       node.type="button";node.id="v133Cloud";node.className="os-icon-btn v133-top-action v133-cloud-action";
-      node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18h9.6a4.4 4.4 0 0 0 .7-8.75 5.7 5.7 0 0 0-11.1 1.2A3.8 3.8 0 0 0 7.2 18Z"/></svg>';
+      node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18h9.6a4.4 4.4 0 0 0 .7-8.75 5.7 5.7 0 0 0-11.1 1.2A3.8 3.8 0 0 0 7.2 18Z"/></svg><span class="v138-action-label"></span>';
       return node;
     });
     cloud.title=tr("فضای ابری و همگام‌سازی","Cloud space & sync");
     cloud.setAttribute("aria-label",cloud.title);
+    let cloudLabel=cloud.querySelector(".v138-action-label");
+    if(!cloudLabel){cloudLabel=document.createElement("span");cloudLabel.className="v138-action-label";cloud.appendChild(cloudLabel);}
+    cloudLabel.textContent=tr("فضای ابری","Cloud");
     cloud.onclick=()=>go("cloud");
 
     const management=mount("v133Management",()=>{
       const node=document.createElement("button");
       node.type="button";node.id="v133Management";node.className="os-icon-btn v133-top-action v133-management-action";
-      node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h3M8 16h8M16 11v2"/></svg>';
+      node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 8h8M8 12h3M8 16h8M16 11v2"/></svg><span class="v138-action-label"></span>';
       return node;
     });
     management.title=tr("مدیریت سامانه","System management");
     management.setAttribute("aria-label",management.title);
+    let managementLabel=management.querySelector(".v138-action-label");
+    if(!managementLabel){managementLabel=document.createElement("span");managementLabel.className="v138-action-label";management.appendChild(managementLabel);}
+    managementLabel.textContent=tr("مدیریت","Management");
     management.onclick=()=>go("admin");
 
     const notice=mount("v106Notifications",()=>{

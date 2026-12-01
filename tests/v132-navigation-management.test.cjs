@@ -26,9 +26,9 @@ test('v134 removes the test header and lighting while preserving the answer tool
 });
 test('v134 restores cloud access and rotates the offline shell without changing study schemas',()=>{
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),js=read('dashboard-v106.js');
- assert.match(sw,/study-os-shell-v137/);
- assert.ok(sw.includes("'./dashboard-v106.js?v=137'"));
- assert.ok(cloud.includes('sw.js?v=137'));
+ assert.match(sw,/study-os-shell-v138/);
+ assert.ok(sw.includes("'./dashboard-v106.js?v=138'"));
+ assert.ok(cloud.includes('sw.js?v=138'));
  assert.match(js,/id="v133Cloud"/);
  assert.match(js,/pasokhBargStudyOS_v2/);
  assert.match(js,/pasokhBargDigitalV2/);
