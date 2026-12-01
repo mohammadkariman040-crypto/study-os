@@ -7,16 +7,16 @@ const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const dashboard=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
 const html=read('index.html');
-const css=read('study-os-polish-v135.css');
+const css=read('study-os-polish-v134.css');
 const sw=read('sw.js');
 
 test('v135 keeps the main Study OS header mounted globally across workspace and test routes',()=>{
- assert.match(dashboard,/top\.classList\.add\("v135-global-topbar"\)/);
+ assert.match(dashboard,/top\.classList\.add\("v134-global-topbar"\)/);
  assert.match(dashboard,/document\.body\.insertBefore\(top,document\.body\.firstChild\)/);
- assert.match(css,/\.v135-global-topbar\s*\{[^}]*position:fixed/s);
+ assert.match(css,/\.v134-global-topbar\s*\{[^}]*position:fixed/s);
  assert.match(css,/z-index:100600/);
- assert.match(css,/#studyOS \.scontent\s*\{[^}]*padding-top:var\(--v135-global-offset\)/s);
- assert.match(css,/body:not\(\.study-os-active-v63\)>main\s*\{[^}]*margin-top:var\(--v135-global-offset\)/s);
+ assert.match(css,/#studyOS \.scontent\s*\{[^}]*padding-top:var\(--v134-global-offset\)/s);
+ assert.match(css,/body:not\(\.study-os-active-v63\)>main\s*\{[^}]*margin-top:var\(--v134-global-offset\)/s);
 });
 
 test('v135 cloud and management actions open their own panels instead of toggling a hidden floating button',()=>{
@@ -34,7 +34,7 @@ test('v135 mobile answer fullscreen removes the extra title strip while retainin
  assert.match(css,/#answerWorkspace\.answer-fullscreen \.answer-fullscreen-topbar-v75\{display:contents!important;\}/);
  assert.match(css,/#answerWorkspace\.answer-fullscreen \.answer-workspace-head\{display:none!important;\}/);
  assert.match(css,/#answerWorkspace\.answer-fullscreen #answerToolbar\{[^}]*top:0!important/s);
- assert.match(css,/#answerWorkspace\.answer-fullscreen\{[^}]*top:var\(--v135-global-offset\)/s);
+ assert.match(css,/#answerWorkspace\.answer-fullscreen\{[^}]*top:var\(--v134-global-offset\)/s);
 });
 
 test('v135 polishes the mobile exam drawer and moves desktop content inward from the clipped left edge',()=>{
@@ -44,14 +44,14 @@ test('v135 polishes the mobile exam drawer and moves desktop content inward from
 });
 
 test('v135 loads and precaches the current global header assets without changing study storage keys',()=>{
- assert.ok(html.includes('study-os-polish-v135.css?v=134'));
+ assert.ok(html.includes('study-os-polish-v134.css?v=134'));
  assert.ok(html.includes('dashboard-v106.js?v=134'));
  assert.ok(html.includes('cloud-sync.js?v=135'));
  assert.ok(sw.includes('study-os-shell-v135'));
  assert.ok(sw.includes('cloud-sync.js?v=135'));
- assert.ok(sw.includes('study-os-polish-v135.css?v=134'));
+ assert.ok(sw.includes('study-os-polish-v134.css?v=134'));
  assert.ok(sw.includes('dashboard-v106.js?v=134'));
- assert.ok(cloud.includes('sw.js?v=134'));
+ assert.ok(cloud.includes('sw.js?v=135'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
 });
