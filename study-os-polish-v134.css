@@ -53,3 +53,9 @@ body:not(.study-os-active-v63)>main{margin-top:var(--v134-global-offset)!importa
  html.sos-device-phone #showSidebar:not(.hidden):active{transform:scale(.94)!important;box-shadow:0 4px 12px rgba(6,18,25,.22)!important;}
  html[dir="ltr"].sos-device-phone #showSidebar:not(.hidden){right:auto!important;left:11px!important;}
 }
+
+/* Keep the cloud panel clear of the persistent header on short phone screens. */
+#sosCloudPanel{
+ z-index:100700!important;
+ max-height:calc(100dvh - var(--v134-global-offset) - 18px)!important;
+}
