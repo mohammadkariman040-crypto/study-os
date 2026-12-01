@@ -75,7 +75,7 @@ test('v120 cache-busts the app shell and service-worker registration while prese
   for(const source of [html,sw]){
    assert.ok(source.includes('manifest.webmanifest?v=120'));
    assert.ok(source.includes('dashboard-v106.css?v=120'));
-   assert.ok(source.includes('dashboard-v106.js?v=133'));
+   assert.ok(source.includes('dashboard-v106.js?v=134'));
    assert.ok(source.includes('cloud-sync.js?v=120'));
   }
   assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));

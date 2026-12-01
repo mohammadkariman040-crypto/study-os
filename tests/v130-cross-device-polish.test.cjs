@@ -1,10 +1,12 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const read=f=>fs.readFileSync(f,'utf8');
-test('v131 keeps the global header hidden, preserves the original rail, and does not relocate Management',()=>{
- const css=read('study-os-polish-v131.css'),js=read('dashboard-v106.js');
- assert.match(css,/#studyOS>\.os-topbar/);assert.match(css,/display:none!important/);
- assert.doesNotMatch(js,/v130-management-link/);assert.match(js,/revealMoreThen\(\(\) => window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)\)/);assert.match(js,/class="v106-rail-foot"/);
+test('v134 keeps the global header mounted outside the workspace and routes Management directly',()=>{
+ const css=read('study-os-polish-v134.css'),js=read('dashboard-v106.js');
+ assert.match(css,/\.v134-global-topbar\s*\{[^}]*position:fixed/s);
+ assert.match(js,/top\.classList\.add\("v134-global-topbar"\)/);
+ assert.match(js,/management\.addEventListener\("click",\(\)=>go\("admin"\)\)/);
+ assert.match(js,/class="v106-rail-foot"/);
  assert.match(js,/id === "admin"/);
 });
 test('v131 removes the broken floating Sections launcher',()=>{
@@ -28,6 +30,6 @@ test('v131 restores the complete answer-sheet toolbar',()=>{
 });
 test('v131 cache and registration versions are aligned',()=>{
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),html=read('index.html');
- assert.match(sw,/study-os-shell-v133/);assert.ok(sw.includes("'./study-os-polish-v131.css?v=131'"));
- assert.ok(cloud.includes('sw.js?v=133'));assert.ok(html.includes('study-os-polish-v131.css?v=131'));
+ assert.match(sw,/study-os-shell-v134/);assert.ok(sw.includes("'./study-os-polish-v131.css?v=131'"));
+ assert.ok(cloud.includes('sw.js?v=134'));assert.ok(html.includes('study-os-polish-v131.css?v=131'));
 });

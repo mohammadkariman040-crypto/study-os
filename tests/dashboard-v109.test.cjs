@@ -29,10 +29,11 @@ test('v109 library lists individual exams and opens the selected exam through th
   assert.match(dashboard, /new CustomEvent\("pasokh-open-exam",\{detail:\{id\}\}\)/);
 });
 
-test('v109 cloud and admin open their containing More menu before showing the account panel', () => {
-  assert.match(dashboard, /function revealMoreThen\(callback\)/);
-  assert.match(dashboard, /window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)/);
-  assert.match(dashboard, /const pill = \$\("sosCloudPill"\), panel = \$\("sosCloudPanel"\)/);
+test('v134 cloud and management header actions open explicit panels', () => {
+  assert.match(dashboard, /cloud\.addEventListener\("click",\(\)=>go\("cloud"\)\)/);
+  assert.match(dashboard, /management\.addEventListener\("click",\(\)=>go\("admin"\)\)/);
+  assert.match(dashboard, /window\.StudyOSCloudV108\?\.openCloudPanel/);
+  assert.match(dashboard, /window\.StudyOSCloudV108\?\.openAdminConsole/);
 });
 
 test('v120 dashboard uses text-only navigation and the user-selected four-colour emblem',()=>{
@@ -42,5 +43,5 @@ test('v120 dashboard uses text-only navigation and the user-selected four-colour
   assert.ok(!rail.includes('v109-nav-mark'));assert.ok(!rail.includes('x.icon'));assert.ok(rail.includes('study-os-four-drops.svg?v=120'));
   assert.ok(dashboard.includes('moduleIcons={test:"▣",library:"▤"'));
   assert.ok(html.includes('study-os-four-drops.svg?v=120'));assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
-  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=133'));
+  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=134'));
 });

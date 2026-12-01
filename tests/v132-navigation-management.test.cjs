@@ -1,21 +1,21 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const read=f=>fs.readFileSync(f,'utf8');
-test('v133 restores Management as a desktop header action',()=>{
+test('v134 restores Management as a desktop header action',()=>{
  const js=read('dashboard-v106.js');
  assert.match(js,/id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"/);
  assert.match(js,/id="v133Management"/);
- assert.match(js,/id === "admin"[\s\S]*?revealMoreThen\(\(\) => window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)\)/);
+ assert.match(js,/id === "admin"[\s\S]*?window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)/);
  assert.doesNotMatch(js,/v130-management-link/);
 });
-test('v133 restores the main header and removes the desktop right rail',()=>{
- const css=read('study-os-polish-v133.css');
- assert.match(css,/#studyOS > \.os-topbar/);
+test('v134 restores the main header and removes the desktop right rail',()=>{
+ const css=read('study-os-polish-v134.css'),legacy=read('study-os-polish-v133.css');
+ assert.match(css,/\.v134-global-topbar\s*\{[^}]*position:fixed/s);
  assert.match(css,/display:flex!important/);
- assert.match(css,/body\.study-os-active-v63 \.v106-rail/);
- assert.match(css,/display:none!important/);
+ assert.match(legacy,/body\.study-os-active-v63 \.v106-rail/);
+ assert.match(legacy,/display:none!important/);
 });
-test('v133 removes the test header and lighting while preserving the answer toolbar',()=>{
+test('v134 removes the test header and lighting while preserving the answer toolbar',()=>{
  const html=read('index.html');
  assert.ok(!html.includes('study-os-mobile-v130.js?v=130'));
  assert.match(html,/<div class="v130-answer-actions"><button class="danger" id="clearAnswers"/);
@@ -24,11 +24,11 @@ test('v133 removes the test header and lighting while preserving the answer tool
  assert.match(css,/rgb-test-surface-v63::before/);
  assert.match(html,/id="showWrong"/);
 });
-test('v133 restores cloud access and rotates the offline shell without changing study schemas',()=>{
+test('v134 restores cloud access and rotates the offline shell without changing study schemas',()=>{
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),js=read('dashboard-v106.js');
- assert.match(sw,/study-os-shell-v133/);
- assert.ok(sw.includes("'./dashboard-v106.js?v=133'"));
- assert.ok(cloud.includes('sw.js?v=133'));
+ assert.match(sw,/study-os-shell-v134/);
+ assert.ok(sw.includes("'./dashboard-v106.js?v=134'"));
+ assert.ok(cloud.includes('sw.js?v=134'));
  assert.match(js,/id="v133Cloud"/);
  assert.match(js,/pasokhBargStudyOS_v2/);
  assert.match(js,/pasokhBargDigitalV2/);

@@ -123,26 +123,31 @@
   }
   function go(id) {
     setActive(id); setPageTheme(id);
-    if (id === "home") { route="home"; API?.setTab("dash"); queue(); return; }
-    if (id === "library") { route="library"; renderLibrary(); return; }
-    if (id === "settings") { route="settings"; renderSettings(); return; }
+    if (id === "home") {
+      if(!document.body.classList.contains("study-os-active-v63")) $("studyOSBtn")?.click();
+      route="home"; API?.setTab("dash"); queue(); return;
+    }
+    if (id === "library") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="library"; renderLibrary(); return; }
+    if (id === "settings") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="settings"; renderSettings(); return; }
     if (id === "admin") {
-      route="admin";
-      revealMoreThen(() => window.StudyOSCloudV108?.openAdminConsole?.());
+      route="admin"; setPageTheme("admin");
+      window.StudyOSCloudV108?.openAdminConsole?.();
       return;
     }
-    if (id === "manual") { route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
+    if (id === "manual") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
     if (id === "test") { route="test"; hideWorkspace(); return; }
     if (id === "cloud") {
-      route="cloud";
-      revealMoreThen(() => {
-        const pill = $("sosCloudPill"), panel = $("sosCloudPanel");
-        if (pill && (!panel || panel.hidden)) pill.click();
-      });
+      route="cloud"; setPageTheme("cloud");
+      if(window.StudyOSCloudV108?.openCloudPanel) window.StudyOSCloudV108.openCloudPanel();
+      else {
+        const pill=$("sosCloudPill"),panel=$("sosCloudPanel");
+        if(pill&&(!panel||panel.hidden))pill.click();
+      }
       return;
     }
     if (id === "music") { route="music"; $("v93MusicNavButton")?.click(); return; }
     if (id === "reports" || id === "planner" || id === "tasks" || id === "stopwatch" || id === "review" || id === "calendar" || id === "manual" || id === "assistant") {
+      if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();
       route="native";
       API?.setTab(id);
       setPageTheme(id);
@@ -201,16 +206,14 @@
     actions.insertBefore(notice,close||null);
     actions.insertBefore(profile,close||null);
     actions.insertBefore(clock,close||null);
-    cloud.addEventListener("click",()=>{
-      const pill=$("sosCloudPill"),panel=$("sosCloudPanel");
-      if(pill&&(!panel||panel.hidden))pill.click();
-      else if(pill&&panel?.hidden===false)pill.click();
-    });
-    management.addEventListener("click",()=>window.StudyOSCloudV108?.openAdminConsole?.());
+    cloud.addEventListener("click",()=>go("cloud"));
+    management.addEventListener("click",()=>go("admin"));
     notice.addEventListener("click",openNotifications);
     profile.addEventListener("click",()=>go("settings"));
     const brandMark=one("#studyOS .os-brand-mark-v95");
     if(brandMark){brandMark.setAttribute("role","button");brandMark.setAttribute("tabindex","0");brandMark.setAttribute("aria-label",tr("بازگشت به صفحه اصلی","Go to home"));brandMark.style.cursor="pointer";brandMark.addEventListener("click",()=>go("home"));brandMark.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
+    top.classList.add("v134-global-topbar");
+    document.body.insertBefore(top,document.body.firstChild);
     mountExternalTestShortcut();
     $("v106SearchInput").addEventListener("keydown",event=>{
       if(event.key==="Enter"){event.preventDefault();searchRoute(event.currentTarget.value);}
@@ -229,7 +232,9 @@
       ["review",["review","مرور","اشتباه"]],
       ["assistant",["assistant","ai","هوش مصنوعی","دستیار"]],
       ["reports",["report","گزارش"]],
-      ["settings",["settings","تنظیمات","پشتیبانی","cloud","فضای ابری","همگام‌سازی"]]
+      ["cloud",["cloud","فضای ابری","همگام‌سازی"]],
+      ["admin",["management","admin","مدیریت"]],
+      ["settings",["settings","تنظیمات","پشتیبانی"]]
     ];
     const hit=entries.find(x=>x[1].some(term=>q.includes(term)));
     go(hit?hit[0]:"library");

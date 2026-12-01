@@ -1280,7 +1280,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=133', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=134', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
@@ -1328,13 +1328,27 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.StudyOSCloudV108 = {
+    openCloudPanel: function () {
+      showPanel(true);
+      var panel = byId('sosCloudPanel');
+      if (panel) panel.scrollTop = 0;
+      return true;
+    },
     openAdminConsole: function () {
       state.adminTab = 'accounts';
       showPanel(true);
+      refreshAccountUI();
       if (state.profile && state.profile.role === 'admin' && state.profile.approved === true && state.profile.access_suspended !== true) {
+        var adminPanel = byId('sosCloudAdminPanel');
+        if (adminPanel) adminPanel.hidden = false;
         refreshAdminAccounts();
+        byId('sosCloudAdminPanel')?.scrollIntoView({block:'nearest'});
       } else if (!getSession()) {
         note('برای مدیریت حساب‌ها ابتدا با حساب مدیر اصلی وارد شو. درخواست‌های عضویت پس از ورود مدیر در همین صفحه نمایش داده می‌شوند.');
+      } else if (!state.profile) {
+        note('در حال بررسی دسترسی مدیریت هستیم. چند لحظه دیگر دوباره امتحان کن.');
+      } else {
+        note('این حساب دسترسی مدیریت ندارد. برای دسترسی مدیریتی باید با حساب مدیر اصلی وارد شوی.');
       }
       return true;
     }
