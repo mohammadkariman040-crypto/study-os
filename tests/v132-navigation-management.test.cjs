@@ -5,7 +5,7 @@ test('v134 restores Management as a desktop header action',()=>{
  const js=read('dashboard-v106.js');
  assert.match(js,/id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"/);
  assert.match(js,/id="v133Management"/);
- assert.match(js,/id === "admin"[\s\S]*?window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)/);
+ assert.match(js,/id === "admin"[\s\S]*?typeof cloudAPI\?\.openAdminConsole === "function"/);
  assert.doesNotMatch(js,/v130-management-link/);
 });
 test('v134 restores the main header and removes the desktop right rail',()=>{
