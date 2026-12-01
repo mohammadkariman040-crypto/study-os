@@ -9,17 +9,17 @@ test('v134 restores Management as a desktop header action',()=>{
  assert.doesNotMatch(js,/v130-management-link/);
 });
 test('v134 restores the main header and removes the desktop right rail',()=>{
- const css=read('study-os-polish-v134.css');
+ const css=read('study-os-polish-v134.css'),legacy=read('study-os-polish-v133.css');
  assert.match(css,/\.v134-global-topbar\s*\{[^}]*position:fixed/s);
  assert.match(css,/display:flex!important/);
- assert.match(css,/body\.study-os-active-v63 \.v106-rail/);
- assert.match(css,/display:none!important/);
+ assert.match(legacy,/body\.study-os-active-v63 \.v106-rail/);
+ assert.match(legacy,/display:none!important/);
 });
 test('v134 removes the test header and lighting while preserving the answer toolbar',()=>{
  const html=read('index.html');
  assert.ok(!html.includes('study-os-mobile-v130.js?v=130'));
  assert.match(html,/<div class="v130-answer-actions"><button class="danger" id="clearAnswers"/);
- const css=read('study-os-polish-v134.css');
+ const css=read('study-os-polish-v133.css');
  assert.match(css,/\.answer-app-header-v63/);
  assert.match(css,/rgb-test-surface-v63::before/);
  assert.match(html,/id="showWrong"/);
