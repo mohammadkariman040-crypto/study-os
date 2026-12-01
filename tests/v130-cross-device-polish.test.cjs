@@ -1,10 +1,12 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
 const read=f=>fs.readFileSync(f,'utf8');
-test('v131 keeps the global header hidden, preserves the original rail, and does not relocate Management',()=>{
- const css=read('study-os-polish-v131.css'),js=read('dashboard-v106.js');
- assert.match(css,/#studyOS>\.os-topbar/);assert.match(css,/display:none!important/);
- assert.doesNotMatch(js,/v130-management-link/);assert.match(js,/revealMoreThen\(\(\) => window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)\)/);assert.match(js,/class="v106-rail-foot"/);
+test('v134 keeps the global header mounted outside the workspace and routes Management directly',()=>{
+ const css=read('study-os-polish-v134.css'),js=read('dashboard-v106.js');
+ assert.match(css,/\.v134-global-topbar\s*\{[^}]*position:fixed/s);
+ assert.match(js,/top\.classList\.add\("v134-global-topbar"\)/);
+ assert.match(js,/management\.addEventListener\("click",\(\)=>go\("admin"\)\)/);
+ assert.match(js,/class="v106-rail-foot"/);
  assert.match(js,/id === "admin"/);
 });
 test('v131 removes the broken floating Sections launcher',()=>{
