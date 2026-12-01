@@ -8,7 +8,7 @@ test('v131 keeps the global header hidden, preserves the original rail, and does
  assert.match(js,/id === "admin"/);
 });
 test('v131 removes the broken floating Sections launcher',()=>{
- const html=read('index.html'),mobile=read('study-os-mobile-v130.js'),sw=read('sw.js');
+ const html=read('index.html'),sw=read('sw.js');
  assert.ok(!html.includes('study-os-mobile-v130.js?v=130'));
  assert.ok(!sw.includes('study-os-mobile-v130.js?v=130'));
 });
@@ -28,6 +28,6 @@ test('v131 restores the complete answer-sheet toolbar',()=>{
 });
 test('v131 cache and registration versions are aligned',()=>{
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),html=read('index.html');
- assert.match(sw,/study-os-shell-v130/);assert.ok(sw.includes("'./study-os-polish-v131.css?v=130'"));
- assert.ok(cloud.includes('sw.js?v=130'));assert.ok(html.includes('study-os-polish-v131.css?v=130'));
+ assert.match(sw,/study-os-shell-v131/);assert.ok(sw.includes("'./study-os-polish-v131.css?v=131'"));
+ assert.ok(cloud.includes('sw.js?v=131'));assert.ok(html.includes('study-os-polish-v131.css?v=131'));
 });
