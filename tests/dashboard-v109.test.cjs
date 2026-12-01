@@ -30,8 +30,8 @@ test('v109 library lists individual exams and opens the selected exam through th
 });
 
 test('v134 cloud and management header actions open explicit panels', () => {
-  assert.match(dashboard, /cloud\.addEventListener\("click",\(\)=>go\("cloud"\)\)/);
-  assert.match(dashboard, /management\.addEventListener\("click",\(\)=>go\("admin"\)\)/);
+  assert.match(dashboard, /cloud\.onclick=\(\)=>go\("cloud"\)/);
+  assert.match(dashboard, /management\.onclick=\(\)=>go\("admin"\)/);
   assert.match(dashboard, /typeof cloudAPI\?\.openCloudPanel === "function"/);
   assert.match(dashboard, /typeof cloudAPI\?\.openAdminConsole === "function"/);
 });
@@ -43,5 +43,5 @@ test('v120 dashboard uses text-only navigation and the user-selected four-colour
   assert.ok(!rail.includes('v109-nav-mark'));assert.ok(!rail.includes('x.icon'));assert.ok(rail.includes('study-os-four-drops.svg?v=120'));
   assert.ok(dashboard.includes('moduleIcons={test:"▣",library:"▤"'));
   assert.ok(html.includes('study-os-four-drops.svg?v=120'));assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
-  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=134'));
+  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=136'));
 });

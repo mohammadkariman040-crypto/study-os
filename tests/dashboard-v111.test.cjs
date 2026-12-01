@@ -27,8 +27,8 @@ test('v112 opens the current Study OS workspace on first paint without flashing 
 test('v112 restores the Settings shortcut and removes only the first-left topbar control',()=>{
  assert.ok(dashboard.includes('const close=$("sClose")'));
  assert.match(css,/#studyOS \.os-top-actions #sClose\s*\{display:none!important;\}/);
- assert.ok(dashboard.includes('profile.id="v106Profile"'));
- assert.ok(dashboard.includes('profile.addEventListener("click",()=>go("settings"))'));
+ assert.ok(dashboard.includes('node.id="v106Profile"'));
+ assert.ok(dashboard.includes('profile.onclick=()=>go("settings")'));
  assert.ok(!dashboard.includes('v109NavToggle'));
  assert.ok(!dashboard.includes('setMainRailHidden'));
  assert.ok(!dashboard.includes('MAIN_RAIL_PREF_KEY'));
@@ -75,8 +75,8 @@ test('v120 cache-busts the app shell and service-worker registration while prese
   for(const source of [html,sw]){
    assert.ok(source.includes('manifest.webmanifest?v=120'));
    assert.ok(source.includes('dashboard-v106.css?v=120'));
-   assert.ok(source.includes('dashboard-v106.js?v=134'));
-   assert.ok(source.includes('cloud-sync.js?v=135'));
+   assert.ok(source.includes('dashboard-v106.js?v=136'));
+   assert.ok(source.includes('cloud-sync.js?v=136'));
   }
   assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
   const shellVersion=Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/)||[])[1]||0);
