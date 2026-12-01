@@ -127,8 +127,8 @@
       if(!document.body.classList.contains("study-os-active-v63")) $("studyOSBtn")?.click();
       route="home"; API?.setTab("dash"); queue(); return;
     }
-    if (id === "library") { route="library"; renderLibrary(); return; }
-    if (id === "settings") { route="settings"; renderSettings(); return; }
+    if (id === "library") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="library"; renderLibrary(); return; }
+    if (id === "settings") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="settings"; renderSettings(); return; }
     if (id === "admin") {
       route="admin"; setPageTheme("admin");
       window.StudyOSCloudV108?.openAdminConsole?.();
