@@ -43,8 +43,8 @@ test('ambient lighting controls are retired without blanket-disabling interface 
 });
 test('calculator supports implicit multiplication',()=>{assert.ok(dashboard.includes('implicit multiplication'));assert.ok(dashboard.includes('tokens.splice(i,0,"*")'));});
 test('offline shell, cloud registration and the manifest share v120 while retaining repair assets',()=>{
-  const shellVersion=Number((sw.match(/const CACHE = 'study-os-shell-v(\\d+)'/)||[])[1]||0);
-  const registrationVersion=Number((cloud.match(/sw\\.js\\?v=(\\d+)/)||[])[1]||0);
+  const shellVersion=Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/)||[])[1]||0);
+  const registrationVersion=Number((cloud.match(/sw\.js\?v=(\d+)/)||[])[1]||0);
   assert.ok(shellVersion>=124);assert.equal(registrationVersion,shellVersion);
   assert.ok(sw.includes('study-os-v115-repair.css?v=116'));assert.ok(sw.includes('cloud-sync.js?v=120'));
 });
