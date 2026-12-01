@@ -44,9 +44,9 @@ test('v137 polishes the mobile exam drawer and moves desktop content inward from
 });
 
 test('v137 loads and precaches the current global header assets without changing study storage keys',()=>{
- assert.ok(html.includes('study-os-polish-v137.css?v=136'));
+ assert.ok(html.includes('study-os-polish-v137.css?v=137'));
  assert.ok(html.includes('dashboard-v106.js?v=137'));
- assert.ok(html.includes('cloud-sync.js?v=136'));
+ assert.ok(html.includes('cloud-sync.js?v=137'));
  assert.ok(sw.includes('study-os-shell-v137'));
  assert.ok(sw.includes('cloud-sync.js?v=137'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=136'));
@@ -58,7 +58,7 @@ test('v137 loads and precaches the current global header assets without changing
 
 
 test('v137 keeps both cloud and management buttons visible and interactive on mobile',()=>{
- assert.match(css,/\.v134-global-topbar #v133Management\{display:inline-flex!important/);
+ assert.match(css,/body \.v134-global-topbar #v133Management\s*\{[^}]*display:inline-flex!important/s);
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
  assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
  assert.match(dashboard,/const mount=\(id,make\)=>/);
