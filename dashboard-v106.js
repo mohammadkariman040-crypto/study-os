@@ -216,7 +216,9 @@
     });
     cloud.title=tr("فضای ابری و همگام‌سازی","Cloud space & sync");
     cloud.setAttribute("aria-label",cloud.title);
-    cloud.querySelector(".v138-action-label")?.replaceChildren(document.createTextNode(tr("فضای ابری","Cloud")));
+    let cloudLabel=cloud.querySelector(".v138-action-label");
+    if(!cloudLabel){cloudLabel=document.createElement("span");cloudLabel.className="v138-action-label";cloud.appendChild(cloudLabel);}
+    cloudLabel.textContent=tr("فضای ابری","Cloud");
     cloud.onclick=()=>go("cloud");
 
     const management=mount("v133Management",()=>{
@@ -227,7 +229,9 @@
     });
     management.title=tr("مدیریت سامانه","System management");
     management.setAttribute("aria-label",management.title);
-    management.querySelector(".v138-action-label")?.replaceChildren(document.createTextNode(tr("مدیریت","Management")));
+    let managementLabel=management.querySelector(".v138-action-label");
+    if(!managementLabel){managementLabel=document.createElement("span");managementLabel.className="v138-action-label";management.appendChild(managementLabel);}
+    managementLabel.textContent=tr("مدیریت","Management");
     management.onclick=()=>go("admin");
 
     const notice=mount("v106Notifications",()=>{
