@@ -1,0 +1,99 @@
+/* Study OS v130 — cross-device polish. */
+#studyOS>.os-topbar,
+#studyOS>#osTopbarPeekV65{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+/* The desktop workspace keeps its dedicated navigation rail, including Management. */
+#studyOS .v106-rail{top:18px!important;}
+/* A roomier, more legible Today plan card. */
+#studyOS .v106-dashboard-lower{
+  grid-template-columns:minmax(245px,.92fr) minmax(390px,1.72fr) minmax(245px,.98fr);
+  gap:16px;
+}
+#studyOS .v106-today{min-height:350px;}
+#studyOS .v106-today-grid{
+  grid-template-columns:minmax(0,1fr) 132px;
+  gap:14px;
+  padding:15px 17px 10px;
+}
+#studyOS .v106-item-row{min-height:48px;gap:10px;padding:7px 2px;}
+#studyOS .v106-item-copy b{font-size:.76rem;white-space:normal;line-height:1.45;}
+#studyOS .v106-item-copy small{font-size:.65rem;white-space:normal;line-height:1.4;}
+#studyOS .v106-item-row>strong{font-size:.68rem;}
+#studyOS .v106-plant img{height:118px;}
+#studyOS .v106-plant b{font-size:.72rem;}
+#studyOS .v106-plant small{font-size:.62rem;}
+#studyOS .v106-today>header{padding:14px 17px;min-height:62px;}
+#studyOS .v106-today>header h2{font-size:1rem;}
+#studyOS .v106-today>header small{font-size:.65rem;letter-spacing:0;}
+#studyOS .v106-today>footer{padding:11px 17px;font-size:.68rem;}
+#studyOS .v106-today>footer button{font-size:.66rem;padding:7px 10px;}
+/* Daily inspiration: clear typography over the existing calm artwork. */
+#studyOS .v106-inspiration>header{padding:13px 15px;}
+#studyOS .v106-inspiration>header small{font-size:.62rem;letter-spacing:0;}
+#studyOS .v106-inspiration-art{min-height:225px;}
+#studyOS .v106-inspiration-art>div{
+  top:20px;left:18px;right:18px;font-size:clamp(1rem,1.35vw,1.25rem);
+  line-height:1.7;font-style:normal;max-width:34ch;
+}
+#studyOS .v130-quote-author{
+  position:absolute;z-index:2;right:18px;bottom:16px;color:#e4edff;
+  font-size:.72rem;text-shadow:0 2px 10px #07132b;
+}
+#studyOS .v106-inspiration>footer{font-size:.65rem;padding:10px 14px;}
+/* A focused test toolbar: filters first, less-used destructive action tucked away. */
+.v130-answer-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.v130-answer-filters,.v130-answer-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.v130-answer-toolbar button{min-height:36px;padding:7px 11px;border-radius:10px;font-size:.82rem;}
+.v130-answer-more{position:relative;}
+.v130-answer-more summary{
+  list-style:none;cursor:pointer;display:grid;place-items:center;width:38px;height:36px;
+  border:1px solid var(--line);border-radius:10px;background:var(--accent2);
+  color:var(--ink);font-weight:800;letter-spacing:2px;
+}
+.v130-answer-more summary::-webkit-details-marker{display:none;}
+.v130-answer-more>div{
+  position:absolute;z-index:20;left:0;top:calc(100% + 7px);padding:7px;
+  min-width:170px;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);box-shadow:0 12px 30px #10204024;
+}
+.v130-answer-more>div button{width:100%;white-space:nowrap;}
+@media(max-width:1100px){
+  #studyOS .v106-dashboard-lower{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);}
+  #studyOS .v106-inspiration{grid-column:1/-1;min-height:230px;}
+}
+@media(max-width:760px){
+  #studyOS .v106-dashboard-lower{grid-template-columns:minmax(0,1fr);gap:13px;}
+  #studyOS .v106-today{min-height:0;}
+  #studyOS .v106-today-grid{grid-template-columns:minmax(0,1fr) 104px;gap:9px;padding:12px;}
+  #studyOS .v106-item-row{min-height:45px;}
+  #studyOS .v106-item-copy b{font-size:.78rem;}
+  #studyOS .v106-item-copy small{font-size:.67rem;}
+  #studyOS .v106-plant img{height:96px;}
+  #studyOS .v106-inspiration{grid-column:auto;min-height:230px;}
+  .v130-answer-toolbar{align-items:stretch;}
+  .v130-answer-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));flex:1 1 100%;}
+  .v130-answer-filters button{width:100%;}
+  .v130-answer-actions{justify-content:flex-end;}
+}
+@media(prefers-reduced-motion:reduce){
+  #studyOS .v106-dashboard-lower *{scroll-behavior:auto!important;transition-duration:.01ms!important;}
+}
+
+/* Keep the system Management console available without restoring the old header. */
+#studyOS .v106-rail-foot{flex-wrap:wrap;}
+#studyOS .v130-management-link{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  min-height:38px;margin-top:7px;padding:7px 10px;border:1px solid rgba(149,179,255,.2);
+  border-radius:11px;background:rgba(79,108,181,.14);color:#cbdcff;
+  font-family:inherit;font-size:.76rem;font-weight:600;line-height:1.3;cursor:pointer;transition:background .2s,border-color .2s,transform .2s;
+}
+#studyOS .v130-management-link:hover{background:rgba(105,133,211,.24);border-color:rgba(149,179,255,.42);transform:translateY(-1px);}
+
+@keyframes v130InspirationDrift{from{transform:scale(1)}to{transform:scale(1.045)}}
+@keyframes v130QuoteReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#studyOS .v106-inspiration-art img{animation:v130InspirationDrift 24s ease-in-out infinite alternate;transform-origin:center;}
+#studyOS .v106-inspiration-art>div{animation:v130QuoteReveal .55s cubic-bezier(.2,.7,.2,1) both;}
+@media(prefers-reduced-motion:reduce){#studyOS .v106-inspiration-art img,#studyOS .v106-inspiration-art>div{animation:none!important;transform:none!important;}}

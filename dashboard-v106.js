@@ -35,14 +35,43 @@
     
   ];
   const quoteSet = [
-    ["آینده از آنِ کسانی است که به زیبایی رؤیاهایشان ایمان دارند.","The future belongs to those who believe in the beauty of their dreams.","Eleanor Roosevelt"],
+    ["آینده را با قدم‌هایی می‌سازی که امروز برمی‌داری.","You build the future with the steps you take today.","Study OS"],
     ["آرام و پیوسته پیش برو؛ مسیر از قدم‌های کوچک ساخته می‌شود.","Move steadily. Every meaningful path is built one small step at a time.","Study OS"],
     ["کنجکاوی را زنده نگه دار؛ دانستن از پرسیدن آغاز می‌شود.","Keep curiosity alive. Understanding begins with a good question.","Study OS"],
     ["هر روز فرصتی تازه برای ساختن چیزی ارزشمند است.","Every day is another chance to build something worthwhile.","Study OS"],
     ["به مسیرت وفادار بمان، حتی وقتی پیشرفت آرام به نظر می‌رسد.","Stay with the process, even when progress feels quiet.","Study OS"],
     ["تمرکز یعنی انتخاب چیزی که اکنون اهمیت دارد.","Focus is choosing what matters now.","Study OS"],
-    ["یادگیری مسابقه نیست؛ ساختن توانایی است.","Learning is not a race. It is the craft of building capability.","Study OS"]
+    ["یادگیری مسابقه نیست؛ ساختن توانایی است.","Learning is not a race. It is the craft of building capability.","Study OS"],
+    ["قرار نیست همه‌چیز را یک‌روزه حل کنی؛ فقط قدم بعدی را بردار.","You do not have to solve everything today. Take the next step.","Study OS"],
+    ["هر پرسش خوب، دری به سوی فهم عمیق‌تر است.","Every good question opens a door to deeper understanding.","Study OS"],
+    ["پیشرفت واقعی گاهی آرام است، اما بی‌اثر نیست.","Real progress can be quiet without being small.","Study OS"],
+    ["به‌جای کامل‌بودن، روی بهترشدن تمرکز کن.","Choose improvement over perfection.","Study OS"],
+    ["امروز را با یک کار مهم و روشن شروع کن.","Begin today with one clear, meaningful task.","Study OS"],
+    ["استراحت بخشی از مسیر یادگیری است، نه نقطه مقابل آن.","Rest is part of learning, not the opposite of it.","Study OS"],
+    ["دانش با تکرار، پرسش و ارتباط‌دادن ایده‌ها عمیق می‌شود.","Knowledge grows through practice, questions, and connections.","Study OS"],
+    ["وقتی حواست پرت شد، مهربانانه به مسیر برگرد.","When your attention wanders, gently return to the path.","Study OS"],
+    ["هر صفحه‌ای که می‌خوانی، می‌تواند چیزی را در نگاهت تغییر دهد.","A page can change the way you see the world.","Study OS"],
+    ["شجاعت یادگیری یعنی از نفهمیدن نترسی.","The courage to learn is the courage to not know yet.","Study OS"],
+    ["به کنجکاوی‌ات زمان بده؛ پاسخ‌های خوب عجله‌ای نیستند.","Give curiosity time. Good answers are rarely rushed.","Study OS"],
+    ["کارهای کوچکِ انجام‌شده از برنامه‌های بزرگِ ناتمام جلوترند.","Small completed actions beat grand unfinished plans.","Study OS"],
+    ["هر اشتباه می‌تواند نشانه‌ای برای اصلاح روش باشد.","Every mistake can point toward a better method.","Study OS"],
+    ["ذهن با تمرین رشد می‌کند؛ توانایی‌ها ثابت و بسته نیستند.","The mind grows with practice; abilities are not fixed.","Study OS"],
+    ["برای آینده‌ات کار کن، اما امروزت را هم زندگی کن.","Build your future without forgetting to live today.","Study OS"],
+    ["یک شروع ساده، بهتر از منتظرماندن برای شرایط بی‌نقص است.","A simple start is better than waiting for perfect conditions.","Study OS"],
+    ["وقتی هدف روشن باشد، قدم بعدی آسان‌تر پیدا می‌شود.","A clear purpose makes the next step easier to find.","Study OS"],
+    ["عمق از توجه می‌آید، نه فقط از ساعت‌های طولانی.","Depth comes from attention, not just long hours.","Study OS"],
+    ["به خودت فرصت بده تا چیزی را واقعاً بفهمی.","Give yourself time to truly understand something.","Study OS"],
+    ["پشتکار یعنی پس از مکث، دوباره انتخاب کنی ادامه بدهی.","Persistence is choosing to continue after a pause.","Study OS"],
+    ["هر روز لازم نیست فوق‌العاده باشد؛ کافی است معنادار باشد.","Not every day must be extraordinary; let it be meaningful.","Study OS"],
+    ["با نظم، برای رؤیاهایت جا باز کن.","Make room for your dreams through steady habits.","Study OS"],
+    ["امروز یک فرصت تازه برای یادگرفتن و ساختن است.","Today is another opportunity to learn and create.","Study OS"]
   ];
+  const dailyQuote = () => {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const day = Math.floor((now - start) / 86400000);
+    return quoteSet[(day + now.getFullYear()) % quoteSet.length];
+  };
   const fmtTime = value => {
     const n = Math.max(0, Math.floor(Number(value) || 0)), h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60);
     return h ? (fa() ? h+" ساعت "+String(m).padStart(2,"0")+" دقیقه" : h+"h "+String(m).padStart(2,"0")+"m") : (fa() ? m+" دقیقه" : m+" min");
@@ -98,7 +127,7 @@
     if (id === "settings") { route="settings"; renderSettings(); return; }
     if (id === "admin") {
       route="admin";
-      revealMoreThen(() => window.StudyOSCloudV108?.openAdminConsole?.());
+      window.StudyOSCloudV108?.openAdminConsole?.();
       return;
     }
     if (id === "manual") { route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
@@ -131,7 +160,7 @@
         return '<button type="button" data-v106-route="'+x.id+'" class="'+(x.id==="home"?"active":"")+'" title="'+(fa()?x.fa:x.en)+'"><span>'+ (fa()?x.fa:x.en) +'</span></button>';
       }).join("")+'</section>';
     }).join("");
-    rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-four-drops.svg?v=120" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span></div>';
+    rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-four-drops.svg?v=120" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span><button type="button" data-v106-route="admin" class="v130-management-link">⌘ <span>'+tr("مدیریت","Management")+'</span></button></div>';
     document.body.appendChild(rail);
     const railBrand=one(".v106-rail-brand",rail);
     if(railBrand){railBrand.setAttribute("role","button");railBrand.setAttribute("tabindex","0");railBrand.setAttribute("aria-label",tr("بازگشت به خانه","Return home"));railBrand.addEventListener("click",()=>go("home"));railBrand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
@@ -204,7 +233,7 @@
     if(one(".v106-dashboard",panel))return;
     const s=getStats(),hour=new Date().getHours();
     const greeting=hour<12?tr("صبح بخیر","Good morning"):hour<17?tr("روز بخیر","Good afternoon"):tr("عصر بخیر","Good evening");
-    const quote=quoteSet[(new Date().getDate()+new Date().getMonth())%quoteSet.length];
+    const quote=dailyQuote();
     const planRows=renderPlanRows(s.plans);
     const taskRows=renderTaskRows(s.tasks);
     const moduleIcons={test:"▣",library:"▤",stopwatch:"◷",planner:"▦",calendar:"▧",tasks:"☷",review:"✦",assistant:"✧",reports:"▥"};
@@ -247,7 +276,7 @@
             '<footer><span>'+tr("کارهای امروز","Today’s tasks")+'</span><b>'+s.tasks.filter(x=>x.done).length+' / '+s.tasks.length+'</b><button type="button" data-v106-route="tasks">'+tr("باز کردن فهرست","Open checklist")+' </button></footer>'+
             '<div class="v106-task-list">'+taskRows+'</div>'+
           '</article>'+
-          '<article class="v106-panel v106-inspiration"><header><span class="v106-panel-icon">☼</span><h2>'+tr("انگیزه امروز","Daily inspiration")+'</h2></header><div class="v106-inspiration-art"><img src="assets-v106/daily-motivation.svg" alt=""><div>'+tr("قدم‌های کوچک، تغییرهای بزرگ می‌سازند.","Small steps make big changes.")+'</div></div><footer><span>'+tr("ادامه بده؛ مسیر در حال ساخته‌شدن است.","Keep going. Your path is taking shape.")+'</span></footer></article>'+
+          '<article class="v106-panel v106-inspiration"><header><span class="v106-panel-icon">☼</span><div><h2>'+tr("انگیزه امروز","Daily inspiration")+'</h2><small>'+tr("یک پیام تازه برای امروز","A fresh thought for today")+'</small></div></header><div class="v106-inspiration-art"><img src="assets-v106/daily-motivation.svg" alt="" loading="lazy" decoding="async"><div>'+quote[fa()?0:1]+'</div><small class="v130-quote-author">— '+esc(quote[2])+'</small></div><footer><span>'+tr("هر روز، یک نگاه تازه","A new perspective every day")+'</span></footer></article>'+
         '</section>'+
         '<footer class="v106-quick-access"><b>'+tr("دسترسی سریع","Quick access")+'</b><button type="button" data-v106-quick="notes">▤ '+tr("یادداشت‌ها","Notes")+'</button><button type="button" data-v106-quick="focus">✧ '+tr("حالت تمرکز","Focus mode")+'</button><span><i></i>'+tr("فضای کار آماده است","Workspace ready")+'</span></footer>'+
       '</section>';
@@ -261,6 +290,12 @@
     const root=one(".v106-dashboard",panel);
     if(!root){mountDashboard();return;}
     const s=getStats();
+    const quote=dailyQuote();
+    const inspiration=one(".v106-inspiration-art",root);
+    const quoteText=inspiration&&one("div",inspiration);
+    const quoteAuthor=inspiration&&one(".v130-quote-author",inspiration);
+    if(quoteText)quoteText.textContent=quote[fa()?0:1];
+    if(quoteAuthor)quoteAuthor.textContent="— "+quote[2];
     const ring=one(".v106-ring",root);
     if(ring){ring.style.setProperty("--v106-progress",s.progress+"%");const value=one("b",ring);if(value)value.textContent=s.progress+"%";}
     const statValues=[fmtTime(s.seconds),String(s.tested),String(s.plans.length),String(s.tasks.filter(x=>x.done).length)+" / "+String(s.tasks.length)];

@@ -75,11 +75,11 @@ check('cloud metadata quota failures do not throw through the primary study-data
 check('PWA shell cache identity is bumped for account/sync code', () => {
   const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
   const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
-  assert.ok(shellVersion >= 129);
+  assert.ok(shellVersion >= 130);
   assert.equal(registrationVersion, shellVersion);
   assert.match(html, /cloud-sync\.js\?v=120/);
   assert.match(sw, /cloud-sync\.js\?v=120/);
-  assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=129/);
+  assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=130/);
   const parsed = JSON.parse(manifest);
   assert.equal(parsed.name, 'Study OS — محیط هوشمند مطالعه و کنکور');
   assert.equal(parsed.lang, 'fa');
