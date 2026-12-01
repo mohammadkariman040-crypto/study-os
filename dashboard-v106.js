@@ -656,6 +656,14 @@
   function buildRailRefresh(){ $("v106Rail")?.remove();buildRail();setActive(route==="native"?nav.find(x=>x.tab===selectedTab())?.id||route:route); }
   function boot() {
     buildTopbar();buildRail();mountExternalTestShortcut();observe();updateClock();startLiveTimers();
+    // v137: capture topbar actions at document level so later UI layers cannot swallow them.
+    document.addEventListener("click",event=>{
+      const button=event.target?.closest?.("#v133Cloud, #v133Management");
+      if(!button)return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      go(button.id==="v133Cloud"?"cloud":"admin");
+    },true);
     // Re-opening the study workspace from the launcher always returns to the dashboard.
     document.addEventListener("click",event=>{
       if(!event.target.closest("#studyOSBtn"))return;
