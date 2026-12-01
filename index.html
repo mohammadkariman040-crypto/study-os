@@ -130,7 +130,7 @@ footer{text-align:center;color:var(--muted);padding:10px 18px 24px;font-size:.8r
 #studyOS .sbar:first-child{height:66px;box-sizing:border-box;padding:12px 26px;margin:0 0 0 0;border:0;border-bottom:1px solid var(--shell-line);border-radius:0;background:color-mix(in srgb,var(--shell-card) 86%,transparent);backdrop-filter:blur(22px);box-shadow:0 5px 28px #252b4510}
 #studyOS .sbar:first-child strong{font-size:1.08rem;letter-spacing:-.3px}
 #studyOS #sTabs{position:fixed;top:82px;right:18px;bottom:18px;width:224px;box-sizing:border-box;z-index:8;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:18px 13px;border:1px solid var(--shell-line);border-radius:24px;background:color-mix(in srgb,var(--shell-card) 91%,transparent);backdrop-filter:blur(24px);box-shadow:0 16px 50px #28304a12;overflow:auto}
-#studyOS #sTabs:before{content:'فضای مطالعه';display:block;font-size:.76rem;font-weight:800;color:var(--shell-muted);padding:2px 12px 13px;letter-spacing:.2px}
+#studyOS #sTabs:before{content:attr(data-nav-label);display:block;font-size:.76rem;font-weight:800;color:var(--shell-muted);padding:2px 12px 13px;letter-spacing:.2px}
 #studyOS #sTabs button{width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:right;border:1px solid transparent;background:transparent;color:var(--shell-muted);padding:12px 13px;border-radius:14px;box-shadow:none;transform:none;font-size:.91rem}
 #studyOS #sTabs button:hover{background:var(--shell-accent-soft);color:var(--shell-ink);transform:translateX(-2px)}
 #studyOS #sTabs button.activeTab{background:linear-gradient(115deg,#7774d9,#8d82df)!important;color:#fff!important;box-shadow:0 8px 20px #7774d933!important}
@@ -3099,7 +3099,7 @@ html.ui-is-scrolling #studyOS .review-chapter-v53:hover,html.ui-is-scrolling #st
 <script src="./study-os-recovery-v1.js?v=1"></script>
 
 
-<script src="./spatial-ui-v2.js?v=99"></script>
+<script src="./spatial-ui-v2.js?v=123"></script>
 
 
 <script src="./dashboard-v106.js?v=120"></script>
