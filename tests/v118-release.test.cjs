@@ -52,7 +52,7 @@ test('v120 script and manifest cache versions are aligned', () => {
   const html = read('index.html');
   const sw = read('sw.js');
   const cloud = read('cloud-sync.js');
-  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=120','dashboard-v106.js?v=131']) {
+  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=120','dashboard-v106.js?v=133']) {
     assert.ok(html.includes(token), token);
     assert.ok(sw.includes(token), token);
   }
