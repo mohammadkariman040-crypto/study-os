@@ -10,16 +10,16 @@ const html=read('index.html');
 const js=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
 const css=read('study-os-refresh-v127.css');
-const mobile130=read('study-os-polish-v130.css');
+const mobile130=read('study-os-polish-v131.css');
 const sw=read('sw.js');
 
 test('v127 global layer is the final responsive stylesheet and cached offline',()=>{
   assert.ok(html.includes('./study-os-refresh-v127.css?v=127'));
   assert.ok(sw.includes("'./study-os-refresh-v127.css?v=127'"));
-  assert.match(sw,/study-os-shell-v130/);
-  assert.match(cloud,/sw\.js\?v=130/);
+  assert.match(sw,/study-os-shell-v131/);
+  assert.match(cloud,/sw\.js\?v=131/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
-  assert.match(links.at(-1),/study-os-polish-v130\.css\?v=130/);
+  assert.match(links.at(-1),/study-os-polish-v131\.css\?v=131/);
   assert.ok(mobile130.includes('display:none!important'));
 });
 

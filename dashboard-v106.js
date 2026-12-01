@@ -127,7 +127,7 @@
     if (id === "settings") { route="settings"; renderSettings(); return; }
     if (id === "admin") {
       route="admin";
-      window.StudyOSCloudV108?.openAdminConsole?.();
+      revealMoreThen(() => window.StudyOSCloudV108?.openAdminConsole?.());
       return;
     }
     if (id === "manual") { route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
@@ -160,7 +160,7 @@
         return '<button type="button" data-v106-route="'+x.id+'" class="'+(x.id==="home"?"active":"")+'" title="'+(fa()?x.fa:x.en)+'"><span>'+ (fa()?x.fa:x.en) +'</span></button>';
       }).join("")+'</section>';
     }).join("");
-    rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-four-drops.svg?v=120" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span><button type="button" data-v106-route="admin" class="v130-management-link">⌘ <span>'+tr("مدیریت","Management")+'</span></button></div>';
+    rail.innerHTML = '<div class="v106-rail-brand"><img src="study-os-four-drops.svg?v=120" alt="" width="42" height="42"><span><b>Study OS</b><small>LEARN · PLAN · ACHIEVE</small></span></div><div class="v106-rail-scroll">'+groups+'</div><div class="v106-rail-foot"><span class="v106-online-dot"></span><span>'+tr("فضای کار آماده است","Workspace ready")+'</span></div>';
     document.body.appendChild(rail);
     const railBrand=one(".v106-rail-brand",rail);
     if(railBrand){railBrand.setAttribute("role","button");railBrand.setAttribute("tabindex","0");railBrand.setAttribute("aria-label",tr("بازگشت به خانه","Return home"));railBrand.addEventListener("click",()=>go("home"));railBrand.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();go("home");}});}
