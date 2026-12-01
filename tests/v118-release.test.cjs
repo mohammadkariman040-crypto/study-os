@@ -52,10 +52,12 @@ test('v120 script and manifest cache versions are aligned', () => {
   const html = read('index.html');
   const sw = read('sw.js');
   const cloud = read('cloud-sync.js');
-  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=120','dashboard-v106.css?v=120','dashboard-v106.js?v=120']) {
+  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=120','dashboard-v106.js?v=120']) {
     assert.ok(html.includes(token), token);
     assert.ok(sw.includes(token), token);
   }
+  assert.ok(html.includes('dashboard-v106.css?v=120'));
+  assert.ok(sw.includes('dashboard-v106.css?v=120'));
   const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
   const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
   assert.ok(shellVersion >= 124);
