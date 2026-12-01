@@ -24,7 +24,7 @@ test('v126 mobile layer remains preloaded and offline after the v127 global laye
   assert.ok(preloads.includes(ref), 'mobile stylesheet should be preloaded');
   assert.ok(sw.includes("'" + ref + "'"), 'mobile stylesheet should be part of the offline shell');
   assert.match(sw, /const CACHE = 'study-os-shell-v135'/);
-  assert.ok(cloud.includes("sw.js?v=134"));
+  assert.ok(cloud.includes("sw.js?v=135"));
 });
 
 test('phone drawer respects RTL/LTR direction and iOS safe areas', () => {
