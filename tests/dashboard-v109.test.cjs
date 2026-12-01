@@ -29,10 +29,11 @@ test('v109 library lists individual exams and opens the selected exam through th
   assert.match(dashboard, /new CustomEvent\("pasokh-open-exam",\{detail:\{id\}\}\)/);
 });
 
-test('v109 cloud and admin open their containing More menu before showing the account panel', () => {
-  assert.match(dashboard, /function revealMoreThen\(callback\)/);
-  assert.match(dashboard, /window\.StudyOSCloudV108\?\.openAdminConsole\?\.\(\)/);
-  assert.match(dashboard, /const pill = \$\("sosCloudPill"\), panel = \$\("sosCloudPanel"\)/);
+test('v134 cloud and management header actions open explicit panels', () => {
+  assert.match(dashboard, /cloud\.addEventListener\("click",\(\)=>go\("cloud"\)\)/);
+  assert.match(dashboard, /management\.addEventListener\("click",\(\)=>go\("admin"\)\)/);
+  assert.match(dashboard, /window\.StudyOSCloudV108\?\.openCloudPanel/);
+  assert.match(dashboard, /window\.StudyOSCloudV108\?\.openAdminConsole/);
 });
 
 test('v120 dashboard uses text-only navigation and the user-selected four-colour emblem',()=>{
