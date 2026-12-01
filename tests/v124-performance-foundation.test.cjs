@@ -8,16 +8,16 @@ const html = read('index.html');
 const sw = read('sw.js');
 const cloud = read('cloud-sync.js');
 
-const scriptRefs = [...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/g)].map(match => match[1]);
-const styleRefs = [...html.matchAll(/<link\\b[^>]*>/g)].map(match => {
+const scriptRefs = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/g)].map(match => match[1]);
+const styleRefs = [...html.matchAll(/<link\b[^>]*>/g)].map(match => {
   const tag = match[0];
-  const rel = (tag.match(/\\brel=["']([^"']+)["']/i) || [])[1] || '';
-  const href = (tag.match(/\\bhref=["']([^"']+)["']/i) || [])[1] || '';
+  const rel = (tag.match(/\brel=["']([^"']+)["']/i) || [])[1] || '';
+  const href = (tag.match(/\bhref=["']([^"']+)["']/i) || [])[1] || '';
   return rel.toLowerCase() === 'stylesheet' ? href : '';
 }).filter(href => href.startsWith('./'));
-const preloadRefs = [...html.matchAll(/<link\\b[^>]*rel=["']preload["'][^>]*>/gi)].map(match => (match[0].match(/\\bhref=["']([^"']+)["']/i) || [])[1] || '');
-const cacheVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\\d+)'/) || [])[1] || 0);
-const registrationVersion = Number((cloud.match(/sw\\.js\\?v=(\\d+)/) || [])[1] || 0);
+const preloadRefs = [...html.matchAll(/<link\b[^>]*rel=["']preload["'][^>]*>/gi)].map(match => (match[0].match(/\bhref=["']([^"']+)["']/i) || [])[1] || '');
+const cacheVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
+const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
 
 const scriptOrder = [
   'answer-sheet-core-v122.js?v=122',
@@ -49,5 +49,5 @@ for (const ref of scriptRefs) {
 }
 assert.ok(cacheVersion >= 124, 'offline shell cache must be updated');
 assert.equal(registrationVersion, cacheVersion, 'service-worker registration and shell cache must share a generation');
-assert.equal((html.match(/<style\\b/g) || []).length, 3, 'only the intentionally dynamic inline styles should remain');
+assert.equal((html.match(/<style\b/g) || []).length, 3, 'only the intentionally dynamic inline styles should remain');
 console.log('Study OS v124 performance foundation checks passed');
