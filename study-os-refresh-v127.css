@@ -153,6 +153,13 @@
   .v106-rail-scroll{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-around!important;gap:4px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0!important;}
   .v106-nav-group{display:contents!important;}
   .v106-nav-group>small,.v106-rail-brand,.v106-rail-foot{display:none!important;}
+  /* Five reliable primary destinations; every secondary section remains available from the dashboard and global search. */
+  .v106-nav-group button[data-v106-route="library"],
+  .v106-nav-group button[data-v106-route="calendar"],
+  .v106-nav-group button[data-v106-route="tasks"],
+  .v106-nav-group button[data-v106-route="stopwatch"],
+  .v106-nav-group button[data-v106-route="assistant"],
+  .v106-nav-group button[data-v106-route="reports"]{display:none!important;}
   .v106-nav-group button{display:flex!important;flex:1 0 52px!important;flex-direction:column!important;justify-content:center!important;gap:1px!important;min-width:0!important;min-height:51px!important;padding:3px 2px!important;border-radius:11px!important;text-align:center!important;}
   .v106-nav-group button .v109-nav-mark{width:21px!important;height:21px!important;flex:0 0 21px!important;font-size:1rem!important;}
   .v106-nav-group button span{display:block!important;max-width:100%!important;overflow:hidden!important;font-size:.54rem!important;line-height:1.2!important;text-overflow:ellipsis!important;white-space:nowrap!important;}
