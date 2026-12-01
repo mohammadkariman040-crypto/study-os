@@ -1,0 +1,11 @@
+/* Study OS v129 — remove the persistent application header on phones.
+   Desktop header remains unchanged. The dashboard already carries the brand mark. */
+@media (max-width: 900px) {
+  #studyOS > .os-topbar,
+  #studyOS .os-topbar {
+    display: none !important;
+  }
+  #studyOS .scontent {
+    padding-top: max(10px, env(safe-area-inset-top, 0px)) !important;
+  }
+}
