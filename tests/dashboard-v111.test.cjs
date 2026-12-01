@@ -28,7 +28,7 @@ test('v112 restores the Settings shortcut and removes only the first-left topbar
  assert.ok(dashboard.includes('const close=$("sClose")'));
  assert.match(css,/#studyOS \.os-top-actions #sClose\s*\{display:none!important;\}/);
  assert.ok(dashboard.includes('node.id="v106Profile"'));
- assert.ok(dashboard.includes('profile.addEventListener("click",()=>go("settings"))'));
+ assert.ok(dashboard.includes('profile.onclick=()=>go("settings")'));
  assert.ok(!dashboard.includes('v109NavToggle'));
  assert.ok(!dashboard.includes('setMainRailHidden'));
  assert.ok(!dashboard.includes('MAIN_RAIL_PREF_KEY'));
