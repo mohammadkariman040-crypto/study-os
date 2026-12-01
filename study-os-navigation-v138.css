@@ -1,0 +1,42 @@
+/* Study OS v138 — visible named destinations and a separate management workspace. */
+.v134-global-topbar .os-top-actions>#v133Cloud,
+.v134-global-topbar .os-top-actions>#v133Management{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;width:auto!important;min-width:39px!important;padding:7px 10px!important;
+  white-space:nowrap!important;
+}
+.v134-global-topbar .v138-action-label{display:inline!important;font-size:12px!important;font-weight:700!important;line-height:1!important;letter-spacing:0!important;}
+.v134-global-topbar #v133Cloud{border-color:rgba(110,185,211,.28)!important;}
+.v134-global-topbar #v133Management{border-color:rgba(164,150,225,.28)!important;}
+.v134-global-topbar #v133Cloud:hover,.v134-global-topbar #v133Management:hover{background:rgba(255,255,255,.105)!important;}
+#sosManagementWorkspace[hidden]{display:none!important;}
+#sosManagementWorkspace{
+ position:fixed!important;inset:0!important;z-index:1010000!important;display:grid!important;place-items:center!important;
+ padding:calc(88px + env(safe-area-inset-top,0px)) 18px 22px!important;
+ background:rgba(4,10,20,.72)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+ direction:rtl!important;overflow:auto!important;
+}
+#sosManagementWorkspace .v138-management-shell{
+ width:min(1120px,100%)!important;max-height:100%!important;overflow:auto!important;
+ padding:clamp(16px,2.4vw,28px)!important;border:1px solid rgba(151,177,208,.22)!important;
+ border-radius:24px!important;background:linear-gradient(145deg,#17263a,#101b2c 68%,#172137)!important;
+ color:#edf4ff!important;box-shadow:0 28px 90px rgba(0,0,0,.4)!important;
+}
+#sosManagementWorkspace .v138-management-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin-bottom:18px!important;}
+#sosManagementWorkspace .v138-management-head h2{margin:0!important;font-size:clamp(19px,2.2vw,26px)!important;font-weight:850!important;}
+#sosManagementWorkspace .v138-management-head p{margin:5px 0 0!important;color:#aebed3!important;font-size:12px!important;}
+#sosManagementWorkspace .v138-management-close{width:42px!important;height:42px!important;flex:0 0 42px!important;border:1px solid rgba(184,203,225,.2)!important;border-radius:13px!important;background:rgba(255,255,255,.06)!important;color:#edf4ff!important;font-size:22px!important;cursor:pointer!important;}
+#sosManagementWorkspace .v138-management-access{margin:12px 0;padding:14px 16px;border:1px solid rgba(126,168,218,.2);border-radius:14px;background:rgba(75,112,162,.12);color:#d8e6f8;font-size:13px;line-height:1.9;}
+#sosManagementWorkspace #sosCloudAdminPanel{display:block!important;width:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:inherit!important;}
+#sosManagementWorkspace #sosCloudAdminPanel[hidden]{display:none!important;}
+#sosManagementWorkspace #sosCloudAdminPanel input,
+#sosManagementWorkspace #sosCloudAdminPanel select{max-width:100%!important;min-height:40px!important;padding:8px 10px!important;border:1px solid #3a506d!important;border-radius:10px!important;background:#0b1524!important;color:#eef5ff!important;font:13px Tahoma,sans-serif!important;}
+#sosManagementWorkspace .v138-management-footer{display:flex;justify-content:flex-start;gap:8px;margin-top:18px;}
+#sosManagementWorkspace .v138-management-footer button{min-height:40px;padding:8px 14px;border:1px solid rgba(145,179,220,.25);border-radius:11px;background:rgba(79,125,190,.18);color:#dcecff;font:700 12px Tahoma,sans-serif;cursor:pointer;}
+@media(max-width:900px){
+ .v134-global-topbar .os-top-actions>#v133Cloud,.v134-global-topbar .os-top-actions>#v133Management{gap:5px!important;padding:6px 8px!important;}
+ .v134-global-topbar .v138-action-label{font-size:11px!important;}
+ #sosManagementWorkspace{padding:calc(74px + env(safe-area-inset-top,0px)) 9px max(12px,env(safe-area-inset-bottom))!important;}
+ #sosManagementWorkspace .v138-management-shell{border-radius:18px!important;padding:15px!important;}
+}
+@media(max-width:380px){.v134-global-topbar .v138-action-label{font-size:10px!important;}}
