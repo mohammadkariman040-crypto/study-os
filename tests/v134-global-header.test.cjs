@@ -49,7 +49,7 @@ test('v137 loads and precaches the current global header assets without changing
  assert.ok(html.includes('cloud-sync.js?v=137'));
  assert.ok(sw.includes('study-os-shell-v137'));
  assert.ok(sw.includes('cloud-sync.js?v=137'));
- assert.ok(sw.includes('study-os-polish-v137.css?v=136'));
+ assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
  assert.ok(sw.includes('dashboard-v106.js?v=137'));
  assert.ok(cloud.includes('sw.js?v=137'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
