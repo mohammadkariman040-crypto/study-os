@@ -42,7 +42,7 @@ test('v120 PWA manifest has matching SVG and PNG four-drop icons', () => {
 
 test('v120 Service Worker precaches existing, unique identity and shell assets', () => {
   const sw = read('sw.js');
-  assert.ok(sw.includes('study-os-shell-v120'));
+  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
   const assets = [...sw.matchAll(/^\s*'\.\/([^']+)'[,]?$/gm)].map(match => match[1].split('?')[0]);
   assert.equal(new Set(assets).size, assets.length);
   for (const asset of assets) assert.ok(fs.existsSync(path.join(root, asset)), asset);
@@ -52,11 +52,16 @@ test('v120 script and manifest cache versions are aligned', () => {
   const html = read('index.html');
   const sw = read('sw.js');
   const cloud = read('cloud-sync.js');
-  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=120','dashboard-v106.css?v=120','dashboard-v106.js?v=120']) {
+  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=120','dashboard-v106.js?v=120']) {
     assert.ok(html.includes(token), token);
     assert.ok(sw.includes(token), token);
   }
-  assert.ok(cloud.includes("register('./sw.js?v=120'"));
+  assert.ok(html.includes('dashboard-v106.css?v=120'));
+  assert.ok(sw.includes('dashboard-v106.css?v=120'));
+  const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
+  const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
+  assert.ok(shellVersion >= 124);
+  assert.equal(registrationVersion, shellVersion);
 });
 
 test('v120 legacy icon aliases no longer contain the former book artwork', () => {

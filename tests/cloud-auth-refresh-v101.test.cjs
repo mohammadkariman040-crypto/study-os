@@ -38,8 +38,10 @@ const checks = [
   }],
   ['installed clients receive the v101 cloud and Service Worker assets', () => {
     assert.match(html, /cloud-sync\.js\?v=120/);
-    assert.match(cloud, /sw\.js\?v=120/);
-    assert.match(sw, /study-os-shell-v120/);
+    const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
+    const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
+    assert.ok(shellVersion >= 124);
+    assert.equal(registrationVersion, shellVersion);
     assert.match(sw, /cloud-sync\.js\?v=120/);
   }],
 ];

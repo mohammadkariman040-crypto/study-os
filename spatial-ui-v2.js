@@ -309,6 +309,36 @@
     'Origin is not allowed':'این مبدأ اجازهٔ دسترسی ندارد.'
   });
 
+
+
+  // Additional coverage for legacy navigation, account controls and calendar labels.
+  Object.assign(EN, {
+    'یکشنبه':'Sunday','دوشنبه':'Monday','سه‌شنبه':'Tuesday','چهارشنبه':'Wednesday','پنجشنبه':'Thursday',
+    'کلاس هفتگی':'Weekly class','رویداد':'Event',
+    'ورود دوباره لازم است':'Sign-in required',
+    'نشست ابری دیگر معتبر نیست. اطلاعات آموزشی این دستگاه پاک نشده‌اند؛ برای ادامهٔ همگام‌سازی با همان حساب دوباره وارد شو.':'The cloud session is no longer valid. Your study data on this device has not been deleted. Sign in again with the same account to resume syncing.',
+    'نشست منقضی شده است.':'Your session has expired.',
+    'تعلیق‌شده':'Suspended','دسترسی تعلیق‌شده':'Access suspended',
+    'تأیید دوباره حساب':'Reapprove account','تعلیق دسترسی حساب':'Suspend account access',
+    'درخواست عضویت این حساب رد شود؟':'Reject this account request?',
+    'دسترسی این حساب قطع شود؟ اطلاعات آزمون و مطالعه حذف نمی‌شوند و بعداً می‌توانی دسترسی را بازگردانی.':'Suspend access for this account? Exam and study data will be kept, and you can restore access later.',
+    'دسترسی این حساب دوباره فعال شود؟':'Restore this account’s access?',
+    'دسترسی حساب قطع شد؛ اطلاعات آموزشی حفظ شده‌اند.':'Account access suspended. Study data has been preserved.',
+    'دسترسی حساب بازگردانده شد.':'Account access restored.',
+    'برای همگام‌سازی دوباره وارد شو':'Sign in again to resume syncing',
+    'دسترسی حساب تعلیق شده':'Account access is suspended',
+    'نمای کلی':'Overview','برنامه‌ریزی':'Planning','جلسه و مرور':'Sessions & review',
+    'پیگیری عملکرد':'Performance tracking','ابزارهای پیشرفته':'Advanced tools',
+    'ابزارها و بخش‌های بیشتر':'More tools and sections','بیشتر':'More','بخش‌های بیشتر':'More sections',
+    'موسیقی تمرکز':'Focus music',
+    'موسیقی تمرکز در صورت فعال بودن ماژول رسانه در این بخش نمایش داده می‌شود.':'Focus music will appear here when the media module is enabled.',
+    'کتاب‌ها':'Books','دریافت نسخهٔ پشتیبان':'Download backup','بازیابی نسخهٔ پشتیبان':'Restore backup',
+    'تنظیمات ظاهری فقط روی همین دستگاه اعمال می‌شوند.':'Appearance settings apply only on this device.',
+    'حساب و همگام‌سازی':'Account & sync','وضع همگام‌سازی':'Sync status','وضع حساب و همگام‌سازی':'Account & sync status',
+    'بازکردن موسیقی تمرکز':'Open focus music','عنوان فعالیت را وارد کن.':'Enter an activity title.',
+    'فونت ·':'Font ·'
+  });
+
   const FA=Object.fromEntries(Object.entries(EN).map(([fa,en])=>[en,fa]));
   Object.assign(FA,{'Study timer goal reached':'زمان هدف مطالعه رسید','seconds to decide':'ثانیه برای تصمیم','Show more ·':'نمایش موارد بیشتر ·'});
   Object.assign(FA,{
@@ -404,6 +434,7 @@
     document.documentElement.lang=currentLanguage;
     document.documentElement.dir=currentLanguage==='fa'?'rtl':'ltr';
     if(document.title)document.title=currentLanguage==='fa'?'Study OS — محیط مطالعه':'Study OS — Spatial Edition';
+    const navLabel=$('sTabs');if(navLabel)navLabel.setAttribute('data-nav-label',currentLanguage==='fa'?'فضای مطالعه':'Study Space');
     scan(document.body);
     if(typeof updateLanguageButtons==='function')updateLanguageButtons();
     if(typeof renderFontPanel==='function')renderFontPanel();
@@ -418,6 +449,7 @@
   }
   document.documentElement.lang=currentLanguage;document.documentElement.dir=currentLanguage==='fa'?'rtl':'ltr';
   if(document.title)document.title=currentLanguage==='fa'?'Study OS — محیط مطالعه':'Study OS — Spatial Edition';
+    const navLabel=$('sTabs');if(navLabel)navLabel.setAttribute('data-nav-label',currentLanguage==='fa'?'فضای مطالعه':'Study Space');
   scan(document.body);
   const observer=new MutationObserver(records=>{
     for(const record of records){

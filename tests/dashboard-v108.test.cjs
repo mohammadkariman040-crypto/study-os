@@ -7,6 +7,7 @@ const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const html = read('index.html');
 const dashboard = read('dashboard-v106.js');
+const studyCore = read('study-space-core-v122.js');
 const css = read('dashboard-v106.css');
 const sw = read('sw.js');
 const manifest = JSON.parse(read('manifest.webmanifest'));
@@ -47,7 +48,7 @@ test('v108 calculator rejects malformed and unsafe expressions without evaluatin
 });
 
 test('v108 reports declare subject totals locally and avoid strict-mode global assignment',()=>{
-  const reports=between(html,'function renderReports(){','\nfunction exportTables');
+  const reports=between(studyCore,'function renderReports(){','\nfunction exportTables');
   assert.match(reports,/activeDays=new Set\(\),subjectTimeTotals=\{\}/);
   assert.match(reports,/Object\.entries\(subjectTimeTotals\)/);
   assert.doesNotMatch(reports,/subjects=\{\}/);
@@ -81,7 +82,7 @@ test('v108 automatic navigation, light-theme contrast and reduced-motion support
 });
 
 test('v108 focus mode can be exited and hides navigation distractions',()=>{
-  assert.match(html,/id="v108FocusModeToggle"/);
+  assert.match(studyCore,/id="v108FocusModeToggle"/);
   assert.match(css,/#studyOS\.v108-focus-active \.stopwatch-v51-options/);
   assert.match(css,/body:has\(#studyOS\.v108-focus-active\) \.v106-rail/);
 });
@@ -110,6 +111,6 @@ test('v120 illustrated sections use on-demand secondary artwork and the selected
   assert.ok(sw.includes('study-os-symbol-v120.png?v=120'));
 });
 test('v120 service worker cache generation matches versioned dashboard assets',()=>{
-  assert.ok(sw.includes('study-os-shell-v120'));assert.ok(sw.includes('dashboard-v106.css?v=120'));assert.ok(sw.includes('dashboard-v106.js?v=120'));
+  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));assert.ok(sw.includes('dashboard-v106.css?v=120'));assert.ok(sw.includes('dashboard-v106.js?v=120'));
   assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=120'));
 });

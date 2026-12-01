@@ -32,7 +32,7 @@ jobs:
           tests/recovery-indexeddb-v1.test.cjs
           tests/study-data-identity-v104.test.cjs
           tests/v113-rail-topbar-cloud-save.test.cjs
-          tests/v114-ui-behavior-performance.test.cjs tests/v115-interface-repair.test.cjs tests/v118-release.test.cjs
+          tests/v114-ui-behavior-performance.test.cjs tests/v115-interface-repair.test.cjs tests/v118-release.test.cjs tests/v124-performance-foundation.test.cjs
       - name: Validate Study OS dashboard, icons and offline shell
         run: |
           node --check dashboard-v106.js

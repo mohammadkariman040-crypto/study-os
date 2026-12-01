@@ -5,6 +5,10 @@ const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
 const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const html=read('index.html');
+const answerCore=read('answer-sheet-core-v122.js');
+const uiControls=read('study-os-ui-controls-v122.js');
+const studyCore=read('study-space-core-v122.js');
+const themeCss=read('study-os-inline-theme-v124.css');
 const dashboard=read('dashboard-v106.js');
 const css=read('dashboard-v106.css');
 const sw=read('sw.js');
@@ -13,9 +17,9 @@ const manifest=JSON.parse(read('manifest.webmanifest'));
 
 test('v112 opens the current Study OS workspace on first paint without flashing the old answer-sheet shell',()=>{
  assert.ok(html.includes('study-os-booting-v112'));
- assert.ok(html.includes('html.study-os-booting-v112 body > header.answer-app-header-v63'));
- assert.ok(html.includes('html.study-os-booting-v112 body > main'));
- assert.ok(html.includes("classList.remove('study-os-booting-v112')"));
+ assert.ok(themeCss.includes('html.study-os-booting-v112 body > header.answer-app-header-v63'));
+ assert.ok(themeCss.includes('html.study-os-booting-v112 body > main'));
+ assert.ok([html,dashboard,answerCore,studyCore].some(source=>source.includes("classList.remove('study-os-booting-v112')")));
  assert.ok(dashboard.includes('requestAnimationFrame(start)'));
  assert.ok(!dashboard.includes('setTimeout(start,120)'));
 });
@@ -32,14 +36,14 @@ test('v112 restores the Settings shortcut and removes only the first-left topbar
 });
 
 test('v114 topbar follows the scroll direction and keeps its reveal control accessible',()=>{
-  assert.ok(html.includes('study-os-v114-topbar-direction-controller'));
-  assert.ok(html.includes('os-topbar-auto-v114'));
-  assert.ok(html.includes('os-topbar-hidden-v114'));
-  assert.ok(html.includes("study.addEventListener('scroll',onScroll"));
-  assert.ok(html.includes("ev.clientY<=10"));
-  assert.ok(html.includes("['osNavBackdrop','osNavToggle','sTabs']"));
+  assert.ok(uiControls.includes('study-os-v114-topbar-direction-controller'));
+  assert.ok(uiControls.includes('os-topbar-auto-v114'));
+  assert.ok(uiControls.includes('os-topbar-hidden-v114'));
+  assert.ok(uiControls.includes("study.addEventListener('scroll',onScroll"));
+  assert.ok(uiControls.includes("ev.clientY<=10"));
+  assert.ok(uiControls.includes("['osNavBackdrop','osNavToggle','sTabs']"));
   assert.ok(!html.includes("['osNavBackdrop','osNavToggle','sTabs','osTopbarPeekV65']"));
-  assert.ok(html.includes('osTopbarPeekV65'));
+  assert.ok(uiControls.includes('osTopbarPeekV65'));
 });
 
 test('v112 test-library drawer is hide/show only, without a collapse state or button',()=>{
@@ -47,10 +51,10 @@ test('v112 test-library drawer is hide/show only, without a collapse state or bu
  assert.ok(!html.includes('collapseSidebar'));
  assert.ok(!html.includes('setSidebarCollapsed'));
  assert.ok(!html.includes('sidebar-collapsed'));
- assert.ok(html.includes('function setSidebarHidden(hidden)'));
- assert.ok(html.includes("sidebarPanel.addEventListener('pointerenter',revealSidebarV111)"));
- assert.ok(html.includes("sidebarPanel.addEventListener('focusin',revealSidebarV111)"));
- assert.ok(html.includes('setSidebarHidden(true)'));
+ assert.ok(answerCore.includes('function setSidebarHidden(hidden)'));
+ assert.ok(answerCore.includes("sidebarPanel.addEventListener('pointerenter',revealSidebarV111)"));
+ assert.ok(answerCore.includes("sidebarPanel.addEventListener('focusin',revealSidebarV111)"));
+ assert.ok(answerCore.includes('setSidebarHidden(true)'));
  assert.ok(css.includes('main.sidebar-hidden'));
  assert.ok(css.includes('#showSidebar:not(.hidden)'));
  assert.ok(!css.includes('#collapseSidebar'));
@@ -74,6 +78,8 @@ test('v120 cache-busts the app shell and service-worker registration while prese
    assert.ok(source.includes('dashboard-v106.js?v=120'));
    assert.ok(source.includes('cloud-sync.js?v=120'));
   }
-  assert.ok(sw.includes('study-os-shell-v120'));
-  assert.ok(cloud.includes("register('./sw.js?v=120'"));
+  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
+  const shellVersion=Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/)||[])[1]||0);
+  const registrationVersion=Number((cloud.match(/sw\.js\?v=(\d+)/)||[])[1]||0);
+  assert.ok(shellVersion>=124);assert.equal(registrationVersion,shellVersion);
 });
