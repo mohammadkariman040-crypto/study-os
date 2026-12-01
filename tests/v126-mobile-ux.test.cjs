@@ -29,7 +29,10 @@ test('phone drawer respects RTL/LTR direction and iOS safe areas', () => {
   assert.match(css, /html\[dir="ltr"\]\.sos-device-phone/);
   assert.match(css, /env\(safe-area-inset-top/);
   assert.match(css, /env\(safe-area-inset-bottom/);
-  assert.match(css, /body\.mobile-book-open/);
+  assert.match(css, /body > main\.sidebar-hidden > #sidebarPanel/);
+  assert.match(css, /body > main:not\(\.sidebar-hidden\) > #sidebarPanel/);
+  assert.match(css, /#showSidebar:not\(\.hidden\)/);
+  assert.match(css, /body > main:not\(\.sidebar-hidden\)::before/);
 });
 
 test('answer cards use accessible two-column phone layout and touch-sized choices', () => {
