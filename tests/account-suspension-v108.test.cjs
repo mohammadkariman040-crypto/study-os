@@ -44,16 +44,16 @@ const checks = [
     assert.doesNotMatch(admin, /deleteUser\(|from\('study_os_sync'\)\.delete/);
   }],
   ['Study OS management route opens the existing protected approval console', () => {
-    assert.match(dashboard, /window\.StudyOSCloudV108\?\.openAdminConsole/);
+    assert.match(dashboard, /typeof cloudAPI\?\.openAdminConsole === "function"/);
     assert.match(cloud, /window\.StudyOSCloudV108/);
   }],
   ['v108 cloud client and service worker share the same cache generation', () => {
-    assert.match(html, /cloud-sync\.js\?v=120/);
+    assert.match(html, /cloud-sync\.js\?v=135/);
     const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
     const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
     assert.ok(shellVersion >= 124, 'expected the updated app-shell cache generation');
     assert.equal(registrationVersion, shellVersion, 'service-worker registration URL must match the cache generation');
-    assert.match(sw, /cloud-sync\.js\?v=120/);
+    assert.match(sw, /cloud-sync\.js\?v=135/);
     assert.match(sw, /study-os-shell-v\d+/);
   }]
 ];
