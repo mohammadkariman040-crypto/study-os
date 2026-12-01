@@ -93,13 +93,13 @@ const checks = [
     assert.match(cloud, /state\.refreshPromise = null/);
   }],
   ['service worker cache is bumped for installed devices', () => {
-    assert.match(html, /cloud-sync\.js\?v=136/);
+    assert.match(html, /cloud-sync\.js\?v=137/);
     const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
     const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
     assert.ok(shellVersion >= 124, 'expected the updated app-shell cache generation');
     assert.equal(registrationVersion, shellVersion, 'service-worker registration URL must match the cache generation');
     assert.match(sw, /study-os-shell-v\d+/);
-    assert.match(sw, /cloud-sync\.js\?v=136/);
+    assert.match(sw, /cloud-sync\.js\?v=137/);
   }],
 ];
 let failed = 0;
