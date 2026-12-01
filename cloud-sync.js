@@ -1220,7 +1220,12 @@
       '<div class="sos-cloud-small">هر حساب حداکثر سه دستگاه ثبت‌شده دارد. ساخت حساب با درخواست انجام می‌شود و فعال‌شدن فضای ابری به تأیید مدیر اصلی وابسته است. تغییرات هنگام آفلاین روی دستگاه می‌مانند و پس از برگشت اتصال دوباره ارسال می‌شوند.</div></section>';
     document.body.insertAdjacentHTML('beforeend', markup);
     byId('sosCloudPill').onclick = function () { showPanel(!state.panelOpen); };
-    byId('sosCloudClose').onclick = function () { showPanel(false); };
+    byId('sosCloudClose').onclick = function () {
+      if (byId('sosCloudPanel')?.classList.contains('sos-cloud-workspace')) {
+        closeWorkspace();
+        document.dispatchEvent(new CustomEvent('study-os-cloud-workspace-close'));
+      } else showPanel(false);
+    };
     byId('sosCloudSaveConfig').onclick = function () { try { saveConfig(); } catch (e) { note(e.message, true); } };
     byId('sosCloudLogin').onclick = function () { setBusy(true); login().catch(function (e) { note('ورود انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
     byId('sosCloudSignup').onclick = function () { setBusy(true); signup().catch(function (e) { note('ثبت درخواست انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
@@ -1327,6 +1332,44 @@
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  function openWorkspace(mode, host) {
+    var panel = byId('sosCloudPanel');
+    if (!panel || !host) return false;
+    var isAdmin = mode === 'admin';
+    panel.classList.add('sos-cloud-workspace');
+    panel.setAttribute('data-workspace-mode', isAdmin ? 'admin' : 'cloud');
+    if (panel.parentElement !== host) host.appendChild(panel);
+    panel.hidden = false;
+    var title = panel.querySelector('.sos-cloud-top h3');
+    if (title) title.textContent = isAdmin ? 'مدیریت سامانه' : 'فضای ابری و همگام‌سازی';
+    var close = byId('sosCloudClose');
+    if (close) close.textContent = 'بازگشت';
+    var pill = byId('sosCloudPill');
+    if (pill) { pill.classList.add('sos-cloud-workspace-hidden'); pill.setAttribute('aria-expanded', 'true'); }
+    state.panelOpen = true;
+    if (!isAdmin) {
+      var adminPanel = byId('sosCloudAdminPanel');
+      if (adminPanel) adminPanel.hidden = true;
+    }
+    refreshAccountUI();
+    if (state.profile && state.profile.approved) refreshMyDevices();
+    panel.scrollTop = 0;
+    return true;
+  }
+  function closeWorkspace() {
+    var panel = byId('sosCloudPanel');
+    if (!panel) return false;
+    if (panel.parentElement !== document.body) document.body.appendChild(panel);
+    panel.classList.remove('sos-cloud-workspace');
+    panel.removeAttribute('data-workspace-mode');
+    panel.hidden = true;
+    var close = byId('sosCloudClose');
+    if (close) close.textContent = 'بستن';
+    var pill = byId('sosCloudPill');
+    if (pill) { pill.classList.remove('sos-cloud-workspace-hidden'); pill.setAttribute('aria-expanded', 'false'); }
+    showPanel(false);
+    return true;
+  }
   window.StudyOSCloudV108 = {
     openCloudPanel: function () {
       showPanel(true);
@@ -1334,6 +1377,8 @@
       if (panel) panel.scrollTop = 0;
       return true;
     },
+    openWorkspace: openWorkspace,
+    closeWorkspace: closeWorkspace,
     openAdminConsole: function () {
       state.adminTab = 'accounts';
       showPanel(true);
