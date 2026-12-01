@@ -122,6 +122,8 @@
     requestAnimationFrame(() => requestAnimationFrame(() => callback && callback()));
   }
   function go(id) {
+    const cloudAPI=window.StudyOSCloudV108;
+    if ((route === "cloud" || route === "admin") && id !== "cloud" && id !== "admin") cloudAPI?.closeWorkspace?.();
     setActive(id); setPageTheme(id);
     if (id === "home") {
       if(!document.body.classList.contains("study-os-active-v63")) $("studyOSBtn")?.click();
@@ -130,32 +132,25 @@
     if (id === "library") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="library"; renderLibrary(); return; }
     if (id === "settings") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="settings"; renderSettings(); return; }
     if (id === "admin") {
+      if(!document.body.classList.contains("study-os-active-v63")) $("studyOSBtn")?.click();
       route="admin"; setPageTheme("admin");
-      const cloudAPI=window.StudyOSCloudV108;
+      const host=$("sPanel");
       if (typeof cloudAPI?.openAdminConsole === "function") {
         cloudAPI.openAdminConsole();
-      } else {
-        // Safe fallback: reveal the cloud account panel, but never bypass admin authorization.
-        const panel=$("sosCloudPanel"), pill=$("sosCloudPill");
-        if(panel){panel.hidden=false;panel.scrollTop=0;pill?.setAttribute("aria-expanded","true");}
-        else pill?.click();
-        const note=$("sosCloudNote");
-        if(note)note.textContent=tr("بخش مدیریت هنوز آماده نشده است؛ صفحه را یک‌بار تازه‌سازی کن.","Management is still initializing. Please refresh the page once.");
+        if (typeof cloudAPI.openWorkspace === "function") cloudAPI.openWorkspace("admin",host);
+      } else if (host) {
+        host.innerHTML='<section class="v138-workspace-fallback"><h1>مدیریت سامانه</h1><p>بخش مدیریت هنوز آماده نشده است؛ صفحه را یک‌بار تازه‌سازی کن.</p></section>';
       }
       return;
     }
     if (id === "manual") { if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();route="native"; API?.setTab("manual"); setPageTheme("manual"); return; }
     if (id === "test") { route="test"; hideWorkspace(); return; }
     if (id === "cloud") {
+      if(!document.body.classList.contains("study-os-active-v63")) $("studyOSBtn")?.click();
       route="cloud"; setPageTheme("cloud");
-      const cloudAPI=window.StudyOSCloudV108;
-      if (typeof cloudAPI?.openCloudPanel === "function") {
-        cloudAPI.openCloudPanel();
-      } else {
-        const panel=$("sosCloudPanel"),pill=$("sosCloudPill");
-        if(panel){panel.hidden=false;panel.scrollTop=0;pill?.setAttribute("aria-expanded","true");}
-        else pill?.click();
-      }
+      const host=$("sPanel");
+      if (typeof cloudAPI?.openWorkspace === "function") cloudAPI.openWorkspace("cloud",host);
+      else if (host) host.innerHTML='<section class="v138-workspace-fallback"><h1>فضای ابری</h1><p>فضای ابری هنوز آماده نشده است؛ صفحه را یک‌بار تازه‌سازی کن.</p></section>';
       return;
     }
     if (id === "music") { route="music"; $("v93MusicNavButton")?.click(); return; }
@@ -656,6 +651,11 @@
   function buildRailRefresh(){ $("v106Rail")?.remove();buildRail();setActive(route==="native"?nav.find(x=>x.tab===selectedTab())?.id||route:route); }
   function boot() {
     buildTopbar();buildRail();mountExternalTestShortcut();observe();updateClock();startLiveTimers();
+    document.addEventListener("study-os-cloud-workspace-close",()=>{
+      if(route==="cloud"||route==="admin"){
+        route="home";setActive("home");setPageTheme("home");API?.setTab("dash");queue();
+      }
+    });
     // v137: capture topbar actions at document level so later UI layers cannot swallow them.
     document.addEventListener("click",event=>{
       const button=event.target?.closest?.("#v133Cloud, #v133Management");
