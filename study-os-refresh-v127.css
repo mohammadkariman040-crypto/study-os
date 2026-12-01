@@ -208,3 +208,42 @@
 @media(prefers-reduced-motion:reduce){
   #studyOS *,#studyOS *::before,#studyOS *::after,.v106-rail,.v106-dashboard{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
 }
+
+
+/* Preserve the existing light theme instead of forcing the refreshed shell into dark mode. */
+:root:not(.dark) #studyOS{color:#24343b!important;background:radial-gradient(ellipse at 82% 0%,rgba(145,185,176,.12),transparent 42%),linear-gradient(145deg,#f3f6f2,#eaf0ed 58%,#f4f6f2)!important;}
+:root:not(.dark) #studyOS .os-topbar{background:rgba(250,252,249,.96)!important;border-color:#dbe5df!important;box-shadow:0 6px 20px rgba(34,58,50,.08)!important;}
+:root:not(.dark) #studyOS .os-brand-copy-v95 strong{color:#263a3b!important;}
+:root:not(.dark) #studyOS .os-brand-copy-v95 small{color:#647b77!important;}
+:root:not(.dark) #studyOS .os-save{color:#477b69!important;}
+:root:not(.dark) #studyOS .os-top-actions .os-icon-btn{background:#edf3ef!important;border-color:#d7e1dc!important;color:#314b47!important;}
+:root:not(.dark) .v106-search{background:#f0f5f1!important;border-color:#d6e1dc!important;color:#334b48!important;}
+:root:not(.dark) .v106-search input{color:#263c3a!important;}
+:root:not(.dark) .v106-search input::placeholder{color:#71847f!important;}
+:root:not(.dark) .v106-rail{background:rgba(250,252,249,.98)!important;border-color:#dce5df!important;box-shadow:0 10px 28px rgba(34,58,50,.09)!important;}
+:root:not(.dark) .v106-rail-brand{border-bottom-color:#e1e9e4!important;}
+:root:not(.dark) .v106-rail-brand b{color:#2c4140!important;}
+:root:not(.dark) .v106-rail-brand small,:root:not(.dark) .v106-nav-group>small{color:#728782!important;}
+:root:not(.dark) .v106-nav-group button{color:#536762!important;}
+:root:not(.dark) .v106-nav-group button.active{background:#e4eee8!important;border-color:#cdded4!important;color:#244a3e!important;}
+:root:not(.dark) .v106-rail-foot{border-top-color:#e1e9e4!important;color:#657b74!important;}
+:root:not(.dark) .v106-module,:root:not(.dark) .v106-module.blue,:root:not(.dark) .v106-module.violet,:root:not(.dark) .v106-module.cyan,:root:not(.dark) .v106-module.amber,:root:not(.dark) .v106-module.mint,:root:not(.dark) .v106-module.indigo{
+  background:linear-gradient(150deg,#fbfcfa,#edf3ef)!important;border-color:#dce6df!important;color:#263c39!important;box-shadow:0 5px 16px rgba(36,58,50,.07)!important;
+}
+:root:not(.dark) .v106-module-info b{color:#2b423e!important;}
+:root:not(.dark) .v106-module-info small{color:#70827d!important;}
+:root:not(.dark) .v106-module-art .v109-module-emblem{background:#e8f0eb!important;border-color:#d4e0d8!important;box-shadow:none!important;}
+:root:not(.dark) .v106-panel{background:#fbfcfa!important;border-color:#dce6df!important;box-shadow:0 6px 18px rgba(36,58,50,.06)!important;}
+:root:not(.dark) .v106-panel>header h2,:root:not(.dark) .v106-stat-list b,:root:not(.dark) .v106-item-copy b,:root:not(.dark) .v106-item-row>strong{color:#2a403b!important;}
+:root:not(.dark) .v106-panel>header small,:root:not(.dark) .v106-progress>footer,:root:not(.dark) .v106-today>footer,:root:not(.dark) .v106-stat-list>div{color:#70817c!important;}
+:root:not(.dark) .v106-ring::before{background:#fbfcfa!important;border-color:#e2eae5!important;}
+:root:not(.dark) .v106-item-row{border-bottom-color:#edf1ed!important;}
+:root:not(.dark) .v106-item-copy small{color:#7a8a84!important;}
+:root:not(.dark) .v106-library>header,:root:not(.dark) .v108-settings>header{background:linear-gradient(115deg,#edf4ef,#f8faf7)!important;border-color:#dce6df!important;}
+:root:not(.dark) .v106-library>header h1,:root:not(.dark) .v108-settings>header h1{color:#2b423e!important;}
+:root:not(.dark) .v106-library>header p,:root:not(.dark) .v108-settings>header p{color:#687c75!important;}
+:root:not(.dark) .v106-library-metrics>div,:root:not(.dark) .v106-book,:root:not(.dark) .v108-settings-card{background:#fbfcfa!important;border-color:#dce6df!important;}
+:root:not(.dark) .v106-library-metrics b,:root:not(.dark) .v106-book-head b,:root:not(.dark) .v108-settings-card b{color:#2b423e!important;}
+:root:not(.dark) .v106-library-metrics small,:root:not(.dark) .v106-book-head small,:root:not(.dark) .v108-settings-card small,:root:not(.dark) .v108-settings-card p{color:#6e817a!important;}
+:root:not(.dark) .v109-library-chapter,:root:not(.dark) .v109-library-exam{background:#f3f7f4!important;border-color:#e0e9e3!important;color:#405650!important;}
+:root:not(.dark) .v127-note-sync{color:#607d70!important;}
