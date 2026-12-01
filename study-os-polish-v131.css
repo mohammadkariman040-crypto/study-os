@@ -87,3 +87,18 @@
 #studyOS .v106-inspiration-art img{animation:v130InspirationDrift 24s ease-in-out infinite alternate;transform-origin:center;}
 #studyOS .v106-inspiration-art>div{animation:v130QuoteReveal .55s cubic-bezier(.2,.7,.2,1) both;}
 @media(prefers-reduced-motion:reduce){#studyOS .v106-inspiration-art img,#studyOS .v106-inspiration-art>div{animation:none!important;transform:none!important;}}
+
+
+/* v132 — keep the primary rail visible beside the workspace on desktop. */
+@media (min-width: 901px) {
+  body.study-os-active-v63 .v106-rail,
+  html[dir="rtl"] body.study-os-active-v63 .v106-rail {
+    transform: translate3d(0,0,0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
+  body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-rail-brand span { display:flex !important; }
+  body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-nav-group > small { display:block !important; }
+  body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-nav-group button span,
+  body.study-os-active-v63 .v106-rail:not(:hover):not(:focus-within) .v106-rail-foot span:last-child { display:inline !important; }
+}

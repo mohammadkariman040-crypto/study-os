@@ -32,6 +32,7 @@
     {id:"settings",icon:"⚙",fa:"تنظیمات و پشتیبانی",en:"Settings & Support",group:"tools"},
     {id:"assistant",tab:"assistant",icon:"✧",fa:"هوش مصنوعی",en:"AI Assistant",group:"tools"},
     {id:"reports",tab:"reports",icon:"▥",fa:"گزارش‌ها",en:"Reports",group:"tools"},
+    {id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"},
     
   ];
   const quoteSet = [
