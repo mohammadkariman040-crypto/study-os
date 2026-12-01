@@ -46,7 +46,7 @@ test('v136 polishes the mobile exam drawer and moves desktop content inward from
 test('v136 loads and precaches the current global header assets without changing study storage keys',()=>{
  assert.ok(html.includes('study-os-polish-v136.css?v=136'));
  assert.ok(html.includes('dashboard-v106.js?v=136'));
- assert.ok(html.includes('cloud-sync.js?v=135'));
+ assert.ok(html.includes('cloud-sync.js?v=136'));
  assert.ok(sw.includes('study-os-shell-v136'));
  assert.ok(sw.includes('cloud-sync.js?v=136'));
  assert.ok(sw.includes('study-os-polish-v136.css?v=136'));
