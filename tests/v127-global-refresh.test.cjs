@@ -20,16 +20,23 @@ test('v127 global layer is the final responsive stylesheet and cached offline',(
   assert.match(sw,/study-os-shell-v141/);
   assert.match(cloud,/sw\.js\?v=141/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
-  assert.match(links.at(-1),/study-os-polish-v137\.css\?v=137/);
+  assert.match(links.at(-1),/study-os-navigation-v141\.css\?v=141/);
   assert.ok(mobile130.includes('display:none!important'));
+  assert.ok(html.includes('study-os-navigation-v141.css?v=141'));
+  assert.ok(sw.includes("'./study-os-navigation-v141.css?v=141'"));
 });
 
-test('primary navigation keeps Music in the rail and Cloud in the header without deleting integrations',()=>{
+test('v141 places Cloud and Management in the dashboard and Music in Quick Access',()=>{
   const nav=js.slice(js.indexOf('const nav = ['),js.indexOf('const quoteSet'));
   for(const id of ['home','library','test','planner','calendar','tasks','stopwatch','review','settings','assistant','reports'])assert.ok(nav.includes('id:"'+id+'"')||nav.includes('tab:"'+id+'"'),id);
-  assert.ok(!nav.includes('id:"music"'),'Music is a dedicated rail control, not a dashboard route');
-  assert.ok(!nav.includes('id:"cloud"'),'cloud remains a header action');
+  assert.ok(!nav.includes('id:"music"'),'Music has one Quick Access entry, not a route-rail duplicate');
+  assert.ok(!nav.includes('id:"cloud"'),'Cloud is a dashboard module, not a route-rail duplicate');
   assert.ok(nav.includes('id:"admin"'));
+  assert.ok(js.includes('["cloud","assets-v106/tile-cloud.svg"'));
+  assert.ok(js.includes('["admin","assets-v106/tile-admin.svg"'));
+  assert.ok(js.includes('data-v106-route="music" class="v141-music-access"'));
+  assert.ok(js.includes('cloud.remove();') && js.includes('management.remove();'));
+  assert.ok(js.includes('buildTopbar();$("v106Rail")?.remove();'));
   assert.match(media,/nav\.insertBefore\(musicButton,\s*railBottom\s*\|\|\s*null\)/);
   assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
   assert.ok(js.includes('openAdminConsole'));
