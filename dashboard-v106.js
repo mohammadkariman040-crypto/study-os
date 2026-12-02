@@ -31,7 +31,7 @@
     {id:"review",tab:"review",icon:"✦",fa:"مرور",en:"Review",group:"study"},
     {id:"settings",icon:"⚙",fa:"تنظیمات و پشتیبانی",en:"Settings & Support",group:"tools"},
     {id:"assistant",tab:"assistant",icon:"✧",fa:"هوش مصنوعی",en:"AI Assistant",group:"tools"},
-    {id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"},
+    
     {id:"reports",tab:"reports",icon:"▥",fa:"گزارش‌ها",en:"Reports",group:"tools"},
     {id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"},
     
@@ -234,6 +234,19 @@
     if(!managementLabel){managementLabel=document.createElement("span");managementLabel.className="v138-action-label";management.appendChild(managementLabel);}
     managementLabel.textContent=tr("مدیریت","Management");
     management.onclick=()=>go("admin");
+
+    const music=mount("v139Music",()=>{
+      const node=document.createElement("button");
+      node.type="button";node.id="v139Music";node.className="os-icon-btn v133-top-action v139-music-action";
+      node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="v138-action-label"></span>';
+      return node;
+    });
+    music.title=tr("موسیقی","Music");
+    music.setAttribute("aria-label",music.title);
+    let musicLabel=music.querySelector(".v138-action-label");
+    if(!musicLabel){musicLabel=document.createElement("span");musicLabel.className="v138-action-label";music.appendChild(musicLabel);}
+    musicLabel.textContent=tr("موسیقی","Music");
+    music.onclick=()=>go("music");
 
     const notice=mount("v106Notifications",()=>{
       const node=document.createElement("button");node.type="button";node.id="v106Notifications";node.className="os-icon-btn v106-top-action";node.textContent="♧";return node;
