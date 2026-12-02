@@ -1335,7 +1335,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=140', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=141', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
@@ -1384,23 +1384,33 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.StudyOSCloudV108 = {
     openCloudPanel: function () {
-      // Recover safely if cloud UI was not mounted during initial page startup.
-      if (!byId('sosCloudPanel')) {
-        try { buildUI(); } catch (error) { console.error('Study OS cloud panel initialization failed:', error); }
+      // v141: mount the panel in its own visible workspace before opening it.
+      try {
+        if (!byId('sosCloudPanel')) buildUI();
+        var panel = byId('sosCloudPanel');
+        if (!panel) return false;
+        var workspace = ensureCloudWorkspace();
+        var mount = byId('sosCloudWorkspaceMount');
+        if (!workspace || !mount) return false;
+        if (panel.parentElement !== mount) mount.appendChild(panel);
+        var management = byId('sosManagementWorkspace');
+        if (management) management.hidden = true;
+        workspace.hidden = false;
+        workspace.removeAttribute('hidden');
+        workspace.style.removeProperty('display');
+        showPanel(true);
+        panel.hidden = false;
+        panel.removeAttribute('hidden');
+        panel.style.removeProperty('display');
+        panel.style.removeProperty('visibility');
+        panel.scrollTop = 0;
+        var close = byId('sosCloudClose');
+        if (close) close.focus({preventScroll:true});
+        return true;
+      } catch (error) {
+        console.error('Study OS Cloud Space could not open:', error);
+        return false;
       }
-      var panel = byId('sosCloudPanel');
-      if (!panel) return false;
-      var workspace = ensureCloudWorkspace();
-      var management = byId('sosManagementWorkspace');
-      if (management) management.hidden = true;
-      showPanel(true);
-      panel.hidden = false;
-      panel.removeAttribute('hidden');
-      workspace.hidden = false;
-      panel.scrollTop = 0;
-      var close = byId('sosCloudClose');
-      if (close) close.focus({preventScroll:true});
-      return true;
     },
     openAdminConsole: function () {
       state.adminTab = 'accounts';

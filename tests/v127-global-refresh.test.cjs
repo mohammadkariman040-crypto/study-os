@@ -65,5 +65,5 @@ test('calm desktop and mobile layout reduces chrome and keeps key actions reacha
 });
 
 test('new stylesheet and reused illustrations exist in the offline-capable repository',()=>{
-  for(const asset of ['study-os-refresh-v127.css','assets-v106/hero-v110.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-assistant.svg'])assert.ok(fs.existsSync(path.join(root,asset)),asset);
+  for(const asset of ['study-os-refresh-v127.css','study-os-navigation-v141.css','assets-v106/hero-v110.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-assistant.svg','assets-v106/tile-cloud.svg','assets-v106/tile-admin.svg','assets-v106/tile-music.svg'])assert.ok(fs.existsSync(path.join(root,asset)),asset);
 });

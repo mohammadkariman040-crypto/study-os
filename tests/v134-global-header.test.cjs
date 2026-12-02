@@ -46,13 +46,13 @@ test('v137 polishes the mobile exam drawer and moves desktop content inward from
 
 test('v137 loads and precaches the current global header assets without changing study storage keys',()=>{
  assert.ok(html.includes('study-os-polish-v137.css?v=137'));
- assert.ok(html.includes('dashboard-v106.js?v=140'));
- assert.ok(html.includes('cloud-sync.js?v=140'));
- assert.ok(sw.includes('study-os-shell-v140'));
- assert.ok(sw.includes('cloud-sync.js?v=140'));
+ assert.ok(html.includes('dashboard-v106.js?v=141'));
+ assert.ok(html.includes('cloud-sync.js?v=141'));
+ assert.ok(sw.includes('study-os-shell-v141'));
+ assert.ok(sw.includes('cloud-sync.js?v=141'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
- assert.ok(sw.includes('dashboard-v106.js?v=140'));
- assert.ok(cloud.includes('sw.js?v=140'));
+ assert.ok(sw.includes('dashboard-v106.js?v=141'));
+ assert.ok(cloud.includes('sw.js?v=141'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
 });
@@ -92,25 +92,38 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
  assert.match(cloud,/if \(adminPanel\) adminPanel\.hidden = false/);
  assert.match(navigationCss,/v138-management-shell/);
  assert.match(navigationCss,/v138-action-label/);
- assert.ok(sw.includes('study-os-shell-v140'));
+ assert.ok(sw.includes('study-os-shell-v141'));
  assert.ok(sw.includes('study-os-navigation-v138.js?v=138'));
  assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
- assert.ok(sw.includes('dashboard-v106.js?v=140'));
- assert.ok(cloud.includes('sw.js?v=140'));
+ assert.ok(sw.includes('dashboard-v106.js?v=141'));
+ assert.ok(cloud.includes('sw.js?v=141'));
 });
 
 
-test('v140 restores Music to the end of the navigation rail and keeps Cloud and Management in the header',()=>{
- assert.doesNotMatch(dashboard,/\{id:"music",/);
- assert.doesNotMatch(dashboard,/const music=mount\("v139Music"/);
- assert.match(media,/nav\.insertBefore\(musicButton,\s*railBottom\s*\|\|\s*null\)/);
- assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
- assert.doesNotMatch(media,/classList\.add\('ui-more-music'\)/);
- assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
- assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
+
+
+test('v141 presents Cloud and Management as dashboard modules and Music in Quick Access',()=>{
+ const navigation=read('study-os-navigation-v141.css');
+ assert.match(dashboard,/\["cloud","assets-v106\/tile-cloud\.svg"/);
+ assert.match(dashboard,/\["admin","assets-v106\/tile-admin\.svg"/);
+ assert.match(dashboard,/data-v106-route="music" class="v141-music-access"/);
+ assert.match(dashboard,/cloud\.remove\(\)/);
+ assert.match(dashboard,/management\.remove\(\)/);
+ assert.match(navigation,/#studyOS \.v106-rail[\s\S]*?display:none!important/);
+ assert.match(navigation,/#studyOS #sTabs[\s\S]*?display:none!important/);
+ assert.match(navigation,/#v133Cloud[\s\S]*?display:none!important/);
+ assert.match(navigation,/#studyOS \.scontent[\s\S]*?padding:16px/);
+ assert.ok(html.includes('study-os-navigation-v141.css?v=141'));
+ assert.ok(sw.includes("'./study-os-navigation-v141.css?v=141'"));
+ assert.match(sw,/study-os-shell-v141/);
+});
+
+test('v141 Cloud opener reveals both the workspace and the moved panel',()=>{
  assert.match(cloud,/var workspace = ensureCloudWorkspace\(\)/);
+ assert.match(cloud,/var mount = byId\('sosCloudWorkspaceMount'\)/);
  assert.match(cloud,/workspace\.hidden = false/);
- assert.match(cloud,/#sosCloudWorkspace\{[\s\S]*?z-index:1009000/);
- assert.match(cloud,/sw\.js\?v=140/);
- assert.match(sw,/study-os-shell-v140/);
+ assert.match(cloud,/panel\.hidden = false/);
+ assert.match(cloud,/workspace\.style\.removeProperty\('display'\)/);
+ assert.match(cloud,/panel\.style\.removeProperty\('display'\)/);
+ assert.match(cloud,/sw\.js\?v=141/);
 });
