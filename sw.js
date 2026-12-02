@@ -1,4 +1,5 @@
 const CACHE = 'study-os-shell-v138';
+// v140: refresh the existing shell cache with the restored Music placement and independent Cloud workspace.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
 const SHELL = [
