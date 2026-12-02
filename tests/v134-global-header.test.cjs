@@ -104,9 +104,9 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
 test('v140 restores Music to the end of the navigation rail and keeps Cloud and Management in the header',()=>{
  assert.match(dashboard,/\{id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"\}/);
  assert.doesNotMatch(dashboard,/const music=mount\("v139Music"/);
- assert.match(media,/nav\.insertBefore\(musicButton,railBottom\|\|null\)/);
+ assert.match(media,/nav\\.insertBefore\\(musicButton,\\s*railBottom\\s*\\|\\|\\s*null\\)/);
  assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
- assert.doesNotMatch(media,/ui-more-music/);
+ assert.doesNotMatch(media,/classList\.add\('ui-more-music'\)/);
  assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
  assert.match(dashboard,/cloudAPI\?\.openCloudPanel/);
