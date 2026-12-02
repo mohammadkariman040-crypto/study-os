@@ -46,6 +46,6 @@ test('offline shell, cloud registration and the manifest share v120 while retain
   const shellVersion=Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/)||[])[1]||0);
   const registrationVersion=Number((cloud.match(/sw\.js\?v=(\d+)/)||[])[1]||0);
   assert.ok(shellVersion>=124);assert.equal(registrationVersion,shellVersion);
-  assert.ok(sw.includes('study-os-v115-repair.css?v=116'));assert.ok(sw.includes('cloud-sync.js?v=141'));
+  assert.ok(sw.includes('study-os-v115-repair.css?v=116'));assert.ok(sw.includes('cloud-sync.js?v=142'));
 });
 test('dashboard still refreshes data without a full DOM rebuild each minute',()=>{assert.ok(dashboard.includes('function refreshDashboard()'));assert.ok(dashboard.includes('function stopLiveTimers()'));});
