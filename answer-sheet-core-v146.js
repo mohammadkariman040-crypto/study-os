@@ -211,6 +211,8 @@ function deleteSubtest(id){const e=activeExam()?.exam,st=(e?.subtests||[]).find(
 function renderStats(){
  const x=activeExam();if(!x)return;const e=x.exam, qs=scopedQuestions(e), answers=qs.filter(q=>q.answer!=null).length, blank=qs.length-answers;
  $('answeredStat').textContent=fa(answers);$('blankStat').textContent=fa(blank);
+ const progressPercent=qs.length?Math.round(answers/qs.length*100):0,progress=$('examProgress');
+ if(progress){progress.setAttribute('aria-valuenow',String(progressPercent));const fill=$('examProgressFill'),label=$('examProgressLabel');if(fill)fill.style.width=progressPercent+'%';if(label)label.textContent=answers===0?'برای شروع، یک سؤال کافی است.':answers===qs.length?'همهٔ سؤال‌ها پاسخ داده شدند؛ حالا می‌توانی نتیجه را بررسی کنی.':`${fa(answers)} از ${fa(qs.length)} سؤال را پیش بردی.`;}
  const keyed=qs.filter(q=>q.key!=null);
  if(keyed.length){const correct=qs.filter(q=>q.key!=null&&q.answer===q.key).length;const wrong=qs.filter(q=>q.key!=null&&q.answer!=null&&q.answer!==q.key).length;
  // Percentage is standard +3/-1 scaled by 4, out of all keyed questions.
