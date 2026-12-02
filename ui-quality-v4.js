@@ -24,8 +24,10 @@
       backdrop?.setAttribute('aria-hidden', 'true');
       moreToggle?.setAttribute('aria-expanded', 'false');
       const cloudPanel = byId('sosCloudPanel');
+      const cloudWorkspace = byId('sosCloudWorkspace');
       const cloudPill = byId('sosCloudPill');
       if (cloudPanel) cloudPanel.hidden = true;
+      if (cloudWorkspace) cloudWorkspace.hidden = true;
       cloudPill?.setAttribute('aria-expanded', 'false');
     };
 
