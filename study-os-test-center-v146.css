@@ -29,8 +29,8 @@
  #questions .question{padding:9px}
 }
 @media(max-width:600px){
- html.sos-device-phone #questions .daily-test-mark{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
- html.sos-device-phone #questions .q-head{min-height:38px!important}
+ html.sos-device-phone #questions .daily-test-mark{flex-basis:44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+ html.sos-device-phone #questions .q-head{min-height:46px!important}
  html.sos-device-phone #dailyTestPanel{padding:9px!important}
  html.sos-device-phone #dailyTestHistory{max-height:28dvh}
 }
@@ -38,3 +38,19 @@
  #questions .daily-test-mark{transition:none!important}
  #questions .daily-test-mark:hover{transform:none}
 }
+
+/* A quiet progress cue: visible feedback without adding another dashboard card. */
+#examProgress{display:grid;grid-template-columns:minmax(70px,1fr) auto;align-items:center;gap:10px;margin:-5px 0 14px;padding:0 2px;color:var(--muted);font-size:.76rem;font-weight:600}
+.exam-progress-track{height:5px;overflow:hidden;border-radius:99px;background:var(--line)}
+#examProgressFill{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--good));transition:width .24s ease}
+#examProgressLabel{white-space:nowrap;text-align:left}
+#examArea .stats .stat{min-width:0}
+#answerWorkspace{border:1px solid color-mix(in srgb,var(--line) 78%,transparent);border-radius:17px;padding:10px;background:color-mix(in srgb,var(--card) 92%,var(--accent2))}
+#questions .question{border-radius:13px;transition:border-color .16s ease,box-shadow .16s ease}
+#questions .question:focus-within{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 10%,transparent)}
+@media(max-width:600px){
+ #examProgress{grid-template-columns:1fr;gap:6px;margin:-3px 0 12px}
+ #examProgressLabel{text-align:right;white-space:normal}
+ #answerWorkspace{padding:7px;border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){#examProgressFill{transition:none}}
