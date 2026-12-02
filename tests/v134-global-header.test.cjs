@@ -91,22 +91,22 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
  assert.match(cloud,/if \(adminPanel\) adminPanel\.hidden = false/);
  assert.match(navigationCss,/v138-management-shell/);
  assert.match(navigationCss,/v138-action-label/);
- assert.ok(sw.includes('study-os-shell-v138'));
+ assert.ok(sw.includes('study-os-shell-v140'));
  assert.ok(sw.includes('study-os-navigation-v138.js?v=138'));
  assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
- assert.ok(sw.includes('dashboard-v106.js?v=138'));
- assert.ok(cloud.includes('sw.js?v=138'));
+ assert.ok(sw.includes('dashboard-v106.js?v=140'));
+ assert.ok(cloud.includes('sw.js?v=140'));
 });
 
 
 test('v140 restores Music at the end of the rail and opens Cloud directly from the header',()=>{
  assert.match(dashboard,/\{id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"\}/);
- assert.match(dashboard,/id === "music"[\\s\\S]*?media\\.openPanel\\(\)/);
- assert.doesNotMatch(dashboard,/const music=mount\\("v139Music"/);
- assert.match(dashboard,/cloud\\.onclick=\\(\\)=>\\{/);
- assert.match(dashboard,/api\\.openCloudPanel\\(\\)/);
- assert.match(cloud,/if \\(!byId\\('sosCloudPanel'\\)\\)[\\s\\S]*?buildUI\\(\\)/);
- assert.match(cloud,/panel\\.style\\.setProperty\\('z-index', '100800', 'important'\\)/);
- assert.match(cloud,/sw\\.js\\?v=140/);
+ assert.match(dashboard,/id === "music"[\s\S]*?media\.openPanel\(\)/);
+ assert.doesNotMatch(dashboard,/const music=mount\("v139Music"/);
+ assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
+ assert.match(dashboard,/cloudAPI\?\.openCloudPanel/);
+ assert.match(cloud,/if \(!byId\('sosCloudPanel'\)\)[\s\S]*?buildUI\(\)/);
+ assert.match(cloud,/panel\.style\.setProperty\('z-index', '100800', 'important'\)/);
+ assert.match(cloud,/sw\.js\?v=140/);
  assert.match(sw,/study-os-shell-v140/);
 });
