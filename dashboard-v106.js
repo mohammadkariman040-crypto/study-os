@@ -31,6 +31,7 @@
     {id:"review",tab:"review",icon:"✦",fa:"مرور",en:"Review",group:"study"},
     {id:"settings",icon:"⚙",fa:"تنظیمات و پشتیبانی",en:"Settings & Support",group:"tools"},
     {id:"assistant",tab:"assistant",icon:"✧",fa:"هوش مصنوعی",en:"AI Assistant",group:"tools"},
+    {id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"},
     {id:"reports",tab:"reports",icon:"▥",fa:"گزارش‌ها",en:"Reports",group:"tools"},
     {id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"},
     
@@ -158,7 +159,7 @@
       }
       return;
     }
-    if (id === "music") { route="music"; $("v93MusicNavButton")?.click(); return; }
+    if (id === "music") { route="music"; const media=window.StudyOSMediaV93; if(typeof media?.openPanel==="function" && media.openPanel())return; $("v93MusicNavButton")?.click(); return; }
     if (id === "reports" || id === "planner" || id === "tasks" || id === "stopwatch" || id === "review" || id === "calendar" || id === "manual" || id === "assistant") {
       if(!document.body.classList.contains("study-os-active-v63"))$("studyOSBtn")?.click();
       route="native";
