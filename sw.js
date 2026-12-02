@@ -1,5 +1,5 @@
 const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
-const ACTIVE_CACHE = 'study-os-shell-v145';
+const ACTIVE_CACHE = 'study-os-shell-v146';
 // v145: refine Liquid Glass across the Study OS shell and test workspace; enabled by default with a Settings opt-out.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
@@ -25,7 +25,8 @@ const SHELL = [
   './ui-quality-v3.js?v=3',
   './ui-quality-v4.js?v=140',
   './ui-quality-v6.js?v=6',
-  './answer-sheet-core-v122.js?v=122',
+  './answer-sheet-core-v146.js?v=146',
+  './study-os-test-center-v146.css?v=146',
   './study-space-core-v122.js?v=122',
   './study-os-ui-controls-v122.js?v=122',
   './study-os-ui-late-v122.js?v=122',
