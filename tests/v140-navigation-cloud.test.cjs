@@ -35,7 +35,7 @@ test('v140 opens Cloud as a separate full workspace and switches cleanly from Ma
  assert.match(cloud,/if \(!open && workspace\) workspace\.hidden = true/);
  assert.match(media,/cloudWorkspace\.hidden = true/);
  assert.match(cloud,/if \(!byId\('sosCloudPanel'\)\)[\s\S]*?buildUI\(\)/);
- assert.match(cloud,/sw\.js\?v=138/);
+ assert.match(cloud,/sw\.js\?v=140/);
 });
 
 test('v140 refreshes the installed offline shell without changing study data schemas',()=>{
