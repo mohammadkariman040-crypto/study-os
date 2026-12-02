@@ -23,14 +23,14 @@ test('v127 global layer is the final responsive stylesheet and cached offline',(
   assert.ok(mobile130.includes('display:none!important'));
 });
 
-test('primary navigation removes duplicate cloud, music and admin destinations without deleting their integrations',()=>{
+test('primary navigation keeps Music in the rail and Cloud in the header without deleting integrations',()=>{
   const nav=js.slice(js.indexOf('const nav = ['),js.indexOf('const quoteSet'));
   for(const id of ['home','library','test','planner','calendar','tasks','stopwatch','review','settings','assistant','reports'])assert.ok(nav.includes('id:"'+id+'"')||nav.includes('tab:"'+id+'"'),id);
   assert.ok(nav.includes('id:"music"'),'music must remain at the end of the rail');
   assert.ok(!nav.includes('id:"cloud"'),'cloud remains a header action');
   assert.ok(nav.includes('id:"admin"'));
   const media=read('ui-quality-v4.js');
-  assert.match(media,/nav\.insertBefore\(musicButton,railBottom\|\|null\)/);
+  assert.match(media,/nav\\.insertBefore\\(musicButton,\\s*railBottom\\s*\\|\\|\\s*null\\)/);
   assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
   assert.ok(js.includes('openAdminConsole'));
   assert.ok(js.includes('sosCloudPill'));
