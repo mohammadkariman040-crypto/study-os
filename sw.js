@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v138';
+const CACHE = 'study-os-shell-v140';
 // v140: reinstall this shell so the updated Cloud workspace and media integration replace stale cached scripts.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
@@ -13,7 +13,7 @@ const SHELL = [
   './app-icon-v106.svg?v=120',
   './study-os-mark.svg?v=120',
   './study-os-wordmark-banner.svg?v=120',
-  './cloud-sync.js?v=137',
+  './cloud-sync.js?v=140',
   './ui-redesign-v1.js?v=1',
   './ui-quality-v2.js?v=2',
   './ui-quality-v3.js?v=3',
@@ -55,7 +55,7 @@ const SHELL = [
   './study-os-polish-v137.css?v=137',
 
 
-  './dashboard-v106.js?v=138',
+  './dashboard-v106.js?v=140',
   './study-os-navigation-v138.js?v=138',
   './study-os-v115-repair.css?v=116',
   './study-os-v115-repair.js?v=115',
