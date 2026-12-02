@@ -1391,6 +1391,8 @@
       var panel = byId('sosCloudPanel');
       if (!panel) return false;
       var workspace = ensureCloudWorkspace();
+      var management = byId('sosManagementWorkspace');
+      if (management) management.hidden = true;
       showPanel(true);
       panel.hidden = false;
       panel.removeAttribute('hidden');
