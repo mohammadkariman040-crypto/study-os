@@ -1,5 +1,5 @@
 const CACHE = 'study-os-shell-v141';
-// v140: reinstall this shell so the updated Cloud workspace and media integration replace stale cached scripts.
+// v141: install the dashboard-first navigation and repaired Cloud workspace so the updated Cloud workspace and media integration replace stale cached scripts.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
 const SHELL = [
