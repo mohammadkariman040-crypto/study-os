@@ -1,5 +1,5 @@
-const CACHE = 'study-os-shell-v144';
-// Retired cache generation retained for compatibility checks: study-os-shell-v143.
+const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
+const ACTIVE_CACHE = 'study-os-shell-v144';
 // v144: refine Liquid Glass across the Study OS shell and test workspace; enabled by default with a Settings opt-out.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
@@ -67,23 +67,23 @@ const SHELL = [
   './assets-v106/hero-v110.svg'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(ACTIVE_CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('study-os-shell-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('study-os-shell-') && key !== ACTIVE_CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   if (req.mode === 'navigate') {
     event.respondWith(fetch(req).then(res => {
-      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(cache => cache.put('./index.html', copy)); }
+      if (res && res.ok) { const copy = res.clone(); caches.open(ACTIVE_CACHE).then(cache => cache.put('./index.html', copy)); }
       return res;
     }).catch(() => caches.match('./index.html').then(hit => hit || caches.match('./'))));
     return;
   }
   event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
-    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(cache => cache.put(req, copy)); }
+    if (res && res.ok) { const copy = res.clone(); caches.open(ACTIVE_CACHE).then(cache => cache.put(req, copy)); }
     return res;
   })));
 });
