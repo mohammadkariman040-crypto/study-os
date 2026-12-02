@@ -27,7 +27,7 @@ test('v127 global layer is the final responsive stylesheet and cached offline',(
 test('primary navigation keeps Music in the rail and Cloud in the header without deleting integrations',()=>{
   const nav=js.slice(js.indexOf('const nav = ['),js.indexOf('const quoteSet'));
   for(const id of ['home','library','test','planner','calendar','tasks','stopwatch','review','settings','assistant','reports'])assert.ok(nav.includes('id:"'+id+'"')||nav.includes('tab:"'+id+'"'),id);
-  assert.ok(nav.includes('id:"music"'),'music must remain at the end of the rail');
+  assert.ok(!nav.includes('id:"music"'),'Music is a dedicated rail control, not a dashboard route');
   assert.ok(!nav.includes('id:"cloud"'),'cloud remains a header action');
   assert.ok(nav.includes('id:"admin"'));
   assert.match(media,/nav\.insertBefore\(musicButton,\s*railBottom\s*\|\|\s*null\)/);
