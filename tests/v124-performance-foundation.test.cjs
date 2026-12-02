@@ -20,7 +20,7 @@ const cacheVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) |
 const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
 
 const scriptOrder = [
-  'answer-sheet-core-v122.js?v=122',
+  'answer-sheet-core-v146.js?v=146',
   'study-space-core-v122.js?v=122',
   'study-os-ui-controls-v122.js?v=122',
   'cloud-sync.js?v=142',
