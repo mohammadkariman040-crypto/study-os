@@ -53,7 +53,8 @@ const SHELL = [
   './study-os-navigation-v138.css?v=138',
   './study-os-polish-v137.css?v=137',
 
-  './dashboard-v106.js?v=138',
+  './study-os-v93.js?v=139',
+  './dashboard-v106.js?v=139',
   './study-os-navigation-v138.js?v=138',
   './study-os-v115-repair.css?v=116',
   './study-os-v115-repair.js?v=115',
