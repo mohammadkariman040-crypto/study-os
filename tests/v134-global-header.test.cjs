@@ -20,9 +20,9 @@ test('v137 keeps the main Study OS header mounted globally across workspace and 
 });
 
 test('v137 cloud and management actions open their own panels instead of toggling a hidden floating button',()=>{
- assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
+ assert.match(dashboard,/cloud\.onclick=\(\)=>\{/);
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
- assert.match(dashboard,/typeof cloudAPI\?\.openCloudPanel === "function"/);
+ assert.match(dashboard,/typeof api\?\.openCloudPanel==="function" && api\.openCloudPanel\(\)/);
  assert.match(dashboard,/typeof cloudAPI\?\.openAdminConsole === "function"/);
  assert.match(dashboard,/Management is still initializing/);
  assert.match(cloud,/openCloudPanel:\s*function\s*\(\)/);
@@ -45,13 +45,13 @@ test('v137 polishes the mobile exam drawer and moves desktop content inward from
 
 test('v137 loads and precaches the current global header assets without changing study storage keys',()=>{
  assert.ok(html.includes('study-os-polish-v137.css?v=137'));
- assert.ok(html.includes('dashboard-v106.js?v=138'));
- assert.ok(html.includes('cloud-sync.js?v=137'));
- assert.ok(sw.includes('study-os-shell-v138'));
- assert.ok(sw.includes('cloud-sync.js?v=137'));
+ assert.ok(html.includes('dashboard-v106.js?v=140'));
+ assert.ok(html.includes('cloud-sync.js?v=140'));
+ assert.ok(sw.includes('study-os-shell-v140'));
+ assert.ok(sw.includes('cloud-sync.js?v=140'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
- assert.ok(sw.includes('dashboard-v106.js?v=138'));
- assert.ok(cloud.includes('sw.js?v=138'));
+ assert.ok(sw.includes('dashboard-v106.js?v=140'));
+ assert.ok(cloud.includes('sw.js?v=140'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
 });
@@ -96,4 +96,17 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
  assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
  assert.ok(sw.includes('dashboard-v106.js?v=138'));
  assert.ok(cloud.includes('sw.js?v=138'));
+});
+
+
+test('v140 restores Music at the end of the rail and opens Cloud directly from the header',()=>{
+ assert.match(dashboard,/\{id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"\}/);
+ assert.match(dashboard,/id === "music"[\\s\\S]*?media\\.openPanel\\(\)/);
+ assert.doesNotMatch(dashboard,/const music=mount\\("v139Music"/);
+ assert.match(dashboard,/cloud\\.onclick=\\(\\)=>\\{/);
+ assert.match(dashboard,/api\\.openCloudPanel\\(\\)/);
+ assert.match(cloud,/if \\(!byId\\('sosCloudPanel'\\)\\)[\\s\\S]*?buildUI\\(\\)/);
+ assert.match(cloud,/panel\\.style\\.setProperty\\('z-index', '100800', 'important'\\)/);
+ assert.match(cloud,/sw\\.js\\?v=140/);
+ assert.match(sw,/study-os-shell-v140/);
 });
