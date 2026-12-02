@@ -20,7 +20,7 @@ test('v127 global layer is the final responsive stylesheet and cached offline',(
   assert.match(sw,/study-os-shell-v143/);
   assert.match(cloud,/sw\.js\?v=142/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
-  assert.match(links.at(-1),/study-os-navigation-v141\.css\?v=141/);
+  assert.match(links.at(-1),/study-os-liquid-glass-v143\.css\?v=143/);
   assert.ok(mobile130.includes('display:none!important'));
   assert.ok(html.includes('study-os-navigation-v141.css?v=141'));
   assert.ok(html.includes('study-os-liquid-glass-v143.css?v=143'));
