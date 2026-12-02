@@ -568,7 +568,7 @@ function deleteSelectedSubject(){
  const removedIds=new Set(related.flatMap(b=>b.chapters.flatMap(c=>c.exams.map(e=>e.id))));
  if(removedIds.has(activeId)){stopTimer();activeId=null;$('examArea').classList.add('hidden');$('welcome').classList.remove('hidden');}
  db.subjects=db.subjects.filter(x=>x.id!==id);db.books=db.books.filter(b=>(b.subject||'other')!==id);removeExamDailyTestData(removedIds);
- persist();renderSelectors();showCategoryMessage('درس «'+subject.name+'» حذف شد.');
+ persist();renderDailyTests();renderSelectors();showCategoryMessage('درس «'+subject.name+'» حذف شد.');
 }
 function deleteSelectedBook(){
  const book=selectedBook();if(!book)return alert('منبعی برای حذف انتخاب نشده است.');
