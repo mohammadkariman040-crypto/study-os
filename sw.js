@@ -1,6 +1,6 @@
 const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
 const ACTIVE_CACHE = 'study-os-shell-v146';
-// v145: refine Liquid Glass across the Study OS shell and test workspace; enabled by default with a Settings opt-out.
+// v146: repair Test Center daily tick state and ship the responsive control layer; preserve the v145 appearance system.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
 const SHELL = [
