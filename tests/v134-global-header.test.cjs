@@ -7,6 +7,7 @@ const read=file=>fs.readFileSync(path.join(ROOT,file),'utf8');
 const dashboard=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
 const media=read('ui-quality-v4.js');
+const media=read('ui-quality-v4.js');
 const html=read('index.html');
 const css=read('study-os-polish-v134.css')+'\n'+read('study-os-polish-v136.css')+'\n'+read('study-os-polish-v137.css');
 const sw=read('sw.js');
@@ -100,11 +101,12 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
 });
 
 
-test('v140 restores Music to More > Focus and keeps Cloud and Management as separate header destinations',()=>{
- assert.doesNotMatch(dashboard,/\{id:"music",/);
+test('v140 restores Music to the end of the navigation rail and keeps Cloud and Management in the header',()=>{
+ assert.match(dashboard,/\{id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"\}/);
  assert.doesNotMatch(dashboard,/const music=mount\("v139Music"/);
- assert.match(media,/focusSlot\.appendChild\(musicButton\)/);
- assert.match(media,/ui-more-music/);
+ assert.match(media,/nav\.insertBefore\(musicButton,railBottom\|\|null\)/);
+ assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
+ assert.doesNotMatch(media,/ui-more-music/);
  assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
  assert.match(dashboard,/cloudAPI\?\.openCloudPanel/);
