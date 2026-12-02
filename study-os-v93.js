@@ -349,6 +349,6 @@ function maybeNotify(){
 }
 function addDaysISO(iso,days){const [y,m,d]=String(iso||'').split('-').map(Number);if(!y)return '';const date=gDate(y,m,d);date.setDate(date.getDate()+days);return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`}
 function readLedger(){try{return JSON.parse(localStorage.getItem(LOCAL_REMINDER_KEY)||'{}')}catch{return {}}}function writeLedger(x){try{localStorage.setItem(LOCAL_REMINDER_KEY,JSON.stringify(x))}catch{}}
-function install(){initData();mountNav();moveSidebarClose();bindExternalTestsCount();appendStyles();mountMusic();window.StudyOSMediaV93={prefs:()=>mediaPrefs,duck:duckMusic,playAlert:()=>API.playChime?.()};API.renderTab=renderTab;maybeNotify();reminderTimer=setInterval(()=>{if(!document.hidden)maybeNotify()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeNotify()});}
+function install(){initData();mountNav();moveSidebarClose();bindExternalTestsCount();appendStyles();mountMusic();window.StudyOSMediaV93={prefs:()=>mediaPrefs,duck:duckMusic,playAlert:()=>API.playChime?.(),openPanel:()=>{const button=$('v93MusicNavButton');if(!button)return false;button.click();return true;}};API.renderTab=renderTab;maybeNotify();reminderTimer=setInterval(()=>{if(!document.hidden)maybeNotify()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeNotify()});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();
