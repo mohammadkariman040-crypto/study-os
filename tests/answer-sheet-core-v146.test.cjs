@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const core = fs.readFileSync('answer-sheet-core-v146.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('study-os-test-center-v146.css', 'utf8');
+const glass = fs.readFileSync('study-os-liquid-glass-v145.css', 'utf8');
 
 function extract(name, nextName) {
   const start = core.indexOf('function ' + name + '(');
@@ -101,5 +102,5 @@ test('daily tick controls expose their actual state and remain visible on touch 
   assert.match(css, /@media\(max-width:600px\)/);
   assert.match(css, /:focus-visible/);
   assert.match(html, /answer-sheet-core-v146\.js\?v=146/);
-  assert.match(html, /study-os-test-center-v146\.css\?v=146/);
+  assert.match(glass, /study-os-test-center-v146\.css\?v=146/);
 });
