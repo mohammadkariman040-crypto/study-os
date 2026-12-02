@@ -47,12 +47,12 @@ test('v137 polishes the mobile exam drawer and moves desktop content inward from
 test('v137 loads and precaches the current global header assets without changing study storage keys',()=>{
  assert.ok(html.includes('study-os-polish-v137.css?v=137'));
  assert.ok(html.includes('dashboard-v106.js?v=141'));
- assert.ok(html.includes('cloud-sync.js?v=146'));
+ assert.ok(html.includes('cloud-sync.js?v=142'));
  assert.ok(sw.includes('study-os-shell-v143'));
- assert.ok(sw.includes('cloud-sync.js?v=146'));
+ assert.ok(sw.includes('cloud-sync.js?v=142'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
  assert.ok(sw.includes('dashboard-v106.js?v=141'));
- assert.ok(cloud.includes('sw.js?v=146'));
+ assert.ok(cloud.includes('sw.js?v=143'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
 });
@@ -96,7 +96,7 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
  assert.ok(sw.includes('study-os-navigation-v138.js?v=138'));
  assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
  assert.ok(sw.includes('dashboard-v106.js?v=141'));
- assert.ok(cloud.includes('sw.js?v=146'));
+ assert.ok(cloud.includes('sw.js?v=143'));
 });
 
 
