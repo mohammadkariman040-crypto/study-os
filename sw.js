@@ -1,4 +1,4 @@
-const CACHE = 'study-os-shell-v142';
+const CACHE = 'study-os-shell-v143';
 // v142: repair Management workspace visibility through the shared Cloud workspace so the updated Cloud workspace and media integration replace stale cached scripts.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
@@ -14,6 +14,8 @@ const SHELL = [
   './study-os-mark.svg?v=120',
   './study-os-wordmark-banner.svg?v=120',
   './cloud-sync.js?v=142',
+  './study-os-liquid-glass-v143.css?v=143',
+  './study-os-liquid-glass-v143.js?v=143',
   './ui-redesign-v1.js?v=1',
   './ui-quality-v2.js?v=2',
   './ui-quality-v3.js?v=3',
