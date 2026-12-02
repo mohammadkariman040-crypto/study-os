@@ -11,8 +11,8 @@
 .v134-global-topbar #v133Cloud:hover,.v134-global-topbar #v133Management:hover{background:rgba(255,255,255,.105)!important;}
 #sosManagementWorkspace[hidden]{display:none!important;}
 #sosManagementWorkspace{
- position:fixed!important;inset:0!important;z-index:1010000!important;display:grid!important;place-items:center!important;
- padding:calc(88px + env(safe-area-inset-top,0px)) 18px 22px!important;
+ position:fixed!important;inset:var(--v134-global-offset,82px) 0 0 0!important;z-index:1010000!important;display:grid!important;place-items:center!important;
+ padding:14px 18px 22px!important;
  background:rgba(4,10,20,.72)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
  direction:rtl!important;overflow:auto!important;
 }
