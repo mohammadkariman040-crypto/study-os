@@ -14,13 +14,13 @@ const css=read('study-os-refresh-v127.css');
 const mobile130=read('study-os-polish-v134.css');
 const sw=read('sw.js');
 
-test('v127 global layer is the final responsive stylesheet and cached offline',()=>{
+test('v127 global layer remains cached before the focused Test Center override',()=>{
   assert.ok(html.includes('./study-os-refresh-v127.css?v=127'));
   assert.ok(sw.includes("'./study-os-refresh-v127.css?v=127'"));
   assert.match(sw,/study-os-shell-v143/);
   assert.match(cloud,/sw\.js\?v=143/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
-  assert.match(links.at(-1),/study-os-liquid-glass-v143\.css\?v=143/);
+  assert.match(links.at(-1),/study-os-test-center-v146\.css\?v=146/);
   assert.ok(mobile130.includes('display:none!important'));
   assert.ok(html.includes('study-os-navigation-v141.css?v=141'));
   assert.ok(html.includes('study-os-liquid-glass-v143.css?v=143'));
