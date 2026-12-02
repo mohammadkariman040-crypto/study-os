@@ -150,13 +150,9 @@
     if (id === "cloud") {
       route="cloud"; setPageTheme("cloud");
       const cloudAPI=window.StudyOSCloudV108;
-      if (typeof cloudAPI?.openCloudPanel === "function") {
-        cloudAPI.openCloudPanel();
-      } else {
-        const panel=$("sosCloudPanel"),pill=$("sosCloudPill");
-        if(panel){panel.hidden=false;panel.scrollTop=0;pill?.setAttribute("aria-expanded","true");}
-        else pill?.click();
-      }
+      if (typeof cloudAPI?.openCloudPanel === "function" && cloudAPI.openCloudPanel()) return;
+      const note=$("sosCloudNote");
+      if(note) note.textContent=tr("فضای ابری آماده نشد. صفحه را تازه‌سازی کن و دوباره امتحان کن.","Cloud Space could not be initialized. Refresh and try again.");
       return;
     }
     if (id === "music") { route="music"; const media=window.StudyOSMediaV93; if(typeof media?.openPanel==="function" && media.openPanel())return; $("v93MusicNavButton")?.click(); return; }
@@ -234,19 +230,9 @@
     if(!managementLabel){managementLabel=document.createElement("span");managementLabel.className="v138-action-label";management.appendChild(managementLabel);}
     managementLabel.textContent=tr("مدیریت","Management");
     management.onclick=()=>go("admin");
-
-    const music=mount("v139Music",()=>{
-      const node=document.createElement("button");
-      node.type="button";node.id="v139Music";node.className="os-icon-btn v133-top-action v139-music-action";
-      node.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="v138-action-label"></span>';
-      return node;
-    });
-    music.title=tr("موسیقی","Music");
-    music.setAttribute("aria-label",music.title);
-    let musicLabel=music.querySelector(".v138-action-label");
-    if(!musicLabel){musicLabel=document.createElement("span");musicLabel.className="v138-action-label";music.appendChild(musicLabel);}
-    musicLabel.textContent=tr("موسیقی","Music");
-    music.onclick=()=>go("music");
+    // v141: these destinations now live in the dashboard module grid, not the global header.
+    cloud.remove();
+    management.remove();
 
     const notice=mount("v106Notifications",()=>{
       const node=document.createElement("button");node.type="button";node.id="v106Notifications";node.className="os-icon-btn v106-top-action";node.textContent="♧";return node;
@@ -316,7 +302,7 @@
     const quote=dailyQuote();
     const planRows=renderPlanRows(s.plans);
     const taskRows=renderTaskRows(s.tasks);
-    const moduleIcons={test:"▣",library:"▤",stopwatch:"◷",planner:"▦",calendar:"▧",tasks:"☷",review:"✦",assistant:"✧",reports:"▥"};
+    const moduleIcons={test:"▣",library:"▤",stopwatch:"◷",planner:"▦",calendar:"▧",tasks:"☷",review:"✦",assistant:"✧",reports:"▥",cloud:"☁",admin:"⌘"};
     const cards=[
       ["test","assets-v106/tile-test-center-v108.svg",tr("مرکز آزمون","Test Center"),tr("پاسخ‌برگ و آزمون‌ها","Answer sheet & exams"),"blue"],
       ["library","assets-v106/tile-library-v108.svg",tr("کتابخانه","Library"),tr("منابع و فصل‌های تو","Your books & chapters"),"violet"],
@@ -326,7 +312,9 @@
       ["tasks","assets-v106/tile-tasks.svg",tr("کارها","Tasks"),tr("پیگیری و انجام کارها","Track what matters"),"indigo"],
       ["review","assets-v106/tile-review.svg",tr("مرور","Review"),tr("بازبینی و تثبیت یادگیری","Review and reinforce"),"violet"],
       ["assistant","assets-v106/tile-assistant.svg",tr("دستیار مطالعه","Study assistant"),tr("کمک برای فهم و یادگیری","Help with understanding & learning"),"violet"],
-      ["reports","assets-v106/tile-reports.svg",tr("گزارش‌ها","Reports"),tr("تحلیل روند پیشرفت","Progress analytics"),"blue"]
+      ["reports","assets-v106/tile-reports.svg",tr("گزارش‌ها","Reports"),tr("تحلیل روند پیشرفت","Progress analytics"),"blue"],
+      ["cloud","assets-v106/tile-cloud.svg",tr("فضای ابری","Cloud Space"),tr("حساب، اتصال و همگام‌سازی دستگاه‌ها","Account, connection & device sync"),"cyan"],
+      ["admin","assets-v106/tile-admin.svg",tr("مدیریت","Management"),tr("مدیریت حساب‌ها و دسترسی‌ها","Accounts, requests & permissions"),"indigo"]
     ];
     const statLabels=[
       [fmtTime(s.seconds),tr("زمان مطالعه امروز","Study time today"),"◷","cyan"],
@@ -358,7 +346,7 @@
           '</article>'+
           '<article class="v106-panel v106-inspiration"><header><span class="v106-panel-icon">☼</span><div><h2>'+tr("انگیزه امروز","Daily inspiration")+'</h2><small>'+tr("یک پیام تازه برای امروز","A fresh thought for today")+'</small></div></header><div class="v106-inspiration-art"><img src="assets-v106/daily-motivation.svg" alt="" loading="lazy" decoding="async"><div>'+quote[fa()?0:1]+'</div><small class="v130-quote-author">— '+esc(quote[2])+'</small></div><footer><span>'+tr("هر روز، یک نگاه تازه","A new perspective every day")+'</span></footer></article>'+
         '</section>'+
-        '<footer class="v106-quick-access"><b>'+tr("دسترسی سریع","Quick access")+'</b><button type="button" data-v106-quick="notes">▤ '+tr("یادداشت‌ها","Notes")+'</button><button type="button" data-v106-quick="focus">✧ '+tr("حالت تمرکز","Focus mode")+'</button><span><i></i>'+tr("فضای کار آماده است","Workspace ready")+'</span></footer>'+
+        '<footer class="v106-quick-access"><b>'+tr("دسترسی سریع","Quick access")+'</b><button type="button" data-v106-quick="notes">▤ '+tr("یادداشت‌ها","Notes")+'</button><button type="button" data-v106-quick="focus">✧ '+tr("حالت تمرکز","Focus mode")+'</button><button type="button" data-v106-route="music" class="v141-music-access"><img src="assets-v106/tile-music.svg" alt="" width="24" height="18"><span>'+tr("موسیقی","Music")+'</span></button><span><i></i>'+tr("فضای کار آماده است","Workspace ready")+'</span></footer>'+
       '</section>';
     bindDashboard();
     updateClock();
@@ -597,7 +585,7 @@
   function renderSettings() {
     const panel=$("sPanel"); if(!panel)return;
     route="settings";setActive("settings");setPageTheme("settings");
-    panel.innerHTML='<section class="v108-settings v106-library"><header><div><small>'+tr("مرکز تنظیمات","CONTROL CENTER")+'</small><h1>'+tr("تنظیمات و پشتیبانی","Settings & Support")+'</h1><p>'+tr("همه‌ی تنظیمات مهم، پشتیبان‌ها و راهنمای سامانه در یک جای مرتب.","Your preferences, backups and help in one organized place.")+'</p></div><img src="study-os-four-drops.svg?v=120" alt="" width="72" height="72"></header><div class="v108-settings-grid"><section class="v108-settings-card"><span class="v108-settings-icon">◐</span><div><b>'+tr("نمایش و ظاهر","Display & appearance")+'</b><small>'+tr("حالت روشن/تاریک و قلم نوشتار","Light/dark mode and typography")+'</small></div><button type="button" data-v108-setting="theme">'+tr("پوسته","Theme")+'</button><button type="button" data-v108-setting="font">'+tr("قلم و نوشتار","Typography")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">文</span><div><b>'+tr("زبان سامانه","Workspace language")+'</b><small>'+tr("تغییر یکپارچه‌ی زبان و جهت نوشتار","Change the entire interface language and direction")+'</small></div><button type="button" data-v108-setting="language">'+tr("تغییر زبان","Change language")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">↥</span><div><b>'+tr("پشتیبان و بازیابی","Backup & recovery")+'</b><small>'+tr("خروجی کامل اطلاعات و بازیابی امن","Export all records and safely restore a backup")+'</small></div><button type="button" data-v108-setting="export">'+tr("ساخت پشتیبان","Create backup")+'</button><button type="button" data-v108-setting="restore">'+tr("بازیابی پشتیبان","Restore backup")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">☁</span><div><b>'+tr("حساب و فضای ابری","Account & cloud")+'</b><small>'+tr("ورود، وضعیت اتصال و همگام‌سازی دستگاه‌ها","Sign-in, connection and device sync")+'</small></div><button type="button" data-v108-setting="cloud">'+tr("بازکردن فضای ابری","Open cloud space")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">ⓘ</span><div><b>'+tr("راهنما و پشتیبانی","Help & support")+'</b><small>'+tr("راهنمای استفاده، نگهداری داده و گزارش مشکل","Usage, data safety and issue reporting")+'</small></div><p>'+tr("اطلاعات آزمون و مطالعه روی همین دستگاه ذخیره می‌شود و همگام‌سازی ابری فقط با حساب تأییدشده فعال است. پیش از بازیابی، پشتیبان فعلی را دریافت کن.","Study records remain on this device; cloud sync requires an approved account. Export a backup before restoring.")+'</p></section></div></section>';
+    panel.innerHTML='<section class="v108-settings v106-library"><header><div><small>'+tr("مرکز تنظیمات","CONTROL CENTER")+'</small><h1>'+tr("تنظیمات و پشتیبانی","Settings & Support")+'</h1><p>'+tr("همه‌ی تنظیمات مهم، پشتیبان‌ها و راهنمای سامانه در یک جای مرتب.","Your preferences, backups and help in one organized place.")+'</p></div><img src="study-os-four-drops.svg?v=120" alt="" width="72" height="72"></header><div class="v108-settings-grid"><section class="v108-settings-card"><span class="v108-settings-icon">◐</span><div><b>'+tr("نمایش و ظاهر","Display & appearance")+'</b><small>'+tr("حالت روشن/تاریک و قلم نوشتار","Light/dark mode and typography")+'</small></div><button type="button" data-v108-setting="theme">'+tr("پوسته","Theme")+'</button><button type="button" data-v108-setting="font">'+tr("قلم و نوشتار","Typography")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">文</span><div><b>'+tr("زبان سامانه","Workspace language")+'</b><small>'+tr("تغییر یکپارچه‌ی زبان و جهت نوشتار","Change the entire interface language and direction")+'</small></div><button type="button" data-v108-setting="language">'+tr("تغییر زبان","Change language")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">↥</span><div><b>'+tr("پشتیبان و بازیابی","Backup & recovery")+'</b><small>'+tr("خروجی کامل اطلاعات و بازیابی امن","Export all records and safely restore a backup")+'</small></div><button type="button" data-v108-setting="export">'+tr("ساخت پشتیبان","Create backup")+'</button><button type="button" data-v108-setting="restore">'+tr("بازیابی پشتیبان","Restore backup")+'</button></section><section class="v108-settings-card"><span class="v108-settings-icon">ⓘ</span><div><b>'+tr("راهنما و پشتیبانی","Help & support")+'</b><small>'+tr("راهنمای استفاده، نگهداری داده و گزارش مشکل","Usage, data safety and issue reporting")+'</small></div><p>'+tr("اطلاعات آزمون و مطالعه روی همین دستگاه ذخیره می‌شود و همگام‌سازی ابری فقط با حساب تأییدشده فعال است. پیش از بازیابی، پشتیبان فعلی را دریافت کن.","Study records remain on this device; cloud sync requires an approved account. Export a backup before restoring.")+'</p></section></div></section>';
     all("[data-v108-setting]",panel).forEach(button=>button.addEventListener("click",()=>{
       const action=button.dataset.v108Setting;
       if(action==="theme")$("themeMode")?.click();
@@ -605,7 +593,7 @@
       if(action==="language"){const toggle=$("osLanguageToggleV98")||$("languageToggleV98");if(toggle)toggle.click();else toast(tr("کنترل زبان در این نسخه در دسترس نیست.","Language control is unavailable in this build."));}
       if(action==="export")$("sExport")?.click();
       if(action==="restore")$("sRestore")?.click();
-      if(action==="cloud")$("sosCloudPill")?.click();
+      
     }));
   }
   function openProfile() { go("settings"); }
@@ -673,9 +661,9 @@
       updateClock();refreshDashboard();startLiveTimers();queue();
     });
   }
-  function buildRailRefresh(){ $("v106Rail")?.remove();buildRail();setActive(route==="native"?nav.find(x=>x.tab===selectedTab())?.id||route:route); }
+  function buildRailRefresh(){ $("v106Rail")?.remove();setActive(route==="native"?nav.find(x=>x.tab===selectedTab())?.id||route:route); }
   function boot() {
-    buildTopbar();buildRail();mountExternalTestShortcut();observe();updateClock();startLiveTimers();
+    buildTopbar();$("v106Rail")?.remove();mountExternalTestShortcut();observe();updateClock();startLiveTimers();
     // v137: capture topbar actions at document level so later UI layers cannot swallow them.
     document.addEventListener("click",event=>{
       const button=event.target?.closest?.("#v133Cloud, #v133Management");

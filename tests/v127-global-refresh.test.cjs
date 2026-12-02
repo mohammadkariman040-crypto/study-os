@@ -9,6 +9,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const html=read('index.html');
 const js=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
+const media=read('ui-quality-v4.js');
 const css=read('study-os-refresh-v127.css');
 const mobile130=read('study-os-polish-v134.css');
 const sw=read('sw.js');
@@ -16,17 +17,28 @@ const sw=read('sw.js');
 test('v127 global layer is the final responsive stylesheet and cached offline',()=>{
   assert.ok(html.includes('./study-os-refresh-v127.css?v=127'));
   assert.ok(sw.includes("'./study-os-refresh-v127.css?v=127'"));
-  assert.match(sw,/study-os-shell-v138/);
-  assert.match(cloud,/sw\.js\?v=138/);
+  assert.match(sw,/study-os-shell-v142/);
+  assert.match(cloud,/sw\.js\?v=142/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
-  assert.match(links.at(-1),/study-os-polish-v137\.css\?v=137/);
+  assert.match(links.at(-1),/study-os-navigation-v141\.css\?v=141/);
   assert.ok(mobile130.includes('display:none!important'));
+  assert.ok(html.includes('study-os-navigation-v141.css?v=141'));
+  assert.ok(sw.includes("'./study-os-navigation-v141.css?v=141'"));
 });
 
-test('primary navigation removes duplicate cloud, music and admin destinations without deleting their integrations',()=>{
+test('v141 places Cloud and Management in the dashboard and Music in Quick Access',()=>{
   const nav=js.slice(js.indexOf('const nav = ['),js.indexOf('const quoteSet'));
   for(const id of ['home','library','test','planner','calendar','tasks','stopwatch','review','settings','assistant','reports'])assert.ok(nav.includes('id:"'+id+'"')||nav.includes('tab:"'+id+'"'),id);
-  for(const id of ['music','cloud'])assert.ok(!nav.includes('id:"'+id+'"'),id);assert.ok(nav.includes('id:"admin"'));
+  assert.ok(!nav.includes('id:"music"'),'Music has one Quick Access entry, not a route-rail duplicate');
+  assert.ok(!nav.includes('id:"cloud"'),'Cloud is a dashboard module, not a route-rail duplicate');
+  assert.ok(nav.includes('id:"admin"'));
+  assert.ok(js.includes('["cloud","assets-v106/tile-cloud.svg"'));
+  assert.ok(js.includes('["admin","assets-v106/tile-admin.svg"'));
+  assert.ok(js.includes('data-v106-route="music" class="v141-music-access"'));
+  assert.ok(js.includes('cloud.remove();') && js.includes('management.remove();'));
+  assert.ok(js.includes('buildTopbar();$("v106Rail")?.remove();'));
+  assert.match(media,/nav\.insertBefore\(musicButton,\s*railBottom\s*\|\|\s*null\)/);
+  assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
   assert.ok(js.includes('openAdminConsole'));
   assert.ok(js.includes('sosCloudPill'));
   assert.ok(js.includes('v93MusicNavButton'));
@@ -60,5 +72,5 @@ test('calm desktop and mobile layout reduces chrome and keeps key actions reacha
 });
 
 test('new stylesheet and reused illustrations exist in the offline-capable repository',()=>{
-  for(const asset of ['study-os-refresh-v127.css','assets-v106/hero-v110.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-assistant.svg'])assert.ok(fs.existsSync(path.join(root,asset)),asset);
+  for(const asset of ['study-os-refresh-v127.css','study-os-navigation-v141.css','assets-v106/hero-v110.svg','assets-v106/plan-plant.svg','assets-v106/daily-motivation.svg','assets-v106/tile-assistant.svg','assets-v106/tile-cloud.svg','assets-v106/tile-admin.svg','assets-v106/tile-music.svg'])assert.ok(fs.existsSync(path.join(root,asset)),asset);
 });
