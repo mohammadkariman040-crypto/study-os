@@ -60,6 +60,28 @@ test('core v146 parses as a complete JavaScript file', () => {
   assert.doesNotThrow(() => new vm.Script(core));
 });
 
+test('legacy daily test keys migrate to manual marks without losing merged daily history', () => {
+  const normalize = extract('normalizeDB', 'persist');
+  const context = vm.createContext({
+    DEFAULT_SUBJECTS: [
+      {id:'bio',name:'زیست‌شناسی'},{id:'chem',name:'شیمی'},{id:'physics',name:'فیزیک'},
+      {id:'math',name:'ریاضی'},{id:'earth',name:'زمین‌شناسی'},{id:'other',name:'سایر / عمومی'}
+    ]
+  });
+  vm.runInContext(normalize + '\nthis.normalizeDB = normalizeDB;', context);
+  const migrated = context.normalizeDB({
+    books: [],
+    dailyTestLog: [
+      {date:'2026-12-02',keys:['e:1']},
+      {date:'2026-12-02',keys:['e:2']}
+    ]
+  });
+  assert.equal(migrated.dailyTestLog.length, 1, 'rows for the same date should merge');
+  assert.deepEqual(Array.from(migrated.dailyTestLog[0].keys).sort(), ['e:1','e:2']);
+  assert.deepEqual(Array.from(migrated.dailyTestLog[0].manualKeys).sort(), ['e:1','e:2']);
+  assert.deepEqual(Array.from(migrated.dailyTestLog[0].autoAnswerKeys), []);
+});
+
 test('answered questions are auto-counted and bounded gap inference is deterministic', () => {
   const row = { date:'2026-12-02', keys:[], manualKeys:[], autoAnswerKeys:['e:1','e:5'], excludedKeys:[] };
   const h = harness([row]);
