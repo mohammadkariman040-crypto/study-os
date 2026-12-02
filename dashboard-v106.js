@@ -34,7 +34,6 @@
     
     {id:"reports",tab:"reports",icon:"▥",fa:"گزارش‌ها",en:"Reports",group:"tools"},
     {id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"},
-    {id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"},
     
   ];
   const quoteSet = [
