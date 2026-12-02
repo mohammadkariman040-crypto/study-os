@@ -125,7 +125,7 @@ test('v141 Cloud opener reveals both the workspace and the moved panel',()=>{
  assert.match(cloud,/panel\.hidden = false/);
  assert.match(cloud,/workspace\.style\.removeProperty\('display'\)/);
  assert.match(cloud,/panel\.style\.removeProperty\('display'\)/);
- assert.match(cloud,/sw\.js\?v=142/);
+ assert.match(cloud,/sw\.js\?v=143/);
 });
 
 test('v142 Management opens the shared visible Cloud workspace before checking admin permissions',()=>{
