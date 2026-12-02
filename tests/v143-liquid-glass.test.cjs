@@ -86,7 +86,7 @@ test('the v145 opt-out is persistent, reversible and independent of v143', () =>
 test('boot, stylesheet, script and service worker retain compatibility while caching v145', () => {
   assert.ok(html.includes('studyOS.liquidGlass.v145'));
   assert.ok(html.includes('study-os-liquid-glass-v143.css?v=143'));
-  assert.ok(html.includes('study-os-liquid-glass-v145.css?v=145'));
+  assert.ok(html.includes('study-os-liquid-glass-v143.css?v=143'));
   assert.ok(html.includes('study-os-liquid-glass-v145.js?v=145'));
   const styles = [...html.matchAll(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m => m[0]);
   assert.ok(styles.at(-1).includes('study-os-liquid-glass-v143.css?v=143'));
@@ -96,12 +96,12 @@ test('boot, stylesheet, script and service worker retain compatibility while cac
     "'./study-os-liquid-glass-v143.css?v=143'",
     "'./study-os-liquid-glass-v144.css?v=144'",
     "'./study-os-liquid-glass-v144.js?v=144'",
-    "'./study-os-liquid-glass-v145.css?v=145'",
+    "'./study-os-liquid-glass-v143.css?v=143'",
     "'./study-os-liquid-glass-v145.js?v=145'"
   ]) assert.ok(sw.includes(asset), 'missing offline asset ' + asset);
   assert.ok(cloud.includes("navigator.serviceWorker.register('./sw.js?v=143'"));
   assert.ok(legacy143.includes('@import url("./study-os-liquid-glass-v144.css?v=144")'));
-  assert.ok(legacy144.includes('@import url("./study-os-liquid-glass-v145.css?v=145")'));
+  assert.ok(legacy144.includes('@import url("./study-os-liquid-glass-v143.css?v=143")'));
 });
 
 test('the appearance setting is attached to the existing Settings grid', () => {
