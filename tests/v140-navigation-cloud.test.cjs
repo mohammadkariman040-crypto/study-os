@@ -8,7 +8,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const dashboard=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
 const media=read('ui-quality-v4.js');
-const navCss=read('study-os-navigation-v138.css');
+const headerCss=read('study-os-polish-v134.css')+'\n'+read('study-os-polish-v137.css');
 const sw=read('sw.js');
 
 test('v140 preserves the intended locations of Music, Cloud and Management',()=>{
@@ -21,8 +21,8 @@ test('v140 preserves the intended locations of Music, Cloud and Management',()=>
  assert.doesNotMatch(media,/classList\.add\('ui-more-music'\)/);
  assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
- assert.match(navCss,/\.v134-global-topbar \.os-top-actions>#v133Cloud/);
- assert.match(navCss,/\.v134-global-topbar \.os-top-actions>#v133Management/);
+ assert.match(headerCss,/\.v134-global-topbar #v133Cloud/);
+ assert.match(headerCss,/\.v134-global-topbar #v133Management/);
 });
 
 test('v140 opens Cloud as a separate full workspace and switches cleanly from Management',()=>{
