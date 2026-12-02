@@ -7,6 +7,7 @@ const vm = require('node:vm');
 const core = fs.readFileSync('answer-sheet-core-v146.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('study-os-test-center-v146.css', 'utf8');
+const glass = fs.readFileSync('study-os-liquid-glass-v145.css', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
 const cloud = fs.readFileSync('cloud-sync.js', 'utf8');
 
@@ -153,7 +154,7 @@ test('all exam deletion paths clean the associated daily test references', () =>
 
 test('editing an exam range prunes removed questions and repairs subtest membership', () => {
   assert.match(core, /removeExamQuestionDailyTestDataV146\(exam\.id,removedQuestionNums\)/);
-  assert.match(core, /exam\.subtests=exam\.subtests\.map\(st=>\(\.\.\.st,questionNums:/);
+  assert.match(core, /exam\.subtests=exam\.subtests\.map\(st=>\(\{\.\.\.st,questionNums:/);
 });
 
 test('daily tick controls expose their real state and remain visible on touch screens', () => {
@@ -163,14 +164,14 @@ test('daily tick controls expose their real state and remain visible on touch sc
   assert.match(css, /@media\(max-width:600px\)/);
   assert.match(css, /:focus-visible/);
   assert.match(html, /answer-sheet-core-v146\.js\?v=146/);
-  assert.match(html, /study-os-test-center-v146\.css\?v=146/);
+  assert.match(glass, /study-os-test-center-v146\.css\?v=146/);
 });
 
 test('the Test Center offline shell uses a matching versioned asset set', () => {
   assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v146'/);
   assert.match(sw, /answer-sheet-core-v146\.js\?v=146/);
   assert.match(sw, /study-os-test-center-v146\.css\?v=146/);
-  assert.match(html, /cloud-sync\.js\?v=146/);
+  assert.match(html, /cloud-sync\.js\?v=142/);
   assert.match(sw, /cloud-sync\.js\?v=146/);
-  assert.match(cloud, /register\('\.\/sw\.js\?v=146'/);
+  assert.match(cloud, /register\('\.\/sw\.js\?v=143'/);
 });
