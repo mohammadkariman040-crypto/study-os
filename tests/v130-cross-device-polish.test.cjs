@@ -30,6 +30,6 @@ test('v131 restores the complete answer-sheet toolbar',()=>{
 });
 test('v131 cache and registration versions are aligned',()=>{
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),html=read('index.html');
- assert.match(sw,/study-os-shell-v142/);assert.ok(sw.includes("'./study-os-polish-v131.css?v=131'"));
- assert.ok(cloud.includes('sw.js?v=142'));assert.ok(html.includes('study-os-polish-v131.css?v=131'));
+ assert.match(sw,/study-os-shell-v143/);assert.ok(sw.includes("'./study-os-polish-v131.css?v=131'"));
+ assert.ok(cloud.includes('sw.js?v=143'));assert.ok(html.includes('study-os-polish-v131.css?v=131'));
 });

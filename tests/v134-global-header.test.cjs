@@ -48,11 +48,11 @@ test('v137 loads and precaches the current global header assets without changing
  assert.ok(html.includes('study-os-polish-v137.css?v=137'));
  assert.ok(html.includes('dashboard-v106.js?v=141'));
  assert.ok(html.includes('cloud-sync.js?v=142'));
- assert.ok(sw.includes('study-os-shell-v142'));
+ assert.ok(sw.includes('study-os-shell-v143'));
  assert.ok(sw.includes('cloud-sync.js?v=142'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
  assert.ok(sw.includes('dashboard-v106.js?v=141'));
- assert.ok(cloud.includes('sw.js?v=142'));
+ assert.ok(cloud.includes('sw.js?v=143'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
 });
@@ -92,11 +92,11 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
  assert.match(cloud,/if \(adminPanel\) adminPanel\.hidden = false/);
  assert.match(navigationCss,/v138-management-shell/);
  assert.match(navigationCss,/v138-action-label/);
- assert.ok(sw.includes('study-os-shell-v142'));
+ assert.ok(sw.includes('study-os-shell-v143'));
  assert.ok(sw.includes('study-os-navigation-v138.js?v=138'));
  assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
  assert.ok(sw.includes('dashboard-v106.js?v=141'));
- assert.ok(cloud.includes('sw.js?v=142'));
+ assert.ok(cloud.includes('sw.js?v=143'));
 });
 
 
@@ -115,7 +115,7 @@ test('v141 presents Cloud and Management as dashboard modules and Music in Quick
  assert.match(navigation,/#studyOS \.scontent[\s\S]*?padding:16px/);
  assert.ok(html.includes('study-os-navigation-v141.css?v=141'));
  assert.ok(sw.includes("'./study-os-navigation-v141.css?v=141'"));
- assert.match(sw,/study-os-shell-v142/);
+ assert.match(sw,/study-os-shell-v143/);
 });
 
 test('v141 Cloud opener reveals both the workspace and the moved panel',()=>{
@@ -125,7 +125,7 @@ test('v141 Cloud opener reveals both the workspace and the moved panel',()=>{
  assert.match(cloud,/panel\.hidden = false/);
  assert.match(cloud,/workspace\.style\.removeProperty\('display'\)/);
  assert.match(cloud,/panel\.style\.removeProperty\('display'\)/);
- assert.match(cloud,/sw\.js\?v=142/);
+ assert.match(cloud,/sw\.js\?v=143/);
 });
 
 test('v142 Management opens the shared visible Cloud workspace before checking admin permissions',()=>{
