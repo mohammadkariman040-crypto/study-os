@@ -16,8 +16,9 @@ test('v140 preserves the intended locations of Music, Cloud and Management',()=>
  assert.ok(!nav.includes('id:"music"'));
  assert.ok(!nav.includes('id:"cloud"'));
  assert.ok(nav.includes('id:"admin"'));
- assert.match(media,/focusSlot\.appendChild\(musicButton\)/);
- assert.match(media,/ui-more-music/);
+ assert.match(media,/nav\.insertBefore\(musicButton,\s*railBottom\s*\|\|\s*null\)/);
+ assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
+ assert.doesNotMatch(media,/classList\.add\('ui-more-music'\)/);
  assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
  assert.match(navCss,/\.v134-global-topbar \.os-top-actions>#v133Cloud/);
@@ -40,7 +41,7 @@ test('v140 opens Cloud as a separate full workspace and switches cleanly from Ma
 
 test('v140 refreshes the installed offline shell without changing study data schemas',()=>{
  assert.match(sw,/v140: reinstall this shell/);
- assert.match(sw,/study-os-shell-v138/);
+ assert.match(sw,/study-os-shell-v140/);
  assert.match(cloud,/pasokhBargStudyOS_v2/);
  assert.match(cloud,/pasokhBargDigitalV2/);
 });
