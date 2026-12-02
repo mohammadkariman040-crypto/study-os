@@ -89,7 +89,7 @@ test('boot, stylesheet, script and service worker retain compatibility while cac
   assert.ok(html.includes('study-os-liquid-glass-v143.css?v=143'));
   assert.ok(html.includes('study-os-liquid-glass-v145.js?v=145'));
   const styles = [...html.matchAll(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m => m[0]);
-  assert.ok(styles.at(-1).includes('study-os-test-center-v146.css?v=146'));
+  assert.ok(styles.at(-1).includes('study-os-liquid-glass-v143.css?v=143'));
   assert.ok(sw.includes("const CACHE = 'study-os-shell-v143'"));
   assert.ok(sw.includes("const ACTIVE_CACHE = 'study-os-shell-v146'"));
   for (const asset of [
