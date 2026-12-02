@@ -28,7 +28,7 @@ test('v134 restores cloud access and rotates the offline shell without changing 
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),js=read('dashboard-v106.js');
  assert.match(sw,/study-os-shell-v143/);
  assert.ok(sw.includes("'./dashboard-v106.js?v=141'"));
- assert.ok(cloud.includes('sw.js?v=143'));
+ assert.ok(cloud.includes('sw.js?v=146'));
  assert.match(js,/id="v133Cloud"/);
  assert.match(js,/pasokhBargStudyOS_v2/);
  assert.match(js,/pasokhBargDigitalV2/);
