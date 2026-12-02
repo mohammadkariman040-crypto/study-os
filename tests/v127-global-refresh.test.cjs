@@ -9,6 +9,7 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 const html=read('index.html');
 const js=read('dashboard-v106.js');
 const cloud=read('cloud-sync.js');
+const media=read('ui-quality-v4.js');
 const css=read('study-os-refresh-v127.css');
 const mobile130=read('study-os-polish-v134.css');
 const sw=read('sw.js');
@@ -16,17 +17,21 @@ const sw=read('sw.js');
 test('v127 global layer is the final responsive stylesheet and cached offline',()=>{
   assert.ok(html.includes('./study-os-refresh-v127.css?v=127'));
   assert.ok(sw.includes("'./study-os-refresh-v127.css?v=127'"));
-  assert.match(sw,/study-os-shell-v138/);
-  assert.match(cloud,/sw\.js\?v=138/);
+  assert.match(sw,/study-os-shell-v140/);
+  assert.match(cloud,/sw\.js\?v=140/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
   assert.match(links.at(-1),/study-os-polish-v137\.css\?v=137/);
   assert.ok(mobile130.includes('display:none!important'));
 });
 
-test('primary navigation removes duplicate cloud, music and admin destinations without deleting their integrations',()=>{
+test('primary navigation keeps Music in the rail and Cloud in the header without deleting integrations',()=>{
   const nav=js.slice(js.indexOf('const nav = ['),js.indexOf('const quoteSet'));
   for(const id of ['home','library','test','planner','calendar','tasks','stopwatch','review','settings','assistant','reports'])assert.ok(nav.includes('id:"'+id+'"')||nav.includes('tab:"'+id+'"'),id);
-  for(const id of ['music','cloud'])assert.ok(!nav.includes('id:"'+id+'"'),id);assert.ok(nav.includes('id:"admin"'));
+  assert.ok(!nav.includes('id:"music"'),'Music is a dedicated rail control, not a dashboard route');
+  assert.ok(!nav.includes('id:"cloud"'),'cloud remains a header action');
+  assert.ok(nav.includes('id:"admin"'));
+  assert.match(media,/nav\.insertBefore\(musicButton,\s*railBottom\s*\|\|\s*null\)/);
+  assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
   assert.ok(js.includes('openAdminConsole'));
   assert.ok(js.includes('sosCloudPill'));
   assert.ok(js.includes('v93MusicNavButton'));

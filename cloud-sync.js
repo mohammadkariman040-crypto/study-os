@@ -139,11 +139,36 @@
     state.panelOpen = open;
     var panel = byId('sosCloudPanel');
     if (panel) panel.hidden = !open;
+    var workspace = byId('sosCloudWorkspace');
+    if (!open && workspace) workspace.hidden = true;
     var btn = byId('sosCloudPill');
     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && state.profile && state.profile.role === 'admin') { refreshAdminAccounts(); if (!state.adminRefreshTimer) state.adminRefreshTimer = setInterval(refreshAdminAccounts, 15000); }
     else if (!open && state.adminRefreshTimer) { clearInterval(state.adminRefreshTimer); state.adminRefreshTimer = null; }
     if (open && state.profile && state.profile.approved) refreshMyDevices();
+  }
+  function ensureCloudWorkspace() {
+    var workspace = byId('sosCloudWorkspace');
+    if (!workspace) {
+      workspace = document.createElement('section');
+      workspace.id = 'sosCloudWorkspace';
+      workspace.hidden = true;
+      workspace.setAttribute('role', 'dialog');
+      workspace.setAttribute('aria-modal', 'true');
+      workspace.setAttribute('aria-label', 'فضای ابری Study OS');
+      workspace.innerHTML = '<div class="sos-cloud-workspace-shell"><div id="sosCloudWorkspaceMount"></div></div>';
+      document.body.appendChild(workspace);
+      workspace.addEventListener('click', function (event) {
+        if (event.target === workspace) showPanel(false);
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && workspace && !workspace.hidden) showPanel(false);
+      });
+    }
+    var panel = byId('sosCloudPanel');
+    var mount = byId('sosCloudWorkspaceMount');
+    if (panel && mount && panel.parentElement !== mount) mount.appendChild(panel);
+    return workspace;
   }
   function note(msg, isError) {
     var el = byId('sosCloudNote');
@@ -1195,6 +1220,36 @@
       @media(max-width:600px){#sosCloudPill{width:42px!important;min-width:42px!important;max-width:42px!important;height:42px!important;min-height:42px!important}}
     `;
     css.textContent += "\n      /* v99: dedicated account/device management workspace, responsive and bilingual through the shared DOM translator. */\n      #sosCloudPanel{width:min(570px,calc(100vw - 24px))!important;max-height:min(86vh,900px)!important;padding:17px!important}\n      #sosCloudAdminPanel{display:grid;gap:12px}\n      #sosCloudAdminPanel[hidden]{display:none!important}\n      #sosCloudAdminPanel .sos-admin-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}\n      #sosCloudAdminPanel .sos-admin-heading h4{font-size:15px;margin:0 0 2px}\n      #sosCloudAdminPanel .sos-admin-heading p{margin:0;color:#9eacc4;font-size:11px}\n      #sosCloudAdminPanel .sos-admin-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}\n      #sosCloudAdminPanel .sos-admin-stat{min-width:0;padding:10px;border:1px solid rgba(134,161,211,.2);border-radius:12px;background:linear-gradient(145deg,#192a43,#142238);display:grid;gap:5px}\n      #sosCloudAdminPanel .sos-admin-stat-label{font-size:10px;color:#aab8cf}\n      #sosCloudAdminPanel .sos-admin-stat-value{font-size:22px;line-height:1.1;font-weight:800;color:#f1f5ff;font-variant-numeric:tabular-nums}\n      #sosCloudAdminPanel .sos-admin-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:11px;border:1px solid rgba(134,161,211,.2);border-radius:14px;background:rgba(7,15,29,.46)}\n      #sosCloudAdminPanel .sos-admin-tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;border-radius:11px;background:#0d1728}\n      #sosCloudAdminPanel .sos-admin-tabs button{min-height:36px;padding:7px 9px;border:1px solid transparent;background:transparent!important;color:#9eacc4!important;font-size:11px!important}\n      #sosCloudAdminPanel .sos-admin-tabs button.active{background:#263b5d!important;border-color:rgba(126,161,220,.32);color:#fff!important}\n      #sosCloudAdminPanel .sos-admin-toolbar label{display:block;margin:0 0 4px;color:#aab8cf;font-size:10px}\n      #sosCloudAdminPanel .sos-admin-toolbar input,#sosCloudAdminPanel .sos-admin-toolbar select{width:100%;min-width:0;min-height:37px;padding:7px 9px;border:1px solid #354763;border-radius:9px;background:#0b1525;color:#edf3ff;font:inherit;font-size:11px}\n      #sosCloudAdminPanel .sos-admin-search-label{grid-column:1/-1}\n      #sosCloudAdminPanel .sos-admin-record-list{display:grid;gap:8px}\n      #sosCloudAdminPanel .sos-admin-record{display:grid;gap:9px;padding:12px;border:1px solid #344964;border-radius:13px;background:linear-gradient(145deg,#17263b,#122034);min-width:0}\n      #sosCloudAdminPanel .sos-admin-record-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}\n      #sosCloudAdminPanel .sos-admin-identity{display:grid;gap:3px;min-width:0}\n      #sosCloudAdminPanel .sos-admin-user-email,#sosCloudAdminPanel .sos-admin-device-name{font-size:12px;color:#f0f4ff;overflow-wrap:anywhere}\n      #sosCloudAdminPanel .sos-admin-user-meta{font-size:10px;color:#9fb0ca;overflow-wrap:anywhere}\n      #sosCloudAdminPanel .sos-admin-record-meta{display:flex;gap:7px 14px;flex-wrap:wrap;color:#aebdd4;font-size:10px}\n      #sosCloudAdminPanel .sos-admin-badge{flex:0 0 auto;padding:4px 8px;border:1px solid rgba(150,170,205,.18);border-radius:999px;background:#23334a;color:#cbd6e8;font-size:9px;font-weight:700}\n      #sosCloudAdminPanel .sos-admin-badge.success{background:rgba(44,139,102,.14);border-color:rgba(73,198,150,.22);color:#83e0bb}\n      #sosCloudAdminPanel .sos-admin-badge.warning{background:rgba(180,135,53,.13);border-color:rgba(224,183,94,.24);color:#f0ce84}\n      #sosCloudAdminPanel .sos-admin-badge.danger{background:rgba(179,66,82,.13);border-color:rgba(221,104,121,.24);color:#ffabb7}\n      #sosCloudAdminPanel .sos-admin-actions{display:flex;gap:7px;flex-wrap:wrap}\n      #sosCloudAdminPanel .sos-admin-actions button{min-height:32px;padding:6px 10px;font-size:10px}\n      #sosCloudAdminPanel .sos-admin-actions button.secondary{background:#2b3c58!important}\n      #sosCloudAdminPanel .sos-cloud-error{color:#ffb5bd}\n      #sosCloudAdminPanel [hidden]{display:none!important}\n      @media(max-width:600px){\n        #sosCloudPanel{width:calc(100vw - 16px)!important;max-height:82vh!important;left:8px!important;right:8px!important}\n        #sosCloudAdminPanel .sos-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}\n        #sosCloudAdminPanel .sos-admin-toolbar{grid-template-columns:1fr}\n        #sosCloudAdminPanel .sos-admin-heading{align-items:flex-start}\n      }\n      html[dir=\"rtl\"] #sosCloudPanel,html[dir=\"rtl\"] #sosCloudPanel *{direction:rtl}\n      html[dir=\"ltr\"] #sosCloudPanel,html[dir=\"ltr\"] #sosCloudPanel *{direction:ltr}\n      html[dir=\"ltr\"] #sosCloudPanel input,html[dir=\"ltr\"] #sosCloudPanel select{direction:ltr;text-align:left}\n      html[dir=\"rtl\"] #sosCloudPanel input[type=\"email\"],html[dir=\"rtl\"] #sosCloudPanel input[type=\"password\"],html[dir=\"rtl\"] #sosCloudPanel input[type=\"url\"],html[dir=\"rtl\"] #sosCloudPanel input[type=\"search\"]{direction:ltr;text-align:left}\n";
+
+    css.textContent += `
+      /* v140: Cloud is a first-class workspace, not a floating mini-panel. */
+      #sosCloudPill{display:none!important}
+      #sosCloudWorkspace[hidden]{display:none!important}
+      #sosCloudWorkspace{
+        position:fixed!important;inset:0!important;z-index:1009000!important;
+        display:grid!important;place-items:center!important;
+        padding:calc(88px + env(safe-area-inset-top,0px)) 18px 22px!important;
+        background:rgba(4,10,20,.76)!important;
+        backdrop-filter:blur(13px)!important;-webkit-backdrop-filter:blur(13px)!important;
+        direction:rtl!important;overflow:auto!important;
+      }
+      #sosCloudWorkspace .sos-cloud-workspace-shell{
+        width:min(980px,100%)!important;max-height:100%!important;overflow:auto!important;
+        border:1px solid rgba(151,177,208,.24)!important;border-radius:22px!important;
+        background:linear-gradient(145deg,#17263a,#101b2c 68%,#172137)!important;
+        box-shadow:0 28px 90px rgba(0,0,0,.42)!important;padding:clamp(12px,2vw,22px)!important;
+      }
+      #sosCloudWorkspace #sosCloudPanel{
+        position:relative!important;inset:auto!important;left:auto!important;right:auto!important;bottom:auto!important;
+        z-index:auto!important;width:100%!important;max-width:none!important;max-height:none!important;
+        margin:0!important;overflow:visible!important;border-radius:16px!important;
+      }
+      @media(max-width:700px){
+        #sosCloudWorkspace{padding:calc(72px + env(safe-area-inset-top,0px)) 9px max(12px,env(safe-area-inset-bottom))!important;}
+        #sosCloudWorkspace .sos-cloud-workspace-shell{border-radius:17px!important;padding:10px!important;}
+        #sosCloudWorkspace #sosCloudPanel{padding:13px!important;}
+      }
+    `;
     document.head.appendChild(css);
     var markup = '<button id="sosCloudPill" type="button" aria-expanded="false" aria-label="وضع همگام‌سازی"><span id="sosCloudDot" class="sos-cloud-dot"></span><span class="sos-cloud-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7.2 18h9.6a4.4 4.4 0 0 0 .7-8.75 5.7 5.7 0 0 0-11.1 1.2A3.8 3.8 0 0 0 7.2 18Z"/></svg></span></button>' +
       '<section id="sosCloudPanel" hidden aria-label="همگام‌سازی ابری"><div class="sos-cloud-top"><div><h3>همگام‌سازی Study OS</h3><div id="sosCloudStatusText" class="sos-cloud-small">فقط روی این دستگاه</div></div><button id="sosCloudClose" class="secondary" type="button">بستن</button></div>' +
@@ -1280,7 +1335,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=138', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=140', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
@@ -1329,9 +1384,22 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.StudyOSCloudV108 = {
     openCloudPanel: function () {
-      showPanel(true);
+      // Recover safely if cloud UI was not mounted during initial page startup.
+      if (!byId('sosCloudPanel')) {
+        try { buildUI(); } catch (error) { console.error('Study OS cloud panel initialization failed:', error); }
+      }
       var panel = byId('sosCloudPanel');
-      if (panel) panel.scrollTop = 0;
+      if (!panel) return false;
+      var workspace = ensureCloudWorkspace();
+      var management = byId('sosManagementWorkspace');
+      if (management) management.hidden = true;
+      showPanel(true);
+      panel.hidden = false;
+      panel.removeAttribute('hidden');
+      workspace.hidden = false;
+      panel.scrollTop = 0;
+      var close = byId('sosCloudClose');
+      if (close) close.focus({preventScroll:true});
       return true;
     },
     openAdminConsole: function () {
