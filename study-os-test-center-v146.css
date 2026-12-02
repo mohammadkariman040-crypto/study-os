@@ -1,0 +1,40 @@
+/* Study OS v146 — focused Test Center controls and responsive answer-sheet refinement. */
+#questions .q-head{gap:8px;min-height:30px}
+#questions .daily-test-mark{
+ display:inline-grid!important;place-items:center!important;flex:0 0 30px!important;
+ width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+ padding:0!important;border:1px solid var(--line)!important;border-radius:50%!important;
+ background:color-mix(in srgb,var(--card) 78%,var(--accent2))!important;
+ color:var(--muted)!important;opacity:.86!important;font-size:15px!important;
+ line-height:1!important;font-weight:800!important;box-shadow:none!important;
+ transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease!important;
+}
+#questions .daily-test-mark:hover{opacity:1!important;transform:scale(1.06);border-color:var(--accent)!important;color:var(--accent)!important}
+#questions .daily-test-mark.active{
+ background:color-mix(in srgb,var(--good) 13%,var(--card))!important;
+ border-color:color-mix(in srgb,var(--good) 48%,var(--line))!important;
+ color:var(--good)!important;opacity:1!important;
+}
+#questions .daily-test-mark:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent)!important;outline-offset:2px}
+:root.dark #questions .daily-test-mark{background:color-mix(in srgb,var(--card) 86%,var(--accent2))!important}
+:root.dark #questions .daily-test-mark.active{background:color-mix(in srgb,var(--good) 18%,var(--card))!important}
+#questions .question{min-width:0}
+#questions .opt{touch-action:manipulation}
+#dailyTestPanel{display:grid;gap:2px}
+#dailyTestPanel .daily-test-head strong{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#dailyTestHistoryDisclosure summary{min-height:38px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#dailyTestHistory{max-height:230px;overflow:auto;overscroll-behavior:contain}
+@media(min-width:851px){
+ #questions{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:9px}
+ #questions .question{padding:9px}
+}
+@media(max-width:600px){
+ html.sos-device-phone #questions .daily-test-mark{flex-basis:32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+ html.sos-device-phone #questions .q-head{min-height:34px!important}
+ html.sos-device-phone #dailyTestPanel{padding:9px!important}
+ html.sos-device-phone #dailyTestHistory{max-height:28dvh}
+}
+@media(prefers-reduced-motion:reduce){
+ #questions .daily-test-mark{transition:none!important}
+ #questions .daily-test-mark:hover{transform:none}
+}
