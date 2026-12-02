@@ -47,7 +47,7 @@ test('v137 loads and precaches the current global header assets without changing
  assert.ok(html.includes('study-os-polish-v137.css?v=137'));
  assert.ok(html.includes('dashboard-v106.js?v=138'));
  assert.ok(html.includes('cloud-sync.js?v=137'));
- assert.ok(sw.includes('study-os-shell-v138'));
+ assert.ok(sw.includes('study-os-shell-v140'));
  assert.ok(sw.includes('cloud-sync.js?v=137'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
  assert.ok(sw.includes('dashboard-v106.js?v=138'));
@@ -91,7 +91,7 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
  assert.match(cloud,/if \(adminPanel\) adminPanel\.hidden = false/);
  assert.match(navigationCss,/v138-management-shell/);
  assert.match(navigationCss,/v138-action-label/);
- assert.ok(sw.includes('study-os-shell-v138'));
+ assert.ok(sw.includes('study-os-shell-v140'));
  assert.ok(sw.includes('study-os-navigation-v138.js?v=138'));
  assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
  assert.ok(sw.includes('dashboard-v106.js?v=138'));
