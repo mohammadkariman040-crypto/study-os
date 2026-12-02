@@ -34,7 +34,6 @@
     
     {id:"reports",tab:"reports",icon:"▥",fa:"گزارش‌ها",en:"Reports",group:"tools"},
     {id:"admin",icon:"⌘",fa:"مدیریت",en:"Management",group:"tools"},
-    {id:"music",icon:"♫",fa:"موسیقی",en:"Music",group:"tools"},
     
   ];
   const quoteSet = [
@@ -221,14 +220,7 @@
     let cloudLabel=cloud.querySelector(".v138-action-label");
     if(!cloudLabel){cloudLabel=document.createElement("span");cloudLabel.className="v138-action-label";cloud.appendChild(cloudLabel);}
     cloudLabel.textContent=tr("فضای ابری","Cloud");
-    cloud.onclick=()=>{
-      setActive("cloud");setPageTheme("cloud");
-      const api=window.StudyOSCloudV108;
-      if(typeof api?.openCloudPanel==="function" && api.openCloudPanel())return;
-      const panel=$("sosCloudPanel");
-      if(panel){panel.hidden=false;panel.removeAttribute("hidden");panel.style.setProperty("display","block","important");panel.style.setProperty("z-index","100800","important");panel.scrollTop=0;return;}
-      const pill=$("sosCloudPill");if(pill)pill.click();
-    };
+    cloud.onclick=()=>go("cloud");
 
     const management=mount("v133Management",()=>{
       const node=document.createElement("button");
