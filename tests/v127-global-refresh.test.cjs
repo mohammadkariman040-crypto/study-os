@@ -30,7 +30,7 @@ test('primary navigation keeps Music in the rail and Cloud in the header without
   assert.ok(!nav.includes('id:"cloud"'),'cloud remains a header action');
   assert.ok(nav.includes('id:"admin"'));
   const media=read('ui-quality-v4.js');
-  assert.match(media,/nav\\.insertBefore\\(musicButton,\\s*railBottom\\s*\\|\\|\\s*null\\)/);
+  assert.match(media,/nav\.insertBefore\(musicButton,\s*railBottom\s*\|\|\s*null\)/);
   assert.doesNotMatch(media,/focusSlot\.appendChild\(musicButton\)/);
   assert.ok(js.includes('openAdminConsole'));
   assert.ok(js.includes('sosCloudPill'));
