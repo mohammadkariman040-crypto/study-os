@@ -1,6 +1,5 @@
-/* Study OS UI Quality Pass v4
- * Keep late-mounted focus media controls inside the More > Focus group.
- * Selecting music closes the More surface so the media dialog remains topmost.
+/* Study OS UI Quality Pass v4 — keep the media action in the original navigation rail.
+ * The media panel remains a separate overlay; the navigation control is not moved into More.
  */
 (() => {
   'use strict';
@@ -11,15 +10,21 @@
 
   function init() {
     const nav = byId('sTabs');
+    if (!nav) {
+      const observer = new MutationObserver(() => {
+        if (byId('sTabs')) { observer.disconnect(); init(); }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+      return;
+    }
+
     const more = byId('studyOSMorePanel');
     const backdrop = byId('studyOSMoreBackdrop');
     const moreToggle = byId('studyOSMoreToggle');
-    const focusSlot = byId('uiMoreFocus');
-    if (!nav || !more || !focusSlot) return;
 
     const closeMore = () => {
-      more.classList.remove('open');
-      more.setAttribute('aria-hidden', 'true');
+      more?.classList.remove('open');
+      more?.setAttribute('aria-hidden', 'true');
       backdrop?.classList.remove('open');
       backdrop?.setAttribute('aria-hidden', 'true');
       moreToggle?.setAttribute('aria-expanded', 'false');
@@ -35,30 +40,24 @@
       const musicButton = byId('v93MusicNavButton');
       if (!musicButton) return false;
 
-      // The old UI v1 placeholder is no longer needed once the actual control exists.
-      focusSlot.querySelector('.ui-settings-note')?.remove();
-      if (musicButton.parentElement !== focusSlot) focusSlot.appendChild(musicButton);
-      musicButton.classList.add('ui-more-music');
-      musicButton.title = 'موسیقی تمرکز';
-      musicButton.setAttribute('aria-label', 'بازکردن موسیقی تمرکز');
+      // Preserve the v93.2.1 placement: last action in the navigation rail.
+      const railBottom = nav.querySelector('.rail-bottom');
+      if (musicButton.parentElement !== nav) nav.insertBefore(musicButton, railBottom || null);
+      musicButton.classList.remove('ui-more-music');
+      musicButton.title = 'موسیقی YouTube';
+      musicButton.setAttribute('aria-label', 'بازکردن پنل موسیقی YouTube');
       musicButton.setAttribute('aria-controls', 'v93MusicOverlay');
       musicButton.setAttribute('aria-haspopup', 'dialog');
-      musicButton.querySelector('.rail-label')?.replaceChildren(document.createTextNode('موسیقی تمرکز'));
+      musicButton.querySelector('.rail-label')?.replaceChildren(document.createTextNode('موسیقی'));
 
       if (musicButton.dataset.uiV4Bound !== '1') {
-        musicButton.addEventListener('click', () => {
-          // Let the original click handler reveal the media overlay first.
-          window.setTimeout(closeMore, 0);
-        });
+        musicButton.addEventListener('click', () => window.setTimeout(closeMore, 0));
         musicButton.dataset.uiV4Bound = '1';
       }
       return true;
     };
 
     if (integrateMusic()) return;
-
-    // The legacy media module can mount after the responsive UI has initialized.
-    // Observe only until its button appears, then disconnect to avoid permanent work.
     const observer = new MutationObserver(() => {
       if (integrateMusic()) observer.disconnect();
     });
