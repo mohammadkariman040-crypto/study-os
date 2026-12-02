@@ -594,15 +594,15 @@ function saveEditedExam(){
  const per=timePerQuestion($('perQuestionTime').value),duration=(end-start+1)*per;
  const questions=Array.from({length:end-start+1},(_,i)=>{const n=start+i;return oldQuestions.get(n)||{n,answer:null,key:null,important:false,note:''}});
  const keptQuestionNums=new Set(questions.map(q=>Number(q.n)));
-  const removedQuestionNums=[...oldQuestions.keys()].filter(n=>!keptQuestionNums.has(Number(n)));
-  if(removedQuestionNums.length)removeExamQuestionDailyTestDataV146(exam.id,removedQuestionNums);
-  const oldDuration=exam.duration||duration, oldRemaining=exam.remaining==null?oldDuration:exam.remaining;
+ const removedQuestionNums=[...oldQuestions.keys()].filter(n=>!keptQuestionNums.has(Number(n)));
+ if(removedQuestionNums.length)removeExamQuestionDailyTestDataV146(exam.id,removedQuestionNums);
+ const oldDuration=exam.duration||duration, oldRemaining=exam.remaining==null?oldDuration:exam.remaining;
  exam.name=$('examName').value.trim()||'آزمون جدید';exam.start=start;exam.end=end;exam.subject=subject;
  exam.perQuestion=per;exam.duration=duration;exam.remaining=Math.min(duration,Math.max(0,oldRemaining));exam.questions=questions;
  if(Array.isArray(exam.subtests)){
-   exam.subtests=exam.subtests.map(st=>({...st,questionNums:[...new Set((Array.isArray(st.questionNums)?st.questionNums:[]).map(Number).filter(n=>keptQuestionNums.has(n)))]})).filter(st=>st.questionNums.length);
-  }
-  // Move the exam without changing its ID, so the open exam and all preserved answers remain linked.
+  exam.subtests=exam.subtests.map(st=>({...st,questionNums:[...new Set((Array.isArray(st.questionNums)?st.questionNums:[]).map(Number).filter(n=>keptQuestionNums.has(n)))]})).filter(st=>st.questionNums.length);
+ }
+ // Move the exam without changing its ID, so the open exam and all preserved answers remain linked.
  if(found.chapter!==targetChapter){found.chapter.exams=found.chapter.exams.filter(e=>e.id!==exam.id);targetChapter.exams.push(exam);}
  persist();stopTimer();activeId=exam.id;remaining=exam.remaining;editingExamId=null;
  $('createExam').textContent='ساخت آزمون';$('cancelEditExam').classList.add('hidden');
