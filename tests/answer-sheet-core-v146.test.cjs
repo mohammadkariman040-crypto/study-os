@@ -21,6 +21,7 @@ function harness(rows = []) {
   const calls = { persisted: 0, snapshots: 0 };
   const ctx = {
     db,
+    DEFAULT_SUBJECTS: [],
     localDateKey: () => '2026-12-02',
     dailyTestRow(date = '2026-12-02') {
       let row = db.dailyTestLog.find(x => x.date === date);
@@ -30,12 +31,15 @@ function harness(rows = []) {
     },
     persist() { calls.persisted++; },
     captureDailyTestSnapshots() { calls.snapshots++; },
+    renderDailyTests() {}, renderExam() {}, renderKey() {}, renderStats() {},
     console
   };
   const source = [
     extract('syncDailyTestAutoMarks', 'clearExamAutoMarks'),
     extract('clearExamAutoMarks', 'removeExamDailyTestData'),
-    extract('removeExamDailyTestData', 'toggleDailyTest')
+    extract('removeExamDailyTestData', 'isAutoDailyTestMark'),
+    extract('isAutoDailyTestMark', 'toggleDailyTest'),
+    extract('toggleDailyTest', 'renderDailyTests')
   ].join('\n');
   vm.runInNewContext(source, ctx);
   return { ctx, db, calls };
@@ -103,4 +107,28 @@ test('daily tick controls expose their actual state and remain visible on touch 
   assert.match(css, /:focus-visible/);
   assert.match(html, /answer-sheet-core-v146\.js\?v=146/);
   assert.match(glass, /study-os-test-center-v146\.css\?v=146/);
+});
+
+test('legacy daily keys migrate to manual keys instead of disappearing on normalization', () => {
+  const start = core.indexOf('function normalizeDB(');
+  const end = core.indexOf('function persist()', start);
+  const ctx = { DEFAULT_SUBJECTS: [] };
+  vm.runInNewContext(core.slice(start, end), ctx);
+  const legacy = ctx.normalizeDB({ books:[], dailyTestLog:[{date:'2026-12-02',keys:['old:1','old:2']}] });
+  assert.deepEqual(Array.from(legacy.dailyTestLog[0].manualKeys), ['old:1','old:2']);
+  assert.deepEqual(Array.from(legacy.dailyTestLog[0].autoAnswerKeys), []);
+  const current = ctx.normalizeDB({ books:[], dailyTestLog:[{date:'2026-12-02',keys:['new:3'],manualKeys:[],autoAnswerKeys:['new:3']}] });
+  assert.deepEqual(Array.from(current.dailyTestLog[0].manualKeys), []);
+});
+
+test('both edges of the three-question inferred gap can be manually unticked', () => {
+  for (const question of [2,4]) {
+    const row = {date:'2026-12-02',keys:[],manualKeys:[],autoAnswerKeys:['e:1','e:5'],excludedKeys:[]};
+    const h = harness([row]);
+    h.ctx.syncDailyTestAutoMarks();
+    assert.ok(row.keys.includes('e:'+question));
+    h.ctx.toggleDailyTest('e',question);
+    assert.ok(row.excludedKeys.includes('e:'+question));
+    assert.ok(!row.keys.includes('e:'+question));
+  }
 });
