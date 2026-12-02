@@ -13,12 +13,12 @@ test('v143 Liquid Glass assets are loaded at the end of the cascade and cached o
   assert.ok(html.includes('<link rel="preload" as="style" href="./study-os-liquid-glass-v143.css?v=143">'));
   assert.ok(html.includes('<link rel="stylesheet" href="./study-os-liquid-glass-v143.css?v=143">'));
   assert.ok(html.includes('<script src="./study-os-liquid-glass-v143.js?v=143" defer></script>'));
-  const styles = [...html.matchAll(/<link\\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m => m[0]);
-  assert.match(styles.at(-1), /study-os-liquid-glass-v143\\.css\\?v=143/);
+  const styles = [...html.matchAll(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m => m[0]);
+  assert.ok(styles.at(-1).includes('study-os-liquid-glass-v143.css?v=143'));
   assert.ok(sw.includes("const CACHE = 'study-os-shell-v143'"));
   assert.ok(sw.includes("'./study-os-liquid-glass-v143.css?v=143'"));
   assert.ok(sw.includes("'./study-os-liquid-glass-v143.js?v=143'"));
-  assert.match(cloud, /navigator\\.serviceWorker\\.register\\(['"]\\.\\/sw\\.js\\?v=143/);
+  assert.ok(cloud.includes("navigator.serviceWorker.register('./sw.js?v=143'"));
 });
 
 test('Liquid Glass is opt-in, persistent, and controlled from Settings', () => {
@@ -32,9 +32,9 @@ test('Liquid Glass is opt-in, persistent, and controlled from Settings', () => {
 });
 
 test('Liquid Glass includes translucent materials, accessible motion and mobile fallback', () => {
-  assert.match(css, /backdrop-filter:blur/);
-  assert.match(css, /-webkit-backdrop-filter:blur/);
-  assert.match(css, /prefers-reduced-motion:reduce/);
-  assert.match(css, /@media\\(max-width:680px\\)/);
-  assert.match(css, /v143-liquid-toggle/);
+  assert.ok(css.includes('backdrop-filter:blur'));
+  assert.ok(css.includes('-webkit-backdrop-filter:blur'));
+  assert.ok(css.includes('prefers-reduced-motion:reduce'));
+  assert.ok(css.includes('@media(max-width:680px)'));
+  assert.ok(css.includes('v143-liquid-toggle'));
 });
