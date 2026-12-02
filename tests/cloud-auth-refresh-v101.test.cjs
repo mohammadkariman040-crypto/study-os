@@ -37,12 +37,12 @@ const checks = [
     assert.match(cloud, /scheduleStartupRetry\(delayOverride\)/);
   }],
   ['installed clients receive the v101 cloud and Service Worker assets', () => {
-    assert.match(html, /cloud-sync\.js\?v=137/);
+    assert.match(html, /cloud-sync\.js\?v=140/);
     const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
     const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
     assert.ok(shellVersion >= 124);
     assert.equal(registrationVersion, shellVersion);
-    assert.match(sw, /cloud-sync\.js\?v=137/);
+    assert.match(sw, /cloud-sync\.js\?v=140/);
   }],
 ];
 let failed = 0;
