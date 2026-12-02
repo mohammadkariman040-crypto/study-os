@@ -87,6 +87,7 @@ test('boot, stylesheet, script and service worker share the v145 release', () =>
   assert.ok(html.includes('study-os-liquid-glass-v145.js?v=145'));
   assert.ok(sw.includes("const ACTIVE_CACHE = 'study-os-shell-v145'"));
   assert.ok(sw.includes("'./study-os-liquid-glass-v145.css?v=145'"));
+  assert.equal((sw.match(/'\\.\\/study-os-liquid-glass-v145\\.css\\?v=145'/g) || []).length, 1);
   assert.ok(sw.includes("'./study-os-liquid-glass-v145.js?v=145'"));
   assert.ok(cloud.includes("navigator.serviceWorker.register('./sw.js?v=145'"));
 });

@@ -15,7 +15,6 @@ const SHELL = [
   './study-os-wordmark-banner.svg?v=120',
   './cloud-sync.js?v=142',
   './study-os-liquid-glass-v145.css?v=145',
-  './study-os-liquid-glass-v145.css?v=145',
   './study-os-liquid-glass-v145.js?v=145',
   './ui-redesign-v1.js?v=1',
   './ui-quality-v2.js?v=2',
