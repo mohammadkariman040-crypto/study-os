@@ -1,8 +1,8 @@
 /* Study OS v146 — focused Test Center controls and responsive answer-sheet refinement. */
 #questions .q-head{gap:8px;min-height:30px}
 #questions .daily-test-mark{
- display:inline-grid!important;place-items:center!important;flex:0 0 30px!important;
- width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+ display:inline-grid!important;place-items:center!important;flex:0 0 36px!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
  padding:0!important;border:1px solid var(--line)!important;border-radius:50%!important;
  background:color-mix(in srgb,var(--card) 78%,var(--accent2))!important;
  color:var(--muted)!important;opacity:.86!important;font-size:15px!important;
@@ -29,8 +29,8 @@
  #questions .question{padding:9px}
 }
 @media(max-width:600px){
- html.sos-device-phone #questions .daily-test-mark{flex-basis:32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
- html.sos-device-phone #questions .q-head{min-height:34px!important}
+ html.sos-device-phone #questions .daily-test-mark{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important}
+ html.sos-device-phone #questions .q-head{min-height:38px!important}
  html.sos-device-phone #dailyTestPanel{padding:9px!important}
  html.sos-device-phone #dailyTestHistory{max-height:28dvh}
 }
