@@ -106,7 +106,9 @@ test('v140 restores Music at the end of the rail and opens Cloud directly from t
  assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
  assert.match(dashboard,/cloudAPI\?\.openCloudPanel/);
  assert.match(cloud,/if \(!byId\('sosCloudPanel'\)\)[\s\S]*?buildUI\(\)/);
- assert.match(cloud,/panel\.style\.setProperty\('z-index', '100800', 'important'\)/);
+ assert.match(cloud,/var workspace = ensureCloudWorkspace\(\)/);
+ assert.match(cloud,/workspace\.hidden = false/);
+ assert.match(cloud,/#sosCloudWorkspace\{[\s\S]*?z-index:1009000/);
  assert.match(cloud,/sw\.js\?v=140/);
  assert.match(sw,/study-os-shell-v140/);
 });
