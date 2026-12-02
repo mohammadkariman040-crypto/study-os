@@ -197,3 +197,17 @@ test('the Test Center offline shell uses a matching versioned asset set', () => 
   assert.match(sw, /cloud-sync\.js\?v=142/);
   assert.match(cloud, /register\('\.\/sw\.js\?v=143'/);
 });
+
+test('answer progress gives calm, scoped feedback without replacing the existing stats', () => {
+  assert.match(core, /progressPercent=qs\.length\?Math\.round\(answers\/qs\.length\*100\):0/);
+  assert.match(core, /examProgressFill/);
+  assert.match(html, /id="examProgress" role="progressbar"/);
+  assert.match(html, /id="examProgressLabel"/);
+  assert.match(css, /#examProgressFill/);
+  assert.match(css, /#examProgressLabel/);
+});
+
+test('phone daily tick targets meet the 44px touch target while desktop stays compact', () => {
+  assert.match(css, /html\.sos-device-phone #questions \.daily-test-mark\{[^}]*width:44px!important/);
+  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
+});
