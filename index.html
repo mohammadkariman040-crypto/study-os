@@ -295,12 +295,13 @@ footer{text-align:center;color:var(--muted);padding:10px 18px 24px;font-size:.8r
 <div class="row" style="justify-content:space-between;align-items:flex-start"><div style="flex:1;min-width:0"><h2 id="activeExamTitle" style="margin-bottom:2px"></h2><div class="muted" id="activeExamMeta"></div></div><button class="danger" id="deleteExam">حذف آزمون</button></div>
 <div class="toolbar" style="margin-top:8px"><button class="secondary" id="toggleSubtests" type="button">مدیریت بخش‌های آزمون</button><button class="secondary hidden" id="fullExamMode" type="button">بازگشت به آزمون کامل</button></div>
 <div class="card hidden" id="subtestManager" style="box-shadow:none;background:#f8fafc;margin-top:8px"><h3 style="margin-top:0">تقسیم آزمون به بخش‌ها</h3><label for="subtestName">نام بخش</label><input id="subtestName" placeholder="مثلاً انعقاد خون"/><label for="subtestQuestions">شماره سؤال‌ها</label><textarea id="subtestQuestions" placeholder="1-20, 25, 30-35" rows="2"></textarea><div class="toolbar"><button id="saveSubtest">افزودن بخش</button><button class="secondary hidden" id="cancelSubtestEdit" type="button">لغو ویرایش</button></div><div class="tree-list" id="subtestList"></div></div>
-<div class="stats">
+<div class="stats" aria-label="آمار آزمون">
 <div class="stat"><strong id="answeredStat">۰</strong><span>پاسخ‌داده‌شده</span></div>
 <div class="stat"><strong id="blankStat">۰</strong><span>نزده</span></div>
 <div class="stat"><strong id="correctStat">—</strong><span>درست (با کلید)</span></div>
 <div class="stat"><strong id="percentStat">—</strong><span>درصد (با کلید)</span></div>
 </div>
+<div class="exam-progress" id="examProgress" role="progressbar" aria-label="پیشرفت پاسخ‌گویی" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="exam-progress-track"><span id="examProgressFill"></span></div><span id="examProgressLabel">برای شروع، یک سؤال کافی است.</span></div>
 <div class="card" style="background:#fbfcff;box-shadow:none;margin-bottom:14px">
 <div class="row"><div><h3 style="margin:0">⏱ زمان آزمون</h3><div class="muted" id="timerMode">مدت پیشنهادی براساس تعداد سؤال‌ها</div></div><div class="timer" id="timerDisplay">۰۰:۰۰</div></div>
 <div class="toolbar"><button id="timerStart">شروع / ادامه</button><button class="secondary" id="timerPause">توقف</button><button class="secondary" id="timerReset">بازنشانی</button><button class="secondary" id="toggleAuto">شروع خودکار: خاموش</button><div class="timer-adjust-controls"><button class="secondary" id="addMinute" title="افزودن یک دقیقه به زمان آزمون" type="button">＋۱</button><button class="secondary" id="subtractMinute" title="کم کردن یک دقیقه از زمان آزمون" type="button">−۱</button></div></div>
