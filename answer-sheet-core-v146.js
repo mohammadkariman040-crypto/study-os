@@ -41,43 +41,63 @@ function captureDailyTestSnapshots(date=localDateKey(),onlyExamId=null){
   row.studySnapshots[key]={subjectId,subjectName:subjectName(subjectId),examName:found.exam.name||'آزمون',question:Number(questionNo),status,updatedAt:new Date().toISOString()};
  }
 }
-function isDailyTestMarked(examId,questionNum,date=localDateKey()){const row=(db.dailyTestLog||[]).find(x=>x.date===date);return !!row?.keys?.includes(`${examId}:${questionNum}`);}
-function syncDailyTestAutoMarks(date=localDateKey()){
- const row=dailyTestRow(date), auto=new Set(), answerKeys=Array.isArray(row.autoAnswerKeys)?row.autoAnswerKeys:[];row.autoAnswerKeys=answerKeys;
- // Directly marked neighbors are answered questions and manual ticks; inferred auto ticks do not cascade.
- const examIds=new Set([...answerKeys,...row.manualKeys].map(k=>k.split(':')[0]));
+function isDailyTestMarked(examId,questionNum,date=localDateKey()){const row=(db.dailyTestLog||[]).find(x=>x.date===date);return !!row?.keys?.includes(String(examId)+':'+String(questionNum));}
+function dailyTestAutoMarksV146(row){
+ const auto=new Set(),answerKeys=Array.isArray(row.autoAnswerKeys)?row.autoAnswerKeys:[],manualKeys=Array.isArray(row.manualKeys)?row.manualKeys:[],excluded=new Set(Array.isArray(row.excludedKeys)?row.excludedKeys.map(String):[]);
+ const examIds=new Set([...answerKeys,...manualKeys].map(key=>String(key).split(':')[0]));
  for(const examId of examIds){
-   const baseMarks=new Set([...answerKeys,...row.manualKeys].filter(k=>k.startsWith(examId+':')&&!row.excludedKeys.includes(k)).map(k=>Number(k.split(':')[1])).filter(Number.isFinite));
-   for(const n of answerKeys.filter(k=>k.startsWith(examId+':')).map(k=>Number(k.split(':')[1])).filter(Number.isFinite)){
-     const key=`${examId}:${n}`;if(!row.excludedKeys.includes(key))auto.add(key);
-   }
-   if(baseMarks.size){
-     const sorted=[...baseMarks].sort((a,b)=>a-b);
-     // Standard inference: at least one marked test within two positions on each side.
-     const min=Math.min(...baseMarks),max=Math.max(...baseMarks);
-     for(let qn=min;qn<=max;qn++){
-       const key=`${examId}:${qn}`;if(baseMarks.has(qn)||row.excludedKeys.includes(key))continue;
-       const left=[qn-1,qn-2].some(x=>baseMarks.has(x));
-       const right=[qn+1,qn+2].some(x=>baseMarks.has(x));
-       if(left&&right)auto.add(key);
-     }
-     // Exception: exactly three unticked positions between two marked tests;
-     // mark the whole three-question gap (including its middle position).
-     for(let i=0;i<sorted.length-1;i++){
-       const a=sorted[i],b=sorted[i+1];
-       if(b-a===4){for(let qn=a+1;qn<b;qn++){const key=`${examId}:${qn}`;if(!row.excludedKeys.includes(key))auto.add(key);}}
-     }
-   }
+  const prefix=String(examId)+':';
+  const baseMarks=new Set([...answerKeys,...manualKeys].map(String).filter(key=>key.startsWith(prefix)&&!excluded.has(key)).map(key=>Number(key.slice(prefix.length))).filter(Number.isFinite));
+  for(const key of answerKeys){const value=String(key);if(value.startsWith(prefix)&&!excluded.has(value))auto.add(value);}
+  if(!baseMarks.size)continue;
+  const sorted=[...baseMarks].sort((a,b)=>a-b),min=sorted[0],max=sorted[sorted.length-1];
+  for(let question=min;question<=max;question++){
+   const key=prefix+question;if(baseMarks.has(question)||excluded.has(key))continue;
+   const left=[question-1,question-2].some(value=>baseMarks.has(value));
+   const right=[question+1,question+2].some(value=>baseMarks.has(value));
+   if(left&&right)auto.add(key);
+  }
+  // The same inferred-mark set drives both the visual state and manual overrides.
+  for(let i=0;i<sorted.length-1;i++){
+   const a=sorted[i],b=sorted[i+1];
+   if(b-a===4)for(let question=a+1;question<b;question++){const key=prefix+question;if(!excluded.has(key))auto.add(key);}
+  }
  }
- const effective=new Set([...auto,...row.manualKeys].filter(k=>!row.excludedKeys.includes(k)));
- const next=[...effective];if(next.length!==row.keys.length||next.some(k=>!row.keys.includes(k))){row.keys=next;persist();}
+ return auto;
+}
+function syncDailyTestAutoMarks(date=localDateKey()){
+ const row=dailyTestRow(date),auto=dailyTestAutoMarksV146(row),excluded=new Set(row.excludedKeys||[]);
+ const next=[...new Set([...auto,...row.manualKeys].map(String).filter(key=>!excluded.has(key)))],nextSet=new Set(next);
+ let changed=next.length!==row.keys.length||next.some(key=>!row.keys.includes(key));
+ if(changed)row.keys=next;
+ row.studySnapshots=row.studySnapshots&&typeof row.studySnapshots==='object'?row.studySnapshots:{};
+ for(const key of Object.keys(row.studySnapshots))if(!nextSet.has(key)){delete row.studySnapshots[key];changed=true;}
+ if(changed)persist();
+ return auto;
 }
 function clearExamAutoMarks(examId,date=localDateKey()){
  const row=(db.dailyTestLog||[]).find(x=>x.date===date);if(!row)return false;
- const prefix=String(examId)+':',before=(Array.isArray(row.autoAnswerKeys)?row.autoAnswerKeys:[]);
+ const prefix=String(examId)+':',before=Array.isArray(row.autoAnswerKeys)?row.autoAnswerKeys:[];
+ const removed=new Set(before.filter(key=>String(key).startsWith(prefix)).map(String));
  row.autoAnswerKeys=before.filter(key=>!String(key).startsWith(prefix));
- const changed=row.autoAnswerKeys.length!==before.length;
+ row.excludedKeys=(Array.isArray(row.excludedKeys)?row.excludedKeys:[]).filter(key=>!removed.has(String(key)));
+ const changed=removed.size>0;
  if(changed)syncDailyTestAutoMarks(date);
+ return changed;
+}
+function pruneStudySpaceReviewMetadataV146(examIds=[],questionKeys=[]){
+ const api=window.StudyOSV93,study=api?.data;if(!study)return false;
+ const prefixes=[...(examIds instanceof Set?examIds:Array.from(examIds||[]))].map(id=>String(id)+':'),exact=new Set(Array.from(questionKeys||[]).map(String));
+ const shouldRemove=key=>exact.has(String(key))||prefixes.some(prefix=>String(key).startsWith(prefix));
+ let changed=false;
+ for(const field of ['reviewSchedule','reviewed']){
+  const records=study[field];if(!records||typeof records!=='object')continue;
+  for(const key of Object.keys(records))if(shouldRemove(key)){delete records[key];changed=true;}
+ }
+ if(changed){
+  try{api.save?.();if(document.body.classList.contains('study-os-active-v63'))api.render?.();}
+  catch(error){console.warn('Study OS review metadata cleanup failed:',error);}
+ }
  return changed;
 }
 function removeExamDailyTestData(examIds){
@@ -95,18 +115,38 @@ function removeExamDailyTestData(examIds){
    for(const key of Object.keys(row.studySnapshots))if(belongs(key)){delete row.studySnapshots[key];changed=true;}
   }
  }
- return changed;
+ return pruneStudySpaceReviewMetadataV146(ids)||changed;
 }
-function isAutoDailyTestMark(row,examId,questionNum){
- const key=`${examId}:${questionNum}`;
- if((row.autoAnswerKeys||[]).includes(key))return true;
- const direct=new Set([...(row.autoAnswerKeys||[]),...(row.manualKeys||[])].filter(k=>!row.excludedKeys.includes(k)&&k.startsWith(examId+':')).map(k=>Number(k.split(':')[1])).filter(Number.isFinite));
- const left=[questionNum-1,questionNum-2].some(n=>direct.has(n)),right=[questionNum+1,questionNum+2].some(n=>direct.has(n));
- if(left&&right)return true;
- const sorted=[...direct].sort((a,b)=>a-b);
- return sorted.some((a,i)=>i<sorted.length-1&&sorted[i+1]-a===4&&questionNum>a&&questionNum<sorted[i+1]);
+function removeExamQuestionDailyTestDataV146(examId,questionNumbers){
+ const id=String(examId),numbers=new Set(Array.from(questionNumbers||[]).map(Number).filter(Number.isFinite));
+ if(!numbers.size)return false;
+ const prefix=id+':',belongs=key=>{const value=String(key||'');return value.startsWith(prefix)&&numbers.has(Number(value.slice(prefix.length)));};
+ const removedKeys=[...numbers].map(number=>prefix+number);
+ let changed=false;
+ for(const row of db.dailyTestLog||[]){
+  for(const field of ['keys','manualKeys','autoAnswerKeys','excludedKeys']){
+   if(!Array.isArray(row[field]))continue;
+   const next=row[field].filter(key=>!belongs(key));
+   if(next.length!==row[field].length){row[field]=next;changed=true;}
+  }
+  if(row.studySnapshots&&typeof row.studySnapshots==='object'){
+   for(const key of Object.keys(row.studySnapshots))if(belongs(key)){delete row.studySnapshots[key];changed=true;}
+  }
+ }
+ return pruneStudySpaceReviewMetadataV146([],removedKeys)||changed;
 }
-function toggleDailyTest(examId,questionNum){const row=dailyTestRow(),key=`${examId}:${questionNum}`,autoIsOn=isAutoDailyTestMark(row,examId,questionNum),marked=row.keys.includes(key);if(marked){row.manualKeys=row.manualKeys.filter(k=>k!==key);if(autoIsOn&&!row.excludedKeys.includes(key))row.excludedKeys.push(key);}else{row.excludedKeys=row.excludedKeys.filter(k=>k!==key);if(!autoIsOn&&!row.manualKeys.includes(key))row.manualKeys.push(key);}syncDailyTestAutoMarks();captureDailyTestSnapshots();persist();renderDailyTests();renderExam();renderKey();renderStats();}
+function toggleDailyTest(examId,questionNum){
+ syncDailyTestAutoMarks();
+ const row=dailyTestRow(),key=String(examId)+':'+String(questionNum),auto=dailyTestAutoMarksV146(row),marked=row.keys.includes(key);
+ if(marked){
+  row.manualKeys=row.manualKeys.filter(value=>value!==key);
+  if(auto.has(key)&&!row.excludedKeys.includes(key))row.excludedKeys.push(key);
+ }else{
+  row.excludedKeys=row.excludedKeys.filter(value=>value!==key);
+  if(!auto.has(key)&&!row.manualKeys.includes(key))row.manualKeys.push(key);
+ }
+ syncDailyTestAutoMarks();captureDailyTestSnapshots();persist();renderDailyTests();renderExam();renderKey();renderStats();
+}
 function renderDailyTests(){syncDailyTestAutoMarks();const countEl=$('dailyTestCount'),historyEl=$('dailyTestHistory'),recordEl=$('dailyTestRecord');if(!countEl||!historyEl)return;db.dailyTestLog=Array.isArray(db.dailyTestLog)?db.dailyTestLog:[];const today=localDateKey(),studyData=(()=>{try{return JSON.parse(localStorage.getItem('pasokhBargStudyOS_v2')||'{}')}catch{return {}}})(),external=Array.isArray(studyData.externalTests)?studyData.externalTests:[],extByDate={};external.forEach(x=>{if(x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||'')))extByDate[x.date]=(extByDate[x.date]||0)+Math.max(0,Number(x.total)||0)});const baseByDate=Object.fromEntries(db.dailyTestLog.map(x=>[x.date,Array.isArray(x.keys)?x.keys.length:0]));const todayCount=(baseByDate[today]||0)+(extByDate[today]||0);countEl.textContent=fa(todayCount);const dates=[...new Set([...Object.keys(baseByDate),...Object.keys(extByDate)])];const maxCount=Math.max(0,...dates.map(d=>(baseByDate[d]||0)+(extByDate[d]||0)));if(recordEl)recordEl.textContent=fa(maxCount);const rows=dates.map(date=>({date,count:(baseByDate[date]||0)+(extByDate[date]||0)})).filter(x=>x.count).sort((a,b)=>b.date.localeCompare(a.date));historyEl.innerHTML=rows.map(x=>`<div class="daily-test-history-row"><span>${new Date(x.date+'T12:00:00').toLocaleDateString('en-US-u-ca-persian-nu-latn')}</span><strong>${fa(x.count)} تست</strong></div>`).join('')||'<div class="muted" style="padding:6px 0">هنوز رکوردی نیست</div>'; }
 let v93DailyCountRefreshGuard=false;
 document.addEventListener('study-os-external-tests-updated',()=>{if(v93DailyCountRefreshGuard)return;v93DailyCountRefreshGuard=true;try{renderDailyTests()}catch(e){console.warn('daily test counter refresh',e)}finally{v93DailyCountRefreshGuard=false}});
@@ -553,10 +593,16 @@ function saveEditedExam(){
  const exam=found.exam, oldQuestions=new Map((exam.questions||[]).map(q=>[q.n,q]));
  const per=timePerQuestion($('perQuestionTime').value),duration=(end-start+1)*per;
  const questions=Array.from({length:end-start+1},(_,i)=>{const n=start+i;return oldQuestions.get(n)||{n,answer:null,key:null,important:false,note:''}});
- const oldDuration=exam.duration||duration, oldRemaining=exam.remaining==null?oldDuration:exam.remaining;
+ const keptQuestionNums=new Set(questions.map(q=>Number(q.n)));
+  const removedQuestionNums=[...oldQuestions.keys()].filter(n=>!keptQuestionNums.has(Number(n)));
+  if(removedQuestionNums.length)removeExamQuestionDailyTestDataV146(exam.id,removedQuestionNums);
+  const oldDuration=exam.duration||duration, oldRemaining=exam.remaining==null?oldDuration:exam.remaining;
  exam.name=$('examName').value.trim()||'آزمون جدید';exam.start=start;exam.end=end;exam.subject=subject;
  exam.perQuestion=per;exam.duration=duration;exam.remaining=Math.min(duration,Math.max(0,oldRemaining));exam.questions=questions;
- // Move the exam without changing its ID, so the open exam and all preserved answers remain linked.
+ if(Array.isArray(exam.subtests)){
+   exam.subtests=exam.subtests.map(st=>({...st,questionNums:[...new Set((Array.isArray(st.questionNums)?st.questionNums:[]).map(Number).filter(n=>keptQuestionNums.has(n)))]})).filter(st=>st.questionNums.length);
+  }
+  // Move the exam without changing its ID, so the open exam and all preserved answers remain linked.
  if(found.chapter!==targetChapter){found.chapter.exams=found.chapter.exams.filter(e=>e.id!==exam.id);targetChapter.exams.push(exam);}
  persist();stopTimer();activeId=exam.id;remaining=exam.remaining;editingExamId=null;
  $('createExam').textContent='ساخت آزمون';$('cancelEditExam').classList.add('hidden');
