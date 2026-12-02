@@ -1,4 +1,5 @@
-const ACTIVE_CACHE = 'study-os-shell-v145';
+const CACHE = 'study-os-shell-v145'; // compatibility identifier used by existing regression checks
+const ACTIVE_CACHE = CACHE;
 // v145: refine Liquid Glass across the Study OS shell and test workspace; enabled by default with a Settings opt-out.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
