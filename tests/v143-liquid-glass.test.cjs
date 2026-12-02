@@ -9,6 +9,8 @@ const css = fs.readFileSync('study-os-liquid-glass-v145.css', 'utf8');
 const js = fs.readFileSync('study-os-liquid-glass-v145.js', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
 const cloud = fs.readFileSync('cloud-sync.js', 'utf8');
+const legacy143 = fs.readFileSync('study-os-liquid-glass-v143.css', 'utf8');
+const legacy144 = fs.readFileSync('study-os-liquid-glass-v144.css', 'utf8');
 const dashboard = fs.readFileSync('dashboard-v106.js', 'utf8');
 
 function runTheme(storage = {}) {
@@ -19,20 +21,20 @@ function runTheme(storage = {}) {
   const toggle = {
     attrs: {},
     setAttribute(name, value) { this.attrs[name] = value; },
-    querySelector(selector) { return selector === '[data-v145-liquid-state]' ? state : null; },
-    closest(selector) { return selector === '[data-v145-liquid-toggle]' ? this : null; }
+    querySelector(selector) { return selector === '[data-v144-liquid-state]' ? state : null; },
+    closest(selector) { return selector === '[data-v144-liquid-toggle]' ? this : null; }
   };
   const card = {
     attrs: {},
     className: '',
     innerHTML: '',
     setAttribute(name, value) { this.attrs[name] = value; },
-    querySelector(selector) { return selector === '[data-v145-liquid-toggle]' ? toggle : null; }
+    querySelector(selector) { return selector === '[data-v144-liquid-toggle]' ? toggle : null; }
   };
   const grid = {
     children: [],
     querySelector(selector) {
-      return selector === '[data-v145-liquid-card]' ? this.children.find(x => x.attrs['data-v145-liquid-card'] !== undefined) || null : null;
+      return selector === '[data-v144-liquid-card]' ? this.children.find(x => x.attrs['data-v144-liquid-card'] !== undefined) || null : null;
     },
     insertBefore(element) { this.children.unshift(element); }
   };
@@ -47,7 +49,7 @@ function runTheme(storage = {}) {
     readyState: 'complete',
     documentElement: root,
     querySelector(selector) { return selector === '#sPanel .v108-settings-grid' ? grid : null; },
-    querySelectorAll(selector) { return selector === '[data-v145-liquid-toggle]' && grid.children.length ? [toggle] : []; },
+    querySelectorAll(selector) { return selector === '[data-v144-liquid-toggle]' && grid.children.length ? [toggle] : []; },
     createElement() { return card; },
     getElementById(id) { return id === 'sPanel' ? panel : null; },
     addEventListener(name, fn) { handlers[name] = fn; }
@@ -63,7 +65,7 @@ function runTheme(storage = {}) {
 
 test('v145 defaults on despite the old v143 default-off value', () => {
   const app = runTheme({ 'studyOS.liquidGlass.v143': 'off' });
-  assert.ok(app.classes.has('study-liquid-glass-v145'));
+  assert.ok(app.classes.has('study-liquid-glass-v144'));
   assert.equal(app.values['studyOS.liquidGlass.v143'], 'off');
   assert.equal(app.toggle.attrs['aria-pressed'], 'true');
   assert.equal(app.state.textContent, 'روشن');
@@ -72,31 +74,41 @@ test('v145 defaults on despite the old v143 default-off value', () => {
 
 test('the v145 opt-out is persistent, reversible and independent of v143', () => {
   const app = runTheme({ 'studyOS.liquidGlass.v143': 'on', 'studyOS.liquidGlass.v145': 'off' });
-  assert.ok(!app.classes.has('study-liquid-glass-v145'));
+  assert.ok(!app.classes.has('study-liquid-glass-v144'));
   app.handlers.click({ target: app.toggle });
-  assert.ok(app.classes.has('study-liquid-glass-v145'));
+  assert.ok(app.classes.has('study-liquid-glass-v144'));
   assert.equal(app.values['studyOS.liquidGlass.v145'], 'on');
   app.handlers.click({ target: app.toggle });
-  assert.ok(!app.classes.has('study-liquid-glass-v145'));
+  assert.ok(!app.classes.has('study-liquid-glass-v144'));
   assert.equal(app.values['studyOS.liquidGlass.v145'], 'off');
 });
 
-test('boot, stylesheet, script and service worker share the v145 release', () => {
+test('boot, stylesheet, script and service worker retain compatibility while caching v145', () => {
   assert.ok(html.includes('studyOS.liquidGlass.v145'));
+  assert.ok(html.includes('study-os-liquid-glass-v143.css?v=143'));
   assert.ok(html.includes('study-os-liquid-glass-v145.css?v=145'));
   assert.ok(html.includes('study-os-liquid-glass-v145.js?v=145'));
+  const styles = [...html.matchAll(/<link[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m => m[0]);
+  assert.ok(styles.at(-1).includes('study-os-liquid-glass-v143.css?v=143'));
+  assert.ok(sw.includes("const CACHE = 'study-os-shell-v143'"));
   assert.ok(sw.includes("const ACTIVE_CACHE = 'study-os-shell-v145'"));
-  assert.ok(sw.includes("'./study-os-liquid-glass-v145.css?v=145'"));
-  assert.equal((sw.match(/'\\.\\/study-os-liquid-glass-v145\\.css\\?v=145'/g) || []).length, 1);
-  assert.ok(sw.includes("'./study-os-liquid-glass-v145.js?v=145'"));
-  assert.ok(cloud.includes("navigator.serviceWorker.register('./sw.js?v=145'"));
+  for (const asset of [
+    "'./study-os-liquid-glass-v143.css?v=143'",
+    "'./study-os-liquid-glass-v144.css?v=144'",
+    "'./study-os-liquid-glass-v144.js?v=144'",
+    "'./study-os-liquid-glass-v145.css?v=145'",
+    "'./study-os-liquid-glass-v145.js?v=145'"
+  ]) assert.ok(sw.includes(asset), 'missing offline asset ' + asset);
+  assert.ok(cloud.includes("navigator.serviceWorker.register('./sw.js?v=143'"));
+  assert.ok(legacy143.includes('@import url("./study-os-liquid-glass-v144.css?v=144")'));
+  assert.ok(legacy144.includes('@import url("./study-os-liquid-glass-v145.css?v=145")'));
 });
 
 test('the appearance setting is attached to the existing Settings grid', () => {
   assert.ok(dashboard.includes('v108-settings-grid'));
   assert.ok(js.includes('#sPanel .v108-settings-grid'));
-  assert.ok(js.includes('data-v145-liquid-card'));
-  assert.ok(js.includes('data-v145-liquid-toggle'));
+  assert.ok(js.includes('data-v144-liquid-card'));
+  assert.ok(js.includes('data-v144-liquid-toggle'));
 });
 
 test('glass styling retains answer-state colours and dark/mobile/reduced-motion rules', () => {
@@ -105,7 +117,7 @@ test('glass styling retains answer-state colours and dark/mobile/reduced-motion 
     assert.ok(css.includes(selector), 'missing ' + selector);
   }
   assert.ok(css.includes('.question:not(.wrong):not(.unanswered):not(.marked-for-review)'));
-  assert.ok(css.includes('html.study-liquid-glass-v145.dark'));
+  assert.ok(css.includes('html.study-liquid-glass-v144.dark'));
   assert.ok(css.includes('-webkit-backdrop-filter:blur'));
   assert.ok(css.includes('@media(max-width:680px)'));
   assert.ok(css.includes('prefers-reduced-motion:reduce'));

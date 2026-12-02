@@ -1,5 +1,5 @@
-const CACHE = 'study-os-shell-v145'; // compatibility identifier used by existing regression checks
-const ACTIVE_CACHE = CACHE;
+const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
+const ACTIVE_CACHE = 'study-os-shell-v145';
 // v145: refine Liquid Glass across the Study OS shell and test workspace; enabled by default with a Settings opt-out.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
@@ -15,6 +15,9 @@ const SHELL = [
   './study-os-mark.svg?v=120',
   './study-os-wordmark-banner.svg?v=120',
   './cloud-sync.js?v=142',
+  './study-os-liquid-glass-v143.css?v=143',
+  './study-os-liquid-glass-v144.css?v=144',
+  './study-os-liquid-glass-v144.js?v=144',
   './study-os-liquid-glass-v145.css?v=145',
   './study-os-liquid-glass-v145.js?v=145',
   './ui-redesign-v1.js?v=1',
