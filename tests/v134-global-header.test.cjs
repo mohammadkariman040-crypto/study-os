@@ -21,9 +21,9 @@ test('v137 keeps the main Study OS header mounted globally across workspace and 
 });
 
 test('v137 cloud and management actions open their own panels instead of toggling a hidden floating button',()=>{
- assert.match(dashboard,/cloud\.onclick=\(\)=>\{/);
+ assert.match(dashboard,/cloud\.onclick=\(\)=>go\("cloud"\)/);
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
- assert.match(dashboard,/typeof api\?\.openCloudPanel==="function" && api\.openCloudPanel\(\)/);
+ assert.match(dashboard,/typeof cloudAPI\?\.openCloudPanel === "function"/);
  assert.match(dashboard,/typeof cloudAPI\?\.openAdminConsole === "function"/);
  assert.match(dashboard,/Management is still initializing/);
  assert.match(cloud,/openCloudPanel:\s*function\s*\(\)/);
