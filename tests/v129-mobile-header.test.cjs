@@ -7,9 +7,9 @@ test('v131 keeps the global Study OS header hidden while preserving the v129 mob
  assert.match(css,/#studyOS > \.os-topbar/);
  assert.match(css,/display:\s*none\s*!important/);
  assert.match(css,/env\(safe-area-inset-top/);
- assert.match(sw,/study-os-shell-v140/);
+ assert.match(sw,/study-os-shell-v141/);
  assert.ok(sw.includes("'./study-os-mobile-v129.css?v=129'"));
- assert.ok(cloud.includes('sw.js?v=140'));
+ assert.ok(cloud.includes('sw.js?v=141'));
 });
 test('the stylesheet has no desktop rule hiding the header',()=>{
  assert.doesNotMatch(css,/@media\s*\(min-width:[^)]*\)[\s\S]*os-topbar[\s\S]*display:\s*none/);
