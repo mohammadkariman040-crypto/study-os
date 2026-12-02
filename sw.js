@@ -1,5 +1,5 @@
 const CACHE = 'study-os-shell-v143';
-// v142: repair Management workspace visibility through the shared Cloud workspace so the updated Cloud workspace and media integration replace stale cached scripts.
+// v143: add optional, persistent Liquid Glass theme while retaining v142 Cloud/Management repairs through the shared Cloud workspace so the updated Cloud workspace and media integration replace stale cached scripts.
 // Keep installation/update light while shipping the complete, matching app identity.
 // Module illustrations are cached automatically as they are requested.
 const SHELL = [
