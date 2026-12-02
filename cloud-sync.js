@@ -1335,7 +1335,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=141', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=142', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
@@ -1413,8 +1413,10 @@
       }
     },
     openAdminConsole: function () {
+      // v142: Admin shares the same visible Cloud workspace, never the hidden legacy mini-panel.
+      var api = window.StudyOSCloudV108;
+      if (!api || typeof api.openCloudPanel !== 'function' || !api.openCloudPanel()) return false;
       state.adminTab = 'accounts';
-      showPanel(true);
       refreshAccountUI();
       if (state.profile && state.profile.role === 'admin' && state.profile.approved === true && state.profile.access_suspended !== true) {
         var adminPanel = byId('sosCloudAdminPanel');
