@@ -8,7 +8,7 @@ const css = fs.readFileSync(path.join(root, 'ui-quality-v2.css'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 test('v2 quality layer is loaded after the integrated v1 redesign', () => {
-  assert.match(html, /ui-redesign-v1\.js\?v=1[\s\S]*ui-quality-v2\.css\?v=2[\s\S]*ui-quality-v2\.js\?v=2/);
+  assert.match(html, /ui-redesign-v1\.js\?v=1[\s\S]*ui-quality-v2\.base-v155\.css\?v=155[\s\S]*ui-quality-v2\.js\?v=2/);
 });
 
 test('semantic icon metadata matches all primary and secondary destinations', () => {
@@ -55,11 +55,11 @@ test('touch targets, safe areas and mobile input sizes receive explicit finishin
   assert.match(css, /font-size: 16px/);
 });
 
-test('v2 quality layer remains compatible with the English Spatial Edition manifest and v97 shell cache', () => {
+test('v2 quality layer remains compatible with the current Persian RTL manifest and v161 shell cache', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-  assert.match(sw, /study-os-shell-v97/);
-  assert.equal(manifest.name, 'Study OS — Spatial Edition');
-  assert.equal(manifest.lang, 'en');
-  assert.equal(manifest.dir, 'ltr');
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
+  assert.match(manifest.name, /محیط هوشمند مطالعه/);
+  assert.equal(manifest.lang, 'fa');
+  assert.equal(manifest.dir, 'rtl');
 });

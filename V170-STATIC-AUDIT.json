@@ -1,0 +1,46 @@
+{
+  "root_javascript_files": 47,
+  "root_javascript_syntax_errors": [],
+  "test_files": 60,
+  "test_syntax_errors": [],
+  "css_files": 62,
+  "css_parse_errors": [],
+  "service_worker": {
+    "cache_namespace": "study-os-shell-v143",
+    "precache_entries": 77,
+    "unique_entries": 77,
+    "missing_assets": [],
+    "legacy_cache_identifier": "study-os-shell-v143",
+    "active_cache": "study-os-shell-v167",
+    "active_cache_unchanged_from_v169": true,
+    "install_strategy": "caches.open(ACTIVE_CACHE).then(cache => cache.addAll(SHELL)); existing cache namespace is updated in place"
+  },
+  "html": {
+    "local_references": 87,
+    "missing_local_references": []
+  },
+  "protected_files": {
+    "cloud-sync.js": {
+      "byte_identical": true
+    },
+    "manifest.webmanifest": {
+      "byte_identical": true
+    },
+    "study-space-core-v122.js": {
+      "byte_identical": true
+    },
+    "supabase/config.toml": {
+      "byte_identical": true
+    },
+    "supabase_tree": {
+      "base_files": 11,
+      "current_files": 11,
+      "paths_identical": true,
+      "contents_identical": true
+    }
+  },
+  "browser_qa": {
+    "performed": false,
+    "reason": "Headless Chromium could not complete startup in this environment; no browser/device visual validation is claimed."
+  }
+}

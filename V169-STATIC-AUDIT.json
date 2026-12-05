@@ -1,0 +1,41 @@
+{
+  "version": "v169",
+  "base": "v168",
+  "root_js_files": 46,
+  "test_js_files": 59,
+  "javascript_syntax_errors": [],
+  "css_files": 61,
+  "css_parse_errors": [],
+  "service_worker_precache_entries": 75,
+  "service_worker_unique_entries": 75,
+  "service_worker_missing_assets": [],
+  "html_local_references": 48,
+  "html_missing_local_references": [],
+  "protected_files_identical_to_v168": {
+    "cloud-sync.js": true,
+    "manifest.webmanifest": true,
+    "study-space-core-v122.js": true,
+    "supabase/config.toml": true
+  },
+  "supabase_tree_identical_to_v168": true,
+  "storage_keys_present": {
+    "pasokhBargDigitalV2": true,
+    "pasokhBargStudyOS_v2": true,
+    "pasokhBargLiveCorrectMode": true
+  },
+  "navigation_routes": 13,
+  "music_quick_access": true,
+  "manual_entry_hidden_internal": true,
+  "browser_runtime_qa": false,
+  "lighthouse": false,
+  "physical_devices": false,
+  "deployed": false,
+  "github_main_modified": false,
+  "automated_tests": {
+    "total": 445,
+    "passed": 442,
+    "failed": 0,
+    "skipped": 3
+  },
+  "qa_blocker": "Chromium returned ERR_BLOCKED_BY_ADMINISTRATOR for local HTTP and file URLs; visual runtime QA was not completed."
+}

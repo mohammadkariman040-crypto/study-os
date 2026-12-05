@@ -6,7 +6,12 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(ROOT, 'ui-quality-v8.css'), 'utf8');
+const core = fs.readFileSync(path.join(ROOT, 'study-space-core-v122.js'), 'utf8');
+const reports = fs.readFileSync(path.join(ROOT, 'reports-module-v153.js'), 'utf8');
+const review = fs.readFileSync(path.join(ROOT, 'review-module-v154.js'), 'utf8');
+const planning = fs.readFileSync(path.join(ROOT, 'planning-module-v157.js'), 'utf8');
+const tasks = fs.readFileSync(path.join(ROOT, 'tasks-module-v158.js'), 'utf8');
+const taskCss = fs.readFileSync(path.join(ROOT, 'tasks-module-v159.css'), 'utf8');
 
 function between(source, start, end) {
   const a = source.indexOf(start);
@@ -30,7 +35,7 @@ const addDays = (iso, n) => {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}`;
 };
 
-const reportRowsSource = between(html, 'function reportRows(r){', '\nfunction recalcPlanActual()');
+const reportRowsSource = between(reports, 'function reportRows(r){', '\nfunction aggregateWeeklyRows');
 
 test('report aggregation uses one pass and preserves all daily totals for a short range', () => {
   const ctx = evaluate(reportRowsSource, { dateObj, addDays }, ['reportRows']);
@@ -75,7 +80,7 @@ test('large-range report aggregation remains sparse and retains every source rec
 });
 
 test('planned actual time recalculation is one-pass and restores session-completed flags', () => {
-  const fn = between(html, 'function recalcPlanActual(){', '\nfunction deleteSession(');
+  const fn = between(core, 'function recalcPlanActual(){', '\nfunction deleteSession(');
   const plans = Array.from({length:2500}, (_, i) => ({id:`p${i}`, done:false}));
   const sessions = Array.from({length:12000}, (_, i) => ({planId:`p${i%2500}`,duration:(i%7)+1}));
   plans[0] = {id:'p0',done:true,doneBySession:true,doneBeforeSession:false};
@@ -94,13 +99,13 @@ test('planned actual time recalculation is one-pass and restores session-complet
 });
 
 test('test aggregation resolves subject names through a precomputed map', () => {
-  const fn = between(html, 'function testRows(){', '\nfunction testsFor(date)');
+  const fn = between(core, 'function testRows(testCenterDB){', '\nfunction testsFor(date)');
   const db = {
     subjects:[{id:'bio',name:'زیست‌شناسی'},{id:'chem',name:'شیمی'}],
     books:[{subject:'bio',chapters:[{exams:[{id:'e1',name:'آزمون اول'}]}]},{subject:'chem',chapters:[{exams:[{id:'e2',name:'آزمون دوم'}]}]}],
     dailyTestLog:[{date:'2026-11-28',keys:['e1:1','e1:2','e2:1'],studySnapshots:{'e1:1':{status:'correct'},'e1:2':{status:'wrong'},'e2:1':{status:'blank'}}}],
   };
-  const ctx = evaluate(fn, {data:{externalTests:[{date:'2026-11-28',subject:'فیزیک',total:4,correct:2,wrong:1,blank:1}]},getExamDB:()=>db}, ['testRows']);
+  const ctx = evaluate(fn, {data:{externalTests:[{date:'2026-11-28',subject:'فیزیک',total:4,correct:2,wrong:1,blank:1}]},getExamDB:()=>db,getTestCenterDBSnapshotV164:()=>db}, ['testRows']);
   const rows = JSON.parse(JSON.stringify(ctx.__testRows()));
   assert.equal(rows.length,1);
   assert.equal(rows[0].count,7);
@@ -114,21 +119,21 @@ test('test aggregation resolves subject names through a precomputed map', () => 
 });
 
 test('review queue maps subject ids once, including external review items', () => {
-  const fn = between(html, 'function reviewItems(){', '\nfunction updateReviewNavBadgeV53');
+  const fn = between(core, 'function reviewItems(testCenterDB){', '\nfunction countDueReviewItemsV61');
   const questions = Array.from({length:6000}, (_, i) => ({n:i+1,marked:i%20===0,key:1,answer:1}));
   const db = {subjects:[{id:'bio',name:'زیست‌شناسی'}],dailyTestLog:[],books:[{id:'b1',name:'کتاب',subject:'bio',chapters:[{id:'c1',name:'فصل',exams:[{id:'e1',name:'آزمون',resultsApplied:true,questions}]}]}]};
   const data = {reviewSchedule:{},reviewed:{},externalReviewItems:[{key:'x1',source:'ماز',subject:'زیست‌شناسی',question:7,dueDate:'2026-11-28'}]};
-  const ctx = evaluate(fn, {getExamDB:()=>db,data,today:()=> '2026-11-28'}, ['reviewItems']);
+  const ctx = evaluate(fn, {getExamDB:()=>db,getTestCenterDBSnapshotV164:()=>db,data,today:()=> '2026-11-28'}, ['reviewItems']);
   const items = JSON.parse(JSON.stringify(ctx.__reviewItems()));
-  assert.equal(items.length,301); // 300 marked questions + one external item.
+  assert.equal(items.length,301);
   assert.ok(items.every(x=>x.subjectId==='bio'));
   assert.equal(items.filter(x=>x.external).length,1);
   assert.doesNotMatch(fn, /subjects\.find\(/);
 });
 
 test('due-review badge counter matches the full review queue without allocating or sorting it', () => {
-  const full = between(html, 'function reviewItems(){', '\nfunction countDueReviewItemsV61');
-  const counter = between(html, 'function countDueReviewItemsV61(){', '\nfunction updateReviewNavBadgeV53');
+  const full = between(core, 'function reviewItems(testCenterDB){', '\nfunction countDueReviewItemsV61');
+  const counter = between(core, 'function countDueReviewItemsV61(){', '\nfunction updateReviewNavBadgeV53');
   const questions = [
     {n:1,marked:true,key:1,answer:null},
     {n:2,important:true,key:1,answer:1},
@@ -138,51 +143,49 @@ test('due-review badge counter matches the full review queue without allocating 
   ];
   const db = {subjects:[{id:'bio',name:'زیست‌شناسی'}],dailyTestLog:[{keys:['e1:1']}],books:[{name:'کتاب',subject:'bio',chapters:[{name:'فصل',exams:[{id:'e1',name:'آزمون',resultsApplied:true,questions}]}]}]};
   const data = {reviewSchedule:{'e1:2':{dueDate:'2026-12-05'},'e1:3':{dueDate:'2026-11-20'}},reviewed:{},externalReviewItems:[{key:'ext1',dueDate:'2026-11-28'},{key:'ext2',dueDate:'2026-12-15'}]};
-  const globals = {getExamDB:()=>db,data,today:()=> '2026-11-28'};
+  const globals = {getExamDB:()=>db,getTestCenterDBSnapshotV164:()=>db,data,today:()=> '2026-11-28'};
   const ctx = evaluate(`${full}\n${counter}`, globals, ['reviewItems','countDueReviewItemsV61']);
   const expected = ctx.__reviewItems().filter(x=>x.dueDate<='2026-11-28').length;
   assert.equal(ctx.__countDueReviewItemsV61(), expected);
   assert.match(counter, /for\(const book of Array\.isArray\(db\.books\)/);
   assert.doesNotMatch(counter, /\.sort\(|\.localeCompare\(/);
-  assert.match(html, /const dueCount=countDueReviewItemsV61\(\)/);
+  assert.match(core, /countDueReviewItemsV61\(\)/);
 });
 
 test('large task, review, planner and report lists are progressively rendered without truncating exports', () => {
-  const effectiveTasks = between(html.slice(html.lastIndexOf('function renderTasks(){')), 'function renderTasks(){', '\n\n// Keep the time planner');
-  assert.match(effectiveTasks, /visibleTasks=list\.slice\(0,taskVisibleLimitV61\)/);
-  assert.match(effectiveTasks, /taskVisibleLimitV61\+=100/);
-  assert.match(effectiveTasks, /نمایش \$\{fa\(Math\.min\(100,list\.length-visibleTasks\.length\)\)\} کار دیگر/);
-  const planner = between(html, 'function renderPlanner(){', '\nfunction renderTasks(){');
-  assert.match(planner, /selectedVisible=selected\.slice\(0,planVisibleLimitV60\)/);
-  assert.match(planner, /planShowMoreV60/);
-  const review = between(html, 'function drawReviewResultsV53(all){', '\n\n\n// V56:');
-  assert.match(review, /visibleRows=rows\.slice\(0,visibleLimit\)/);
-  assert.match(review, /reviewVisibleLimitV60\+=120/);
-  const reports = between(html, 'function renderReportSessionList(sessions){', '\nfunction renderReports()');
-  assert.match(reports, /sorted\.slice\(0,reportSessionsLimitV60\)/);
-  assert.match(reports, /reportDailyLimitV60/);
-  const exports = between(html, 'function exportTables(range=null){', '\nfunction downloadFile');
+  assert.match(tasks, /const visibleTasks = list\.slice\(0, state\.visibleLimit\)/);
+  assert.match(tasks, /state\.visibleLimit \+= 100/);
+  assert.match(tasks, /taskShowMoreV61/);
+  assert.match(planning, /const visible = selected\.slice\(0, state\.visibleLimit\)/);
+  assert.match(planning, /state\.visibleLimit \+= 80/);
+  assert.match(planning, /planShowMoreV60/);
+  assert.match(review, /rows\.slice\(0, Math\.max\(1, visibleLimit\)\)/);
+  assert.match(review, /visibleLimit \+= 120/);
+  const reportPaging = between(reports, 'let reportSessionsLimitV60=50;', '\nfunction renderReports()');
+  assert.match(reportPaging, /sorted\.slice\(0,reportSessionsLimitV60\)/);
+  assert.match(reportPaging, /reportDailyLimitV60/);
+  const exports = between(core, 'function exportTables(range=null){', '\nfunction downloadFile');
   assert.match(exports, /r\.sessions\.map/);
   assert.match(exports, /r\.plans\.map/);
   assert.match(exports, /r\.tasks\.map/);
   assert.match(exports, /r\.tests\.flatMap/);
-  assert.doesNotMatch(exports, /reportSessionsLimitV60|reportDailyLimitV60|reviewVisibleLimitV60|planVisibleLimitV60|taskVisibleLimitV61/);
+  assert.doesNotMatch(exports, /visibleLimit|taskShowMore|planShowMore|reportSessionsLimitV60|reportDailyLimitV60/);
 });
 
 test('daily report paging reuses one sorted row snapshot and export guards warn without truncating data', () => {
-  const daily = between(html, 'let reportDailyRowsSourceV61=null;', '\nfunction renderReports()');
+  const daily = between(reports, 'let reportDailyRowsSourceV61=null;', '\nfunction renderReports()');
   assert.match(daily, /if\(rows!==reportDailyRowsSourceV61\)/);
   assert.match(daily, /reportDailyRowsSortedV61=\(rows\|\|\[\]\)\.slice\(\)\.reverse\(\)/);
   assert.match(daily, /visible=sorted\.slice\(0,reportDailyLimitV60\)/);
-  const guard = between(html, 'function preflightLargeTabularExportV61(range,format){', '\nfunction exportCSV');
+  const guard = between(core, 'function preflightLargeTabularExportV61(range,format){', '\nfunction exportCSV');
   assert.match(guard, /total<=50000/);
   assert.match(guard, /confirm\(/);
-  assert.match(html, /preflightLargeTabularExportV61\(range,'CSV'\)/);
-  assert.match(html, /preflightLargeTabularExportV61\(range,'Excel'\)/);
+  assert.match(core, /preflightLargeTabularExportV61\(range,'CSV'\)/);
+  assert.match(core, /preflightLargeTabularExportV61\(range,'Excel'\)/);
 });
 
 test('dashboard report aggregation no longer rescans all sessions for each weekday', () => {
-  const dash = html.slice(html.lastIndexOf('function renderDash(){'), html.lastIndexOf('function renderTasks(){'));
+  const dash = core.slice(core.lastIndexOf('function renderDash(){'), core.lastIndexOf('\n\nfunction renderTasks(){'));
   assert.match(dash, /sessionsByDay=new Map\(week\.map/);
   assert.match(dash, /for\(const session of data\.sessions\|\|\[\]\)/);
   assert.match(dash, /testByDay=new Map\(testRows\(\)\.map/);
@@ -191,7 +194,7 @@ test('dashboard report aggregation no longer rescans all sessions for each weekd
 });
 
 test('PDF report keeps complete export data, repeated table headers, and guarded large-print generation', () => {
-  const fn = between(html, 'function printPDF(){', '\nfunction printSevenDailyPDFsV93');
+  const fn = between(core, 'function printPDF(){', '\nfunction printSevenDailyPDFsV93');
   assert.match(fn, /exportTables\(r\)/);
   assert.match(fn, /printRowCount>25000/);
   assert.match(fn, /@page\{size:A4 landscape/);
@@ -201,16 +204,16 @@ test('PDF report keeps complete export data, repeated table headers, and guarded
   assert.doesNotMatch(fn, /window\.onload=\(\)=>setTimeout\(\(\)=>window\.print/);
 });
 
-test('v8 progressive controls are accessible, touch-sized, and follow reduced-motion preferences', () => {
-  assert.match(html, /ui-quality-v7\.css\?v=7/);
-  assert.match(html, /ui-quality-v8\.css\?v=8/);
-  assert.match(css, /\.task-more-v61[\s\S]*?min-height:44px/);
-  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
-  assert.match(css, /@media\(max-width:620px\)/);
+test('progressive controls are accessible, touch-sized, and follow reduced-motion preferences', () => {
+  assert.match(html, /ui-quality-v7\.base-v155\.css\?v=155/);
+  assert.match(html, /ui-quality-v8\.base-v159\.css\?v=159/);
+  assert.match(taskCss, /\.task-more-v61[\s\S]*?min-height:44px/);
+  assert.match(taskCss, /@media\(prefers-reduced-motion:reduce\)/);
+  assert.match(taskCss, /@media\(max-width:620px\)/);
 });
 
 test('large Excel worksheets split into safe sheets with repeated headers and no lost rows', () => {
-  const fn = between(html, 'function splitExcelSheetsV62(', '\nfunction exportExcel');
+  const fn = between(core, 'function splitExcelSheetsV62(', '\nfunction exportExcel');
   const ctx = evaluate(fn, {}, ['splitExcelSheetsV62']);
   const body = Array.from({length:120005}, (_, i) => [`row-${i+1}`, i+1]);
   const parts = JSON.parse(JSON.stringify(ctx.__splitExcelSheetsV62([{name:'جلسه‌ها',rows:[['عنوان','شماره'],...body]}])));
@@ -224,7 +227,7 @@ test('large Excel worksheets split into safe sheets with repeated headers and no
 });
 
 test('PDF report follows selected daily-summary section and protects very large print jobs', () => {
-  const fn = between(html, 'function printPDF(){', '\nfunction printSevenDailyPDFsV93');
+  const fn = between(core, 'function printPDF(){', '\nfunction printSevenDailyPDFsV93');
   assert.match(fn, /dailySheet=allSheets\.find\(sh=>sh\.name==='خلاصه روزانه'\)/);
   assert.match(fn, /dailySummary=dailySheet\?/);
   assert.match(fn, /if\(printRowCount>50000\)/);

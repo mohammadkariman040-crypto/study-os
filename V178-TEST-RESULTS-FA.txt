@@ -1,0 +1,19 @@
+Study OS v178 — Navigation Restoration Hotfix (QA build)
+
+Full suite: 527 tests
+Passed: 524
+Failed: 0
+Skipped: 3 (pre-existing historical skipped tests)
+Dedicated v178 tests: 6 passed / 0 failed
+
+JavaScript syntax: 59 root scripts + 68 test scripts, no errors
+CSS parse: 68 files, no errors
+Local HTML references: 98, missing 0
+Service Worker precache: 86 entries, 86 unique, missing 0
+Chromium viewport sizes: 10, horizontal overflow 0
+Chromium route transitions: 11/11 passed
+Chromium local asset requests (visual run): 55, HTTP errors 0, missing local files 0
+Chromium page JavaScript errors: 0
+Blocked external font request: 1 (Google Fonts network unavailable in the test sandbox)
+
+Not tested: deployed origin, actual Service Worker/PWA offline lifecycle, real devices, persistent storage, Supabase/cloud sync, multi-device conflict handling, Lighthouse/Web Vitals.

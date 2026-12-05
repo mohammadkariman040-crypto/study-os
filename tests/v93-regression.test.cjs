@@ -7,6 +7,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const ext = fs.readFileSync(path.join(ROOT, 'study-os-v93.js'), 'utf8');
+const core = fs.readFileSync(path.join(ROOT, 'study-space-core-v122.js'), 'utf8');
+const assistantUi = fs.readFileSync(path.join(ROOT, 'assistant-module-v161.js'), 'utf8');
+const answerSheet = fs.readFileSync(path.join(ROOT, 'answer-sheet-core-v146.js'), 'utf8');
+const reviewModule = fs.readFileSync(path.join(ROOT, 'review-module-v154.js'), 'utf8');
+const reportsModule = fs.readFileSync(path.join(ROOT, 'reports-module-v153.js'), 'utf8');
+const appShell = fs.readFileSync(path.join(ROOT, 'study-os-app-shell-v161.js'), 'utf8');
 const sync = fs.readFileSync(path.join(ROOT, 'cloud-sync.js'), 'utf8');
 const adminFn = fs.readFileSync(path.join(ROOT, 'supabase/functions/study-admin/index.ts'), 'utf8');
 const aiFn = fs.readFileSync(path.join(ROOT, 'supabase/functions/study-ai/index.ts'), 'utf8');
@@ -35,20 +41,24 @@ function datesIn(block) {
 }
 
 // 1. Basic syntax and packaging invariants.
-test('v93 app extension, sync layer and service worker pass JavaScript syntax parsing', () => {
-  new vm.Script(ext);
-  new vm.Script(sync);
-  new vm.Script(fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8'));
-  assert.match(html, /cloud-sync\.js\?v=92/);
-  assert.match(html, /study-os-v93\.css\?v=93/);
-  assert.match(html, /study-os-v93\.js\?v=93/);
-  assert.match(html, /sw\.js\?v=93/);
-  assert.match(html, /prefs\.alertVolume/);
-  const examTone = extractFunction(html, 'playTimerEndChime', 'function startTimer');
+test('active app modules, sync layer and service worker parse and are wired to the v161 shell', () => {
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  for (const [name, source] of [
+    ['extension', ext], ['sync', sync], ['study core', core], ['answer sheet', answerSheet],
+    ['assistant', assistantUi], ['app shell', appShell], ['service worker', sw]
+  ]) new vm.Script(source, { filename: `${name}.js` });
+  assert.match(html, /cloud-sync\.js\?v=142/);
+  assert.match(html, /study-os-v93\.base-v161\.css\?v=161/);
+  assert.match(html, /study-os-v93\.js\?v=161/);
+  assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
+  assert.match(sync, /function registerWorker\(\)/);
+  assert.match(sync, /sw\.js\?v=143/);
+  assert.match(ext, /alertVolume/);
+  const examTone = extractFunction(answerSheet, 'playTimerEndChime', 'function startTimer');
   assert.match(examTone, /prefs\.alertTone/);
   assert.match(examTone, /StudyOSMediaV93\?\.duck/);
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
 });
-
 test('Persian timer digit formatting remains byte-identical to stable v91', { skip: !stableHtml }, () => {
   const faLine = s => s.match(/^const fa=n=>String\(n\)\.replace\(\\\/d\\\/g,d=>.*?;$/m)?.[0];
   const fmtLine = s => s.match(/^function fmt\(sec\)\{.*?\}$/m)?.[0];
@@ -137,38 +147,42 @@ test('cloud sync shares the two educational stores and strips per-device prefere
 
 // 5. Timer and report rules are present in the implementation.
 test('goal prompt pauses measured time for 10 seconds then auto-resumes', () => {
-  assert.match(html, /goalPromptUntil=Date\.now\(\)\+10000/);
-  assert.match(html, /if\(left<=0\)resumeAfterGoalPrompt\(\)/);
-  assert.match(html, /function keepGoalPaused\(\)/);
-  assert.match(html, /function finishStopwatch\(\)/);
+  const notify = extractFunction(core, 'notifyGoal', 'function checkClock');
+  const clock = extractFunction(core, 'checkClock', 'function startClock');
+  const keepPaused = extractFunction(core, 'keepGoalPaused', 'function notifyGoal');
+  assert.match(notify, /goalPromptUntil=Date\.now\(\)\+10000/);
+  assert.match(notify, /autoPausedForGoal=true/);
+  assert.match(clock, /if\(left<=0\)resumeAfterGoalPrompt\(\)/);
+  assert.match(keepPaused, /t\.running=false/);
+  assert.match(keepPaused, /clearClock\(\)/);
 });
-
 test('multi-day PDF is one aggregate report; seven daily PDFs are selected separately', () => {
-  assert.match(html, /\$\{r\.from!==r\.to\?dailySummary:''\}/);
-  assert.match(html, /هفت گزارش روزانهٔ جداگانه/);
-  assert.match(html, /selectedDays!==7/);
-  assert.match(html, /openDailyPdfV93\(btn\.dataset\.pdfDay\)/);
+  const aggregate = extractFunction(core, 'printPDF', 'function printSevenDailyPDFsV93');
+  const dailyChooser = extractFunction(core, 'printSevenDailyPDFsV93', 'function openDailyPdfV93');
+  assert.match(aggregate, /dailySheet=allSheets\.find\(sh=>sh\.name==='خلاصه روزانه'\)/);
+  assert.match(aggregate, /dailySummary=dailySheet\?/);
+  assert.match(dailyChooser, /هفت گزارش روزانهٔ جداگانه/);
+  assert.match(dailyChooser, /selectedDays!==7/);
+  assert.match(dailyChooser, /openDailyPdfV93\(btn\.dataset\.pdfDay\)/);
 });
-
 test('question and key cards update in place for one answer or key change', () => {
-  assert.match(html, /function refreshQuestionCardV93\(/);
-  assert.match(html, /function refreshKeyCardV93\(/);
-  const examAnswer = extractBetween(html, 'box.querySelectorAll(\'[data-a]\').forEach(btn=>btn.onclick=()=>{', 'box.querySelectorAll(\'[data-daily-mark]\')');
-  assert.match(examAnswer, /refreshKeyCardV93\(questionNumber\)/);
-  assert.doesNotMatch(examAnswer, /renderKey\(\)/);
-  const keyAnswer = extractBetween(html, "grid.querySelectorAll('[data-key-q]')", "if(currentKeyQuestionNumberV70==null");
-  assert.match(keyAnswer, /refreshKeyCardV93\(n\)/);
-  assert.doesNotMatch(keyAnswer, /renderKey\(\)/);
+  assert.match(answerSheet, /function refreshQuestionCardV93\(/);
+  assert.match(answerSheet, /function refreshKeyCardV93\(/);
+  const keyShortcuts = extractFunction(answerSheet, 'handleAnswerKeyShortcutsV70', 'function handleTestShortcutsV58');
+  assert.match(keyShortcuts, /refreshKeyCardV93\(n,eventDoc\)/);
+  assert.match(keyShortcuts, /refreshQuestionCardV93\(n,eventDoc\)/);
+  assert.doesNotMatch(keyShortcuts, /renderKey\(\)/);
+  const questionRefresh = extractFunction(answerSheet, 'refreshQuestionCardV93', 'function refreshKeyCardV93');
+  assert.match(questionRefresh, /querySelector/);
 });
-
 test('external review questions are included in subject, source and chapter filters', () => {
-  assert.match(html, /external:\$\{String\(x\.source\|\|'unknown'\)\}/);
-  assert.match(html, /all\.forEach\(item=>\{if\(!subjectMap\.has/);
-  assert.match(html, /all\.filter\(item=>selectedSubject==='all'/);
-  assert.match(html, /all\.filter\(item=>\(reviewUIV53\.book==='all'/);
+  assert.match(core, /bookId:`external:\$\{String\(x\.source\|\|'unknown'\)\}`/);
+  assert.match(core, /for\(const x of \(Array\.isArray\(data\.externalReviewItems\)/);
+  assert.match(reviewModule, /all\.filter\(item => state\.subject === "all"/);
+  assert.match(reviewModule, /state\.book === "all"/);
+  assert.match(reviewModule, /state\.chapter !== "all"/);
+  assert.match(reviewModule, /all\.filter\(item => \(state\.book === "all"/);
 });
-
-// 6. YouTube embed choices are concrete and controlled via documented IFrame API messaging.
 test('music panel has verified long-form selections and a non-bypass fallback link', () => {
   for (const id of ['tRawQPTCxbQ','vGaZXoBnnyQ','hZp6yTZ7Gus','MCbv_RIBJqU']) assert.ok(ext.includes(id));
   assert.match(ext, /https:\/\/www\.youtube\.com\/@QuietQuest/);
@@ -187,19 +201,24 @@ test('account-data access is owner-consented, audited and summary scope returns 
   assert.match(summary, /bookCount:/);
   assert.match(summary, /studySeconds:/);
   assert.doesNotMatch(summary, /email:|phone:|questionText:|studentName:/);
-  assert.match(adminFn, /Only the configured primary admin can manage invitations and account roles/);
+  assert.match(adminFn, /callerProfile\?\.role === 'admin'.*callerProfile\?\.approved === true.*approval_status === 'approved'/s);
+  assert.match(adminFn, /if \(callerProfileError\) return json\(\{ error: 'Account permissions could not be verified' \}, 503\)/);
   assert.match(aiFn, /store: false/);
   assert.match(aiFn, /OPENAI_API_KEY/);
 });
-
 test('AI use requires a server-side guardian-approved account and separate file anonymization confirmation', () => {
   assert.match(aiFn, /STUDY_OS_AI_GUARDIAN_APPROVED_USER_IDS/);
   assert.match(aiFn, /guardianApprovedIds\.includes\(userId\)/);
   assert.match(aiFn, /body\.guardianApproval !== true/);
   assert.match(aiFn, /body\.fileIdentifiersRemoved !== true/);
-  assert.match(ext, /v93AiGuardianConsent/);
-  assert.match(ext, /v93AiIdentifiersRemoved/);
-  assert.match(ext, /fileIdentifiersRemoved:identifiersRemoved/);
+  assert.match(core, /input\.consent!==true/);
+  assert.match(core, /input\.guardianApproval!==true/);
+  assert.match(core, /input\.identifiersRemoved!==true/);
+  assert.match(core, /fileIdentifiersRemoved:file\?true:false/);
+  assert.match(assistantUi, /v93AiGuardianConsent/);
+  assert.match(assistantUi, /v93AiIdentifiersRemoved/);
+  assert.match(sync, /pasokhBargStudyOS_v2/);
+  assert.doesNotMatch(sync, /studyOS_AI_CHAT_DEVICE_V93/);
   assert.match(fs.readFileSync(path.join(ROOT, 'supabase/functions/.env.example'), 'utf8'), /STUDY_OS_AI_GUARDIAN_APPROVED_USER_IDS=/);
 });
 
@@ -211,15 +230,11 @@ test('music preference always falls back to a real verified selection and presen
 });
 
 test('daily PDF includes sessions, plans, tasks and subject-wise test breakdown', () => {
-  const dailyPdf = extractBetween(html, 'function openDailyPdfV93(day){', 'function fullBackup(){');
-  assert.match(dailyPdf, /جزئیات آزمون‌ها به تفکیک درس/);
-  assert.match(dailyPdf, /جلسه‌های ثبت‌شده/);
-  assert.match(dailyPdf, /برنامهٔ روز/);
-  assert.match(dailyPdf, /چک‌لیست کارها/);
+  const dailyPdf = extractFunction(core, 'openDailyPdfV93', 'function fullBackup');
+  for (const section of ['Test details by subject', 'Saved sessions', 'Daily plan', 'Task checklist']) assert.ok(dailyPdf.includes(section), `Missing PDF section: ${section}`);
   assert.match(dailyPdf, /display:table-header-group/);
+  assert.match(dailyPdf, /<html lang="en" dir="ltr"/);
 });
-
-
 test('AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers', () => {
   assert.match(aiFn, /تحلیل تک‌تک مبحث‌ها\/فصل‌ها/);
   assert.match(aiFn, /هیچ مقداری نساز/);
@@ -229,18 +244,25 @@ test('AI prompt requires source-grounded topic-level analysis and suppresses per
 test('primary admin profile initialization fails closed when its database write fails', () => {
   assert.match(aiFn, /primaryProfileWriteError/);
   assert.match(aiFn, /if \(primaryProfileWriteError\) return json\(\{ error: 'Primary admin profile could not be initialized' \}, 503\)/);
-  assert.match(adminFn, /if \(primaryProfileWriteError\) return json\(\{ error: 'Primary admin profile could not be initialized' \}, 503\)/);
+  assert.match(adminFn, /if \(callerProfileError\) return json\(\{ error: 'Account permissions could not be verified' \}, 503\)/);
+  assert.match(adminFn, /const isPrimaryAdmin = callerProfile\?\.role === 'admin'/);
+  assert.doesNotMatch(adminFn, /upsert\(\{ user_id: caller\.id, email: caller\.email, role: 'admin'/);
 });
-
-test('all inline scripts parse and required local assets are included', () => {
+test('active shell inline scripts parse and all current local dependencies exist', () => {
   const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(m => !/(?:src\s*=)/i.test(m[1]) && m[2].trim());
-  assert.equal(blocks.length, 17);
+  assert.equal(blocks.length, 2);
   blocks.forEach((m, i) => new vm.Script(m[2], { filename: `inline-${i + 1}.js` }));
-  const assets = ['cloud-sync.js', 'study-os-v93.css', 'study-os-v93.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'study-os-mark.svg'];
-  for (const name of assets) assert.ok(fs.existsSync(path.join(ROOT, name)), `Missing asset ${name}`);
+  const assets = [
+    'cloud-sync.js', 'study-os-v93.base-v161.css', 'study-os-v93.js', 'study-os-app-shell-v161.js',
+    'study-space-core-v122.js', 'answer-sheet-core-v146.js', 'manifest.webmanifest',
+    'study-os-four-drops.svg', 'study-os-symbol-v120.png', 'study-os-mark.svg', 'apple-touch-icon.png'
+  ];
+  for (const name of assets) assert.ok(fs.existsSync(path.join(ROOT, name)), `Missing current asset ${name}`);
+  assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
   assert.doesNotThrow(() => JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')));
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
 });
-
 test('v93 migration is additive and does not rewrite the existing cloud snapshot table', () => {
   const migration = fs.readFileSync(path.join(ROOT, 'supabase/migrations/202611270001_study_os_ai_and_access.sql'), 'utf8');
   assert.match(migration, /create table if not exists public\.study_os_user_profiles/);

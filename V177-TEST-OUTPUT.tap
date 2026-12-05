@@ -1,0 +1,3187 @@
+TAP version 13
+# ok - offline reconnect restarts full account/device startup
+# ok - failed cloud requests schedule bounded exponential retry
+# ok - signup is an approval request and sync is blocked until approved
+# ok - legacy cloud accounts retain access while new profiles remain pending
+# ok - device limit is checked by a serialized database function
+# ok - device registry reports online and current activity
+# ok - both cloud read and write validate approved account and active device
+# ok - primary admin can approve/reject and revoke devices
+# ok - direct invitations are disabled in favor of self-signup approval requests
+# ok - account manager UI exposes approvals and current device controls
+# ok - concurrent 401 responses share one rotating refresh-token request
+# ok - service worker cache is bumped for installed devices
+# Account/device v96 contract tests: 12 passed, 0 failed
+# Subtest: tests/account-device-v96.test.cjs
+ok 1 - tests/account-device-v96.test.cjs
+  ---
+  duration_ms: 48.172437
+  type: 'test'
+  ...
+# ok - suspension is an additive reversible profile state and leaves snapshots untouched
+# ok - only the primary administrator can suspend or restore approved non-admin accounts
+# ok - suspended identities cannot use account administration or study sync
+# ok - admin account cards offer suspension and restoration without deleting user data
+# ok - Study OS management route opens the existing protected approval console
+# ok - v108 cloud client and service worker share the same cache generation
+# Account suspension v108 contract tests: 6 passed, 0 failed
+# Subtest: tests/account-suspension-v108.test.cjs
+ok 2 - tests/account-suspension-v108.test.cjs
+  ---
+  duration_ms: 28.691735
+  type: 'test'
+  ...
+# ذخیره‌سازی مرورگر در دسترس نیست: Error: quota
+#     at Object.setItem (/mnt/data/work-v177-project/tests/answer-sheet-core-v146.test.cjs:257:49)
+#     at Object.persist (evalmachine.<anonymous>:2:47)
+#     at TestContext.<anonymous> (/mnt/data/work-v177-project/tests/answer-sheet-core-v146.test.cjs:267:11)
+#     at Test.runInAsyncScope (node:async_hooks:214:14)
+#     at Test.run (node:internal/test_runner/test:1047:25)
+#     at Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+#     at Test.postRun (node:internal/test_runner/test:1173:19)
+#     at Test.run (node:internal/test_runner/test:1101:12)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: core v146 parses as a complete JavaScript file
+ok 3 - core v146 parses as a complete JavaScript file
+  ---
+  duration_ms: 3.328021
+  type: 'test'
+  ...
+# Subtest: legacy daily test keys migrate to manual marks without losing merged daily history
+ok 4 - legacy daily test keys migrate to manual marks without losing merged daily history
+  ---
+  duration_ms: 2.267299
+  type: 'test'
+  ...
+# Subtest: answered questions are auto-counted and bounded gap inference is deterministic
+ok 5 - answered questions are auto-counted and bounded gap inference is deterministic
+  ---
+  duration_ms: 1.089615
+  type: 'test'
+  ...
+# Subtest: manual exclusion suppresses an inferred tick without suppressing neighboring marks
+ok 6 - manual exclusion suppresses an inferred tick without suppressing neighboring marks
+  ---
+  duration_ms: 0.754601
+  type: 'test'
+  ...
+# Subtest: a question inside the three-question inferred gap can be manually unticked and restored
+ok 7 - a question inside the three-question inferred gap can be manually unticked and restored
+  ---
+  duration_ms: 1.26381
+  type: 'test'
+  ...
+# Subtest: clearing answers removes only this exam current-day answer ticks and preserves manual and historical records
+ok 8 - clearing answers removes only this exam current-day answer ticks and preserves manual and historical records
+  ---
+  duration_ms: 0.835069
+  type: 'test'
+  ...
+# Subtest: deleting an exam removes all daily tick sources, snapshots and review metadata but keeps unrelated records
+ok 9 - deleting an exam removes all daily tick sources, snapshots and review metadata but keeps unrelated records
+  ---
+  duration_ms: 0.967935
+  type: 'test'
+  ...
+# Subtest: shrinking an exam range removes only deleted question keys, including review metadata
+ok 10 - shrinking an exam range removes only deleted question keys, including review metadata
+  ---
+  duration_ms: 1.601838
+  type: 'test'
+  ...
+# Subtest: clear-all routes through V167 and refreshes all answer-sheet views without direct DB writes
+ok 11 - clear-all routes through V167 and refreshes all answer-sheet views without direct DB writes
+  ---
+  duration_ms: 0.506626
+  type: 'test'
+  ...
+# Subtest: all exam hierarchy deletion paths use the v166 transactional command service
+ok 12 - all exam hierarchy deletion paths use the v166 transactional command service
+  ---
+  duration_ms: 0.635125
+  type: 'test'
+  ...
+# Subtest: editing an exam range uses the transactional command and asks before pruning linked question data
+ok 13 - editing an exam range uses the transactional command and asks before pruning linked question data
+  ---
+  duration_ms: 0.218191
+  type: 'test'
+  ...
+# Subtest: daily tick controls expose their real state and remain visible on touch screens
+ok 14 - daily tick controls expose their real state and remain visible on touch screens
+  ---
+  duration_ms: 0.336835
+  type: 'test'
+  ...
+# Subtest: the Test Center offline shell uses a matching versioned asset set
+ok 15 - the Test Center offline shell uses a matching versioned asset set
+  ---
+  duration_ms: 0.123793
+  type: 'test'
+  ...
+# Subtest: answer progress gives calm, scoped feedback without replacing the existing stats
+ok 16 - answer progress gives calm, scoped feedback without replacing the existing stats
+  ---
+  duration_ms: 0.093177
+  type: 'test'
+  ...
+# Subtest: phone daily tick targets meet the 44px touch target while desktop stays compact
+ok 17 - phone daily tick targets meet the 44px touch target while desktop stays compact
+  ---
+  duration_ms: 0.085446
+  type: 'test'
+  ...
+# Subtest: Test Center change notifications fire after successful local persistence only
+ok 18 - Test Center change notifications fire after successful local persistence only
+  ---
+  duration_ms: 1.730749
+  type: 'test'
+  ...
+# Subtest: remote Test Center snapshots announce only after the in-memory DB has refreshed
+ok 19 - remote Test Center snapshots announce only after the in-memory DB has refreshed
+  ---
+  duration_ms: 0.127547
+  type: 'test'
+  ...
+# ok - HTTP errors preserve status, code and Retry-After metadata
+# ok - invalid refresh tokens clear only the cloud session and stop retry loops
+# ok - a refresh rotated by another tab is adopted instead of invalidating the session
+# ok - session changes in other tabs update Realtime auth and cloud UI
+# ok - 429 responses use bounded Retry-After-aware backoff
+# ok - installed clients receive the v101 cloud and Service Worker assets
+# Cloud auth recovery v101: 6 passed, 0 failed
+# Subtest: tests/cloud-auth-refresh-v101.test.cjs
+ok 4 - tests/cloud-auth-refresh-v101.test.cjs
+  ---
+  duration_ms: 31.139865
+  type: 'test'
+  ...
+# Subtest: v120 dashboard and cloud scripts are loaded by the current shell
+ok 21 - v120 dashboard and cloud scripts are loaded by the current shell
+  ---
+  duration_ms: 1.0394
+  type: 'test'
+  ...
+# Subtest: v106 keeps existing study data and route integrations
+ok 22 - v106 keeps existing study data and route integrations
+  ---
+  duration_ms: 0.491173
+  type: 'test'
+  ...
+# Subtest: v120 service worker precaches core shell assets and fetch-caches secondary tiles
+ok 23 - v120 service worker precaches core shell assets and fetch-caches secondary tiles
+  ---
+  duration_ms: 1.367453
+  type: 'test'
+  ...
+# Subtest: user-selected prism emblem is installed as website and PWA icon
+ok 24 - user-selected prism emblem is installed as website and PWA icon
+  ---
+  duration_ms: 0.496832
+  type: 'test'
+  ...
+# Subtest: dashboard CSS remains balanced and responsive in RTL
+ok 25 - dashboard CSS remains balanced and responsive in RTL
+  ---
+  duration_ms: 8.970619
+  type: 'test'
+  ...
+# Subtest: v120 retains the workspace rail and hides the obsolete V67 navigation portal
+ok 26 - v120 retains the workspace rail and hides the obsolete V67 navigation portal
+  ---
+  duration_ms: 0.643988
+  type: 'test'
+  ...
+# Subtest: v108 scientific calculator evaluates precedence, grouping, powers and factorials safely
+ok 27 - v108 scientific calculator evaluates precedence, grouping, powers and factorials safely
+  ---
+  duration_ms: 3.82391
+  type: 'test'
+  ...
+# Subtest: v108 calculator rejects malformed and unsafe expressions without evaluating code
+ok 28 - v108 calculator rejects malformed and unsafe expressions without evaluating code
+  ---
+  duration_ms: 0.944531
+  type: 'test'
+  ...
+# Subtest: v108 reports declare subject totals locally and avoid strict-mode global assignment
+ok 29 - v108 reports declare subject totals locally and avoid strict-mode global assignment
+  ---
+  duration_ms: 0.34597
+  type: 'test'
+  ...
+# Subtest: v108 unifies settings, keeps external registration in the Test Center, and makes the logo a home control
+ok 30 - v108 unifies settings, keeps external registration in the Test Center, and makes the logo a home control
+  ---
+  duration_ms: 0.253293
+  type: 'test'
+  ...
+# Subtest: v108 clock is mounted in the workspace header rather than over the home artwork
+ok 31 - v108 clock is mounted in the workspace header rather than over the home artwork
+  ---
+  duration_ms: 0.211141
+  type: 'test'
+  ...
+# Subtest: v108 automatic navigation, light-theme contrast and reduced-motion support exist
+ok 32 - v108 automatic navigation, light-theme contrast and reduced-motion support exist
+  ---
+  duration_ms: 0.140247
+  type: 'test'
+  ...
+# Subtest: v108 focus mode can be exited and hides navigation distractions
+ok 33 - v108 focus mode can be exited and hides navigation distractions
+  ---
+  duration_ms: 0.159465
+  type: 'test'
+  ...
+# Subtest: v109 replaces the old answer-sheet hover-width behavior with a fixed overlay drawer
+ok 34 - v109 replaces the old answer-sheet hover-width behavior with a fixed overlay drawer
+  ---
+  duration_ms: 0.158843
+  type: 'test'
+  ...
+# Subtest: v108 home artwork remains available while secondary tiles use lazy caching
+ok 35 - v108 home artwork remains available while secondary tiles use lazy caching
+  ---
+  duration_ms: 1.082674
+  type: 'test'
+  ...
+# Subtest: v120 illustrated sections use on-demand secondary artwork and the selected PWA emblem
+ok 36 - v120 illustrated sections use on-demand secondary artwork and the selected PWA emblem
+  ---
+  duration_ms: 0.466687
+  type: 'test'
+  ...
+# Subtest: v120 service worker cache generation matches versioned dashboard assets
+ok 37 - v120 service worker cache generation matches versioned dashboard assets
+  ---
+  duration_ms: 0.19024
+  type: 'test'
+  ...
+# Subtest: v112 keeps the main navigation rail visible and removes the topbar retract control
+ok 38 - v112 keeps the main navigation rail visible and removes the topbar retract control
+  ---
+  duration_ms: 1.076786
+  type: 'test'
+  ...
+# Subtest: v109 answer-sheet library sidebar is a floating overlay drawer
+ok 39 - v109 answer-sheet library sidebar is a floating overlay drawer
+  ---
+  duration_ms: 0.31952
+  type: 'test'
+  ...
+# Subtest: v150 Library module lists individual exams and opens the selected exam through the existing bridge
+ok 40 - v150 Library module lists individual exams and opens the selected exam through the existing bridge
+  ---
+  duration_ms: 1.414643
+  type: 'test'
+  ...
+# Subtest: v134 cloud and management header actions open explicit panels
+ok 41 - v134 cloud and management header actions open explicit panels
+  ---
+  duration_ms: 0.139055
+  type: 'test'
+  ...
+# Subtest: v120 dashboard uses text-only navigation and the user-selected four-colour emblem
+ok 42 - v120 dashboard uses text-only navigation and the user-selected four-colour emblem
+  ---
+  duration_ms: 0.406929
+  type: 'test'
+  ...
+# Subtest: v110 hides answer-sheet drawer controls while the Study OS workspace is active
+ok 43 - v110 hides answer-sheet drawer controls while the Study OS workspace is active
+  ---
+  duration_ms: 0.707231
+  type: 'test'
+  ...
+# Subtest: v110 home artwork remains cached by the v120 offline shell
+ok 44 - v110 home artwork remains cached by the v120 offline shell
+  ---
+  duration_ms: 0.215457
+  type: 'test'
+  ...
+# Subtest: v112 opens the current Study OS workspace on first paint without flashing the old answer-sheet shell
+ok 45 - v112 opens the current Study OS workspace on first paint without flashing the old answer-sheet shell
+  ---
+  duration_ms: 0.747711
+  type: 'test'
+  ...
+# Subtest: v112 restores the Settings shortcut and removes only the first-left topbar control
+ok 46 - v112 restores the Settings shortcut and removes only the first-left topbar control
+  ---
+  duration_ms: 0.423804
+  type: 'test'
+  ...
+# Subtest: v114 topbar follows the scroll direction and keeps its reveal control accessible
+ok 47 - v114 topbar follows the scroll direction and keeps its reveal control accessible
+  ---
+  duration_ms: 0.162089
+  type: 'test'
+  ...
+# Subtest: v112 test-library drawer is hide/show only, without a collapse state or button
+ok 48 - v112 test-library drawer is hide/show only, without a collapse state or button
+  ---
+  duration_ms: 0.344868
+  type: 'test'
+  ...
+# Subtest: v112 removes northeast arrows from live site content
+ok 49 - v112 removes northeast arrows from live site content
+  ---
+  duration_ms: 0.155098
+  type: 'test'
+  ...
+# Subtest: v120 uses the selected four-colour emblem while preserving original logo artwork
+ok 50 - v120 uses the selected four-colour emblem while preserving original logo artwork
+  ---
+  duration_ms: 0.581857
+  type: 'test'
+  ...
+# Subtest: v120 cache-busts the app shell and service-worker registration while preserving versioned dashboard bundles
+ok 51 - v120 cache-busts the app shell and service-worker registration while preserving versioned dashboard bundles
+  ---
+  duration_ms: 0.438966
+  type: 'test'
+  ...
+# Recovery IndexedDB tests: 8 passed, 0 failed
+# Subtest: tests/recovery-indexeddb-v1.test.cjs
+ok 10 - tests/recovery-indexeddb-v1.test.cjs
+  ---
+  duration_ms: 39.139257
+  type: 'test'
+  ...
+# Recovery v1 tests: 25 passed, 0 failed
+# Subtest: tests/recovery-v1.test.cjs
+ok 11 - tests/recovery-v1.test.cjs
+  ---
+  duration_ms: 33.989224
+  type: 'test'
+  ...
+# Subtest: current document defaults to Persian RTL and loads the current spatial layer
+ok 54 - current document defaults to Persian RTL and loads the current spatial layer
+  ---
+  duration_ms: 1.164825
+  type: 'test'
+  ...
+# Subtest: spatial stylesheet defines depth, anchored navigation and responsive dock
+ok 55 - spatial stylesheet defines depth, anchored navigation and responsive dock
+  ---
+  duration_ms: 0.426158
+  type: 'test'
+  ...
+# Subtest: language and typography runtime support both Persian RTL and English LTR
+ok 56 - language and typography runtime support both Persian RTL and English LTR
+  ---
+  duration_ms: 1.592985
+  type: 'test'
+  ...
+# Subtest: PWA manifest matches the Persian RTL default shell
+ok 57 - PWA manifest matches the Persian RTL default shell
+  ---
+  duration_ms: 0.295505
+  type: 'test'
+  ...
+# Subtest: service worker precaches the active v161 shell and spatial assets
+ok 58 - service worker precaches the active v161 shell and spatial assets
+  ---
+  duration_ms: 0.16318
+  type: 'test'
+  ...
+# Subtest: standalone PDF report windows retain explicit English and left-to-right output
+ok 59 - standalone PDF report windows retain explicit English and left-to-right output
+  ---
+  duration_ms: 0.796893
+  type: 'test'
+  ...
+# Subtest: Solar Hijri dates remain localized to English labels and weekday keys remain stable
+ok 60 - Solar Hijri dates remain localized to English labels and weekday keys remain stable
+  ---
+  duration_ms: 0.81508
+  type: 'test'
+  ...
+# ok - recovery module is included after the application and UI layers
+# ok - automatic recovery uses IndexedDB and keeps a bounded snapshot history
+# ok - legacy localStorage cloud backup is migrated before being removed
+# ok - full backup includes schema version 80 and optional SHA-256 digests
+# ok - restore validates nested exam/study shapes and verifies integrity when present
+# ok - restore writes a before-state snapshot and recovery marker before touching local data
+# ok - cloud reconciliation awaits a local recovery snapshot before applying remote data
+# ok - cloud metadata quota failures do not throw through the primary study-data write
+# ok - PWA shell cache identity is bumped for account/sync code
+# ok - offline shell continues caching successful same-origin GET assets dynamically
+# Storage/sync v1 contract tests: 10 passed, 0 failed
+# Subtest: tests/storage-sync-v1.test.cjs
+ok 13 - tests/storage-sync-v1.test.cjs
+  ---
+  duration_ms: 54.718155
+  type: 'test'
+  ...
+# Subtest: legacy task, plan, and session IDs are deterministic across independent migrations
+ok 62 - legacy task, plan, and session IDs are deterministic across independent migrations
+  ---
+  duration_ms: 1.21585
+  type: 'test'
+  ...
+# Subtest: duplicate task and plan IDs are repaired deterministically without dropping records
+ok 63 - duplicate task and plan IDs are repaired deterministically without dropping records
+  ---
+  duration_ms: 0.839947
+  type: 'test'
+  ...
+# Subtest: identical duplicate sessions are deduplicated but conflicting records are preserved
+ok 64 - identical duplicate sessions are deduplicated but conflicting records are preserved
+  ---
+  duration_ms: 0.411355
+  type: 'test'
+  ...
+# Subtest: external and auxiliary collections receive stable IDs for keyed cloud merging
+ok 65 - external and auxiliary collections receive stable IDs for keyed cloud merging
+  ---
+  duration_ms: 1.622198
+  type: 'test'
+  ...
+# Subtest: independent edits to different fields are combined
+ok 66 - independent edits to different fields are combined
+  ---
+  duration_ms: 1.427512
+  type: 'test'
+  ...
+# Subtest: independent additions to a keyed collection are both retained
+ok 67 - independent additions to a keyed collection are both retained
+  ---
+  duration_ms: 0.355153
+  type: 'test'
+  ...
+# Subtest: an unchanged remote record does not resurrect a local deletion
+ok 68 - an unchanged remote record does not resurrect a local deletion
+  ---
+  duration_ms: 0.195808
+  type: 'test'
+  ...
+# Subtest: a concurrent edit wins over a deletion instead of being silently lost
+ok 69 - a concurrent edit wins over a deletion instead of being silently lost
+  ---
+  duration_ms: 1.201529
+  type: 'test'
+  ...
+# Subtest: a concurrent edit wins over a deletion symmetrically
+ok 70 - a concurrent edit wins over a deletion symmetrically
+  ---
+  duration_ms: 0.238201
+  type: 'test'
+  ...
+# Subtest: duplicate fallback keys do not collapse distinct collection records
+ok 71 - duplicate fallback keys do not collapse distinct collection records
+  ---
+  duration_ms: 0.171122
+  type: 'test'
+  ...
+# Subtest: moving a plan while the other device edits it keeps one edited record in the destination day
+ok 72 - moving a plan while the other device edits it keeps one edited record in the destination day
+  ---
+  duration_ms: 1.357288
+  type: 'test'
+  ...
+# Subtest: a deleted date-bucketed record is not resurrected when the other device left it unchanged
+ok 73 - a deleted date-bucketed record is not resurrected when the other device left it unchanged
+  ---
+  duration_ms: 0.222097
+  type: 'test'
+  ...
+# Subtest: first-sync date-bucket additions from both devices are retained
+ok 74 - first-sync date-bucket additions from both devices are retained
+  ---
+  duration_ms: 7.148865
+  type: 'test'
+  ...
+# Subtest: v2 quality layer is loaded after the integrated v1 redesign
+ok 75 - v2 quality layer is loaded after the integrated v1 redesign
+  ---
+  duration_ms: 0.928037
+  type: 'test'
+  ...
+# Subtest: semantic icon metadata matches all primary and secondary destinations
+ok 76 - semantic icon metadata matches all primary and secondary destinations
+  ---
+  duration_ms: 0.259913
+  type: 'test'
+  ...
+# Subtest: active navigation exposes current page to assistive technology
+ok 77 - active navigation exposes current page to assistive technology
+  ---
+  duration_ms: 0.113307
+  type: 'test'
+  ...
+# Subtest: page motion is triggered only by explicit navigation and reduced motion is respected
+ok 78 - page motion is triggered only by explicit navigation and reduced motion is respected
+  ---
+  duration_ms: 0.127478
+  type: 'test'
+  ...
+# Subtest: first-run guide has persistent local dismissal and does not reappear after dismissal
+ok 79 - first-run guide has persistent local dismissal and does not reappear after dismissal
+  ---
+  duration_ms: 0.165293
+  type: 'test'
+  ...
+# Subtest: redundant visual copy is reduced but critical privacy/security copy is not removed
+ok 80 - redundant visual copy is reduced but critical privacy/security copy is not removed
+  ---
+  duration_ms: 1.173939
+  type: 'test'
+  ...
+# Subtest: generic page-head explanations are hidden while dates and privacy context remain available
+ok 81 - generic page-head explanations are hidden while dates and privacy context remain available
+  ---
+  duration_ms: 0.175548
+  type: 'test'
+  ...
+# Subtest: touch targets, safe areas and mobile input sizes receive explicit finishing rules
+ok 82 - touch targets, safe areas and mobile input sizes receive explicit finishing rules
+  ---
+  duration_ms: 0.098715
+  type: 'test'
+  ...
+# Subtest: v2 quality layer remains compatible with the current Persian RTL manifest and v161 shell cache
+ok 83 - v2 quality layer remains compatible with the current Persian RTL manifest and v161 shell cache
+  ---
+  duration_ms: 0.452596
+  type: 'test'
+  ...
+# Subtest: v3 and v4 responsive quality layers are included inside the document body in order
+ok 84 - v3 and v4 responsive quality layers are included inside the document body in order
+  ---
+  duration_ms: 0.999862
+  type: 'test'
+  ...
+# Subtest: late-mounted music control remains in the navigation rail and avoids the More panel
+ok 85 - late-mounted music control remains in the navigation rail and avoids the More panel
+  ---
+  duration_ms: 0.222348
+  type: 'test'
+  ...
+# Subtest: selecting music closes More and the cloud panel so the music dialog remains topmost
+ok 86 - selecting music closes More and the cloud panel so the music dialog remains topmost
+  ---
+  duration_ms: 0.108831
+  type: 'test'
+  ...
+# Subtest: media-dialog controls remain touch friendly and form fields avoid mobile auto-zoom
+ok 87 - media-dialog controls remain touch friendly and form fields avoid mobile auto-zoom
+  ---
+  duration_ms: 0.182298
+  type: 'test'
+  ...
+# Subtest: answer-sheet header book and settings actions have 44px mobile hit boxes
+ok 88 - answer-sheet header book and settings actions have 44px mobile hit boxes
+  ---
+  duration_ms: 0.228267
+  type: 'test'
+  ...
+# Subtest: report export labels provide a large hit area while native checkbox indicators stay compact
+ok 89 - report export labels provide a large hit area while native checkbox indicators stay compact
+  ---
+  duration_ms: 0.133066
+  type: 'test'
+  ...
+# Subtest: release manifest identifies the Persian RTL edition and the service-worker shell moves to v161
+ok 90 - release manifest identifies the Persian RTL edition and the service-worker shell moves to v161
+  ---
+  duration_ms: 0.325519
+  type: 'test'
+  ...
+# Subtest: answer-sheet library controls preserve 44px touch targets on portrait and landscape tablets
+ok 91 - answer-sheet library controls preserve 44px touch targets on portrait and landscape tablets
+  ---
+  duration_ms: 0.218191
+  type: 'test'
+  ...
+# Subtest: media dialog close button scales to 44px for touch and 40px for desktop pointer
+ok 92 - media dialog close button scales to 44px for touch and 40px for desktop pointer
+  ---
+  duration_ms: 0.337557
+  type: 'test'
+  ...
+# Subtest: v5 typography layer is included after responsive and touch quality layers
+ok 93 - v5 typography layer is included after responsive and touch quality layers
+  ---
+  duration_ms: 0.664298
+  type: 'test'
+  ...
+# Subtest: repeated dashboard and review instructions are removed without hiding useful empty states
+ok 94 - repeated dashboard and review instructions are removed without hiding useful empty states
+  ---
+  duration_ms: 0.282055
+  type: 'test'
+  ...
+# Subtest: secondary form text receives a readable minimum and weekday labels remain compact
+ok 95 - secondary form text receives a readable minimum and weekday labels remain compact
+  ---
+  duration_ms: 4.23808
+  type: 'test'
+  ...
+# Subtest: privacy and security explanations are not targeted for hiding
+ok 96 - privacy and security explanations are not targeted for hiding
+  ---
+  duration_ms: 0.171723
+  type: 'test'
+  ...
+# Subtest: v6 quality layer is included after v5
+ok 97 - v6 quality layer is included after v5
+  ---
+  duration_ms: 0.724247
+  type: 'test'
+  ...
+# Subtest: custom task blank title receives inline accessible validation
+ok 98 - custom task blank title receives inline accessible validation
+  ---
+  duration_ms: 0.213945
+  type: 'test'
+  ...
+# Subtest: custom planner task blank title receives inline accessible validation
+ok 99 - custom planner task blank title receives inline accessible validation
+  ---
+  duration_ms: 0.100468
+  type: 'test'
+  ...
+# Subtest: task deletion and bulk clear require explicit confirmation
+ok 100 - task deletion and bulk clear require explicit confirmation
+  ---
+  duration_ms: 0.101088
+  type: 'test'
+  ...
+# Subtest: validation error styling remains legible in both themes
+ok 101 - validation error styling remains legible in both themes
+  ---
+  duration_ms: 0.157061
+  type: 'test'
+  ...
+# Subtest: custom form accessibility state survives MutationObserver rerenders
+ok 102 - custom form accessibility state survives MutationObserver rerenders
+  ---
+  duration_ms: 0.29841
+  type: 'test'
+  ...
+# Subtest: opening an exam preserves its subject and rebuilds book and chapter selectors
+ok 103 - opening an exam preserves its subject and rebuilds book and chapter selectors
+  ---
+  duration_ms: 0.219614
+  type: 'test'
+  ...
+# Subtest: report aggregation uses one pass and preserves all daily totals for a short range
+ok 104 - report aggregation uses one pass and preserves all daily totals for a short range
+  ---
+  duration_ms: 10.003128
+  type: 'test'
+  ...
+# Subtest: large-range report aggregation remains sparse and retains every source record
+ok 105 - large-range report aggregation remains sparse and retains every source record
+  ---
+  duration_ms: 26.995247
+  type: 'test'
+  ...
+# Subtest: planned actual time recalculation is one-pass and restores session-completed flags
+ok 106 - planned actual time recalculation is one-pass and restores session-completed flags
+  ---
+  duration_ms: 15.070479
+  type: 'test'
+  ...
+# Subtest: test aggregation resolves subject names through a precomputed map
+ok 107 - test aggregation resolves subject names through a precomputed map
+  ---
+  duration_ms: 2.510407
+  type: 'test'
+  ...
+# Subtest: review queue maps subject ids once, including external review items
+ok 108 - review queue maps subject ids once, including external review items
+  ---
+  duration_ms: 8.115229
+  type: 'test'
+  ...
+# Subtest: due-review badge counter matches the full review queue without allocating or sorting it
+ok 109 - due-review badge counter matches the full review queue without allocating or sorting it
+  ---
+  duration_ms: 36.000861
+  type: 'test'
+  ...
+# Subtest: large task, review, planner and report lists are progressively rendered without truncating exports
+ok 110 - large task, review, planner and report lists are progressively rendered without truncating exports
+  ---
+  duration_ms: 0.372138
+  type: 'test'
+  ...
+# Subtest: daily report paging reuses one sorted row snapshot and export guards warn without truncating data
+ok 111 - daily report paging reuses one sorted row snapshot and export guards warn without truncating data
+  ---
+  duration_ms: 0.158513
+  type: 'test'
+  ...
+# Subtest: dashboard report aggregation no longer rescans all sessions for each weekday
+ok 112 - dashboard report aggregation no longer rescans all sessions for each weekday
+  ---
+  duration_ms: 0.722103
+  type: 'test'
+  ...
+# Subtest: PDF report keeps complete export data, repeated table headers, and guarded large-print generation
+ok 113 - PDF report keeps complete export data, repeated table headers, and guarded large-print generation
+  ---
+  duration_ms: 0.393599
+  type: 'test'
+  ...
+# Subtest: progressive controls are accessible, touch-sized, and follow reduced-motion preferences
+ok 114 - progressive controls are accessible, touch-sized, and follow reduced-motion preferences
+  ---
+  duration_ms: 0.209539
+  type: 'test'
+  ...
+# Subtest: large Excel worksheets split into safe sheets with repeated headers and no lost rows
+ok 115 - large Excel worksheets split into safe sheets with repeated headers and no lost rows
+  ---
+  duration_ms: 144.014201
+  type: 'test'
+  ...
+# Subtest: PDF report follows selected daily-summary section and protects very large print jobs
+ok 116 - PDF report follows selected daily-summary section and protects very large print jobs
+  ---
+  duration_ms: 0.177332
+  type: 'test'
+  ...
+# Subtest: responsive device profile is automatic and manual device picker is not exposed
+ok 117 - responsive device profile is automatic and manual device picker is not exposed
+  ---
+  duration_ms: 0.883161
+  type: 'test'
+  ...
+# Subtest: mobile navigation keeps five primary tabs and hides overflow choices
+ok 118 - mobile navigation keeps five primary tabs and hides overflow choices
+  ---
+  duration_ms: 0.261505
+  type: 'test'
+  ...
+# Subtest: music and advanced visual preferences stay outside the primary navigation
+ok 119 - music and advanced visual preferences stay outside the primary navigation
+  ---
+  duration_ms: 1.13396
+  type: 'test'
+  ...
+# Subtest: settings provide system, light and dark themes while backup controls are retained
+ok 120 - settings provide system, light and dark themes while backup controls are retained
+  ---
+  duration_ms: 0.161868
+  type: 'test'
+  ...
+# Subtest: mobile book drawer and overlays expose accessible expanded/hidden state
+ok 121 - mobile book drawer and overlays expose accessible expanded/hidden state
+  ---
+  duration_ms: 0.1361
+  type: 'test'
+  ...
+# Subtest: legacy redesign layer remains present beneath the current v161 spatial override
+ok 122 - legacy redesign layer remains present beneath the current v161 spatial override
+  ---
+  duration_ms: 0.340651
+  type: 'test'
+  ...
+# Subtest: v120 four-drop emblem and offline resources are versioned together
+ok 123 - v120 four-drop emblem and offline resources are versioned together
+  ---
+  duration_ms: 1.199586
+  type: 'test'
+  ...
+# Subtest: sync-save update qualifies the timestamp column to avoid output-variable ambiguity
+ok 124 - sync-save update qualifies the timestamp column to avoid output-variable ambiguity
+  ---
+  duration_ms: 0.294003
+  type: 'test'
+  ...
+# Subtest: the selected four-drop emblem is used by the active shell and dashboard
+ok 125 - the selected four-drop emblem is used by the active shell and dashboard
+  ---
+  duration_ms: 1.621648
+  type: 'test'
+  ...
+# Subtest: browser, iOS and PWA icon surfaces use the same four-drop identity
+ok 126 - browser, iOS and PWA icon surfaces use the same four-drop identity
+  ---
+  duration_ms: 0.333952
+  type: 'test'
+  ...
+# Subtest: rail navigation is text-only and uses the selected emblem for the rail brand
+ok 127 - rail navigation is text-only and uses the selected emblem for the rail brand
+  ---
+  duration_ms: 0.126506
+  type: 'test'
+  ...
+# Subtest: desktop rail is edge-revealing and fixed on the right in RTL and LTR
+ok 128 - desktop rail is edge-revealing and fixed on the right in RTL and LTR
+  ---
+  duration_ms: 0.248767
+  type: 'test'
+  ...
+# Subtest: mobile answer options have larger touch targets
+ok 129 - mobile answer options have larger touch targets
+  ---
+  duration_ms: 0.14256
+  type: 'test'
+  ...
+# Subtest: topbar has a direction-aware controller and observes content scrollers
+ok 130 - topbar has a direction-aware controller and observes content scrollers
+  ---
+  duration_ms: 0.12902
+  type: 'test'
+  ...
+# Subtest: ambient lighting controls are retired without blanket-disabling interface animations
+ok 131 - ambient lighting controls are retired without blanket-disabling interface animations
+  ---
+  duration_ms: 0.303637
+  type: 'test'
+  ...
+# Subtest: calculator supports implicit multiplication
+ok 132 - calculator supports implicit multiplication
+  ---
+  duration_ms: 0.238852
+  type: 'test'
+  ...
+# Subtest: offline shell, cloud registration and the manifest share v120 while retaining repair assets
+ok 133 - offline shell, cloud registration and the manifest share v120 while retaining repair assets
+  ---
+  duration_ms: 0.592372
+  type: 'test'
+  ...
+# Subtest: dashboard still refreshes data without a full DOM rebuild each minute
+ok 134 - dashboard still refreshes data without a full DOM rebuild each minute
+  ---
+  duration_ms: 0.35995
+  type: 'test'
+  ...
+# Subtest: RTL and LTR rail stays right anchored
+ok 135 - RTL and LTR rail stays right anchored
+  ---
+  duration_ms: 1.349958
+  type: 'test'
+  ...
+# Subtest: phone answer choices have 44px by 48px touch targets
+ok 136 - phone answer choices have 44px by 48px touch targets
+  ---
+  duration_ms: 0.14904
+  type: 'test'
+  ...
+# Subtest: lighting controls are removed while unrelated motion is preserved
+ok 137 - lighting controls are removed while unrelated motion is preserved
+  ---
+  duration_ms: 0.123081
+  type: 'test'
+  ...
+# Subtest: topbar observes inner workspace scrolling and both directions
+ok 138 - topbar observes inner workspace scrolling and both directions
+  ---
+  duration_ms: 0.213063
+  type: 'test'
+  ...
+# Subtest: calculator parser includes implicit multiplication
+ok 139 - calculator parser includes implicit multiplication
+  ---
+  duration_ms: 0.198412
+  type: 'test'
+  ...
+# Subtest: versioned emblem and offline assets are present
+ok 140 - versioned emblem and offline assets are present
+  ---
+  duration_ms: 0.361772
+  type: 'test'
+  ...
+# Subtest: v120 uses the original four-drop mark throughout the active app
+ok 141 - v120 uses the original four-drop mark throughout the active app
+  ---
+  duration_ms: 1.52819
+  type: 'test'
+  ...
+# Subtest: v120 PWA manifest has matching SVG and PNG four-drop icons
+ok 142 - v120 PWA manifest has matching SVG and PNG four-drop icons
+  ---
+  duration_ms: 0.491874
+  type: 'test'
+  ...
+# Subtest: v120 Service Worker precaches existing, unique identity and shell assets
+ok 143 - v120 Service Worker precaches existing, unique identity and shell assets
+  ---
+  duration_ms: 1.913067
+  type: 'test'
+  ...
+# Subtest: v120 script and manifest cache versions are aligned
+ok 144 - v120 script and manifest cache versions are aligned
+  ---
+  duration_ms: 0.912483
+  type: 'test'
+  ...
+# Subtest: v120 legacy icon aliases no longer contain the former book artwork
+ok 145 - v120 legacy icon aliases no longer contain the former book artwork
+  ---
+  duration_ms: 0.197001
+  type: 'test'
+  ...
+# Study OS v127 performance foundation checks passed
+# Subtest: tests/v124-performance-foundation.test.cjs
+ok 26 - tests/v124-performance-foundation.test.cjs
+  ---
+  duration_ms: 29.299871
+  type: 'test'
+  ...
+# Subtest: v126 mobile layer remains preloaded and offline after the v127 global layer
+ok 147 - v126 mobile layer remains preloaded and offline after the v127 global layer
+  ---
+  duration_ms: 1.393962
+  type: 'test'
+  ...
+# Subtest: phone drawer respects RTL/LTR direction and iOS safe areas
+ok 148 - phone drawer respects RTL/LTR direction and iOS safe areas
+  ---
+  duration_ms: 0.188177
+  type: 'test'
+  ...
+# Subtest: answer cards use accessible two-column phone layout and touch-sized choices
+ok 149 - answer cards use accessible two-column phone layout and touch-sized choices
+  ---
+  duration_ms: 0.175959
+  type: 'test'
+  ...
+# Subtest: fullscreen and mini-dock layouts account for dynamic viewport height
+ok 150 - fullscreen and mini-dock layouts account for dynamic viewport height
+  ---
+  duration_ms: 0.192954
+  type: 'test'
+  ...
+# Subtest: touch devices and reduced-motion preferences are respected
+ok 151 - touch devices and reduced-motion preferences are respected
+  ---
+  duration_ms: 0.121939
+  type: 'test'
+  ...
+# Subtest: v127 global layer is the final responsive stylesheet and cached offline
+ok 152 - v127 global layer is the final responsive stylesheet and cached offline
+  ---
+  duration_ms: 1.050907
+  type: 'test'
+  ...
+# Subtest: v141 places Cloud and Management in the dashboard and Music in Quick Access
+ok 153 - v141 places Cloud and Management in the dashboard and Music in Quick Access
+  ---
+  duration_ms: 0.518944
+  type: 'test'
+  ...
+# Subtest: quick notes now live inside the synced study data store with one-time legacy migration
+ok 154 - quick notes now live inside the synced study data store with one-time legacy migration
+  ---
+  duration_ms: 0.185143
+  type: 'test'
+  ...
+# Subtest: device preferences stay local while the shared academic workspace sync scope is explicit
+ok 155 - device preferences stay local while the shared academic workspace sync scope is explicit
+  ---
+  duration_ms: 0.345048
+  type: 'test'
+  ...
+# Subtest: calm desktop and mobile layout reduces chrome and keeps key actions reachable
+ok 156 - calm desktop and mobile layout reduces chrome and keeps key actions reachable
+  ---
+  duration_ms: 0.297438
+  type: 'test'
+  ...
+# Subtest: new stylesheet and reused illustrations exist in the offline-capable repository
+ok 157 - new stylesheet and reused illustrations exist in the offline-capable repository
+  ---
+  duration_ms: 0.1828
+  type: 'test'
+  ...
+# Subtest: v131 removes the broken floating mobile Sections launcher
+ok 158 - v131 removes the broken floating mobile Sections launcher
+  ---
+  duration_ms: 0.759689
+  type: 'test'
+  ...
+# Subtest: phone navigation retains the native bottom tabs without the extra launcher
+ok 159 - phone navigation retains the native bottom tabs without the extra launcher
+  ---
+  duration_ms: 0.258911
+  type: 'test'
+  ...
+# Subtest: mobile layout preserves safe areas, touch sizing and reduced motion
+ok 160 - mobile layout preserves safe areas, touch sizing and reduced motion
+  ---
+  duration_ms: 0.111514
+  type: 'test'
+  ...
+# Subtest: desktop keeps its dedicated navigation rail
+ok 161 - desktop keeps its dedicated navigation rail
+  ---
+  duration_ms: 0.113157
+  type: 'test'
+  ...
+# Subtest: v131 keeps the global Study OS header hidden while preserving the v129 mobile layout
+ok 162 - v131 keeps the global Study OS header hidden while preserving the v129 mobile layout
+  ---
+  duration_ms: 0.915208
+  type: 'test'
+  ...
+# Subtest: the stylesheet has no desktop rule hiding the header
+ok 163 - the stylesheet has no desktop rule hiding the header
+  ---
+  duration_ms: 0.17679
+  type: 'test'
+  ...
+# Subtest: v134 keeps the global header mounted outside the workspace and routes Management directly
+ok 164 - v134 keeps the global header mounted outside the workspace and routes Management directly
+  ---
+  duration_ms: 1.219425
+  type: 'test'
+  ...
+# Subtest: v131 removes the broken floating Sections launcher
+ok 165 - v131 removes the broken floating Sections launcher
+  ---
+  duration_ms: 0.460028
+  type: 'test'
+  ...
+# Subtest: v131 preserves the improved Today plan and daily inspiration
+ok 166 - v131 preserves the improved Today plan and daily inspiration
+  ---
+  duration_ms: 1.281086
+  type: 'test'
+  ...
+# Subtest: v131 restores the complete answer-sheet toolbar
+ok 167 - v131 restores the complete answer-sheet toolbar
+  ---
+  duration_ms: 0.43484
+  type: 'test'
+  ...
+# Subtest: v131 cache and registration versions are aligned
+ok 168 - v131 cache and registration versions are aligned
+  ---
+  duration_ms: 0.704568
+  type: 'test'
+  ...
+# Subtest: v134 restores Management as a desktop header action
+ok 169 - v134 restores Management as a desktop header action
+  ---
+  duration_ms: 1.069625
+  type: 'test'
+  ...
+# Subtest: v134 restores the main header and removes the desktop right rail
+ok 170 - v134 restores the main header and removes the desktop right rail
+  ---
+  duration_ms: 0.207676
+  type: 'test'
+  ...
+# Subtest: v134 removes the test header and lighting while preserving the answer toolbar
+ok 171 - v134 removes the test header and lighting while preserving the answer toolbar
+  ---
+  duration_ms: 1.094672
+  type: 'test'
+  ...
+# Subtest: v134 restores cloud access and rotates the offline shell without changing study schemas
+ok 172 - v134 restores cloud access and rotates the offline shell without changing study schemas
+  ---
+  duration_ms: 0.726861
+  type: 'test'
+  ...
+# Subtest: v141 keeps Management in the dashboard module grid instead of the global header
+ok 173 - v141 keeps Management in the dashboard module grid instead of the global header
+  ---
+  duration_ms: 0.429112
+  type: 'test'
+  ...
+# Subtest: v137 keeps the main Study OS header mounted globally across workspace and test routes
+ok 174 - v137 keeps the main Study OS header mounted globally across workspace and test routes
+  ---
+  duration_ms: 1.665022
+  type: 'test'
+  ...
+# Subtest: v137 cloud and management actions open their own panels instead of toggling a hidden floating button
+ok 175 - v137 cloud and management actions open their own panels instead of toggling a hidden floating button
+  ---
+  duration_ms: 0.410775
+  type: 'test'
+  ...
+# Subtest: v137 mobile answer fullscreen removes the extra title strip while retaining answer controls
+ok 176 - v137 mobile answer fullscreen removes the extra title strip while retaining answer controls
+  ---
+  duration_ms: 0.154728
+  type: 'test'
+  ...
+# Subtest: v137 polishes the mobile exam drawer and moves desktop content inward from the clipped left edge
+ok 177 - v137 polishes the mobile exam drawer and moves desktop content inward from the clipped left edge
+  ---
+  duration_ms: 0.242658
+  type: 'test'
+  ...
+# Subtest: v137 loads and precaches the current global header assets without changing study storage keys
+ok 178 - v137 loads and precaches the current global header assets without changing study storage keys
+  ---
+  duration_ms: 0.39377
+  type: 'test'
+  ...
+# Subtest: v137 keeps both cloud and management buttons visible and interactive on mobile
+ok 179 - v137 keeps both cloud and management buttons visible and interactive on mobile
+  ---
+  duration_ms: 0.275966
+  type: 'test'
+  ...
+# Subtest: v137 captures cloud and management clicks globally and keeps both controls visible
+ok 180 - v137 captures cloud and management clicks globally and keeps both controls visible
+  ---
+  duration_ms: 0.266653
+  type: 'test'
+  ...
+# Subtest: v138 exposes separately named Cloud and Management workspaces without changing protected admin actions
+ok 181 - v138 exposes separately named Cloud and Management workspaces without changing protected admin actions
+  ---
+  duration_ms: 1.200037
+  type: 'test'
+  ...
+# Subtest: v141 presents Cloud and Management as dashboard modules and Music in Quick Access
+ok 182 - v141 presents Cloud and Management as dashboard modules and Music in Quick Access
+  ---
+  duration_ms: 0.608846
+  type: 'test'
+  ...
+# Subtest: v141 Cloud opener reveals both the workspace and the moved panel
+ok 183 - v141 Cloud opener reveals both the workspace and the moved panel
+  ---
+  duration_ms: 0.5091
+  type: 'test'
+  ...
+# Subtest: v142 Management opens the shared visible Cloud workspace before checking admin permissions
+ok 184 - v142 Management opens the shared visible Cloud workspace before checking admin permissions
+  ---
+  duration_ms: 0.349414
+  type: 'test'
+  ...
+# Subtest: v145 defaults on despite the old v143 default-off value
+ok 185 - v145 defaults on despite the old v143 default-off value
+  ---
+  duration_ms: 3.616975
+  type: 'test'
+  ...
+# Subtest: the v145 opt-out is persistent, reversible and independent of v143
+ok 186 - the v145 opt-out is persistent, reversible and independent of v143
+  ---
+  duration_ms: 0.863842
+  type: 'test'
+  ...
+# Subtest: boot, stylesheet, script and service worker retain compatibility while caching v148
+ok 187 - boot, stylesheet, script and service worker retain compatibility while caching v148
+  ---
+  duration_ms: 0.71984
+  type: 'test'
+  ...
+# Subtest: the appearance setting is attached to the existing Settings grid
+ok 188 - the appearance setting is attached to the existing Settings grid
+  ---
+  duration_ms: 0.177441
+  type: 'test'
+  ...
+# Subtest: glass styling retains answer-state colours and dark/mobile/reduced-motion rules
+ok 189 - glass styling retains answer-state colours and dark/mobile/reduced-motion rules
+  ---
+  duration_ms: 0.238601
+  type: 'test'
+  ...
+# Subtest: the existing Study OS navigation and answer workspace remain in the shell
+ok 190 - the existing Study OS navigation and answer workspace remain in the shell
+  ---
+  duration_ms: 0.355894
+  type: 'test'
+  ...
+# Subtest: font catalogue is requested dynamically for the selected family, not all 14 families at boot
+ok 191 - font catalogue is requested dynamically for the selected family, not all 14 families at boot
+  ---
+  duration_ms: 2.397631
+  type: 'test'
+  ...
+# Subtest: optimized spatial UI script and service-worker generation are versioned consistently
+ok 192 - optimized spatial UI script and service-worker generation are versioned consistently
+  ---
+  duration_ms: 0.684898
+  type: 'test'
+  ...
+# Subtest: v148 app shell exposes all planned independent module routes and legacy aliases
+ok 193 - v148 app shell exposes all planned independent module routes and legacy aliases
+  ---
+  duration_ms: 2.653047
+  type: 'test'
+  ...
+# Subtest: navigation updates canonical hash URLs, emits route events and invokes the legacy adapter after module assets are ready
+ok 194 - navigation updates canonical hash URLs, emits route events and invokes the legacy adapter after module assets are ready
+  ---
+  duration_ms: 6.101614
+  type: 'test'
+  ...
+# Subtest: forced same-route navigation re-dispatches the adapter for a closed and re-opened workspace
+ok 195 - forced same-route navigation re-dispatches the adapter for a closed and re-opened workspace
+  ---
+  duration_ms: 0.972522
+  type: 'test'
+  ...
+# Subtest: deep links restore their module after a navigation adapter is registered
+ok 196 - deep links restore their module after a navigation adapter is registered
+  ---
+  duration_ms: 0.775151
+  type: 'test'
+  ...
+# Subtest: browser history events restore routes without duplicate dispatch for the same location
+ok 197 - browser history events restore routes without duplicate dispatch for the same location
+  ---
+  duration_ms: 2.726354
+  type: 'test'
+  ...
+# Subtest: the existing tab rail is intercepted once and mapped to the canonical route
+ok 198 - the existing tab rail is intercepted once and mapped to the canonical route
+  ---
+  duration_ms: 1.174109
+  type: 'test'
+  ...
+# Subtest: shared state, module registration and legacy services are available without owning persistence
+ok 199 - shared state, module registration and legacy services are available without owning persistence
+  ---
+  duration_ms: 1.328836
+  type: 'test'
+  ...
+# Subtest: the shell loads before the dashboard, is included in the offline shell, and preserves data contracts
+ok 200 - the shell loads before the dashboard, is included in the offline shell, and preserves data contracts
+  ---
+  duration_ms: 2.47261
+  type: 'test'
+  ...
+# Subtest: Test Center script and stylesheet are no longer loaded or preloaded by the initial HTML
+ok 201 - Test Center script and stylesheet are no longer loaded or preloaded by the initial HTML
+  ---
+  duration_ms: 1.203131
+  type: 'test'
+  ...
+# Subtest: Test Center module assets load on demand, once, with CSS before the answer-sheet script
+ok 202 - Test Center module assets load on demand, once, with CSS before the answer-sheet script
+  ---
+  duration_ms: 2.759753
+  type: 'test'
+  ...
+# Subtest: navigation adapter waits until lazy module assets load and does not run for a stale route
+ok 203 - navigation adapter waits until lazy module assets load and does not run for a stale route
+  ---
+  duration_ms: 4.838885
+  type: 'test'
+  ...
+# Subtest: re-entering the same module during one pending load dispatches only the newest navigation once
+ok 204 - re-entering the same module during one pending load dispatches only the newest navigation once
+  ---
+  duration_ms: 2.40401
+  type: 'test'
+  ...
+# Subtest: offline shell still precaches lazy Test Center assets for first-visit offline use
+ok 205 - offline shell still precaches lazy Test Center assets for first-visit offline use
+  ---
+  duration_ms: 0.405587
+  type: 'test'
+  ...
+# Subtest: Library is registered as an on-demand module and is not part of initial HTML execution
+ok 206 - Library is registered as an on-demand module and is not part of initial HTML execution
+  ---
+  duration_ms: 8.067208
+  type: 'test'
+  ...
+# Subtest: Dashboard delegates Library rendering to the lazy module instead of carrying the renderer
+ok 207 - Dashboard delegates Library rendering to the lazy module instead of carrying the renderer
+  ---
+  duration_ms: 0.245762
+  type: 'test'
+  ...
+# Subtest: Library renderer reads the existing exam database and preserves the current exam-opening contract
+ok 208 - Library renderer reads the existing exam database and preserves the current exam-opening contract
+  ---
+  duration_ms: 0.195478
+  type: 'test'
+  ...
+# Subtest: Library renderer produces the expected book, chapter, exam and question details without mutating source data
+ok 209 - Library renderer produces the expected book, chapter, exam and question details without mutating source data
+  ---
+  duration_ms: 10.1468
+  type: 'test'
+  ...
+# Subtest: Library output escapes user-controlled book, chapter, exam and id values
+ok 210 - Library output escapes user-controlled book, chapter, exam and id values
+  ---
+  duration_ms: 3.383352
+  type: 'test'
+  ...
+# Subtest: Lazy Library script is syntactically valid and cached for offline first use
+ok 211 - Lazy Library script is syntactically valid and cached for offline first use
+  ---
+  duration_ms: 0.226513
+  type: 'test'
+  ...
+# Subtest: Direct Library deep links load the Library module before the navigation adapter runs
+ok 212 - Direct Library deep links load the Library module before the navigation adapter runs
+  ---
+  duration_ms: 7.894874
+  type: 'test'
+  ...
+# Subtest: The v150 shell retains the established app-shell compatibility global and Test Center lazy contract
+ok 213 - The v150 shell retains the established app-shell compatibility global and Test Center lazy contract
+  ---
+  duration_ms: 0.168508
+  type: 'test'
+  ...
+# Subtest: v151 publishes a versioned service facade and preserves the legacy API object
+ok 214 - v151 publishes a versioned service facade and preserves the legacy API object
+  ---
+  duration_ms: 3.623586
+  type: 'test'
+  ...
+# Subtest: read services return snapshots while the explicitly named live bridge retains shared state
+ok 215 - read services return snapshots while the explicitly named live bridge retains shared state
+  ---
+  duration_ms: 11.477479
+  type: 'test'
+  ...
+# Subtest: service domains expose stable read and command entry points for study modules
+ok 216 - service domains expose stable read and command entry points for study modules
+  ---
+  duration_ms: 4.298189
+  type: 'test'
+  ...
+# Subtest: service events have a namespaced subscription and unsubscribe contract
+ok 217 - service events have a namespaced subscription and unsubscribe contract
+  ---
+  duration_ms: 3.870779
+  type: 'test'
+  ...
+# Subtest: successful persistence emits a data-saved event without changing storage identifiers
+ok 218 - successful persistence emits a data-saved event without changing storage identifiers
+  ---
+  duration_ms: 0.337127
+  type: 'test'
+  ...
+# Subtest: core save broadcasts only after the study record is successfully persisted
+ok 219 - core save broadcasts only after the study record is successfully persisted
+  ---
+  duration_ms: 6.991193
+  type: 'test'
+  ...
+# Subtest: dashboard prefers the v151 facade and retains the v93 compatibility fallback
+ok 220 - dashboard prefers the v151 facade and retains the v93 compatibility fallback
+  ---
+  duration_ms: 0.234565
+  type: 'test'
+  ...
+# Subtest: v151 core is cache-busted consistently and remains available in the offline shell
+ok 221 - v151 core is cache-busted consistently and remains available in the offline shell
+  ---
+  duration_ms: 0.114749
+  type: 'test'
+  ...
+# Subtest: v164 Test Center service exposes immutable catalog, exam, question and daily-row snapshots
+ok 222 - v164 Test Center service exposes immutable catalog, exam, question and daily-row snapshots
+  ---
+  duration_ms: 8.188046
+  type: 'test'
+  ...
+# Subtest: v165 Test Center write facade delegates narrow commands and fails closed before lazy route load
+ok 223 - v165 Test Center write facade delegates narrow commands and fails closed before lazy route load
+  ---
+  duration_ms: 35.68412
+  type: 'test'
+  ...
+# Subtest: Review and Reports source Test Center read models from the v164 adapter snapshot
+ok 224 - Review and Reports source Test Center read models from the v164 adapter snapshot
+  ---
+  duration_ms: 7.567402
+  type: 'test'
+  ...
+# Subtest: Test Center subscriptions are namespaced, snapshot-based and detachable
+ok 225 - Test Center subscriptions are namespaced, snapshot-based and detachable
+  ---
+  duration_ms: 4.135319
+  type: 'test'
+  ...
+# Subtest: Test Center facade keeps both legacy storage identifiers and the two-key cloud allowlist
+ok 226 - Test Center facade keeps both legacy storage identifiers and the two-key cloud allowlist
+  ---
+  duration_ms: 0.564461
+  type: 'test'
+  ...
+# Subtest: v166 publishes destructive commands in a separate facade while preserving the v165 compatibility surface
+ok 227 - v166 publishes destructive commands in a separate facade while preserving the v165 compatibility surface
+  ---
+  duration_ms: 7.06403
+  type: 'test'
+  ...
+# Subtest: Timer module is absent from initial HTML and registered only in the route manifest
+ok 228 - Timer module is absent from initial HTML and registered only in the route manifest
+  ---
+  duration_ms: 0.928427
+  type: 'test'
+  ...
+# Subtest: Timer code loads once on timer navigation and not when opening another module
+ok 229 - Timer code loads once on timer navigation and not when opening another module
+  ---
+  duration_ms: 3.362641
+  type: 'test'
+  ...
+# Subtest: Timer UI renderer consumes the shared service facade and keeps existing session controls
+ok 230 - Timer UI renderer consumes the shared service facade and keeps existing session controls
+  ---
+  duration_ms: 1.635518
+  type: 'test'
+  ...
+# Subtest: Timer presentation actions are isolated in the module and service actions remain delegated
+ok 231 - Timer presentation actions are isolated in the module and service actions remain delegated
+  ---
+  duration_ms: 1.312693
+  type: 'test'
+  ...
+# Subtest: Timer app shell preserves route aliases and stable compatibility globals
+ok 232 - Timer app shell preserves route aliases and stable compatibility globals
+  ---
+  duration_ms: 0.674033
+  type: 'test'
+  ...
+# Subtest: Reports module is registered for its route but absent from initial HTML and preload
+ok 233 - Reports module is registered for its route but absent from initial HTML and preload
+  ---
+  duration_ms: 1.001665
+  type: 'test'
+  ...
+# Subtest: Reports code loads only on report navigation and aliases share one in-flight load
+ok 234 - Reports code loads only on report navigation and aliases share one in-flight load
+  ---
+  duration_ms: 3.494965
+  type: 'test'
+  ...
+# Subtest: Reports renderer uses read-only report services and preserves chart, table and export controls
+ok 235 - Reports renderer uses read-only report services and preserves chart, table and export controls
+  ---
+  duration_ms: 17.995716
+  type: 'test'
+  ...
+# Subtest: Reports module has no direct data-store ownership and core delegates its renderer
+ok 236 - Reports module has no direct data-store ownership and core delegates its renderer
+  ---
+  duration_ms: 0.554026
+  type: 'test'
+  ...
+# Subtest: Review module is registered only on its route; initial HTML does not execute or preload it
+ok 237 - Review module is registered only on its route; initial HTML does not execute or preload it
+  ---
+  duration_ms: 1.355436
+  type: 'test'
+  ...
+# Subtest: Review code loads only when navigating to Review and is deduplicated
+ok 238 - Review code loads only when navigating to Review and is deduplicated
+  ---
+  duration_ms: 3.793195
+  type: 'test'
+  ...
+# Subtest: Review renderer preserves subject/source/chapter filters, queue stats, rating and open-question actions
+ok 239 - Review renderer preserves subject/source/chapter filters, queue stats, rating and open-question actions
+  ---
+  duration_ms: 12.134336
+  type: 'test'
+  ...
+# Subtest: Review module owns presentation state only; business queue, spaced scheduling and persistence stay in core
+ok 240 - Review module owns presentation state only; business queue, spaced scheduling and persistence stay in core
+  ---
+  duration_ms: 0.766658
+  type: 'test'
+  ...
+# Subtest: Opening a reviewed question waits for the lazy Test Center and cancels stale navigation
+ok 241 - Opening a reviewed question waits for the lazy Test Center and cancels stale navigation
+  ---
+  duration_ms: 0.283868
+  type: 'test'
+  ...
+# Subtest: Review question opening dispatches only after Test Center is loaded and still active
+ok 242 - Review question opening dispatches only after Test Center is loaded and still active
+  ---
+  duration_ms: 6.738913
+  type: 'test'
+  ...
+# Subtest: Review-specific CSS is absent from the startup stylesheets and is removed from every extracted base file
+ok 243 - Review-specific CSS is absent from the startup stylesheets and is removed from every extracted base file
+  ---
+  duration_ms: 5.405989
+  type: 'test'
+  ...
+# Subtest: The main navigation Review icon and Test Center question-review marks remain in the global shell
+ok 244 - The main navigation Review icon and Test Center question-review marks remain in the global shell
+  ---
+  duration_ms: 0.562579
+  type: 'test'
+  ...
+# Subtest: Review stylesheet loads only after entering Review and before the Review module script
+ok 245 - Review stylesheet loads only after entering Review and before the Review module script
+  ---
+  duration_ms: 6.862545
+  type: 'test'
+  ...
+# Subtest: Updated base styles and Review route stylesheet are included in the offline shell
+ok 246 - Updated base styles and Review route stylesheet are included in the offline shell
+  ---
+  duration_ms: 0.445667
+  type: 'test'
+  ...
+# Subtest: v156 adds a typed mutation surface without removing previous service aliases
+ok 247 - v156 adds a typed mutation surface without removing previous service aliases
+  ---
+  duration_ms: 7.924397
+  type: 'test'
+  ...
+# Subtest: plan creation creates its checklist mirror through the existing V58 link contract
+ok 248 - plan creation creates its checklist mirror through the existing V58 link contract
+  ---
+  duration_ms: 2.373705
+  type: 'test'
+  ...
+# Subtest: plan update propagates mirrored fields and completion toggles both records
+ok 249 - plan update propagates mirrored fields and completion toggles both records
+  ---
+  duration_ms: 2.480663
+  type: 'test'
+  ...
+# Subtest: moving a plan moves its linked task mirror and updates the selected date
+ok 250 - moving a plan moves its linked task mirror and updates the selected date
+  ---
+  duration_ms: 1.542852
+  type: 'test'
+  ...
+# Subtest: deleting a plan detaches but preserves its task as a standalone checklist item
+ok 251 - deleting a plan detaches but preserves its task as a standalone checklist item
+  ---
+  duration_ms: 1.914209
+  type: 'test'
+  ...
+# Subtest: copying plans creates fresh identifiers and fresh linked checklist mirrors
+ok 252 - copying plans creates fresh identifiers and fresh linked checklist mirrors
+  ---
+  duration_ms: 2.042658
+  type: 'test'
+  ...
+# Subtest: task commands create, update, reprioritize and complete checklist items
+ok 253 - task commands create, update, reprioritize and complete checklist items
+  ---
+  duration_ms: 3.024553
+  type: 'test'
+  ...
+# Subtest: task deletion and clear-completed hide only linked mirrors, never delete their plan
+ok 254 - task deletion and clear-completed hide only linked mirrors, never delete their plan
+  ---
+  duration_ms: 3.203246
+  type: 'test'
+  ...
+# Subtest: task copy strips plan links and de-duplicates by title and subject
+ok 255 - task copy strips plan links and de-duplicates by title and subject
+  ---
+  duration_ms: 2.458601
+  type: 'test'
+  ...
+# Subtest: task templates and ordering are deterministic and duplicate-safe
+ok 256 - task templates and ordering are deterministic and duplicate-safe
+  ---
+  duration_ms: 2.251135
+  type: 'test'
+  ...
+# Subtest: bulk task completion propagates linked plan states without creating a second store
+ok 257 - bulk task completion propagates linked plan states without creating a second store
+  ---
+  duration_ms: 2.522855
+  type: 'test'
+  ...
+# Subtest: failed persistence rolls back all in-memory plan and task changes
+ok 258 - failed persistence rolls back all in-memory plan and task changes
+  ---
+  duration_ms: 2.598235
+  type: 'test'
+  ...
+# Subtest: invalid command input is rejected before storage changes
+ok 259 - invalid command input is rejected before storage changes
+  ---
+  duration_ms: 2.347637
+  type: 'test'
+  ...
+# Subtest: commands emit domain events only after successful persistence and preserve storage contract
+ok 260 - commands emit domain events only after successful persistence and preserve storage contract
+  ---
+  duration_ms: 1.47417
+  type: 'test'
+  ...
+# Subtest: v156 app shell, core and service-worker cache versions are aligned
+ok 261 - v156 app shell, core and service-worker cache versions are aligned
+  ---
+  duration_ms: 0.527447
+  type: 'test'
+  ...
+# Subtest: Planning module is registered only on its route; initial HTML does not load or preload it
+ok 262 - Planning module is registered only on its route; initial HTML does not load or preload it
+  ---
+  duration_ms: 1.088082
+  type: 'test'
+  ...
+# Subtest: Planning code loads only when navigating to Planning and legacy planner alias shares the same load
+ok 263 - Planning code loads only when navigating to Planning and legacy planner alias shares the same load
+  ---
+  duration_ms: 9.547468
+  type: 'test'
+  ...
+# Subtest: Planning renderer uses read-only snapshots and renders the weekly schedule and editor
+ok 264 - Planning renderer uses read-only snapshots and renders the weekly schedule and editor
+  ---
+  duration_ms: 11.215984
+  type: 'test'
+  ...
+# Subtest: Plan creation and editing are delegated to the transactional Plans commands
+ok 265 - Plan creation and editing are delegated to the transactional Plans commands
+  ---
+  duration_ms: 8.78157
+  type: 'test'
+  ...
+# Subtest: Completion, removal and timer start call their corresponding shared services
+ok 266 - Completion, removal and timer start call their corresponding shared services
+  ---
+  duration_ms: 4.06844
+  type: 'test'
+  ...
+# Subtest: Week navigation, quick-add, copy and drag-move use facade methods rather than direct data mutation
+ok 267 - Week navigation, quick-add, copy and drag-move use facade methods rather than direct data mutation
+  ---
+  duration_ms: 5.983269
+  type: 'test'
+  ...
+# Subtest: Core delegates Planning rendering and keeps Plan data ownership and V58 reconciliation in core
+ok 268 - Core delegates Planning rendering and keeps Plan data ownership and V58 reconciliation in core
+  ---
+  duration_ms: 1.20848
+  type: 'test'
+  ...
+# Subtest: Tasks module is route-lazy and available in the offline shell, not in initial HTML or preload
+ok 269 - Tasks module is route-lazy and available in the offline shell, not in initial HTML or preload
+  ---
+  duration_ms: 0.970499
+  type: 'test'
+  ...
+# Subtest: Tasks route and legacy alias resolve to one de-duplicated lazy asset load
+ok 270 - Tasks route and legacy alias resolve to one de-duplicated lazy asset load
+  ---
+  duration_ms: 2.840122
+  type: 'test'
+  ...
+# Subtest: Tasks renderer preserves templates, presets, priority filters and task list markup
+ok 271 - Tasks renderer preserves templates, presets, priority filters and task list markup
+  ---
+  duration_ms: 4.922117
+  type: 'test'
+  ...
+# Subtest: Task mutations use the shared service commands and preserve the selected subject preference
+ok 272 - Task mutations use the shared service commands and preserve the selected subject preference
+  ---
+  duration_ms: 4.3395
+  type: 'test'
+  ...
+# Subtest: Template application, copy-yesterday, filters, priority, and clear-completed stay view-driven
+ok 273 - Template application, copy-yesterday, filters, priority, and clear-completed stay view-driven
+  ---
+  duration_ms: 7.975592
+  type: 'test'
+  ...
+# Subtest: Starting a linked task carries its Plan ID and planned duration into the shared timer service
+ok 274 - Starting a linked task carries its Plan ID and planned duration into the shared timer service
+  ---
+  duration_ms: 1.635047
+  type: 'test'
+  ...
+# Subtest: Core keeps Plan–Task reconciliation and delegates Tasks rendering through a compatibility bridge
+ok 275 - Core keeps Plan–Task reconciliation and delegates Tasks rendering through a compatibility bridge
+  ---
+  duration_ms: 0.569559
+  type: 'test'
+  ...
+# Subtest: Tasks-only styles are extracted from active global base sheets while shared Plan/Home styles remain global
+ok 276 - Tasks-only styles are extracted from active global base sheets while shared Plan/Home styles remain global
+  ---
+  duration_ms: 122.831596
+  type: 'test'
+  ...
+# Subtest: Tasks route stylesheet is absent from startup HTML and is not preloaded
+ok 277 - Tasks route stylesheet is absent from startup HTML and is not preloaded
+  ---
+  duration_ms: 0.378497
+  type: 'test'
+  ...
+# Subtest: Tasks route loads its stylesheet before the existing Tasks renderer and shares concurrent loads
+ok 278 - Tasks route loads its stylesheet before the existing Tasks renderer and shares concurrent loads
+  ---
+  duration_ms: 2.012613
+  type: 'test'
+  ...
+# Subtest: v160 Calendar facade preserves previous aliases and exposes validated read/write commands
+ok 279 - v160 Calendar facade preserves previous aliases and exposes validated read/write commands
+  ---
+  duration_ms: 3.5722
+  type: 'test'
+  ...
+# Subtest: Calendar reads return immutable snapshots and optional Gregorian date ranges
+ok 280 - Calendar reads return immutable snapshots and optional Gregorian date ranges
+  ---
+  duration_ms: 2.028276
+  type: 'test'
+  ...
+# Subtest: creating and deleting a personal event uses the core-owned Jalali mapping and transactional persistence
+ok 281 - creating and deleting a personal event uses the core-owned Jalali mapping and transactional persistence
+  ---
+  duration_ms: 1.554148
+  type: 'test'
+  ...
+# Subtest: Calendar class commands validate weekday, time and color and keep snapshots detached
+ok 282 - Calendar class commands validate weekday, time and color and keep snapshots detached
+  ---
+  duration_ms: 1.279664
+  type: 'test'
+  ...
+# Subtest: failed Calendar persistence rolls back state and does not announce success
+ok 283 - failed Calendar persistence rolls back state and does not announce success
+  ---
+  duration_ms: 1.163834
+  type: 'test'
+  ...
+# Subtest: Calendar rejects malformed inputs and never writes unsupported event metadata
+ok 284 - Calendar rejects malformed inputs and never writes unsupported event metadata
+  ---
+  duration_ms: 0.970839
+  type: 'test'
+  ...
+# Subtest: Calendar route loads its stylesheet before renderer and remains absent from the initial shell
+ok 285 - Calendar route loads its stylesheet before renderer and remains absent from the initial shell
+  ---
+  duration_ms: 3.058804
+  type: 'test'
+  ...
+# Subtest: Calendar renderer reads service snapshots and renders the Solar Hijri month and seeded event
+ok 286 - Calendar renderer reads service snapshots and renders the Solar Hijri month and seeded event
+  ---
+  duration_ms: 2.149044
+  type: 'test'
+  ...
+# Subtest: Calendar reminders, non-destructive seed and the shared cloud data key remain in the always-on extension
+ok 287 - Calendar reminders, non-destructive seed and the shared cloud data key remain in the always-on extension
+  ---
+  duration_ms: 1.624993
+  type: 'test'
+  ...
+# Subtest: Calendar-only selectors are route CSS, while common v93 forms stay global
+ok 288 - Calendar-only selectors are route CSS, while common v93 forms stay global
+  ---
+  duration_ms: 35.62926
+  type: 'test'
+  ...
+# Subtest: v161 exposes the Assistant service while preserving previous shared-service aliases
+ok 289 - v161 exposes the Assistant service while preserving previous shared-service aliases
+  ---
+  duration_ms: 4.308534
+  type: 'test'
+  ...
+# Subtest: Assistant loads at most the newest 80 local messages and returns detached snapshots
+ok 290 - Assistant loads at most the newest 80 local messages and returns detached snapshots
+  ---
+  duration_ms: 1.383737
+  type: 'test'
+  ...
+# Subtest: Clearing Assistant history removes only the device-local chat key
+ok 291 - Clearing Assistant history removes only the device-local chat key
+  ---
+  duration_ms: 1.150254
+  type: 'test'
+  ...
+# Subtest: Consent, guardian approval, and file redaction are required before any network call
+ok 292 - Consent, guardian approval, and file redaction are required before any network call
+  ---
+  duration_ms: 1.288226
+  type: 'test'
+  ...
+# Subtest: Authenticated request preserves the existing study-ai contract and local-only history
+ok 293 - Authenticated request preserves the existing study-ai contract and local-only history
+  ---
+  duration_ms: 15.549004
+  type: 'test'
+  ...
+# Subtest: File validation rejects unsupported formats, mismatched MIME, invalid size and oversize files
+ok 294 - File validation rejects unsupported formats, mismatched MIME, invalid size and oversize files
+  ---
+  duration_ms: 1.388896
+  type: 'test'
+  ...
+# Subtest: CSV legacy Excel MIME remains accepted and file payload matches Edge Function fields
+ok 295 - CSV legacy Excel MIME remains accepted and file payload matches Edge Function fields
+  ---
+  duration_ms: 1.48092
+  type: 'test'
+  ...
+# Subtest: Clearing history during an in-flight request prevents a late response from restoring it
+ok 296 - Clearing history during an in-flight request prevents a late response from restoring it
+  ---
+  duration_ms: 7.061919
+  type: 'test'
+  ...
+# Subtest: Study Assistant CSS and JavaScript load only on route entry, stylesheet first
+ok 297 - Study Assistant CSS and JavaScript load only on route entry, stylesheet first
+  ---
+  duration_ms: 4.596007
+  type: 'test'
+  ...
+# Subtest: Initial shell excludes Assistant assets; service worker caches them for offline route use
+ok 298 - Initial shell excludes Assistant assets; service worker caches them for offline route use
+  ---
+  duration_ms: 1.166367
+  type: 'test'
+  ...
+# Subtest: Assistant selectors are extracted from global CSS and all three stylesheets parse
+ok 299 - Assistant selectors are extracted from global CSS and all three stylesheets parse
+  ---
+  duration_ms: 35.284964
+  type: 'test'
+  ...
+# Subtest: Assistant UI escapes saved conversation content and preserves selected file redaction state after failed send
+ok 300 - Assistant UI escapes saved conversation content and preserves selected file redaction state after failed send
+  ---
+  duration_ms: 2.727216
+  type: 'test'
+  ...
+# Subtest: critical Test Center route stays registered with its dedicated answer-sheet module
+ok 301 - critical Test Center route stays registered with its dedicated answer-sheet module
+  ---
+  duration_ms: 0.816722
+  type: 'test'
+  ...
+# Subtest: current route registry preserves all modular study sections and their lazy assets
+ok 302 - current route registry preserves all modular study sections and their lazy assets
+  ---
+  duration_ms: 1.131046
+  type: 'test'
+  ...
+# Subtest: opening an exam sets subject before rebuilding selectors and selects its exact book and chapter
+ok 303 - opening an exam sets subject before rebuilding selectors and selects its exact book and chapter
+  ---
+  duration_ms: 1.663208
+  type: 'test'
+  ...
+# Subtest: the current service-worker shell cache precaches existing versioned local modules only
+ok 304 - the current service-worker shell cache precaches existing versioned local modules only
+  ---
+  duration_ms: 3.515957
+  type: 'test'
+  ...
+# Subtest: cloud data allowlist excludes device-local assistant history and presentation preferences
+ok 305 - cloud data allowlist excludes device-local assistant history and presentation preferences
+  ---
+  duration_ms: 0.425747
+  type: 'test'
+  ...
+# Subtest: server-side AI and management gates fail closed and owner data views require consent plus audit
+ok 306 - server-side AI and management gates fail closed and owner data views require consent plus audit
+  ---
+  duration_ms: 0.289976
+  type: 'test'
+  ...
+# Subtest: Test Center route is critical and its stylesheet loads before its dedicated script
+ok 307 - Test Center route is critical and its stylesheet loads before its dedicated script
+  ---
+  duration_ms: 5.206125
+  type: 'test'
+  ...
+# Subtest: Test Center data remains in its dedicated storage key and keeps its nested catalog model
+ok 308 - Test Center data remains in its dedicated storage key and keeps its nested catalog model
+  ---
+  duration_ms: 0.302205
+  type: 'test'
+  ...
+# Subtest: Legacy daily test records merge by date without conflating answer marks and inferred marks
+ok 309 - Legacy daily test records merge by date without conflating answer marks and inferred marks
+  ---
+  duration_ms: 2.743109
+  type: 'test'
+  ...
+# Subtest: Cloud sync allowlist remains limited to the two academic stores
+ok 310 - Cloud sync allowlist remains limited to the two academic stores
+  ---
+  duration_ms: 0.226073
+  type: 'test'
+  ...
+# Subtest: Cloud apply refreshes the active Test Center only when its own data key changed
+ok 311 - Cloud apply refreshes the active Test Center only when its own data key changed
+  ---
+  duration_ms: 36.419064
+  type: 'test'
+  ...
+# Subtest: External manual-test entries refresh the Test Center daily counter and join report totals
+ok 312 - External manual-test entries refresh the Test Center daily counter and join report totals
+  ---
+  duration_ms: 0.358618
+  type: 'test'
+  ...
+# Subtest: Review is a bidirectional bridge: it reads Test Center questions and opens the selected question
+ok 313 - Review is a bidirectional bridge: it reads Test Center questions and opens the selected question
+  ---
+  duration_ms: 0.35307
+  type: 'test'
+  ...
+# Subtest: Review scheduling writes a linked review plan, not a copy of the Test Center database
+ok 314 - Review scheduling writes a linked review plan, not a copy of the Test Center database
+  ---
+  duration_ms: 0.352239
+  type: 'test'
+  ...
+# Subtest: Reports aggregate daily Test Center attempts and external tests through a read service
+ok 315 - Reports aggregate daily Test Center attempts and external tests through a read service
+  ---
+  duration_ms: 1.389996
+  type: 'test'
+  ...
+# Subtest: The exam countdown and the Study OS study stopwatch remain independent state machines
+ok 316 - The exam countdown and the Study OS study stopwatch remain independent state machines
+  ---
+  duration_ms: 0.771786
+  type: 'test'
+  ...
+# Subtest: The Test Center assets are included in the offline shell despite route-level lazy loading
+ok 317 - The Test Center assets are included in the offline shell despite route-level lazy loading
+  ---
+  duration_ms: 1.923982
+  type: 'test'
+  ...
+# Subtest: v165 command factory creates catalog entities through validated owner-side transactions
+ok 318 - v165 command factory creates catalog entities through validated owner-side transactions
+  ---
+  duration_ms: 10.129194
+  type: 'test'
+  ...
+# Subtest: v165 commands reject duplicates, invalid ranges, wrong parents and unexpected fields
+ok 319 - v165 commands reject duplicates, invalid ranges, wrong parents and unexpected fields
+  ---
+  duration_ms: 1.076545
+  type: 'test'
+  ...
+# Subtest: v165 rename preserves exam identity and rejects unknown exam identifiers
+ok 320 - v165 rename preserves exam identity and rejects unknown exam identifiers
+  ---
+  duration_ms: 1.372952
+  type: 'test'
+  ...
+# Subtest: failed local persistence rolls back the draft and does not emit a commit notification
+ok 321 - failed local persistence rolls back the draft and does not emit a commit notification
+  ---
+  duration_ms: 1.034424
+  type: 'test'
+  ...
+# Subtest: Study service exposes write commands but fails closed until the lazy Test Center route is loaded
+ok 322 - Study service exposes write commands but fails closed until the lazy Test Center route is loaded
+  ---
+  duration_ms: 0.480818
+  type: 'test'
+  ...
+# Subtest: Library prefers the Test Center read snapshot and retains a read-only legacy fallback
+ok 323 - Library prefers the Test Center read snapshot and retains a read-only legacy fallback
+  ---
+  duration_ms: 2.218026
+  type: 'test'
+  ...
+# Subtest: Test Center creation controls route through the v166 command facade
+ok 324 - Test Center creation controls route through the v166 command facade
+  ---
+  duration_ms: 0.384596
+  type: 'test'
+  ...
+# Subtest: v166 versions the active shell and offline assets without making Test Center eager
+ok 325 - v166 versions the active shell and offline assets without making Test Center eager
+  ---
+  duration_ms: 0.269787
+  type: 'test'
+  ...
+# Subtest: v166 deleteExam removes the exam, daily marks, snapshots, review metadata and plan links in one committed operation
+ok 326 - v166 deleteExam removes the exam, daily marks, snapshots, review metadata and plan links in one committed operation
+  ---
+  duration_ms: 5.062003
+  type: 'test'
+  ...
+# Subtest: v166 deleteSubject cascades through its books, chapters, exams and review links while leaving other subjects intact
+ok 327 - v166 deleteSubject cascades through its books, chapters, exams and review links while leaving other subjects intact
+  ---
+  duration_ms: 1.226145
+  type: 'test'
+  ...
+# Subtest: v166 deleteBook and deleteChapter remove only their descendant test records
+ok 328 - v166 deleteBook and deleteChapter remove only their descendant test records
+  ---
+  duration_ms: 1.277021
+  type: 'test'
+  ...
+# Subtest: v166 updateExam preserves in-range answers, prunes out-of-range links and adjusts subtests and timers
+ok 329 - v166 updateExam preserves in-range answers, prunes out-of-range links and adjusts subtests and timers
+  ---
+  duration_ms: 2.441576
+  type: 'test'
+  ...
+# Subtest: v166 moves an exam by stable ID and updates its subject only when target parents match
+ok 330 - v166 moves an exam by stable ID and updates its subject only when target parents match
+  ---
+  duration_ms: 1.085588
+  type: 'test'
+  ...
+# Subtest: v166 refuses destructive commands if Study OS review metadata is unavailable
+ok 331 - v166 refuses destructive commands if Study OS review metadata is unavailable
+  ---
+  duration_ms: 0.559554
+  type: 'test'
+  ...
+# Subtest: v166 rolls back the Test Center storage if review metadata persistence fails
+ok 332 - v166 rolls back the Test Center storage if review metadata persistence fails
+  ---
+  duration_ms: 1.03901
+  type: 'test'
+  ...
+# Subtest: v166 reports rollback failure explicitly when the second store and DB restoration both fail
+ok 333 - v166 reports rollback failure explicitly when the second store and DB restoration both fail
+  ---
+  duration_ms: 0.886105
+  type: 'test'
+  ...
+# Subtest: v166 does not alter either store when Test Center persistence fails
+ok 334 - v166 does not alter either store when Test Center persistence fails
+  ---
+  duration_ms: 1.085097
+  type: 'test'
+  ...
+# Subtest: v166 validates deletion and range commands without accepting unexpected payload fields
+ok 335 - v166 validates deletion and range commands without accepting unexpected payload fields
+  ---
+  duration_ms: 1.20887
+  type: 'test'
+  ...
+# Subtest: v166 Study OS API snapshots and replaces only the linked review metadata and plans
+ok 336 - v166 Study OS API snapshots and replaces only the linked review metadata and plans
+  ---
+  duration_ms: 0.324477
+  type: 'test'
+  ...
+# Subtest: v166 destructive and range UI actions route through the command service, not local direct deletion
+ok 337 - v166 destructive and range UI actions route through the command service, not local direct deletion
+  ---
+  duration_ms: 0.310427
+  type: 'test'
+  ...
+# Subtest: V167 sets a bounded answer and maintains automatic daily marks and snapshots
+ok 338 - V167 sets a bounded answer and maintains automatic daily marks and snapshots
+  ---
+  duration_ms: 10.410128
+  type: 'test'
+  ...
+# Subtest: V167 rejects invalid options, unknown fields and unknown questions without saving
+ok 339 - V167 rejects invalid options, unknown fields and unknown questions without saving
+  ---
+  duration_ms: 0.904542
+  type: 'test'
+  ...
+# Subtest: V167 clears one answer and removes only its automatic daily mark
+ok 340 - V167 clears one answer and removes only its automatic daily mark
+  ---
+  duration_ms: 5.044277
+  type: 'test'
+  ...
+# Subtest: V167 updates answer keys and reveals grading snapshots only through applied/live mode
+ok 341 - V167 updates answer keys and reveals grading snapshots only through applied/live mode
+  ---
+  duration_ms: 1.785238
+  type: 'test'
+  ...
+# Subtest: V167 toggles important and review flags with explicit state
+ok 342 - V167 toggles important and review flags with explicit state
+  ---
+  duration_ms: 0.705759
+  type: 'test'
+  ...
+# Subtest: V167 allows clearing exam and question notes through the command contract
+ok 343 - V167 allows clearing exam and question notes through the command contract
+  ---
+  duration_ms: 4.927065
+  type: 'test'
+  ...
+# Subtest: V167 daily mark toggle preserves the distinction between manual and inferred marks
+ok 344 - V167 daily mark toggle preserves the distinction between manual and inferred marks
+  ---
+  duration_ms: 1.338631
+  type: 'test'
+  ...
+# Subtest: V167 clear-all-answers preserves the answer key and intentional manual daily marks
+ok 345 - V167 clear-all-answers preserves the answer key and intentional manual daily marks
+  ---
+  duration_ms: 0.996427
+  type: 'test'
+  ...
+# Subtest: V167 clear-answer-key preserves learner answers and disables applied results
+ok 346 - V167 clear-answer-key preserves learner answers and disables applied results
+  ---
+  duration_ms: 5.224192
+  type: 'test'
+  ...
+# Subtest: V167 records scoped test results and blocks duplicate history entries
+ok 347 - V167 records scoped test results and blocks duplicate history entries
+  ---
+  duration_ms: 2.077018
+  type: 'test'
+  ...
+# Subtest: V167 rejects result recording for unknown or empty subtests
+ok 348 - V167 rejects result recording for unknown or empty subtests
+  ---
+  duration_ms: 1.023196
+  type: 'test'
+  ...
+# Subtest: V167 protects history deletion against stale list indexes
+ok 349 - V167 protects history deletion against stale list indexes
+  ---
+  duration_ms: 39.405481
+  type: 'test'
+  ...
+# Subtest: V167 creates, updates and deletes subtests while clipping associated remaining time
+ok 350 - V167 creates, updates and deletes subtests while clipping associated remaining time
+  ---
+  duration_ms: 1.085488
+  type: 'test'
+  ...
+# Subtest: V167 validates subtest question membership and unique names
+ok 351 - V167 validates subtest question membership and unique names
+  ---
+  duration_ms: 0.76115
+  type: 'test'
+  ...
+# Subtest: V167 persists independent full-exam and subtest timers with safe adjustments
+ok 352 - V167 persists independent full-exam and subtest timers with safe adjustments
+  ---
+  duration_ms: 0.980414
+  type: 'test'
+  ...
+# Subtest: V167 rolls back the exam and daily marks when local persistence fails
+ok 353 - V167 rolls back the exam and daily marks when local persistence fails
+  ---
+  duration_ms: 0.815521
+  type: 'test'
+  ...
+# Subtest: V167 no-op commands do not create daily records or emit updates
+ok 354 - V167 no-op commands do not create daily records or emit updates
+  ---
+  duration_ms: 6.203043
+  type: 'test'
+  ...
+# Subtest: V167 key and result updates do not create empty daily-test rows
+ok 355 - V167 key and result updates do not create empty daily-test rows
+  ---
+  duration_ms: 0.686281
+  type: 'test'
+  ...
+# Subtest: V167 timer ticks persist locally without broadcasting a study-data change event
+ok 356 - V167 timer ticks persist locally without broadcasting a study-data change event
+  ---
+  duration_ms: 0.583599
+  type: 'test'
+  ...
+# Subtest: V167 reconciles inferred daily marks through a persisted command and remains idempotent
+ok 357 - V167 reconciles inferred daily marks through a persisted command and remains idempotent
+  ---
+  duration_ms: 0.939473
+  type: 'test'
+  ...
+# Subtest: V167 daily reconciliation does not create an empty row when no marks exist
+ok 358 - V167 daily reconciliation does not create an empty row when no marks exist
+  ---
+  duration_ms: 0.540656
+  type: 'test'
+  ...
+# Subtest: V167 live-correct snapshot refresh updates result state without changing answers
+ok 359 - V167 live-correct snapshot refresh updates result state without changing answers
+  ---
+  duration_ms: 4.63219
+  type: 'test'
+  ...
+# Subtest: V167 daily snapshot refresh rolls back when storage rejects the update
+ok 360 - V167 daily snapshot refresh rolls back when storage rejects the update
+  ---
+  duration_ms: 1.02542
+  type: 'test'
+  ...
+# Subtest: V167 commands are exposed through a distinct Study OS service version and the shell remains lazy
+ok 361 - V167 commands are exposed through a distinct Study OS service version and the shell remains lazy
+  ---
+  duration_ms: 1.53461
+  type: 'test'
+  ...
+# Subtest: V167 visible answer-sheet handlers route session writes through the command service
+ok 362 - V167 visible answer-sheet handlers route session writes through the command service
+  ---
+  duration_ms: 0.43505
+  type: 'test'
+  ...
+# Subtest: v168 project version marker is synchronized with its checkpoint
+ok 363 - v168 project version marker is synchronized with its checkpoint
+  ---
+  duration_ms: 1.385721
+  type: 'test'
+  ...
+# Subtest: design tokens are versioned and contain the official four-drop brand colors
+ok 364 - design tokens are versioned and contain the official four-drop brand colors
+  ---
+  duration_ms: 0.347692
+  type: 'test'
+  ...
+# Subtest: design token breakpoints and touch target are valid and ordered
+ok 365 - design token breakpoints and touch target are valid and ordered
+  ---
+  duration_ms: 0.28502
+  type: 'test'
+  ...
+# Subtest: the shell route registry retains all public and internal Study OS destinations
+ok 366 - the shell route registry retains all public and internal Study OS destinations
+  ---
+  duration_ms: 0.325149
+  type: 'test'
+  ...
+# Subtest: Test Center remains on-demand and is not executed from the initial HTML shell
+ok 367 - Test Center remains on-demand and is not executed from the initial HTML shell
+  ---
+  duration_ms: 1.766871
+  type: 'test'
+  ...
+# Subtest: the three academic storage preferences remain present in the current core
+ok 368 - the three academic storage preferences remain present in the current core
+  ---
+  duration_ms: 0.23058
+  type: 'test'
+  ...
+# Subtest: Cloud Sync remains limited to the two academic data stores
+ok 369 - Cloud Sync remains limited to the two academic data stores
+  ---
+  duration_ms: 0.218862
+  type: 'test'
+  ...
+# Subtest: the official four-drop mark remains wired into the application launcher and shell
+ok 370 - the official four-drop mark remains wired into the application launcher and shell
+  ---
+  duration_ms: 0.234385
+  type: 'test'
+  ...
+# Subtest: v169 navigation module exposes 13 unique public destinations
+ok 371 - v169 navigation module exposes 13 unique public destinations
+  ---
+  duration_ms: 1.900468
+  type: 'test'
+  ...
+# Subtest: all navigation destinations resolve through the existing app-shell route registry
+ok 372 - all navigation destinations resolve through the existing app-shell route registry
+  ---
+  duration_ms: 0.330497
+  type: 'test'
+  ...
+# Subtest: main navigation and its stylesheet are loaded by the application shell
+ok 373 - main navigation and its stylesheet are loaded by the application shell
+  ---
+  duration_ms: 1.218314
+  type: 'test'
+  ...
+# Subtest: Music is exposed as quick access while Cloud and Management remain main destinations
+ok 374 - Music is exposed as quick access while Cloud and Management remain main destinations
+  ---
+  duration_ms: 0.12196
+  type: 'test'
+  ...
+# Subtest: route active state follows routechange and legacy selected-tab events
+ok 375 - route active state follows routechange and legacy selected-tab events
+  ---
+  duration_ms: 0.223008
+  type: 'test'
+  ...
+# Subtest: the new shell keeps the header visible and retires legacy floating navigation
+ok 376 - the new shell keeps the header visible and retires legacy floating navigation
+  ---
+  duration_ms: 0.10842
+  type: 'test'
+  ...
+# Subtest: mobile navigation remains horizontally scrollable with 44px touch targets
+ok 377 - mobile navigation remains horizontally scrollable with 44px touch targets
+  ---
+  duration_ms: 0.092517
+  type: 'test'
+  ...
+# Subtest: reduced-motion preferences are respected by the new navigation
+ok 378 - reduced-motion preferences are respected by the new navigation
+  ---
+  duration_ms: 0.093458
+  type: 'test'
+  ...
+# Subtest: v170 Home module registers with the existing dashboard adapter without creating a second router
+ok 379 - v170 Home module registers with the existing dashboard adapter without creating a second router
+  ---
+  duration_ms: 3.812203
+  type: 'test'
+  ...
+# Subtest: Home reads service snapshots and calculates today's time, goal, tests, tasks and review queue
+ok 380 - Home reads service snapshots and calculates today's time, goal, tests, tasks and review queue
+  ---
+  duration_ms: 16.187564
+  type: 'test'
+  ...
+# Subtest: weekly study rhythm includes the active day but excludes future sessions
+ok 381 - weekly study rhythm includes the active day but excludes future sessions
+  ---
+  duration_ms: 1.537504
+  type: 'test'
+  ...
+# Subtest: a paused timer remains visible as an unfinished session and is never silently replaced
+ok 382 - a paused timer remains visible as an unfinished session and is never silently replaced
+  ---
+  duration_ms: 1.51427
+  type: 'test'
+  ...
+# Subtest: Home sends task completion through the Tasks command API and never mutates a live store
+ok 383 - Home sends task completion through the Tasks command API and never mutates a live store
+  ---
+  duration_ms: 0.284639
+  type: 'test'
+  ...
+# Subtest: dashboard adapter gives the registered Home renderer priority over the legacy dashboard
+ok 384 - dashboard adapter gives the registered Home renderer priority over the legacy dashboard
+  ---
+  duration_ms: 0.217821
+  type: 'test'
+  ...
+# Subtest: Home assets load after the dashboard adapter, before the navigation initializer, and are precached
+ok 385 - Home assets load after the dashboard adapter, before the navigation initializer, and are precached
+  ---
+  duration_ms: 0.290148
+  type: 'test'
+  ...
+# Subtest: Home listens for the locale-change event on the document target used by the app
+ok 386 - Home listens for the locale-change event on the document target used by the app
+  ---
+  duration_ms: 0.709625
+  type: 'test'
+  ...
+# Subtest: Home styling is responsive, scoped, keyboard-visible and respects reduced motion
+ok 387 - Home styling is responsive, scoped, keyboard-visible and respects reduced motion
+  ---
+  duration_ms: 0.352329
+  type: 'test'
+  ...
+# Subtest: v170 version marker is synchronized with its Home / Today release identity
+ok 388 - v170 version marker is synchronized with its Home / Today release identity
+  ---
+  duration_ms: 0.404275
+  type: 'test'
+  ...
+# Subtest: v171 Test Center UX assets remain lazy and ordered after the existing owner module
+ok 389 - v171 Test Center UX assets remain lazy and ordered after the existing owner module
+  ---
+  duration_ms: 1.574268
+  type: 'test'
+  ...
+# Subtest: v171 UX layer maps question visual states without creating an alternate data store
+ok 390 - v171 UX layer maps question visual states without creating an alternate data store
+  ---
+  duration_ms: 5.126819
+  type: 'test'
+  ...
+# Subtest: v171 answer sheet has touch-sized choices, mobile layouts and reduced-motion support
+ok 391 - v171 answer sheet has touch-sized choices, mobile layouts and reduced-motion support
+  ---
+  duration_ms: 0.315365
+  type: 'test'
+  ...
+# Subtest: v171 exposes focus, pressed state, question navigation and fullscreen state accessibly
+ok 392 - v171 exposes focus, pressed state, question navigation and fullscreen state accessibly
+  ---
+  duration_ms: 0.241646
+  type: 'test'
+  ...
+# Subtest: v171 keyboard help matches the existing answer sheet shortcut handler
+ok 393 - v171 keyboard help matches the existing answer sheet shortcut handler
+  ---
+  duration_ms: 0.763635
+  type: 'test'
+  ...
+# Subtest: v171 keeps existing storage, cloud and server contracts untouched
+ok 394 - v171 keeps existing storage, cloud and server contracts untouched
+  ---
+  duration_ms: 0.915187
+  type: 'test'
+  ...
+# Subtest: v172 analytics aggregates actual per-question snapshots by subject and chapter without inventing missing attribution
+ok 395 - v172 analytics aggregates actual per-question snapshots by subject and chapter without inventing missing attribution
+  ---
+  duration_ms: 4.199443
+  type: 'test'
+  ...
+# Subtest: v172 analytics handles empty ranges, legacy missing snapshots and date filters explicitly
+ok 396 - v172 analytics handles empty ranges, legacy missing snapshots and date filters explicitly
+  ---
+  duration_ms: 1.955629
+  type: 'test'
+  ...
+# Subtest: v172 Reports route loads new analysis assets lazily and service keeps the read-only facade
+ok 397 - v172 Reports route loads new analysis assets lazily and service keeps the read-only facade
+  ---
+  duration_ms: 1.455934
+  type: 'test'
+  ...
+# Subtest: v172 Reports renderer presents accuracy definition, chapter performance and unmapped results separately
+ok 398 - v172 Reports renderer presents accuracy definition, chapter performance and unmapped results separately
+  ---
+  duration_ms: 19.959989
+  type: 'test'
+  ...
+# Subtest: v172 Review assigns transparent priorities from real question status and sorts the due list accordingly
+ok 399 - v172 Review assigns transparent priorities from real question status and sorts the due list accordingly
+  ---
+  duration_ms: 2.180631
+  type: 'test'
+  ...
+# Subtest: v172 route loader fetches the new Review and Reports assets only when each route is opened
+ok 400 - v172 route loader fetches the new Review and Reports assets only when each route is opened
+  ---
+  duration_ms: 4.282395
+  type: 'test'
+  ...
+# Subtest: v172 Review priority cards explain their evidence and point to the original answer-sheet question
+ok 401 - v172 Review priority cards explain their evidence and point to the original answer-sheet question
+  ---
+  duration_ms: 1.40564
+  type: 'test'
+  ...
+# Subtest: v172 Review keeps the core queue and schedule as the only data owner and exposes its new lazy module
+ok 402 - v172 Review keeps the core queue and schedule as the only data owner and exposes its new lazy module
+  ---
+  duration_ms: 1.16143
+  type: 'test'
+  ...
+# Subtest: v173 registers five learning routes as lazy modules and caches their shared CSS and scripts offline
+ok 403 - v173 registers five learning routes as lazy modules and caches their shared CSS and scripts offline
+  ---
+  duration_ms: 1.994297
+  type: 'test'
+  ...
+# Subtest: v173 modules expose compatibility aliases without replacing their historical source files
+ok 404 - v173 modules expose compatibility aliases without replacing their historical source files
+  ---
+  duration_ms: 1.876383
+  type: 'test'
+  ...
+# Subtest: Library chapter action creates one core-owned study plan and routes to Planning
+ok 405 - Library chapter action creates one core-owned study plan and routes to Planning
+  ---
+  duration_ms: 3.121266
+  type: 'test'
+  ...
+# Subtest: Planning class helper filters inactive rows, matches Saturday-first weekday and sorts by time
+ok 406 - Planning class helper filters inactive rows, matches Saturday-first weekday and sorts by time
+  ---
+  duration_ms: 8.414409
+  type: 'test'
+  ...
+# Subtest: Calendar selected-day workflow is wired to the shared date selection and Planning route
+ok 407 - Calendar selected-day workflow is wired to the shared date selection and Planning route
+  ---
+  duration_ms: 0.960064
+  type: 'test'
+  ...
+# Subtest: Tasks and Timer expose contextual cross-navigation while preserving the core timer and task commands
+ok 408 - Tasks and Timer expose contextual cross-navigation while preserving the core timer and task commands
+  ---
+  duration_ms: 0.40036
+  type: 'test'
+  ...
+# Subtest: Timer navigation controls invoke the current route shell through the established data-go handler
+ok 409 - Timer navigation controls invoke the current route shell through the established data-go handler
+  ---
+  duration_ms: 1.798809
+  type: 'test'
+  ...
+# Subtest: Calendar initializes on today and hands the selected day to Planning without the ignored source field
+ok 410 - Calendar initializes on today and hands the selected day to Planning without the ignored source field
+  ---
+  duration_ms: 2.2548
+  type: 'test'
+  ...
+# Subtest: v174 registers Assistant, Music, Cloud Space and Management as independent route-lazy modules
+ok 411 - v174 registers Assistant, Music, Cloud Space and Management as independent route-lazy modules
+  ---
+  duration_ms: 1.683509
+  type: 'test'
+  ...
+# Subtest: Music route delegates playlist, playback, pause, volumes and alert tone to the existing local media service
+ok 412 - Music route delegates playlist, playback, pause, volumes and alert tone to the existing local media service
+  ---
+  duration_ms: 2.801014
+  type: 'test'
+  ...
+# Subtest: Music player is stashed outside the route before leaving so playback survives route changes
+ok 413 - Music player is stashed outside the route before leaving so playback survives route changes
+  ---
+  duration_ms: 1.207628
+  type: 'test'
+  ...
+# Subtest: Cloud Space invokes the existing account/sync panel only after explicit user action
+ok 414 - Cloud Space invokes the existing account/sync panel only after explicit user action
+  ---
+  duration_ms: 1.561159
+  type: 'test'
+  ...
+# Subtest: Management invokes only the existing server-gated admin console and never sets roles client-side
+ok 415 - Management invokes only the existing server-gated admin console and never sets roles client-side
+  ---
+  duration_ms: 1.394663
+  type: 'test'
+  ...
+# Subtest: Assistant UI delegates to the existing V161 assistant service and preserves consent, guardian and file-redaction inputs
+ok 416 - Assistant UI delegates to the existing V161 assistant service and preserves consent, guardian and file-redaction inputs
+  ---
+  duration_ms: 0.310607
+  type: 'test'
+  ...
+# Subtest: Media preferences remain device-local and outside the cloud data allowlist
+ok 417 - Media preferences remain device-local and outside the cloud data allowlist
+  ---
+  duration_ms: 1.087871
+  type: 'test'
+  ...
+# Subtest: v174 keeps Cloud and Management header actions active and retains Music as Quick Access
+ok 418 - v174 keeps Cloud and Management header actions active and retains Music as Quick Access
+  ---
+  duration_ms: 0.456402
+  type: 'test'
+  ...
+# Subtest: v174 module CSS parses and includes mobile, focus-visible and reduced-motion behavior
+ok 419 - v174 module CSS parses and includes mobile, focus-visible and reduced-motion behavior
+  ---
+  duration_ms: 6.079531
+  type: 'test'
+  ...
+# Subtest: v175 responsive layer remains active under the v176 release marker
+ok 420 - v175 responsive layer remains active under the v176 release marker
+  ---
+  duration_ms: 0.917952
+  type: 'test'
+  ...
+# Subtest: responsive stylesheet is the last global stylesheet, preloaded and precached
+ok 421 - responsive stylesheet is the last global stylesheet, preloaded and precached
+  ---
+  duration_ms: 0.395171
+  type: 'test'
+  ...
+# Subtest: legacy side rail is visually retired while the persistent main navigation remains
+ok 422 - legacy side rail is visually retired while the persistent main navigation remains
+  ---
+  duration_ms: 0.200996
+  type: 'test'
+  ...
+# Subtest: main content reclaims the viewport and uses direction-aware alignment
+ok 423 - main content reclaims the viewport and uses direction-aware alignment
+  ---
+  duration_ms: 0.178623
+  type: 'test'
+  ...
+# Subtest: the Test Center retains its dedicated drawer and responsive question workspace
+ok 424 - the Test Center retains its dedicated drawer and responsive question workspace
+  ---
+  duration_ms: 0.368503
+  type: 'test'
+  ...
+# Subtest: required phone, tablet, short-landscape and coarse-pointer breakpoints exist
+ok 425 - required phone, tablet, short-landscape and coarse-pointer breakpoints exist
+  ---
+  duration_ms: 1.013302
+  type: 'test'
+  ...
+# Subtest: touch targets are at least 44px and numeric inputs retain predictable direction
+ok 426 - touch targets are at least 44px and numeric inputs retain predictable direction
+  ---
+  duration_ms: 0.301414
+  type: 'test'
+  ...
+# Subtest: keyboard focus indicators are visible and forced-color mode is supported
+ok 427 - keyboard focus indicators are visible and forced-color mode is supported
+  ---
+  duration_ms: 0.386208
+  type: 'test'
+  ...
+# Subtest: reduced motion, safe areas and mobile input zoom protection are present
+ok 428 - reduced motion, safe areas and mobile input zoom protection are present
+  ---
+  duration_ms: 0.383455
+  type: 'test'
+  ...
+# Subtest: responsive and accessibility stylesheet parses without invalid declarations
+ok 429 - responsive and accessibility stylesheet parses without invalid declarations
+  ---
+  duration_ms: 0.885364
+  type: 'test'
+  ...
+# Subtest: v176 performance version marker is current while previous app-shell API aliases remain compatible
+ok 430 - v176 performance version marker is current while previous app-shell API aliases remain compatible
+  ---
+  duration_ms: 0.894778
+  type: 'test'
+  ...
+# Subtest: all classic startup scripts are deferred and retain document execution order
+ok 431 - all classic startup scripts are deferred and retain document execution order
+  ---
+  duration_ms: 1.33785
+  type: 'test'
+  ...
+# Subtest: the deliberate late spatial stylesheet remains in place for cascade compatibility
+ok 432 - the deliberate late spatial stylesheet remains in place for cascade compatibility
+  ---
+  duration_ms: 1.761984
+  type: 'test'
+  ...
+# Subtest: obsolete route renderers are removed from install precache but retained in the source tree
+ok 433 - obsolete route renderers are removed from install precache but retained in the source tree
+  ---
+  duration_ms: 1.109143
+  type: 'test'
+  ...
+# Subtest: cache retirement runs only after the current shell is precached successfully
+ok 434 - cache retirement runs only after the current shell is precached successfully
+  ---
+  duration_ms: 0.141708
+  type: 'test'
+  ...
+# Subtest: all active route assets remain in the offline shell
+ok 435 - all active route assets remain in the offline shell
+  ---
+  duration_ms: 1.287546
+  type: 'test'
+  ...
+# Subtest: Service Worker install prunes retired entries only after addAll succeeds
+ok 436 - Service Worker install prunes retired entries only after addAll succeeds
+  ---
+  duration_ms: 1.950753
+  type: 'test'
+  ...
+# Subtest: Service Worker install never prunes the prior cache when current shell precache fails
+ok 437 - Service Worker install never prunes the prior cache when current shell precache fails
+  ---
+  duration_ms: 0.995756
+  type: 'test'
+  ...
+# Subtest: v177 route registry is unique and includes all public, tool and internal destinations
+ok 438 - v177 route registry is unique and includes all public, tool and internal destinations
+  ---
+  duration_ms: 0.962857
+  type: 'test'
+  ...
+# Subtest: v177 primary navigation matches the 13 visible destinations and keeps Music in Quick Access
+ok 439 - v177 primary navigation matches the 13 visible destinations and keeps Music in Quick Access
+  ---
+  duration_ms: 0.33247
+  type: 'test'
+  ...
+# Subtest: all lazy route styles and scripts exist locally and are present in the offline shell
+ok 440 - all lazy route styles and scripts exist locally and are present in the offline shell
+  ---
+  duration_ms: 0.636427
+  type: 'test'
+  ...
+# Subtest: all route modules are lazy and are not eagerly linked or preloaded by the entry HTML
+ok 441 - all route modules are lazy and are not eagerly linked or preloaded by the entry HTML
+  ---
+  duration_ms: 0.549419
+  type: 'test'
+  ...
+# Subtest: app-shell loads each module stylesheet before its scripts and serializes script order
+ok 442 - app-shell loads each module stylesheet before its scripts and serializes script order
+  ---
+  duration_ms: 2.517838
+  type: 'test'
+  ...
+# Subtest: shared route stylesheets are loaded once across multiple modules
+ok 443 - shared route stylesheets are loaded once across multiple modules
+  ---
+  duration_ms: 1.614568
+  type: 'test'
+  ...
+# Subtest: concurrent requests for the same module share one in-flight load operation
+ok 444 - concurrent requests for the same module share one in-flight load operation
+  ---
+  duration_ms: 0.973153
+  type: 'test'
+  ...
+# Subtest: a failed route asset load emits an error, clears the failed script cache entry and can be retried
+ok 445 - a failed route asset load emits an error, clears the failed script cache entry and can be retried
+  ---
+  duration_ms: 1.326924
+  type: 'test'
+  ...
+# Subtest: router resolves canonical paths and legacy IDs while preserving history and active state
+ok 446 - router resolves canonical paths and legacy IDs while preserving history and active state
+  ---
+  duration_ms: 1.33788
+  type: 'test'
+  ...
+# Subtest: slow navigation completion is ignored after the user moves to another route
+ok 447 - slow navigation completion is ignored after the user moves to another route
+  ---
+  duration_ms: 6.832099
+  type: 'test'
+  ...
+# Subtest: service worker shell has unique URLs and every cached local asset exists
+ok 448 - service worker shell has unique URLs and every cached local asset exists
+  ---
+  duration_ms: 1.250671
+  type: 'test'
+  ...
+# Subtest: all local startup references in HTML resolve to files in the release package
+ok 449 - all local startup references in HTML resolve to files in the release package
+  ---
+  duration_ms: 1.002075
+  type: 'test'
+  ...
+# Subtest: Service Worker activation removes only obsolete Study OS shell caches and claims clients
+ok 450 - Service Worker activation removes only obsolete Study OS shell caches and claims clients
+  ---
+  duration_ms: 0.824104
+  type: 'test'
+  ...
+# Subtest: Service Worker bypasses non-GET and cross-origin requests
+ok 451 - Service Worker bypasses non-GET and cross-origin requests
+  ---
+  duration_ms: 0.602297
+  type: 'test'
+  ...
+# Subtest: Service Worker serves the cached entry document when offline navigation fails
+ok 452 - Service Worker serves the cached entry document when offline navigation fails
+  ---
+  duration_ms: 0.657908
+  type: 'test'
+  ...
+# Subtest: PWA manifest retains the Persian RTL application identity and valid local icons
+ok 453 - PWA manifest retains the Persian RTL application identity and valid local icons
+  ---
+  duration_ms: 0.273633
+  type: 'test'
+  ...
+# Subtest: protected study, answer-sheet, sync and Supabase contracts remain present and server-owned
+ok 454 - protected study, answer-sheet, sync and Supabase contracts remain present and server-owned
+  ---
+  duration_ms: 1.639374
+  type: 'test'
+  ...
+# Subtest: active app modules, sync layer and service worker parse and are wired to the v161 shell
+ok 455 - active app modules, sync layer and service worker parse and are wired to the v161 shell
+  ---
+  duration_ms: 9.301085
+  type: 'test'
+  ...
+# Subtest: Persian timer digit formatting remains byte-identical to stable v91
+ok 456 - Persian timer digit formatting remains byte-identical to stable v91 # SKIP
+  ---
+  duration_ms: 0.171032
+  type: 'test'
+  ...
+# Subtest: AI context does not double-count manual tests included in API.testRows
+ok 457 - AI context does not double-count manual tests included in API.testRows
+  ---
+  duration_ms: 1.716518
+  type: 'test'
+  ...
+# Subtest: AI target range is withheld until three comparable manual results exist
+ok 458 - AI target range is withheld until three comparable manual results exist
+  ---
+  duration_ms: 7.838381
+  type: 'test'
+  ...
+# Subtest: calendar seed date counts and test-day weekdays match the source schedules
+ok 459 - calendar seed date counts and test-day weekdays match the source schedules
+  ---
+  duration_ms: 8.953183
+  type: 'test'
+  ...
+# Subtest: cloud sync shares the two educational stores and strips per-device preference fields
+ok 460 - cloud sync shares the two educational stores and strips per-device preference fields
+  ---
+  duration_ms: 0.152054
+  type: 'test'
+  ...
+# Subtest: goal prompt pauses measured time for 10 seconds then auto-resumes
+ok 461 - goal prompt pauses measured time for 10 seconds then auto-resumes
+  ---
+  duration_ms: 0.179774
+  type: 'test'
+  ...
+# Subtest: multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+ok 462 - multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+  ---
+  duration_ms: 0.130572
+  type: 'test'
+  ...
+# Subtest: question and key cards update in place for one answer or key change
+ok 463 - question and key cards update in place for one answer or key change
+  ---
+  duration_ms: 0.451314
+  type: 'test'
+  ...
+# Subtest: external review questions are included in subject, source and chapter filters
+ok 464 - external review questions are included in subject, source and chapter filters
+  ---
+  duration_ms: 0.384276
+  type: 'test'
+  ...
+# Subtest: music panel has verified long-form selections and a non-bypass fallback link
+ok 465 - music panel has verified long-form selections and a non-bypass fallback link
+  ---
+  duration_ms: 0.320952
+  type: 'test'
+  ...
+# Subtest: account-data access is owner-consented, audited and summary scope returns counts only
+ok 466 - account-data access is owner-consented, audited and summary scope returns counts only
+  ---
+  duration_ms: 0.354191
+  type: 'test'
+  ...
+# Subtest: AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+ok 467 - AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+  ---
+  duration_ms: 0.308214
+  type: 'test'
+  ...
+# Subtest: music preference always falls back to a real verified selection and presents checked durations
+ok 468 - music preference always falls back to a real verified selection and presents checked durations
+  ---
+  duration_ms: 0.088651
+  type: 'test'
+  ...
+# Subtest: daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+ok 469 - daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+  ---
+  duration_ms: 0.231511
+  type: 'test'
+  ...
+# Subtest: AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+ok 470 - AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+  ---
+  duration_ms: 0.078626
+  type: 'test'
+  ...
+# Subtest: primary admin profile initialization fails closed when its database write fails
+ok 471 - primary admin profile initialization fails closed when its database write fails
+  ---
+  duration_ms: 0.076072
+  type: 'test'
+  ...
+# Subtest: active shell inline scripts parse and all current local dependencies exist
+ok 472 - active shell inline scripts parse and all current local dependencies exist
+  ---
+  duration_ms: 0.894547
+  type: 'test'
+  ...
+# Subtest: v93 migration is additive and does not rewrite the existing cloud snapshot table
+ok 473 - v93 migration is additive and does not rewrite the existing cloud snapshot table
+  ---
+  duration_ms: 0.229738
+  type: 'test'
+  ...
+# Subtest: local-only appearance, device layout and media preferences are not added to the cloud allowlist
+ok 474 - local-only appearance, device layout and media preferences are not added to the cloud allowlist
+  ---
+  duration_ms: 0.128639
+  type: 'test'
+  ...
+# Subtest: active app modules, sync layer and service worker parse and are wired to the v161 shell
+ok 475 - active app modules, sync layer and service worker parse and are wired to the v161 shell
+  ---
+  duration_ms: 8.785685
+  type: 'test'
+  ...
+# Subtest: Persian timer digit formatting remains byte-identical to stable v91
+ok 476 - Persian timer digit formatting remains byte-identical to stable v91 # SKIP
+  ---
+  duration_ms: 0.128509
+  type: 'test'
+  ...
+# Subtest: AI context does not double-count manual tests included in API.testRows
+ok 477 - AI context does not double-count manual tests included in API.testRows
+  ---
+  duration_ms: 1.613365
+  type: 'test'
+  ...
+# Subtest: AI target range is withheld until three comparable manual results exist
+ok 478 - AI target range is withheld until three comparable manual results exist
+  ---
+  duration_ms: 7.730723
+  type: 'test'
+  ...
+# Subtest: calendar seed date counts and test-day weekdays match the source schedules
+ok 479 - calendar seed date counts and test-day weekdays match the source schedules
+  ---
+  duration_ms: 8.377206
+  type: 'test'
+  ...
+# Subtest: cloud sync shares the two educational stores and strips per-device preference fields
+ok 480 - cloud sync shares the two educational stores and strips per-device preference fields
+  ---
+  duration_ms: 0.222027
+  type: 'test'
+  ...
+# Subtest: goal prompt pauses measured time for 10 seconds then auto-resumes
+ok 481 - goal prompt pauses measured time for 10 seconds then auto-resumes
+  ---
+  duration_ms: 0.185743
+  type: 'test'
+  ...
+# Subtest: multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+ok 482 - multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+  ---
+  duration_ms: 0.130032
+  type: 'test'
+  ...
+# Subtest: question and key cards update in place for one answer or key change
+ok 483 - question and key cards update in place for one answer or key change
+  ---
+  duration_ms: 0.373249
+  type: 'test'
+  ...
+# Subtest: external review questions are included in subject, source and chapter filters
+ok 484 - external review questions are included in subject, source and chapter filters
+  ---
+  duration_ms: 0.42116
+  type: 'test'
+  ...
+# Subtest: music panel has verified long-form selections and a non-bypass fallback link
+ok 485 - music panel has verified long-form selections and a non-bypass fallback link
+  ---
+  duration_ms: 0.368302
+  type: 'test'
+  ...
+# Subtest: account-data access is owner-consented, audited and summary scope returns counts only
+ok 486 - account-data access is owner-consented, audited and summary scope returns counts only
+  ---
+  duration_ms: 0.309616
+  type: 'test'
+  ...
+# Subtest: AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+ok 487 - AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+  ---
+  duration_ms: 0.311509
+  type: 'test'
+  ...
+# Subtest: music preference always falls back to a real verified selection and presents checked durations
+ok 488 - music preference always falls back to a real verified selection and presents checked durations
+  ---
+  duration_ms: 0.090383
+  type: 'test'
+  ...
+# Subtest: music control is placed inside the navigation rail, not as a fixed floating obstruction
+ok 489 - music control is placed inside the navigation rail, not as a fixed floating obstruction
+  ---
+  duration_ms: 0.211081
+  type: 'test'
+  ...
+# Subtest: daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+ok 490 - daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+  ---
+  duration_ms: 0.115821
+  type: 'test'
+  ...
+# Subtest: AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+ok 491 - AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+  ---
+  duration_ms: 0.079276
+  type: 'test'
+  ...
+# Subtest: primary admin profile initialization fails closed when its database write fails
+ok 492 - primary admin profile initialization fails closed when its database write fails
+  ---
+  duration_ms: 0.075511
+  type: 'test'
+  ...
+# Subtest: active shell inline scripts parse and all current local dependencies exist
+ok 493 - active shell inline scripts parse and all current local dependencies exist
+  ---
+  duration_ms: 0.817003
+  type: 'test'
+  ...
+# Subtest: v94 migration is additive and does not rewrite the existing cloud snapshot table
+ok 494 - v94 migration is additive and does not rewrite the existing cloud snapshot table
+  ---
+  duration_ms: 0.226864
+  type: 'test'
+  ...
+# Subtest: local-only appearance, device layout and media preferences are not added to the cloud allowlist
+ok 495 - local-only appearance, device layout and media preferences are not added to the cloud allowlist
+  ---
+  duration_ms: 0.138544
+  type: 'test'
+  ...
+# Subtest: filtered cloud snapshot excludes local UI preferences and preserves them on remote apply
+ok 496 - filtered cloud snapshot excludes local UI preferences and preserves them on remote apply
+  ---
+  duration_ms: 1.579516
+  type: 'test'
+  ...
+# Subtest: production build preserves existing Supabase account and keeps signup approval server-controlled
+ok 497 - production build preserves existing Supabase account and keeps signup approval server-controlled
+  ---
+  duration_ms: 0.67942
+  type: 'test'
+  ...
+# Subtest: active app modules, sync layer and service worker parse and are wired to the v161 shell
+ok 498 - active app modules, sync layer and service worker parse and are wired to the v161 shell
+  ---
+  duration_ms: 8.581565
+  type: 'test'
+  ...
+# Subtest: Persian timer digit formatting remains byte-identical to stable v91
+ok 499 - Persian timer digit formatting remains byte-identical to stable v91 # SKIP
+  ---
+  duration_ms: 0.165274
+  type: 'test'
+  ...
+# Subtest: AI context does not double-count manual tests included in API.testRows
+ok 500 - AI context does not double-count manual tests included in API.testRows
+  ---
+  duration_ms: 1.613296
+  type: 'test'
+  ...
+# Subtest: AI target range is withheld until three comparable manual results exist
+ok 501 - AI target range is withheld until three comparable manual results exist
+  ---
+  duration_ms: 7.718194
+  type: 'test'
+  ...
+# Subtest: calendar seed date counts and test-day weekdays match the source schedules
+ok 502 - calendar seed date counts and test-day weekdays match the source schedules
+  ---
+  duration_ms: 9.40637
+  type: 'test'
+  ...
+# Subtest: cloud sync shares the two educational stores and strips per-device preference fields
+ok 503 - cloud sync shares the two educational stores and strips per-device preference fields
+  ---
+  duration_ms: 0.150162
+  type: 'test'
+  ...
+# Subtest: goal prompt pauses measured time for 10 seconds then auto-resumes
+ok 504 - goal prompt pauses measured time for 10 seconds then auto-resumes
+  ---
+  duration_ms: 0.16988
+  type: 'test'
+  ...
+# Subtest: multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+ok 505 - multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+  ---
+  duration_ms: 0.132515
+  type: 'test'
+  ...
+# Subtest: question and key cards update in place for one answer or key change
+ok 506 - question and key cards update in place for one answer or key change
+  ---
+  duration_ms: 0.294463
+  type: 'test'
+  ...
+# Subtest: external review questions are included in subject, source and chapter filters
+ok 507 - external review questions are included in subject, source and chapter filters
+  ---
+  duration_ms: 0.392548
+  type: 'test'
+  ...
+# Subtest: music panel has verified long-form selections and a non-bypass fallback link
+ok 508 - music panel has verified long-form selections and a non-bypass fallback link
+  ---
+  duration_ms: 0.270128
+  type: 'test'
+  ...
+# Subtest: account-data access is owner-consented, audited and summary scope returns counts only
+ok 509 - account-data access is owner-consented, audited and summary scope returns counts only
+  ---
+  duration_ms: 0.258751
+  type: 'test'
+  ...
+# Subtest: AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+ok 510 - AI use requires a server-side guardian-approved account and separate file anonymization confirmation
+  ---
+  duration_ms: 0.330877
+  type: 'test'
+  ...
+# Subtest: music preference always falls back to a real verified selection and presents checked durations
+ok 511 - music preference always falls back to a real verified selection and presents checked durations
+  ---
+  duration_ms: 0.087389
+  type: 'test'
+  ...
+# Subtest: music control is placed inside the navigation rail, not as a fixed floating obstruction
+ok 512 - music control is placed inside the navigation rail, not as a fixed floating obstruction
+  ---
+  duration_ms: 0.208487
+  type: 'test'
+  ...
+# Subtest: daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+ok 513 - daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+  ---
+  duration_ms: 0.115109
+  type: 'test'
+  ...
+# Subtest: AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+ok 514 - AI prompt requires source-grounded topic-level analysis and suppresses personal identifiers
+  ---
+  duration_ms: 0.06793
+  type: 'test'
+  ...
+# Subtest: primary admin profile initialization fails closed when its database write fails
+ok 515 - primary admin profile initialization fails closed when its database write fails
+  ---
+  duration_ms: 0.073969
+  type: 'test'
+  ...
+# Subtest: active shell inline scripts parse and all current local dependencies exist
+ok 516 - active shell inline scripts parse and all current local dependencies exist
+  ---
+  duration_ms: 1.03237
+  type: 'test'
+  ...
+# Subtest: v95 migration is additive and does not rewrite the existing cloud snapshot table
+ok 517 - v95 migration is additive and does not rewrite the existing cloud snapshot table
+  ---
+  duration_ms: 0.60439
+  type: 'test'
+  ...
+# Subtest: local-only appearance, device layout and media preferences are not added to the cloud allowlist
+ok 518 - local-only appearance, device layout and media preferences are not added to the cloud allowlist
+  ---
+  duration_ms: 0.170771
+  type: 'test'
+  ...
+# Subtest: filtered cloud snapshot excludes local UI preferences and preserves them on remote apply
+ok 519 - filtered cloud snapshot excludes local UI preferences and preserves them on remote apply
+  ---
+  duration_ms: 1.645723
+  type: 'test'
+  ...
+# Subtest: production build preserves existing Supabase account and keeps signup approval server-controlled
+ok 520 - production build preserves existing Supabase account and keeps signup approval server-controlled
+  ---
+  duration_ms: 0.705929
+  type: 'test'
+  ...
+# Subtest: Study OS brand assets are wired into the current Persian RTL shell
+ok 521 - Study OS brand assets are wired into the current Persian RTL shell
+  ---
+  duration_ms: 0.542919
+  type: 'test'
+  ...
+1..521
+# tests 521
+# suites 0
+# pass 518
+# fail 0
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 5734.488321

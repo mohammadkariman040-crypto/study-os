@@ -1,0 +1,299 @@
+{
+  "served": {
+    "study-os-v93.base-v161.css": 1,
+    "ui-redesign-v1.base-v155.css": 1,
+    "ui-quality-v2.base-v155.css": 1,
+    "ui-quality-v3.css": 1,
+    "ui-quality-v4.css": 1,
+    "ui-quality-v5.base-v159.css": 1,
+    "ui-quality-v6.css": 1,
+    "ui-quality-v7.base-v155.css": 1,
+    "ui-quality-v8.base-v159.css": 1,
+    "spatial-ui-v2.css": 1,
+    "dashboard-v106.base-v161.css": 1,
+    "study-os-home-v170.css": 1,
+    "spatial-ui-v1.base-v159.css": 1,
+    "study-os-v115-repair.base-v155.css": 1,
+    "study-os-app-shell-v161.js": 1,
+    "spatial-ui-v2.js": 1,
+    "study-os-inline-shell-v124.base-v155.css": 1,
+    "study-os-inline-theme-v124.base-v159.css": 1,
+    "study-os-inline-atelier-v124.base-v155.css": 1,
+    "study-os-inline-edge-v124.base-v155.css": 1,
+    "study-os-inline-tail-v124.css": 1,
+    "study-os-mobile-v126.base-v155.css": 1,
+    "study-os-refresh-v127.base-v155.css": 1,
+    "study-os-mobile-v129.css": 1,
+    "study-os-polish-v133.css": 1,
+    "study-os-polish-v134.css": 1,
+    "study-os-polish-v136.css": 1,
+    "study-os-navigation-v138.css": 1,
+    "study-os-navigation-v141.css": 1,
+    "study-os-polish-v137.css": 1,
+    "study-space-core-v122.js": 1,
+    "study-os-ui-controls-v122.js": 1,
+    "study-os-ui-late-v122.js": 1,
+    "study-os-four-drops.svg": 1,
+    "study-os-polish-v131.css": 1,
+    "study-os-liquid-glass-v143.css": 1,
+    "study-os-navigation-v169.css": 1,
+    "study-os-responsive-v175.css": 1,
+    "cloud-sync.js": 1,
+    "study-os-v93.js": 1,
+    "ui-redesign-v1.js": 1,
+    "ui-quality-v2.js": 1,
+    "ui-quality-v3.js": 1,
+    "ui-quality-v4.js": 1,
+    "ui-quality-v6.js": 1,
+    "study-os-recovery-v1.js": 1,
+    "dashboard-v106.js": 1,
+    "home-dashboard-v170.js": 1,
+    "study-os-navigation-v138.js": 1,
+    "study-os-navigation-v169.js": 1,
+    "study-os-v115-repair.js": 1,
+    "study-os-liquid-glass-v145.js": 1,
+    "study-os-liquid-glass-v144.css": 1,
+    "study-os-liquid-glass-v145.css": 1,
+    "favicon-v106.svg": 1
+  },
+  "missing_local_assets": [],
+  "http_errors": [],
+  "failed_requests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap",
+      "failure": "net::ERR_FAILED"
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "page_errors": [],
+  "viewports": [
+    {
+      "viewport": [
+        1440,
+        1000
+      ],
+      "documentWidth": 1440,
+      "bodyWidth": 1440,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 18,
+        "width": 1404,
+        "brandWidth": 406,
+        "brandScrollWidth": 406,
+        "musicLabelDisplay": "block",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        1280,
+        900
+      ],
+      "documentWidth": 1280,
+      "bodyWidth": 1280,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 18,
+        "width": 1244,
+        "brandWidth": 406,
+        "brandScrollWidth": 406,
+        "musicLabelDisplay": "block",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "documentWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 18,
+        "width": 988,
+        "brandWidth": 406,
+        "brandScrollWidth": 406,
+        "musicLabelDisplay": "block",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "documentWidth": 768,
+      "bodyWidth": 768,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 8,
+        "width": 752,
+        "brandWidth": 488,
+        "brandScrollWidth": 488,
+        "musicLabelDisplay": "none",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "documentWidth": 430,
+      "bodyWidth": 430,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 8,
+        "width": 414,
+        "brandWidth": 150,
+        "brandScrollWidth": 150,
+        "musicLabelDisplay": "none",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "documentWidth": 390,
+      "bodyWidth": 390,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 8,
+        "width": 374,
+        "brandWidth": 110,
+        "brandScrollWidth": 110,
+        "musicLabelDisplay": "none",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "documentWidth": 360,
+      "bodyWidth": 360,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 8,
+        "width": 344,
+        "brandWidth": 132,
+        "brandScrollWidth": 132,
+        "musicLabelDisplay": "none",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        320,
+        720
+      ],
+      "documentWidth": 320,
+      "bodyWidth": 320,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 8,
+        "width": 304,
+        "brandWidth": 92,
+        "brandScrollWidth": 92,
+        "musicLabelDisplay": "none",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "documentWidth": 844,
+      "bodyWidth": 844,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 8,
+        "width": 828,
+        "brandWidth": 564,
+        "brandScrollWidth": 564,
+        "musicLabelDisplay": "none",
+        "recoveryStatus": true
+      }
+    },
+    {
+      "viewport": [
+        1024,
+        600
+      ],
+      "documentWidth": 1024,
+      "bodyWidth": 1024,
+      "horizontalOverflow": false,
+      "topbar": {
+        "x": 18,
+        "width": 988,
+        "brandWidth": 406,
+        "brandScrollWidth": 406,
+        "musicLabelDisplay": "block",
+        "recoveryStatus": true
+      }
+    }
+  ],
+  "mobile_controls": [
+    {
+      "selector": "#v169MusicQuickAccess",
+      "rect": [
+        235.28125,
+        18,
+        85.609375,
+        44
+      ],
+      "display": "flex",
+      "overflow": "visible",
+      "ariaLive": null,
+      "label": "بازکردن موسیقی",
+      "title": "موسیقی"
+    },
+    {
+      "selector": ".os-brand",
+      "rect": [
+        585.484375,
+        19,
+        405.515625,
+        42
+      ],
+      "display": "flex",
+      "overflow": "visible",
+      "ariaLive": null,
+      "label": null,
+      "title": null
+    },
+    {
+      "selector": "#sosRecoveryHealthV1",
+      "rect": [
+        859.578125,
+        31.53125,
+        131.421875,
+        16.9375
+      ],
+      "display": "block",
+      "overflow": "visible",
+      "ariaLive": "polite",
+      "label": null,
+      "title": "پشتیبان خودکار در دسترس نیست"
+    }
+  ],
+  "summary": {
+    "title": "Study OS — محیط مطالعه",
+    "local_assets_loaded": 55,
+    "local_asset_requests": 55,
+    "missing_local_assets": 0,
+    "http_errors": 0,
+    "page_errors": 0,
+    "console_errors": 1,
+    "failed_requests": 1,
+    "viewports_without_overflow": 10,
+    "viewport_count": 10
+  }
+}

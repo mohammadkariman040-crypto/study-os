@@ -1,0 +1,38 @@
+/* Study OS v173 — shared learning workflow context and cross-navigation. */
+.v173-context-button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  min-height:38px; padding:8px 13px; border:1px solid var(--border,rgba(127,142,161,.22));
+  border-radius:12px; background:var(--surface-2,rgba(127,142,161,.08)); color:var(--text,inherit);
+  font:inherit; font-size:.88rem; font-weight:600; cursor:pointer; text-decoration:none;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.v173-context-button:hover { background:var(--surface-3,rgba(127,142,161,.14)); border-color:var(--accent,rgba(88,185,142,.55)); }
+.v173-context-button:active { transform:translateY(1px); }
+.v173-context-button:focus-visible { outline:2px solid var(--accent,#58b98e); outline-offset:2px; }
+.v173-library-actions,.v173-task-head-actions,.v173-calendar-day-actions,.v173-timer-route-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.v173-chapter-actions { display:flex; justify-content:flex-start; padding:10px 12px 2px; }
+.v173-no-results { margin:10px 0; padding:12px 14px; border-radius:12px; background:var(--surface-2,rgba(127,142,161,.07)); color:var(--muted,#7d8793); }
+.v173-planner-classes { display:grid; gap:10px; }
+.v173-planner-class { display:grid; grid-template-columns:minmax(78px,auto) 1fr auto; align-items:center; gap:12px; padding:11px 13px; border:1px solid var(--border,rgba(127,142,161,.18)); border-radius:13px; background:var(--surface-1,rgba(127,142,161,.04)); }
+.v173-planner-class > span:nth-child(2) { display:grid; gap:3px; min-width:0; }
+.v173-planner-class b { overflow-wrap:anywhere; }
+.v173-planner-class small,.v173-muted-note { color:var(--muted,#7d8793); font-size:.78rem; }
+.v173-class-time { direction:ltr; text-align:center; font-variant-numeric:tabular-nums; font-weight:650; }
+.v173-calendar-day-actions { gap:10px; }
+.v173-timer-route-actions { margin-inline-start:auto; }
+.v173-task-head-actions { justify-content:flex-end; }
+@media(max-width:760px) {
+  .v173-task-head-actions { justify-content:flex-start; width:100%; }
+  .v173-task-head-actions input { flex:1 1 100%; max-width:100%; }
+  .v173-timer-route-actions { margin-inline-start:0; }
+  .v173-planner-class { grid-template-columns:68px minmax(0,1fr); }
+  .v173-planner-class > small:last-child { grid-column:2; }
+  .v173-context-button { min-height:42px; }
+}
+@media(max-width:380px) {
+  .v173-library-actions,.v173-task-head-actions,.v173-calendar-day-actions,.v173-timer-route-actions { gap:6px; }
+  .v173-context-button { padding:7px 10px; font-size:.82rem; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .v173-context-button { transition:none; }
+}

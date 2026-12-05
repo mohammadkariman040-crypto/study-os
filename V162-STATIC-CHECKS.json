@@ -1,0 +1,18 @@
+{
+  "version": "v162",
+  "javascriptRootFiles": 45,
+  "javascriptSyntaxPassed": 45,
+  "cssRootFiles": 60,
+  "cssParsed": 60,
+  "serviceWorkerActiveCache": "study-os-shell-v161",
+  "serviceWorkerPrecacheEntries": 74,
+  "serviceWorkerUniqueEntries": 74,
+  "serviceWorkerMissingLocalAssets": [],
+  "serviceWorkerDuplicateEntries": 0,
+  "manifestLanguage": "fa",
+  "manifestDirection": "rtl",
+  "browserQA": false,
+  "lighthouse": false,
+  "physicalDeviceQA": false,
+  "realPwaOfflineQA": false
+}

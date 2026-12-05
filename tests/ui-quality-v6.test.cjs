@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const answerSheet = fs.readFileSync(path.join(root, 'answer-sheet-core-v146.js'), 'utf8');
 const js = fs.readFileSync(path.join(root, 'ui-quality-v6.js'), 'utf8');
 const css = fs.readFileSync(path.join(root, 'ui-quality-v6.css'), 'utf8');
 
@@ -41,8 +42,9 @@ test('custom form accessibility state survives MutationObserver rerenders', () =
 });
 
 test('opening an exam preserves its subject and rebuilds book and chapter selectors', () => {
-  const openExam = html.match(/function openExam\(id\)\{[\s\S]*?function activeExamById/);
+  const openExam = answerSheet.match(/function openExam\(id\)\{[\s\S]*?function activeExamById/);
   assert.ok(openExam, 'openExam function exists');
-  assert.match(openExam[0], /\$\('subjectFilter'\)\.value=found\.book\.subject\|\|e\.subject\|\|'';renderSelectors\(\);/);
+  assert.match(openExam[0], /\$\('subjectFilter'\)\.value=found\.book\.subject\|\|e\.subject\|\|'';renderSelectors\(\);\$\('bookSelect'\)\.value=found\.book\.id/);
+  assert.match(openExam[0], /\$\('bookSelect'\)\.dispatchEvent\(new Event\('change'\)\);\$\('chapterSelect'\)\.value=found\.chapter\.id/);
   assert.doesNotMatch(openExam[0], /renderSelectors\(false\);\$\('bookSelect'\)/);
 });

@@ -1,0 +1,100 @@
+/* Study OS v159 — Tasks route stylesheet. Loaded only when #/tasks opens.
+ * Extracted selectors are specific to the isolated Tasks renderer; shared task summaries and
+ * cross-module Plan/Task surfaces remain in the global shell.
+ */
+
+#studyOS .task-presets{direction:ltr!important;text-align:left!important}
+
+#studyOS .task-presets{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+
+#studyOS .task-v51-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+#studyOS .task-v51-top .control{max-width:210px;flex:1}
+
+#studyOS .task-v51-templates{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+
+#studyOS .task-v51-list{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+
+#studyOS .task-v51-row{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid var(--os-line);border-radius:14px;background:var(--os-panel-2);transition:background .18s,border-color .18s,transform .18s}
+
+#studyOS .task-v51-row.dragging{opacity:.45}
+
+#studyOS .task-v51-row.drop-before{border-top:3px solid var(--os-purple)}
+
+#studyOS .task-v51-row input[type=checkbox]{width:17px;height:17px;min-height:17px;accent-color:var(--os-green)}
+
+#studyOS .task-v51-name{flex:1;min-width:0;font-size:.76rem;overflow-wrap:anywhere}
+
+#studyOS .task-v51-row small{font-size:.63rem;color:var(--os-muted)}
+
+#studyOS .task-v51-row.is-done .task-v51-name{text-decoration:line-through;opacity:.52}
+
+#studyOS .priority-dot{border:0;background:transparent;color:var(--os-muted);font-size:1rem;padding:3px 5px;cursor:pointer}
+
+#studyOS .priority-dot.high{color:var(--os-amber)}
+
+#studyOS .priority-dot.later{opacity:.48}
+
+#studyOS .task-v51-actions{display:flex;gap:5px}
+
+#studyOS .task-v51-actions button{width:31px;height:31px;padding:0;border-radius:10px;font-size:.72rem}
+
+#studyOS .task-v51-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:var(--os-muted);font-size:.67rem}
+
+#studyOS .task-v51-footer .task-progress{flex:1;margin:0;height:6px}
+
+@media(max-width:650px){#studyOS .task-v51-row small{display:none}}
+
+#studyOS .task-filter-v56{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:13px 0 10px;padding:9px 10px;border:1px solid var(--os-line);border-radius:15px;background:color-mix(in srgb,var(--os-panel-2) 52%,transparent)}
+
+#studyOS .task-filter-v56 .quick-chip{padding:6px 10px!important;font-size:.69rem}
+
+#studyOS .task-filter-v56 .quick-chip b{margin-right:3px;opacity:.78;font-variant-numeric:tabular-nums}
+
+#studyOS .task-filter-count-v56{margin-inline-start:auto;color:var(--os-muted);font-size:.65rem;white-space:nowrap}
+
+@media(max-width:520px){
+  #studyOS .task-filter-v56{gap:5px;padding:8px}
+}
+
+@media(max-width:520px){
+  #studyOS .task-filter-v56 .quick-chip{padding:6px 8px!important}
+}
+
+@media(max-width:520px){
+  #studyOS .task-filter-count-v56{flex-basis:100%;margin:2px 3px 0;text-align:left}
+}
+
+#studyOS .task-v51-footer>small,#studyOS .task-filter-count-v56{display:none!important}
+
+#studyOS .task-filter-v56{padding:6px 8px;margin:9px 0 7px;background:transparent;border-color:color-mix(in srgb,var(--os-line) 65%,transparent)}
+
+#studyOS .task-filter-v56 .quick-chip{padding:5px 9px!important;font-size:.66rem}
+
+@media(max-width:600px){#studyOS .task-filter-v56{gap:4px}}
+
+@media(max-width:600px){#studyOS .task-filter-v56 .quick-chip{padding:5px 7px!important}}
+
+#sPanel .task-v51-footer > small {
+  display: none !important;
+}
+
+#studyOS .task-more-v61{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,320px);
+  min-height:44px;
+  margin:12px auto 6px;
+  padding:9px 16px;
+  border-radius:12px;
+  font-size:.78rem;
+}
+
+#studyOS .task-v51-list{content-visibility:auto;contain-intrinsic-size:auto 240px}
+
+#studyOS .task-more-v61{touch-action:manipulation}
+
+@media(max-width:620px){#studyOS .task-more-v61{width:100%;max-width:100%}}
+
+@media(prefers-reduced-motion:reduce){#studyOS .task-more-v61{transition:none!important;scroll-behavior:auto}}

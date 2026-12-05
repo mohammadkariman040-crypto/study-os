@@ -1,0 +1,33 @@
+Study OS v176 — Test Results
+===========================
+
+Full test suite:
+- Total: 504
+- Passed: 501
+- Failed: 0
+- Skipped: 3 (historical v91 fixture not present)
+- Duration: approximately 8.8 seconds
+
+Static checks:
+- Root JavaScript files: 59, all pass node --check
+- Test JavaScript/CJS files: 66, all pass node --check
+- Root CSS files: 68, all parse with PostCSS
+- External startup scripts: 19, all deferred
+- HTML local references: 96 occurrences, no missing files
+- Service Worker SHELL: 86 unique entries, no missing or duplicate paths
+- Retired cache assets: 10, retained in source tree and removed only after successful precache
+
+Protected files unchanged from v175:
+- answer-sheet-core-v146.js
+- cloud-sync.js
+- study-space-core-v122.js
+- manifest.webmanifest
+- complete supabase/ tree
+
+Cache payload comparison:
+- v175: 1,840,815 raw bytes / 482,222 gzip-estimate bytes
+- v176: 1,712,194 raw bytes / 441,562 gzip-estimate bytes
+- Reduction: 128,621 raw bytes / 40,660 gzip-estimate bytes
+
+Browser end-to-end, Lighthouse, Web Vitals, physical devices, installed PWA offline and multi-device sync are not yet tested.
+No deploy, commit or push performed.

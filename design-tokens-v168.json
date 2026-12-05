@@ -1,0 +1,136 @@
+{
+  "version": "v168",
+  "status": "blueprint-not-yet-applied-to-runtime",
+  "brand": {
+    "name": "Study OS",
+    "mark": "study-os-four-drops.svg",
+    "colors": {
+      "blue": "#176EE8",
+      "violet": "#693CE0",
+      "amber": "#E87923",
+      "teal": "#138F9D",
+      "night": "#071126",
+      "lightCore": "#FFFFFF"
+    },
+    "rule": "Use the four-drop mark and role-based accent colors; never copy another product's logo, proprietary artwork, or exact page composition."
+  },
+  "typography": {
+    "fa": {
+      "preferred": "Vazirmatn",
+      "fallback": [
+        "Tahoma",
+        "sans-serif"
+      ]
+    },
+    "en": {
+      "preferred": "Inter",
+      "fallback": [
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "numeric": {
+      "fontVariantNumeric": "tabular-nums",
+      "direction": "ltr"
+    },
+    "minimumBodyPx": 14,
+    "lineHeightBody": 1.65,
+    "lineHeightCompact": 1.35
+  },
+  "spacingPx": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "16": 64
+  },
+  "radiiPx": {
+    "control": 10,
+    "card": 16,
+    "panel": 22,
+    "overlay": 26,
+    "pill": 999
+  },
+  "surfaces": {
+    "light": {
+      "canvas": "#F4F6FB",
+      "surface": "#FFFFFF",
+      "surfaceRaised": "#FFFFFF",
+      "text": "#152039",
+      "muted": "#66738A",
+      "line": "#E1E7F0",
+      "primary": "#315FD7",
+      "success": "#16836C",
+      "warning": "#B97819",
+      "danger": "#C84B58"
+    },
+    "dark": {
+      "canvas": "#0B1220",
+      "surface": "#121C2D",
+      "surfaceRaised": "#19263A",
+      "text": "#EDF3FC",
+      "muted": "#A0AEC2",
+      "line": "#2B3A50",
+      "primary": "#8FA9FF",
+      "success": "#54C5A4",
+      "warning": "#E9B65F",
+      "danger": "#F07C86"
+    }
+  },
+  "elevation": {
+    "card": "0 6px 24px rgba(15, 28, 55, 0.07)",
+    "raised": "0 12px 36px rgba(8, 18, 38, 0.12)",
+    "overlay": "0 24px 72px rgba(2, 8, 22, 0.24)"
+  },
+  "motion": {
+    "microMs": 120,
+    "standardMs": 200,
+    "emphasisMs": 280,
+    "easing": "cubic-bezier(0.2, 0.75, 0.25, 1)",
+    "largeDecorativeMotionDefault": false,
+    "respectPrefersReducedMotion": true,
+    "neverAnimateLayoutContinuously": true
+  },
+  "breakpointsPx": {
+    "phoneMax": 599,
+    "tabletPortraitMax": 899,
+    "tabletLandscapeMax": 1199,
+    "desktopMin": 1200
+  },
+  "touchTargetMinPx": 44,
+  "layout": {
+    "desktopNavigation": "persistent-header-with-main-navigation-row",
+    "mobileNavigation": "compact-horizontal-scrollable-navigation-with-visible-active-state",
+    "persistentHeader": true,
+    "autoHideHeader": false,
+    "rightSidebar": "test-center-only; hide completely when dismissed",
+    "glass": "limited-to-navigation-and-overlays; preserve readable contrast",
+    "testCenter": {
+      "globalHeaderPersistent": true,
+      "duplicateLocalHeader": false,
+      "lightingEffects": false,
+      "rightPanel": "test-center-only; dismiss must remove it from layout"
+    }
+  },
+  "performanceBudgets": {
+    "initialJavaScriptGzipTargetKiB": 140,
+    "initialCssGzipTargetKiB": 80,
+    "routeModules": "lazy-load-when-not-required-for-first-paint",
+    "duplicateRequests": 0,
+    "note": "Targets apply to the measured final first-load route and must be validated using browser network traces; they are not current measured results."
+  },
+  "accessibility": {
+    "keyboardReachable": true,
+    "visibleFocus": true,
+    "reducedMotion": true,
+    "rtlAndLtr": true,
+    "contrastVerified": true,
+    "touchTargetsAtLeastPx": 44,
+    "noColorOnlyStatus": true
+  }
+}

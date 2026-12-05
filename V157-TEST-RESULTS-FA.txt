@@ -1,0 +1,12 @@
+Study OS v157 — Automated Test Results
+
+Planning module targeted tests: 7/7 PASS.
+Full suite (`node --test tests/*.test.cjs`): 317 total, 272 pass, 42 fail, 3 skipped.
+Baseline v156: 310 total, 265 pass, 42 fail, 3 skipped.
+Failure-name multiset comparison: exactly identical to baseline; no new failures and no previously failing test removed.
+Root-level JavaScript syntax check: 38/38 PASS using `node --check`.
+Core source size: v156 165,154 bytes raw / 44,609 bytes gzip -9; v157 150,657 bytes raw / 41,347 bytes gzip -9.
+Planning module: 20,334 bytes raw / 6,109 bytes gzip -9.
+Core reduction: 14,497 bytes raw (8.78%).
+
+Limitations: no real browser, Netlify Deploy Preview, Lighthouse/Web Vitals, real device, or actual PWA offline test performed. The 42 pre-existing failing tests remain unresolved and exactly unchanged by name.

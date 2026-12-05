@@ -74,8 +74,8 @@ test('v120 uses the selected four-colour emblem while preserving original logo a
 test('v120 cache-busts the app shell and service-worker registration while preserving versioned dashboard bundles',()=>{
   for(const source of [html,sw]){
    assert.ok(source.includes('manifest.webmanifest?v=120'));
-   assert.ok(source.includes('dashboard-v106.css?v=120'));
-   assert.ok(source.includes('dashboard-v106.js?v=141'));
+   assert.ok(source.includes('dashboard-v106.base-v161.css?v=161'));
+   assert.ok(source.includes('dashboard-v106.js?v=178'));
    assert.ok(source.includes('cloud-sync.js?v=142'));
   }
   assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));

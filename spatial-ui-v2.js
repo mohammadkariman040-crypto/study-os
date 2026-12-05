@@ -506,13 +506,29 @@
   let fontPanel=$('osFontPanelV97');
   let activeFontControl=fontControls[0]||null;
   const saved=(()=>{try{return localStorage.getItem(FONT_KEY)||'Manrope'}catch(e){return 'Manrope'}})();
+  const FONT_WEIGHT_AXES={
+    'DM Sans':'400;500;600;700;800','Readex Pro':'400;500;600;700','Cairo':'400;500;600;700;800',
+    'Amiri':'400;700','Inter':'400;500;600;700;800','Manrope':'400;500;600;700;800',
+    'Outfit':'400;500;600;700;800','Plus Jakarta Sans':'400;500;600;700;800','Space Grotesk':'400;500;600;700',
+    'Vazirmatn':'400;500;600;700;800','Estedad':'400;500;600;700;800',
+    'Noto Sans Arabic':'400;500;600;700;800','Noto Naskh Arabic':'400;500;600;700','IBM Plex Sans Arabic':'400;500;600;700'
+  };
+  const INTER_FALLBACK_FONTS=new Set(['Vazirmatn','Readex Pro','Cairo','Estedad','Noto Sans Arabic','Noto Naskh Arabic','IBM Plex Sans Arabic']);
   function loadFont(name){
     const chosen=FONTS[name]?name:'Manrope';
-    if(!$('studyOsFontCatalogV97')){
-      const link=document.createElement('link');link.id='studyOsFontCatalogV97';link.rel='stylesheet';
-      link.href='https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Readex+Pro:wght@400;500;600;700&family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&family=Estedad:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
-      document.head.appendChild(link);
+    const requestedFonts=new Set(['Vazirmatn',chosen]);
+    if(INTER_FALLBACK_FONTS.has(chosen))requestedFonts.add('Inter');
+    const familyParams=[...requestedFonts].map(function(font){
+      const family=encodeURIComponent(font).replace(/%20/g,'+');
+      return 'family='+family+':wght@'+FONT_WEIGHT_AXES[font];
+    });
+    const fontHref='https://fonts.googleapis.com/css2?'+familyParams.join('&')+'&display=swap';
+    let fontLink=$('studyOsFontCatalogV97');
+    if(!fontLink){
+      fontLink=document.createElement('link');fontLink.id='studyOsFontCatalogV97';fontLink.rel='stylesheet';
+      document.head.appendChild(fontLink);
     }
+    if(fontLink.getAttribute('href')!==fontHref)fontLink.href=fontHref;
     document.documentElement.style.setProperty('--study-font',FONTS[chosen].family);
     document.body.style.setProperty('--study-font',FONTS[chosen].family);
     $('studyOS')?.style.setProperty('--study-font',FONTS[chosen].family);

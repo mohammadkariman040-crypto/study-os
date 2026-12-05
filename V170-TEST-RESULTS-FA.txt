@@ -1,0 +1,33 @@
+Study OS v170 — Automated Test Results
+Base: full Study OS v169 source package
+Command: node --test tests/*.test.cjs
+
+Total tests: 455
+Passed: 452
+Failed: 0
+Skipped: 3
+
+Skipped tests are optional historical comparisons against a v91 fixture that is not included in the current source package.
+
+Static validation:
+- Root JavaScript files checked with node --check: 47; errors: 0
+- Test CJS files checked with node --check: 60; errors: 0
+- CSS files parsed with PostCSS: 62; errors: 0
+- Service Worker precache entries: 77; unique: 77; missing: 0
+- Local HTML references checked: 87; missing: 0
+- cloud-sync.js: byte-identical to v169
+- manifest.webmanifest: byte-identical to v169
+- study-space-core-v122.js: byte-identical to v169
+- supabase/config.toml: byte-identical to v169
+- Complete supabase/ tree: byte-identical to v169 (11 files)
+
+Runtime QA:
+- Headless Chromium startup/DOM capture: not completed in this environment
+- Lighthouse: not performed
+- Physical mobile/tablet: not performed
+- Installed PWA offline: not performed
+
+Deployment:
+- Preview/Deploy: not performed
+- GitHub commit/push: not performed
+- main branch: untouched

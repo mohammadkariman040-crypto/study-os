@@ -1,0 +1,26 @@
+Study OS v169 — Automated Test Results
+Base: Study OS v168 full source ZIP
+Date: 2026-12-04
+Command: node --test tests/*.test.cjs
+
+Total tests: 445
+Passed: 442
+Failed: 0
+Skipped: 3
+
+Static validation:
+- Root JavaScript files: 46; syntax errors: 0
+- Test JavaScript files: 59; syntax errors: 0
+- CSS files parsed by PostCSS: 61; errors: 0
+- Service Worker precache entries: 75; unique: 75; missing: 0
+- Local HTML references checked: 48 unique; missing: 0
+- cloud-sync.js: byte-identical to v168
+- manifest.webmanifest: byte-identical to v168
+- study-space-core-v122.js: byte-identical to v168
+- Complete supabase/ tree: byte-identical to v168
+- Storage keys: preserved
+
+Skipped tests are optional historical comparisons against a v91 fixture not present in the current source archive.
+
+Browser/device QA and Lighthouse could not be performed: Chromium navigation to both the local HTTP server and file:// URL returned ERR_BLOCKED_BY_ADMINISTRATOR in this runtime. No visual pass is claimed.
+Deployment: none. GitHub main unchanged.

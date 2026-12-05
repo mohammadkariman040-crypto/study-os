@@ -1,0 +1,47 @@
+Study OS v165 — automated verification
+Date: 2026-12-04
+Base: v164
+
+Node test suite:
+  total: 391
+  passed: 388
+  failed: 0
+  skipped: 3
+  cancelled: 0
+
+Static checks:
+  root JavaScript files: 45
+  test JavaScript files: 55
+  JavaScript syntax errors: 0
+  CSS files parsed with PostCSS: 60
+  CSS parse errors: 0
+  Service Worker active cache: study-os-shell-v165
+  Service Worker precache entries: 73
+  unique precache assets: 73
+  missing precache files: 0
+  duplicate precache paths: 0
+  missing local HTML dependencies: 0
+
+Protected contracts:
+  cloud-sync.js: byte-identical to v164
+  manifest.webmanifest: byte-identical to v164
+  config.toml: byte-identical to v164
+  Supabase file set and contents: byte-identical to v164
+  Test Center storage key: pasokhBargDigitalV2 (unchanged)
+  Study OS storage key: pasokhBargStudyOS_v2 (unchanged)
+  Cloud allowlist: the same two academic stores (unchanged)
+
+Added v165 coverage:
+  - owner-side command transactions
+  - entity creation validation and duplicate rejection
+  - question range validation and subject/book consistency
+  - rename identity preservation
+  - storage failure rollback
+  - service fail-closed and unsupported-command behavior
+  - Library snapshot-first read path and legacy fallback
+  - Test Center UI command routing
+  - versioned app shell and offline asset contract
+
+Not performed:
+  real browser interaction, Lighthouse, physical device QA, installed PWA offline QA.
+  No Preview, Deploy, commit, or GitHub push.

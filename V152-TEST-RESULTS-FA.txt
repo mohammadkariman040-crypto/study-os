@@ -1,0 +1,10 @@
+Study OS v152 automated test results
+====================================
+Targeted: 13 passed, 0 failed.
+Full suite: 281 tests; 236 passed; 42 failed; 3 skipped.
+Baseline v151: same exact 42 failed test names; 0 new failures; 0 baseline failures resolved/hidden.
+Syntax: node --check passed for 30 root-level JavaScript files.
+Browser, deploy preview, mobile/tablet, Lighthouse, and real-device offline validation: NOT RUN.
+Core raw size: v151 179750 bytes; v152 170248 bytes; reduction 9502 bytes.
+Lazy Timer module raw size: 11089 bytes; loaded on timer route, not initial HTML/preload.
+Production merge/deploy: NOT DONE. main remains protected.

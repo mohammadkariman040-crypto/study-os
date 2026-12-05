@@ -1,0 +1,33 @@
+{
+  "version": "v171",
+  "root_javascript_files": 48,
+  "test_javascript_files": 61,
+  "javascript_syntax_errors": [],
+  "css_files": 63,
+  "css_parse_ok": true,
+  "css_parse_errors": [],
+  "sw_precache_entries": 79,
+  "sw_unique_entries": 79,
+  "sw_missing_assets": [],
+  "sw_duplicate_assets": [],
+  "html_local_reference_count": 87,
+  "html_missing_local_references": [],
+  "protected_files_identical_to_v170": {
+    "answer-sheet-core-v146.js": true,
+    "cloud-sync.js": true,
+    "manifest.webmanifest": true,
+    "study-space-core-v122.js": true,
+    "supabase/config.toml": true,
+    "supabase/functions/study-ai/index.ts": true
+  },
+  "supabase_tree_identical": true,
+  "added_files": 10,
+  "modified_files": 7,
+  "deleted_files": 0,
+  "browser_qa": false,
+  "lighthouse": false,
+  "physical_device_qa": false,
+  "installed_pwa_offline": false,
+  "deployment": false,
+  "github_push": false
+}

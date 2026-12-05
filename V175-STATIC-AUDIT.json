@@ -1,0 +1,97 @@
+{
+  "version": "v175",
+  "baseline": "v174",
+  "baseline_files": 440,
+  "current_files_after_delivery_docs": 449,
+  "javascript": {
+    "root_files": 59,
+    "test_files": 65,
+    "syntax_errors": []
+  },
+  "css": {
+    "root_files": 68,
+    "parse_errors": 0,
+    "new_stylesheet": "study-os-responsive-v175.css",
+    "new_stylesheet_bytes": 12955,
+    "new_stylesheet_gzip_9_bytes": 2864
+  },
+  "service_worker": {
+    "entries": 96,
+    "unique": 96,
+    "duplicates": 0,
+    "missing_assets": [],
+    "active_cache": "study-os-shell-v167"
+  },
+  "html": {
+    "local_references": 89,
+    "missing_references": []
+  },
+  "protected_contracts": {
+    "files_byte_identical_to_v174": {
+      "answer-sheet-core-v146.js": true,
+      "cloud-sync.js": true,
+      "study-space-core-v122.js": true,
+      "manifest.webmanifest": true,
+      "supabase/config.toml": true,
+      "supabase/functions/study-ai/index.ts": true
+    },
+    "entire_supabase_tree_byte_identical_to_v174": true
+  },
+  "change_counts": {
+    "added": 9,
+    "modified": 28,
+    "removed": 0
+  },
+  "chromium_fixture_viewports": [
+    {
+      "viewport": "320×640",
+      "horizontal_overflow": false,
+      "primary_touch_targets_px": "44×44"
+    },
+    {
+      "viewport": "390×844",
+      "horizontal_overflow": false,
+      "primary_touch_targets_px": "44×44"
+    },
+    {
+      "viewport": "600×960",
+      "horizontal_overflow": false,
+      "primary_touch_targets_px": "44×44"
+    },
+    {
+      "viewport": "768×1024",
+      "horizontal_overflow": false,
+      "primary_touch_targets_px": "44×44"
+    },
+    {
+      "viewport": "844×390 landscape",
+      "horizontal_overflow": false,
+      "primary_touch_targets_px": "44×44"
+    },
+    {
+      "viewport": "1024×768",
+      "horizontal_overflow": false,
+      "primary_touch_targets_px": "44×44"
+    },
+    {
+      "viewport": "1440×900",
+      "horizontal_overflow": false,
+      "primary_touch_targets_px": "44×44"
+    }
+  ],
+  "qa_limitations": {
+    "full_application_browser": "blocked by Chromium environment: ERR_BLOCKED_BY_ADMINISTRATOR",
+    "fixture_scope": "isolated shell fixture only; not a full app runtime test",
+    "lighthouse": false,
+    "physical_devices": false,
+    "installed_pwa_offline": false,
+    "real_two_device_sync": false
+  },
+  "release": {
+    "preview": false,
+    "deploy": false,
+    "commit": false,
+    "push": false,
+    "github_main_modified": false
+  }
+}

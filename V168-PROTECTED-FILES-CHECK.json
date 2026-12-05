@@ -1,0 +1,9 @@
+{
+  "cloud-sync.js": true,
+  "manifest.webmanifest": true,
+  "sw.js": true,
+  "config.toml": true,
+  "supabase_tree_identical": true,
+  "runtime_index_html_unchanged": true,
+  "runtime_css_tree_unchanged": true
+}

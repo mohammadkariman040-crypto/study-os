@@ -1,0 +1,38 @@
+Study OS v162 — Regression & Quality Foundation
+Date: 2026-12-04
+
+Full test suite:
+- Total: 365
+- Passed: 362
+- Failed: 0
+- Skipped: 3
+- Duration: approximately 3.23 seconds
+
+Baseline v161 (as previously recorded):
+- Total: 349
+- Passed: 304
+- Failed: 42
+- Skipped: 3
+
+Interpretation:
+- The 42 known failures were investigated and classified in V162-TEST-FAILURE-CLASSIFICATION-FA.md.
+- Test assertions were redirected to current modular sources and current Persian/RTL application contracts.
+- The former ui-quality-v8 test file now loads and runs its individual cases instead of failing at module import.
+- Six dedicated v162 regression foundation tests were added.
+- No product runtime, HTML, CSS, service-worker, manifest, cloud-sync, Supabase, edge-function or schema files changed in this milestone.
+
+Static validation:
+- Root JavaScript syntax: 45/45 passed with node --check.
+- Root CSS parse: 60/60 passed with PostCSS.
+- Service worker: 74 entries, 74 unique; no missing local assets and no duplicate entries.
+- Manifest: lang=fa, dir=rtl.
+- Test Center remains a critical registered route and answer-sheet-core-v146.js remains its dedicated module.
+
+Not performed:
+- Real-browser interaction pass.
+- Lighthouse / Web Vitals.
+- Physical phone/tablet testing.
+- Full offline PWA test on a real installed device.
+- GitHub push, merge, PR, Netlify preview or deploy.
+
+The three skipped tests are repeated instances of the existing Persian timer digit-format comparison that is intentionally skipped because its optional external historical fixture is not present in this working package.

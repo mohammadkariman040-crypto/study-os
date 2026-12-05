@@ -5,6 +5,7 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const dashboard = read('dashboard-v106.js');
+const libraryModule = read('dashboard-library-v150.js');
 const css = read('dashboard-v106.css');
 const html = read('index.html');
 const sw = read('sw.js');
@@ -23,10 +24,11 @@ test('v109 answer-sheet library sidebar is a floating overlay drawer', () => {
   assert.match(css, /#showSidebar:not\(\.hidden\)\s*\{[^}]*position:fixed/s);
 });
 
-test('v109 library lists individual exams and opens the selected exam through the existing bridge', () => {
-  assert.match(dashboard, /data-v109-open-exam=/);
-  assert.match(dashboard, /pasokh-open-exam/);
-  assert.match(dashboard, /new CustomEvent\("pasokh-open-exam",\{detail:\{id\}\}\)/);
+test('v150 Library module lists individual exams and opens the selected exam through the existing bridge', () => {
+  assert.match(dashboard, /StudyOSLibraryV150/);
+  assert.match(libraryModule, /data-v109-open-exam=/);
+  assert.match(libraryModule, /pasokh-open-exam/);
+  assert.match(libraryModule, /loadModule\("test-center"\)/);
 });
 
 test('v134 cloud and management header actions open explicit panels', () => {
@@ -43,5 +45,5 @@ test('v120 dashboard uses text-only navigation and the user-selected four-colour
   assert.ok(!rail.includes('v109-nav-mark'));assert.ok(!rail.includes('x.icon'));assert.ok(rail.includes('study-os-four-drops.svg?v=120'));
   assert.ok(dashboard.includes('moduleIcons={test:"▣",library:"▤"'));
   assert.ok(html.includes('study-os-four-drops.svg?v=120'));assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
-  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=141'));
+  assert.ok(html.includes('dashboard-v106.base-v161.css?v=161'));assert.ok(html.includes('dashboard-v106.js?v=178'));
 });

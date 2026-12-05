@@ -1,0 +1,16 @@
+/* v8: unobtrusive progressive disclosure for long task histories. */
+#studyOS .task-more-v61{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:min(100%,320px);
+  min-height:44px;
+  margin:12px auto 6px;
+  padding:9px 16px;
+  border-radius:12px;
+  font-size:.78rem;
+}
+#studyOS .task-v51-list{content-visibility:auto;contain-intrinsic-size:auto 240px}
+#studyOS .report-more-v60,#studyOS .plan-more-v60,#studyOS .task-more-v61{touch-action:manipulation}
+@media(max-width:620px){#studyOS .task-more-v61{width:100%;max-width:100%}}
+@media(prefers-reduced-motion:reduce){#studyOS .task-more-v61{transition:none!important;scroll-behavior:auto}}

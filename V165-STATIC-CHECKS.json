@@ -1,0 +1,55 @@
+{
+  "version": "v165",
+  "base": "v164",
+  "automated_tests": {
+    "total": 391,
+    "passed": 388,
+    "failed": 0,
+    "skipped": 3
+  },
+  "syntax": {
+    "root_javascript_files": 45,
+    "test_javascript_files": 55,
+    "errors": 0
+  },
+  "css": {
+    "files": 60,
+    "parser": "PostCSS",
+    "errors": 0
+  },
+  "service_worker": {
+    "active_cache": "study-os-shell-v165",
+    "precache_entries": 73,
+    "unique_entries": 73,
+    "missing_local_files": [],
+    "duplicate_paths": []
+  },
+  "html_local_dependencies_missing": [],
+  "protected_files_identical": {
+    "cloud-sync.js": true,
+    "manifest.webmanifest": true,
+    "config.toml": true,
+    "supabase_file_set_same": true,
+    "supabase_bytes_same": true
+  },
+  "storage_contract": {
+    "exam_key": "pasokhBargDigitalV2",
+    "study_key": "pasokhBargStudyOS_v2",
+    "cloud_data_keys": [
+      "pasokhBargDigitalV2",
+      "pasokhBargStudyOS_v2"
+    ],
+    "unchanged": true
+  },
+  "runtime_qa": {
+    "real_browser": false,
+    "lighthouse": false,
+    "physical_mobile_tablet": false,
+    "installed_pwa_offline": false
+  },
+  "deployment": {
+    "netlify": false,
+    "github_push": false,
+    "main_modified": false
+  }
+}

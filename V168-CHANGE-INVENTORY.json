@@ -1,0 +1,76 @@
+{
+  "version": "v168",
+  "base": "v167",
+  "self_reference_excluded": true,
+  "added": [
+    {
+      "path": "MANUAL-TEST-CHECKLIST-V168-FA.md",
+      "sha256": "c9e23ad6db03fb3affebd36b52d4f63f7108f011dfe08c012ed3a0c87e6576d7",
+      "size": 1609
+    },
+    {
+      "path": "STUDY-OS-CHECKPOINT-v168-FA.md",
+      "sha256": "41be34b8b621620961a198e5611447954ab8dc6be61cd3d3a743ac53e5e5a3e7",
+      "size": 2489
+    },
+    {
+      "path": "STUDY-OS-DESIGN-SYSTEM-V168-FA.md",
+      "sha256": "748021e098cc659fb3b0037489bd4100150ea9071b59d14684b3b479b4c84f88",
+      "size": 5992
+    },
+    {
+      "path": "STUDY-OS-UX-ACCEPTANCE-MATRIX-V168-FA.md",
+      "sha256": "e4daf9083eee140331977e173bc0992879d12c31caf6cea5fd600ddaf2b43ad7",
+      "size": 4931
+    },
+    {
+      "path": "STUDY-OS-UX-DISCOVERY-V168-FA.md",
+      "sha256": "1a984999934fa28ee335494511ae94e6dac043b1822dfaf594ae8c05b078fb0b",
+      "size": 16593
+    },
+    {
+      "path": "V168-CHANGELOG-FA.md",
+      "sha256": "8b97a2f6fe70a26bd62146b1d5b1ab9572529011a43e3f8b16f80420e7d0754a",
+      "size": 771
+    },
+    {
+      "path": "V168-PATCH-VERIFICATION.json",
+      "sha256": "e8ce26473940d6c2b38cde79aeb8ffe1f34dcbfacc92602e32a8e57b32998d98",
+      "size": 107
+    },
+    {
+      "path": "V168-PROTECTED-FILES-CHECK.json",
+      "sha256": "49127aefe48fdca83bb163f185e672695e8004ee38234fec604b32b063464dec",
+      "size": 213
+    },
+    {
+      "path": "V168-STATIC-AUDIT.json",
+      "sha256": "64420c37d3d68ff8e7cb07598221d976a94ffe3a8706ce50725be3592f646173",
+      "size": 1099
+    },
+    {
+      "path": "V168-TEST-RESULTS-FA.txt",
+      "sha256": "4dbeec45b9820c1c5fa89652e8e92d8e63967635017a8e8446dd1ba2fb220bcf",
+      "size": 1700
+    },
+    {
+      "path": "design-tokens-v168.json",
+      "sha256": "b634da31f2b220736fe50477139076646d4036eee80235110e5bee8536ab852f",
+      "size": 3572
+    },
+    {
+      "path": "tests/v168-design-foundation.test.cjs",
+      "sha256": "dd65a444ed65dcd243a59a0d5775c760af7432242ca4d73f948f4ae77cd51c4d",
+      "size": 3045
+    }
+  ],
+  "modified": [
+    {
+      "path": "VERSION.txt",
+      "before_sha256": "bca132c8eed3387a278908da203cec08c023b4a18bdae601d97bc59f9e781ec0",
+      "after_sha256": "9f36e982cffa10723aafa8fce0cb965615d52f1fe217bfdc6d606bcae97355df",
+      "size": 57
+    }
+  ],
+  "removed": []
+}

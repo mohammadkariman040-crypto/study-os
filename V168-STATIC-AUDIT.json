@@ -1,0 +1,36 @@
+{
+  "version": "v168",
+  "source_file_count": 367,
+  "root_javascript_files": 45,
+  "test_javascript_files": 58,
+  "javascript_syntax_errors": [],
+  "css_files": 60,
+  "css_parser": "PostCSS",
+  "css_parse_errors": [],
+  "html_local_reference_count": 90,
+  "html_missing_local_references": [],
+  "service_worker_precache_entries": 74,
+  "service_worker_precache_unique_entries": 74,
+  "service_worker_missing_assets": [],
+  "initial_shell": {
+    "html_raw_bytes": 69941,
+    "stylesheet_references": 30,
+    "unique_stylesheets": 29,
+    "stylesheet_raw_bytes_unique_sum": 476298,
+    "stylesheet_gzip_bytes_individual_sum": 98609,
+    "javascript_references": 17,
+    "javascript_raw_bytes_sum": 600668,
+    "javascript_gzip_bytes_individual_sum": 168966,
+    "blocking_script_tags": 15,
+    "defer_script_tags": 2,
+    "async_script_tags": 0,
+    "duplicate_stylesheet_links": {
+      "./spatial-ui-v1.base-v159.css?v=159": 2
+    }
+  },
+  "runtime_ui_changed": false,
+  "protected_services_changed": false,
+  "browser_screenshot_qa": false,
+  "lighthouse": false,
+  "physical_device_qa": false
+}

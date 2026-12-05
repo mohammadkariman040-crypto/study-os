@@ -1,0 +1,114 @@
+{
+  "version": 161,
+  "createdOn": "2026-12-04",
+  "javascriptFilesParsed": 45,
+  "cssFilesParsed": 60,
+  "serviceWorker": {
+    "cache": "study-os-shell-v161",
+    "count": 73,
+    "unique": 73,
+    "missing": 0,
+    "duplicates": 0
+  },
+  "protectedFilesUnchanged": [
+    "cloud-sync.js",
+    "supabase/functions/study-ai/index.ts",
+    "supabase/config.toml",
+    "manifest.webmanifest"
+  ],
+  "assistantAssetsAbsentFromStartupHTML": true,
+  "alwaysLoadedChangedFiles": [
+    {
+      "baseline": "study-space-core-v122.js",
+      "current": "study-space-core-v122.js",
+      "rawBaseline": 138398,
+      "rawCurrent": 146176,
+      "rawDelta": 7778,
+      "gzipBaseline": 38612,
+      "gzipCurrent": 41340,
+      "gzipDelta": 2728
+    },
+    {
+      "baseline": "study-os-v93.js",
+      "current": "study-os-v93.js",
+      "rawBaseline": 66275,
+      "rawCurrent": 57739,
+      "rawDelta": -8536,
+      "gzipBaseline": 20199,
+      "gzipCurrent": 17595,
+      "gzipDelta": -2604
+    },
+    {
+      "baseline": "study-os-app-shell-v160.js",
+      "current": "study-os-app-shell-v161.js",
+      "rawBaseline": 15516,
+      "rawCurrent": 15681,
+      "rawDelta": 165,
+      "gzipBaseline": 4345,
+      "gzipCurrent": 4367,
+      "gzipDelta": 22
+    },
+    {
+      "baseline": "study-os-v93.base-v160.css",
+      "current": "study-os-v93.base-v161.css",
+      "rawBaseline": 7275,
+      "rawCurrent": 5806,
+      "rawDelta": -1469,
+      "gzipBaseline": 2113,
+      "gzipCurrent": 1798,
+      "gzipDelta": -315
+    },
+    {
+      "baseline": "dashboard-v106.base-v160.css",
+      "current": "dashboard-v106.base-v161.css",
+      "rawBaseline": 86019,
+      "rawCurrent": 82822,
+      "rawDelta": -3197,
+      "gzipBaseline": 17810,
+      "gzipCurrent": 17383,
+      "gzipDelta": -427
+    }
+  ],
+  "assistantLazyAssets": [
+    {
+      "file": "assistant-module-v161.js",
+      "bytes": 10507,
+      "gzipBytes": 3898,
+      "rules": 0,
+      "selectors": 0
+    },
+    {
+      "file": "assistant-module-v161.css",
+      "bytes": 6094,
+      "gzipBytes": 1567,
+      "rules": 43,
+      "selectors": 44
+    }
+  ],
+  "totals": {
+    "rawDelta": -5259,
+    "gzipDelta": -596,
+    "lazyRaw": 16601,
+    "lazyGzip": 5465
+  },
+  "cssFiles": [
+    {
+      "file": "assistant-module-v161.css",
+      "bytes": 6094,
+      "rules": 43,
+      "selectors": 44
+    },
+    {
+      "file": "dashboard-v106.base-v161.css",
+      "bytes": 82822,
+      "rules": 596,
+      "selectors": 748
+    },
+    {
+      "file": "study-os-v93.base-v161.css",
+      "bytes": 5806,
+      "rules": 54,
+      "selectors": 60
+    }
+  ]
+}

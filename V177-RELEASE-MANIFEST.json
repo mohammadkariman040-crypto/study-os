@@ -1,0 +1,58 @@
+{
+  "product": "Study OS",
+  "version": "177",
+  "release_name": "Final Integration & Quality Assurance",
+  "release_status": "release-candidate",
+  "baseline": "v176",
+  "entry_point": "index.html",
+  "language_default": "fa",
+  "direction_default": "rtl",
+  "module_registry_count": 15,
+  "primary_navigation_destinations": 13,
+  "quick_access_routes": [
+    "music"
+  ],
+  "internal_routes": [
+    "manual-entry"
+  ],
+  "tests": {
+    "total": 521,
+    "passed": 518,
+    "failed": 0,
+    "skipped_historical": 3,
+    "v177_integration_passed": 17
+  },
+  "qa": {
+    "node_regression": "passed",
+    "route_and_service_worker_harness": "passed",
+    "javascript_syntax": "passed",
+    "css_parse": "passed",
+    "static_asset_integrity": "passed",
+    "chromium_browser": "blocked-ERR_BLOCKED_BY_ADMINISTRATOR",
+    "lighthouse_web_vitals": "not-run",
+    "installed_pwa_offline": "not-run",
+    "physical_mobile_tablet": "not-run",
+    "multi_device_cloud_sync": "not-run"
+  },
+  "protected_contracts": [
+    "answer-sheet-core-v146.js",
+    "cloud-sync.js",
+    "manifest.webmanifest",
+    "study-space-core-v122.js",
+    "supabase/config.toml",
+    "supabase/functions/study-ai/index.ts",
+    "supabase/**"
+  ],
+  "deployment": {
+    "preview": false,
+    "deploy": false,
+    "commit": false,
+    "push": false,
+    "merge": false,
+    "main_modified": false
+  },
+  "package_file_count": 470,
+  "runtime_product_source_changes_vs_v176": 0,
+  "integration_test_file": "tests/v177-final-integration.test.cjs",
+  "manual_qa_blocker": "Browser execution unavailable in current environment; ERR_BLOCKED_BY_ADMINISTRATOR"
+}

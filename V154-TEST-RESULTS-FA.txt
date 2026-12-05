@@ -1,0 +1,14 @@
+Study OS v154 — automated test results
+======================================
+Full test suite: 291 total
+Passed: 246
+Failed: 42
+Skipped: 3
+
+Review targeted tests: 6/6 passed.
+JavaScript syntax checks: 34 root-level JS files checked, 0 failures.
+Baseline v153: 285 total, 240 passed, 42 failed, 3 skipped.
+Failure-name comparison: 42 baseline failures, 42 current failures, no new failures, no previously failing test disappeared.
+
+These are automated/structural tests only. Real browser, Deploy Preview, Lighthouse/Web Vitals, physical mobile/tablet, and PWA offline checks have not been performed.
+No production merge or deployment was made.

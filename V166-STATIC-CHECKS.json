@@ -1,0 +1,55 @@
+{
+  "version": "v166",
+  "automated_tests": {
+    "total": 404,
+    "passed": 401,
+    "failed": 0,
+    "skipped": 3
+  },
+  "javascript": {
+    "root_files": 45,
+    "root_files_valid": 45,
+    "test_files": 56,
+    "test_files_valid": 56
+  },
+  "css": {
+    "files": 60,
+    "parsed": 60
+  },
+  "html": {
+    "local_references": 90,
+    "missing_local_references": []
+  },
+  "service_worker": {
+    "entries": 74,
+    "unique_entries": 74,
+    "root_aliases": [
+      "./"
+    ],
+    "missing_assets": [],
+    "root_resolves_to": "index.html"
+  },
+  "protected_file_bytes_unchanged": [
+    "cloud-sync.js",
+    "manifest.webmanifest",
+    "supabase/config.toml",
+    "supabase/**"
+  ],
+  "protected_supabase_file_count": 11,
+  "contracts": {
+    "test_center_storage_key": true,
+    "study_storage_key": true,
+    "cloud_two_key_allowlist": true,
+    "test_center_route_lazy": true,
+    "active_sw_cache": true,
+    "v165_facade_preserved": true,
+    "v166_facade_published": true
+  },
+  "manual_qa_pending": [
+    "real browser",
+    "Lighthouse",
+    "physical phone/tablet",
+    "installed PWA offline"
+  ],
+  "release_status": "not deployed; GitHub main untouched"
+}

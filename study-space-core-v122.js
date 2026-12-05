@@ -10,7 +10,6 @@ const DAYS=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهار
 const DAY_LABELS_EN=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
 const COLORS=['#a99af6','#74c8ee','#62d3a6','#e8bf76','#dc91bc','#7e9ce5','#e58c78'];
 const PLAN_KINDS=[['study','مطالعه'],['test','تست‌زنی'],['review','مرور'],['analysis','تحلیل آزمون'],['language','زبان'],['other','کار دیگر']];
-const TASK_PRESETS=[['study','مطالعه'],['test','تست‌زنی'],['review','مرور'],['analysis','تحلیل آزمون'],['language','زبان'],['summary','جمع‌بندی'],['book','مطالعه کتاب'],['other','کار دیگر']];
 const $safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fa=n=>String(n).replace(/\d/g,d=>'0123456789'[+d]);
 const makeId=()=>window.crypto?.randomUUID?.()||('id'+Date.now().toString(36)+Math.random().toString(36).slice(2,9));
@@ -108,13 +107,14 @@ let dragPlanId=null;
 let clockHandle=null;
 let audioContext=null;
 let alarmNeedsClick=false;
-let customTaskOpen=false;
 let customPlanOpen=false;
-let taskVisibleLimitV61=100;
 let saveStatusHandle=null;
+function emitStudyCoreEvent(name,detail={}){
+ try{if(typeof window.dispatchEvent==='function'&&typeof CustomEvent==='function')window.dispatchEvent(new CustomEvent('studyos:study:'+String(name),{detail}));}catch(_){}
+}
 function save(){
  const status=$('osSaveStatus');if(status){status.classList.remove('error');status.classList.add('saving');status.innerHTML='<i></i> در حال ذخیره'}
- try{localStorage.setItem(STORAGE,JSON.stringify(data));if(status){status.classList.remove('saving','error');status.innerHTML='<i></i> ذخیره شد'}return true}
+ try{localStorage.setItem(STORAGE,JSON.stringify(data));if(status){status.classList.remove('saving','error');status.innerHTML='<i></i> ذخیره شد'}emitStudyCoreEvent('data-saved',{key:STORAGE,at:Date.now()});return true}
  catch(e){if(status){status.classList.remove('saving');status.classList.add('error');status.innerHTML='<i></i> فضای ذخیره پر است'}return false}
 }
 function getExamDB(){try{return JSON.parse(localStorage.getItem(EXAM_STORAGE)||'{}')}catch(e){return {}}}
@@ -201,8 +201,8 @@ function resetStopwatch(){const t=data.settings.stopwatch;if(!t)return;if(!confi
 function setTab(tab){activeTab=tab;document.querySelectorAll('#sTabs [data-tab]').forEach(b=>b.classList.toggle('activeTab',b.dataset.tab===tab));render()}
 function saveSelectedDate(date){planVisibleLimitV60=80;selectedDate=date||today();data.settings.selectedDate=selectedDate;save()}
 function metric(label,value,foot,glyph,glow){return `<div class="os-card metric" style="--metric-glow:${glow}"><div class="metric-label"><span>${glyph}</span>${label}</div><div class="metric-value">${value}</div><div class="metric-foot">${foot||''}</div></div>`}
-function testRows(){
- const db=getExamDB(),rows=Array.isArray(db.dailyTestLog)?db.dailyTestLog:[],exams=new Map(),subjectNames=new Map();
+function testRows(testCenterDB){
+ const db=testCenterDB||getTestCenterDBSnapshotV164(),rows=Array.isArray(db.dailyTestLog)?db.dailyTestLog:[],exams=new Map(),subjectNames=new Map();
  for(const subject of Array.isArray(db.subjects)?db.subjects:[])if(subject&&subject.id!=null)subjectNames.set(String(subject.id),subject.name||'سایر / عمومی');
  for(const b of Array.isArray(db.books)?db.books:[])for(const c of Array.isArray(b.chapters)?b.chapters:[])for(const e of Array.isArray(c.exams)?c.exams:[]){
   const subjectId=String(b.subject||e.subject||'other');
@@ -230,18 +230,84 @@ function testRows(){
  return [...merged.values()].filter(r=>r.count).sort((a,b)=>a.date.localeCompare(b.date));
 }
 function testsFor(date){return testRows().find(x=>x.date===date)||{date,count:0,bySubject:{},statuses:{correct:0,wrong:0,blank:0,answered:0,unknown:0}}}
-function getTotals(from,to,subject='all'){
+function getTotals(from,to,subject='all',testCenterDB){
  const sessions=[],tasks=[],plans=[];
  for(const session of data.sessions||[])if(session.date>=from&&session.date<=to&&(subject==='all'||session.subject===subject))sessions.push(session);
  for(const [date,list] of Object.entries(data.tasks||{})){if(date<from||date>to||!Array.isArray(list))continue;for(const task of list)if(subject==='all'||task.subject===subject)tasks.push({...task,date});}
  for(const [date,list] of Object.entries(data.plans||{})){if(date<from||date>to||!Array.isArray(list))continue;for(const plan of list)if(subject==='all'||plan.subject===subject)plans.push({...plan,date});}
- const tests=testRows().filter(t=>t.date>=from&&t.date<=to).map(t=>{
+ const tests=testRows(testCenterDB).filter(t=>t.date>=from&&t.date<=to).map(t=>{
   const bySubject=subject==='all'?t.bySubject:(t.bySubject[subject]?{[subject]:t.bySubject[subject]}:{});
   const bySubjectStatus=subject==='all'?t.bySubjectStatus:(t.bySubjectStatus[subject]?{[subject]:t.bySubjectStatus[subject]}:{});
   return {date:t.date,count:subject==='all'?t.count:(t.bySubject[subject]||0),bySubject,bySubjectStatus,statuses:subject==='all'?t.statuses:(t.bySubjectStatus[subject]||{correct:0,wrong:0,blank:0,answered:0,unknown:0})};
  }).filter(t=>t.count);
  return {sessions,tasks,plans,tests};
 }
+// v172: read-only question analytics. Daily snapshots are the historical source of truth;
+// chapter attribution is added only when the current Test Center hierarchy resolves the exam.
+function questionAnalyticsV172(from,to,subject='all',testCenterDB,externalTests=data.externalTests){
+ const db=testCenterDB||getTestCenterDBSnapshotV164(),allowed=new Set(['correct','wrong','blank','answered','unknown']);
+ const subjectNames=new Map();
+ for(const item of Array.isArray(db.subjects)?db.subjects:[])if(item&&item.id!=null)subjectNames.set(String(item.id),String(item.name||'سایر / عمومی'));
+ const examLocations=new Map();
+ for(const book of Array.isArray(db.books)?db.books:[]){
+  const subjectId=String(book?.subject||'other'),subjectName=subjectNames.get(subjectId)||String(book?.subjectName||'سایر / عمومی');
+  for(const chapter of Array.isArray(book?.chapters)?book.chapters:[])for(const exam of Array.isArray(chapter?.exams)?chapter.exams:[]){
+   if(exam?.id==null)continue;
+   const examSubjectId=String(book.subject||exam.subject||'other');
+   examLocations.set(String(exam.id),{subjectId:examSubjectId,subjectName:subjectNames.get(examSubjectId)||subjectName,bookId:String(book.id||book.name||''),bookName:String(book.name||'بدون منبع'),chapterId:String(chapter?.id||chapter?.name||''),chapterName:String(chapter?.name||'بدون فصل'),examName:String(exam.name||'آزمون')});
+  }
+ }
+ const totals={attempts:0,correct:0,wrong:0,blank:0,answered:0,unknown:0,uniqueQuestions:0,days:0};
+ const chapterMap=new Map(),unmappedMap=new Map(),uniqueQuestions=new Set(),activeDays=new Set();
+ const addStatus=(target,status)=>{target.attempts++;target[status]++;};
+ const makeGroup=fields=>({...fields,attempts:0,correct:0,wrong:0,blank:0,answered:0,unknown:0,questionKeys:new Set(),dates:new Set(),exams:new Set()});
+ const inRange=date=>/^\d{4}-\d{2}-\d{2}$/.test(String(date||''))&&(!from||date>=from)&&(!to||date<=to);
+ const addUnmapped=(key,fields,status,questionKey,date)=>{
+  let group=unmappedMap.get(key);if(!group){group=makeGroup(fields);unmappedMap.set(key,group)}
+  addStatus(group,status);if(questionKey)group.questionKeys.add(questionKey);if(date)group.dates.add(date);
+ };
+ for(const row of Array.isArray(db.dailyTestLog)?db.dailyTestLog:[]){
+  const date=String(row?.date||'');if(!inRange(date))continue;
+  const keys=Array.isArray(row.keys)?[...new Set(row.keys.map(String))]:[];
+  for(const key of keys){
+   const separator=key.lastIndexOf(':');if(separator<=0)continue;
+   const examId=key.slice(0,separator),questionNo=key.slice(separator+1),snapshot=row.studySnapshots&&row.studySnapshots[key];
+   const location=examLocations.get(examId),name=String(snapshot?.subjectName||location?.subjectName||'سایر / عمومی');
+   if(subject!=='all'&&name!==String(subject))continue;
+   const status=allowed.has(snapshot?.status)?snapshot.status:'unknown';
+   const questionKey=`${examId}:${questionNo}`;activeDays.add(date);uniqueQuestions.add(questionKey);addStatus(totals,status);
+   if(location){
+    const groupSubjectId=String(snapshot?.subjectId||location.subjectId||name),groupKey=JSON.stringify([groupSubjectId,location.bookId,location.chapterId]);
+    let group=chapterMap.get(groupKey);if(!group) {group=makeGroup({subjectId:groupSubjectId,subject:name,bookId:location.bookId,book:location.bookName,chapterId:location.chapterId,chapter:location.chapterName});chapterMap.set(groupKey,group)}
+    addStatus(group,status);group.questionKeys.add(questionKey);group.dates.add(date);group.exams.add(location.examName);
+   }else{
+    addUnmapped(JSON.stringify(['answer-sheet',name]),{subject:name,source:'answer-sheet',label:'آزمون بدون فصل قابل‌شناسایی'},status,questionKey,date);
+   }
+  }
+ }
+ // Externally entered tests have no question/chapter identity; retain their subject totals
+ // separately instead of assigning them to a guessed topic.
+ for(const item of Array.isArray(externalTests)?externalTests:[]){
+  const date=String(item?.date||'');if(!inRange(date))continue;
+  const name=String(item?.subject||'سایر');if(subject!=='all'&&name!==String(subject))continue;
+  const baseCount=Math.max(0,Math.floor(Number(item?.total)||0));
+  const values={correct:Math.max(0,Math.floor(Number(item?.correct)||0)),wrong:Math.max(0,Math.floor(Number(item?.wrong)||0)),blank:Math.max(0,Math.floor(Number(item?.blank)||0))};
+  const known=values.correct+values.wrong+values.blank,count=Math.max(baseCount,known);if(!count)continue;
+  const key=JSON.stringify(['external',name]);let group=unmappedMap.get(key);
+  if(!group){group=makeGroup({subject:name,source:'external',label:'آزمون ثبت‌شده خارج از پاسخ‌برگ'});unmappedMap.set(key,group)}
+  group.attempts+=count;group.correct+=values.correct;group.wrong+=values.wrong;group.blank+=values.blank;group.unknown+=Math.max(0,count-known);group.dates.add(date);
+  totals.attempts+=count;totals.correct+=values.correct;totals.wrong+=values.wrong;totals.blank+=values.blank;totals.unknown+=Math.max(0,count-known);activeDays.add(date);
+ }
+ const finalize=group=>{
+  const {questionKeys,dates,exams,...plain}=group,graded=plain.correct+plain.wrong;
+  return {...plain,uniqueQuestions:questionKeys.size,days:dates.size,examCount:exams.size,graded,accuracy:graded?Math.round(plain.correct/graded*100):null};
+ };
+ const chapters=[...chapterMap.values()].map(finalize).sort((a,b)=>(b.wrong+b.blank)-(a.wrong+a.blank)||(a.accuracy??101)-(b.accuracy??101)||b.attempts-a.attempts||a.chapter.localeCompare(b.chapter,'fa'));
+ const unclassified=[...unmappedMap.values()].map(finalize).sort((a,b)=>b.attempts-a.attempts||a.subject.localeCompare(b.subject,'fa'));
+ totals.uniqueQuestions=uniqueQuestions.size;totals.days=activeDays.size;totals.graded=totals.correct+totals.wrong;totals.accuracy=totals.graded?Math.round(totals.correct/totals.graded*100):null;
+ return {from:String(from||''),to:String(to||''),subject:String(subject||'all'),totals,chapters,unclassified};
+}
+
 function donut(dataRows,totalLabel,centerLabel='سهم هر بخش',emptyText='داده‌ای برای نمایش نیست'){const total=dataRows.reduce((a,x)=>a+x.value,0);if(!total)return `<div class="empty-state">${emptyText}</div>`;let p=0,stops=[];dataRows.forEach((x,i)=>{const a=p/total*100;p+=x.value;const b=p/total*100;stops.push(`${COLORS[i%COLORS.length]} ${a}% ${b}%`)});return `<div class="donut-wrap"><div class="donut" style="background:conic-gradient(${stops.join(',')})"><div class="donut-center"><b>${totalLabel}</b><span>${centerLabel}</span></div></div><div class="legend">${dataRows.map((x,i)=>`<div class="legend-row"><i class="legend-dot" style="background:${COLORS[i%COLORS.length]}"></i><span>${$safe(x.label)}</span><b>${Math.round(x.value/total*100)}٪</b></div>`).join('')}</div></div>`}
 function bars(dataRows){if(!dataRows.some(x=>x.value>0))return '<div class="empty-state">برای این بازه هنوز مطالعه‌ای ثبت نشده.</div>';const max=Math.max(1,...dataRows.map(x=>x.value));return `<div class="bar-chart">${dataRows.map(x=>`<div class="bar-col" title="${$safe(x.label)} · ${minuteText(Math.round(x.value/60))}"><span class="bar-value">${x.value?fa(Math.round(x.value/60))+'د':''}</span><div class="bar-track"><div class="bar-fill" style="height:${Math.max(x.value?4:0,x.value/max*100)}%"></div></div><span class="bar-label">${$safe(x.short||x.label)}</span></div>`).join('')}</div>`}
 function countBars(dataRows){if(!dataRows.some(x=>x.value>0))return '<div class="empty-state">برای این بازه تستی ثبت نشده.</div>';const max=Math.max(1,...dataRows.map(x=>x.value));return `<div class="bar-chart">${dataRows.map(x=>`<div class="bar-col" title="${$safe(x.label)} · ${fa(x.value)} تست"><span class="bar-value">${x.value?fa(x.value):''}</span><div class="bar-track"><div class="bar-fill" style="height:${Math.max(x.value?4:0,x.value/max*100)}%"></div></div><span class="bar-label">${$safe(x.short||x.label)}</span></div>`).join('')}</div>`}
@@ -271,47 +337,16 @@ function movePlanToTime(id,targetDate,startMinutes){
  item.start=`${String(Math.floor(begin/60)).padStart(2,'0')}:${String(begin%60).padStart(2,'0')}`;
  save();dragPlanId=null;renderPlanner();
 }
-function openPlanEditor(item=null){editingPlanId=item?.id||null;customPlanOpen=true;renderPlanner();if(item){$('planKind').value=item.kind||'study';$('planSubject').value=item.subject||getSubjects()[0];$('planStart').value=item.start||'08:00';$('planDuration').value=String(item.minutes||60);if($('planFlexible')){$('planFlexible').checked=!!item.timeFlexible;$('planStart').disabled=!!item.timeFlexible;}if(item.kind==='other'){$('planCustomTitle').classList.remove('hidden');$('planCustomTitle').value=item.title||''}}}
-function closePlanEditor(){editingPlanId=null;customPlanOpen=false;renderPlanner()}
-let planVisibleLimitV60=80;
+// v157: Planning UI is route-lazy; the core keeps only a compatibility bridge.
+let planVisibleLimitV60=80; // legacy reset token; the isolated module owns its own view limit.
 function renderPlanner(){
- const dates=startOfWeekDates(selectedDate),start=dates[0],end=dates[6],selected=plansFor(selectedDate).slice().sort((a,b)=>(!!a.timeFlexible)-(!!b.timeFlexible)||String(a.start||'23:59').localeCompare(String(b.start||'23:59'))),selectedVisible=selected.slice(0,planVisibleLimitV60);
- const daysMarkup=dates.map(d=>{const list=plansFor(d),done=list.filter(x=>x.done).length;return `<button class="week-day ${d===selectedDate?'selected':''} ${d===today()?'today':''}" data-pick-date="${d}" data-drop-date="${d}"><span class="day-name">${dayName(d)}</span><strong class="day-number">${dateLabel(d).split(' ')[0]}</strong><span class="day-meta">${fa(done)}/${fa(list.length)}</span></button>`}).join('');
- const timeOpts=timeOptions().map(t=>`<option value="${t}" ${t==='08:00'?'selected':''}>${t}</option>`).join('');
- const itemMarkup=selectedVisible.map(p=>`<article class="plan-item ${p.done?'done':''}" draggable="true" data-plan-id="${p.id}"><div class="plan-time">${p.timeFlexible?'بدون ساعت':$safe(p.start)}<br><small>${fa(p.minutes)}د</small></div><div class="plan-main"><input class="plan-check" type="checkbox" data-plan-done="${p.id}" ${p.done?'checked':''} aria-label="انجام شد"><div><div class="plan-title">${$safe(p.title)}</div><div class="plan-meta">${$safe(p.subject)} · ${$safe(p.kind==='test'?'تست‌زنی':p.kind==='review'?'مرور':p.kind==='analysis'?'تحلیل آزمون':p.kind==='language'?'زبان':'مطالعه')}${p.actualSeconds?` · واقعی ${fmt(p.actualSeconds)}`:''}</div></div></div><div class="plan-actions"><button class="os-btn subtle" data-plan-start="${p.id}" title="شروع این فعالیت">▶</button><button class="os-btn subtle" data-plan-edit="${p.id}" title="ویرایش">✎</button><button class="os-btn danger" data-plan-delete="${p.id}" title="حذف">×</button><span class="move-grip" title="برای جابه‌جایی بکش">⠿</span></div></article>`).join('');
- const timelineMarkup=''; // Flexible task order replaces the rigid time-of-day chart; skip unused timeline work for large days.
- const editor=`<div class="plan-editor ${customPlanOpen?'':'hidden'}" id="planEditor"><div class="section-head"><h3>${editingPlanId?'ویرایش فعالیت':'افزودن فعالیت'}</h3><button class="os-btn subtle" id="planClose">×</button></div><div class="plan-form"><div class="control"><label>کار</label><select id="planKind">${PLAN_KINDS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select><input id="planCustomTitle" class="hidden" placeholder="عنوان کار"></div><div class="control"><label>درس</label>${makeSubjectSelect('planSubject',getSubjects()[0])}</div><div class="control"><label>شروع (اختیاری)</label><select id="planStart">${timeOpts}</select><label class="v93-checkline"><input type="checkbox" id="planFlexible"> زمان انعطاف‌پذیر؛ بدون ساعت ثابت</label></div><div class="control"><label>مدت</label><select id="planDuration">${[25,45,60,75,90,120,150,180].map(x=>`<option value="${x}" ${x===60?'selected':''}>${minuteText(x)}</option>`).join('')}</select></div><div class="form-actions"><button class="os-btn primary" id="planSave">ذخیره</button><button class="os-btn subtle" id="planCancel">لغو</button></div></div></div>`;
- panel.innerHTML=`<div class="page-head"><div><span class="eyebrow">WEEKLY PLAN</span><h2>برنامه هفتگی</h2><p>${dateLabel(start)} تا ${dateLabel(end)}</p></div><div class="week-nav"><button class="os-btn subtle" id="weekPrev">‹</button><span class="week-label">${dateLabel(start)} – ${dateLabel(end)}</span><button class="os-btn subtle" id="weekNext">›</button><button class="os-btn subtle" id="weekToday">امروز</button></div></div>
- <div class="week-days">${daysMarkup}</div><div class="planner-toolbar"><div><b>${dateFull(selectedDate)}</b><small class="muted"> · ${minuteText(planDateTotal(selectedDate))} برنامه</small></div><div class="quick-row"><button class="os-btn subtle" id="copyNextWeek">تکرار هفته بعد</button><button class="os-btn primary" id="planAdd">＋ فعالیت</button></div></div>
- ${editor}<section class="os-card v93-plan-note" style="margin-bottom:14px"><div class="section-head"><h3>ترتیب روز</h3><small>فعالیت‌های ساعت‌دار و بدون ساعت ثابت کنار هم مدیریت می‌شوند.</small></div><p>برنامه به ترتیب انتخاب و اولویت تو نمایش داده می‌شود؛ تعیین ساعت برای هیچ فعالیتی اجباری نیست.</p></section><section class="os-card" data-drop-date="${selectedDate}"><div class="section-head"><h3>فعالیت‌های این روز</h3><small>${fa(selected.filter(x=>x.done).length)} از ${fa(selected.length)} انجام‌شده</small></div><div class="plan-list" id="planList">${itemMarkup||'<div class="empty-state">برای این روز برنامه‌ای نداری. با «فعالیت» یک مورد اضافه کن.</div>'}</div>${selected.length>selectedVisible.length?`<button type="button" class="os-btn subtle plan-more-v60" id="planShowMoreV60">نمایش ${fa(Math.min(80,selected.length-selectedVisible.length))} فعالیت دیگر · ${fa(selectedVisible.length)} از ${fa(selected.length)}</button>`:''}</section>`;
- $('weekPrev').onclick=()=>{saveSelectedDate(addDays(selectedDate,-7));renderPlanner()};$('weekNext').onclick=()=>{saveSelectedDate(addDays(selectedDate,7));renderPlanner()};$('weekToday').onclick=()=>{saveSelectedDate(today());renderPlanner()};
- panel.querySelectorAll('[data-pick-date]').forEach(b=>{b.onclick=()=>{saveSelectedDate(b.dataset.pickDate);renderPlanner()};b.addEventListener('dragover',ev=>{ev.preventDefault();b.classList.add('drop-target')});b.addEventListener('dragleave',()=>b.classList.remove('drop-target'));b.addEventListener('drop',ev=>{ev.preventDefault();b.classList.remove('drop-target');movePlan(dragPlanId,b.dataset.dropDate,null)})});
- $('planAdd').onclick=()=>openPlanEditor();if($('planShowMoreV60'))$('planShowMoreV60').onclick=()=>{planVisibleLimitV60+=80;renderPlanner()};if($('planClose'))$('planClose').onclick=closePlanEditor;if($('planCancel'))$('planCancel').onclick=closePlanEditor;
- if($('planKind'))$('planKind').onchange=()=>{$('planCustomTitle').classList.toggle('hidden',$('planKind').value!=='other')};if($('planFlexible'))$('planFlexible').onchange=()=>{$('planStart').disabled=$('planFlexible').checked};
- if($('planSave'))$('planSave').onclick=()=>{const kind=$('planKind').value,subject=$('planSubject').value,startTime=$('planStart').value,timeFlexible=!!$('planFlexible')?.checked,minutes=Number($('planDuration').value),title=kind==='other'?$('planCustomTitle').value.trim():({'study':'مطالعه','test':'تست‌زنی','review':'مرور','analysis':'تحلیل آزمون','language':'زبان'}[kind]);if(!title){$('planCustomTitle').focus();return}const begin=Number(startTime.slice(0,2))*60+Number(startTime.slice(3)),finish=begin+minutes;const overlap=!timeFlexible&&plansFor(selectedDate).some(p=>!p.timeFlexible&&p.id!==editingPlanId&&begin<(Number(p.start.slice(0,2))*60+Number(p.start.slice(3))+p.minutes)&&finish>(Number(p.start.slice(0,2))*60+Number(p.start.slice(3))));if(overlap&&!confirm('این زمان با فعالیت دیگری تداخل دارد. با همین زمان ذخیره شود؟'))return;
-  const list=plansFor(selectedDate);if(editingPlanId){const found=planFind(editingPlanId);if(found){found.item.title=title;found.item.kind=kind;found.item.subject=subject;found.item.start=startTime;found.item.timeFlexible=timeFlexible;found.item.minutes=minutes;}}else list.push({id:makeId(),title,kind,subject,start:startTime,timeFlexible,minutes,done:false,actualSeconds:0,createdAt:new Date().toISOString()});save();customPlanOpen=false;editingPlanId=null;renderPlanner()};
- panel.querySelectorAll('[data-plan-done]').forEach(c=>c.onchange=()=>{const found=planFind(c.dataset.planDone);if(found){found.item.done=c.checked;found.item.doneBySession=false;found.item.completedAt=c.checked?new Date().toISOString():null;save();renderPlanner()}});
- panel.querySelectorAll('[data-plan-delete]').forEach(b=>b.onclick=()=>{if(!confirm('این فعالیت حذف شود؟'))return;const f=planFind(b.dataset.planDelete);if(f){data.plans[f.date]=data.plans[f.date].filter(x=>x.id!==b.dataset.planDelete);save();renderPlanner()}});
- panel.querySelectorAll('[data-plan-edit]').forEach(b=>b.onclick=()=>{const f=planFind(b.dataset.planEdit);if(f)openPlanEditor(f.item)});
- panel.querySelectorAll('[data-plan-start]').forEach(b=>b.onclick=()=>{const f=planFind(b.dataset.planStart);if(!f)return;startStopwatch({subject:f.item.subject,targetSeconds:f.item.minutes*60,planId:f.item.id,planTitle:f.item.title})});
- panel.querySelectorAll('[data-plan-id]').forEach(el=>{el.addEventListener('dragstart',ev=>{dragPlanId=el.dataset.planId;el.classList.add('dragging');ev.dataTransfer.setData('text/plain',dragPlanId);ev.dataTransfer.effectAllowed='move'});el.addEventListener('dragend',()=>{dragPlanId=null;el.classList.remove('dragging');panel.querySelectorAll('.drop-before').forEach(x=>x.classList.remove('drop-before'))});el.addEventListener('dragover',ev=>{ev.preventDefault();if(dragPlanId!==el.dataset.planId)el.classList.add('drop-before')});el.addEventListener('dragleave',()=>el.classList.remove('drop-before'));el.addEventListener('drop',ev=>{ev.preventDefault();el.classList.remove('drop-before');movePlan(dragPlanId,selectedDate,el.dataset.planId)})});
- const selectedCard=panel.querySelector('.os-card[data-drop-date]');if(selectedCard){selectedCard.addEventListener('dragover',ev=>ev.preventDefault());selectedCard.addEventListener('drop',ev=>{ev.preventDefault();if(dragPlanId)movePlan(dragPlanId,selectedDate,null)})}
- panel.querySelectorAll('[data-timeline-edit]').forEach(b=>b.onclick=()=>{const f=planFind(b.dataset.timelineEdit);if(f)openPlanEditor(f.item)});
- const track=panel.querySelector('.timeline-track');if(track){track.addEventListener('dragover',ev=>{ev.preventDefault();track.querySelectorAll('.drop-time').forEach(x=>x.classList.remove('drop-time'));const row=ev.target.closest('[data-drop-time]');if(row)row.classList.add('drop-time')});track.addEventListener('dragleave',ev=>{if(!track.contains(ev.relatedTarget))track.querySelectorAll('.drop-time').forEach(x=>x.classList.remove('drop-time'))});track.addEventListener('drop',ev=>{ev.preventDefault();const id=dragPlanId||ev.dataTransfer?.getData('text/plain');if(!id)return;const rect=track.getBoundingClientRect(),offset=Math.max(0,Math.min(rect.height-26,ev.clientY-rect.top)),mins=360+Math.round(offset/26)*30;track.querySelectorAll('.drop-time').forEach(x=>x.classList.remove('drop-time'));movePlanToTime(id,selectedDate,mins)})}
- $('copyNextWeek').onclick=()=>{const current=startOfWeekDates(selectedDate);let count=0;current.forEach(d=>{const dest=addDays(d,7);if((data.plans[d]||[]).length){if(data.plans[dest]?.length)return;data.plans[dest]=(data.plans[d]||[]).map(p=>({...p,id:makeId(),done:false,actualSeconds:0,createdAt:new Date().toISOString()}));count+=data.plans[dest].length}});if(!count){alert('هفته بعد برنامه‌ای کپی نشد؛ شاید مقصد از قبل پر باشد.');return}save();saveSelectedDate(addDays(selectedDate,7));renderPlanner()};
+ const module=window.StudyOSPlanningModuleV157;
+ if(module&&typeof module.render==='function'){module.render();return}
+ if(panel)panel.innerHTML='<section class="os-card" role="status" aria-live="polite"><div class="muted">در حال بارگذاری برنامه‌ریزی…</div></section>';
+ const shell=window.StudyOSAppShellV148;
+ if(shell&&typeof shell.loadModule==='function')shell.loadModule('planning').then(()=>{if(activeTab==='planner')window.StudyOSPlanningModuleV157?.render?.()}).catch(error=>console.error('Unable to load the Planning module.',error));
 }
 function movePlan(id,targetDate,beforeId){if(!id||!targetDate)return;const found=planFind(id);if(!found)return;const [item]=data.plans[found.date].splice(data.plans[found.date].findIndex(x=>x.id===id),1);if(!data.plans[found.date].length)delete data.plans[found.date];const list=plansFor(targetDate);if(beforeId){const idx=list.findIndex(x=>x.id===beforeId);list.splice(idx<0?list.length:idx,0,item)}else list.push(item);selectedDate=targetDate;data.settings.selectedDate=targetDate;save();dragPlanId=null;renderPlanner()}
-function renderTasks(){const list=tasksFor(selectedDate),done=list.filter(x=>x.done).length,visibleTasks=list.slice(0,taskVisibleLimitV61);const subject=data.settings.taskSubject||getSubjects()[0];const templates={full:[['study','مطالعه'],['test','تست‌زنی'],['analysis','تحلیل آزمون'],['review','مرور'],['language','زبان']],light:[['study','مطالعه'],['review','مرور'],['language','زبان']],exam:[['test','تست‌زنی'],['analysis','تحلیل آزمون'],['review','مرور']]};panel.innerHTML=`<div class="page-head"><div><span class="eyebrow">DAILY CHECKLIST</span><h2>کارهای امروز</h2><p>${dateFull(selectedDate)}</p></div><input type="date" id="taskDate" value="${selectedDate}" style="width:auto"></div><section class="os-card"><div class="section-head"><h3>افزودن سریع</h3><small>${fa(done)} از ${fa(list.length)} انجام‌شده</small></div><div class="control" style="max-width:240px"><label>درس</label>${makeSubjectSelect('taskSubject',subject)}</div><div class="task-template-row"><button class="quick-chip" data-task-template="full">روز مطالعاتی</button><button class="quick-chip" data-task-template="light">روز سبک</button><button class="quick-chip" data-task-template="exam">روز آزمون</button><button class="quick-chip" data-copy-yesterday>کپی دیروز</button></div><div class="task-actions"><button class="os-btn subtle" data-mark-all>${done===list.length&&list.length?'برداشتن تیک‌ها':'تیک همه کارها'}</button><button class="os-btn danger" data-clear-done>پاک‌کردن انجام‌شده‌ها</button></div><div class="task-presets">${TASK_PRESETS.map(([v,l])=>`<button class="quick-chip" data-task-add="${v}">＋ ${l}</button>`).join('')}</div><div class="${customTaskOpen?'':'hidden'}" id="customTaskArea"><div class="quick-row"><input id="customTaskTitle" placeholder="نام کار دلخواه" style="flex:1;min-width:180px"><button class="os-btn primary" id="customTaskSave">افزودن</button></div></div><button class="os-btn subtle" id="taskCustomToggle">＋ کار دلخواه</button><div class="task-progress"><span style="width:${list.length?done/list.length*100:0}%"></span></div><div class="plan-list">${visibleTasks.length?visibleTasks.map(t=>`<div class="task-row ${t.done?'done':''}"><input type="checkbox" data-task-done="${t.id}" ${t.done?'checked':''}><span class="task-name">${$safe(t.title)}</span><small>${$safe(t.subject||'')}</small><button class="os-btn subtle" data-task-start="${t.id}" title="شروع این کار">▶</button><button class="os-btn danger" data-task-delete="${t.id}" title="حذف">×</button></div>`).join(''):(list.length?'<div class="empty-state">برای نمایش، فهرست را دوباره بارگذاری کن.</div>':'<div class="empty-state">برای امروز کاری ثبت نشده. از گزینه‌های بالا شروع کن.</div>')}</div>${list.length>visibleTasks.length?`<button type="button" class="os-btn subtle task-more-v61" id="taskShowMoreV61">نمایش ${fa(Math.min(100,list.length-visibleTasks.length))} کار دیگر · ${fa(visibleTasks.length)} از ${fa(list.length)}</button>`:''}</section>`;
- $('taskDate').onchange=e=>{taskVisibleLimitV61=100;saveSelectedDate(e.target.value);renderTasks()};if($('taskShowMoreV61'))$('taskShowMoreV61').onclick=()=>{taskVisibleLimitV61+=100;renderTasks()};$('taskSubject').onchange=()=>{data.settings.taskSubject=$('taskSubject').value;save()};panel.querySelectorAll('[data-task-template]').forEach(b=>b.onclick=()=>{const arr=templates[b.dataset.taskTemplate]||[],names={study:'مطالعه',test:'تست‌زنی',analysis:'تحلیل آزمون',review:'مرور',language:'زبان انگلیسی'};let added=0;arr.forEach(([kind])=>{const title=names[kind];if(!tasksFor(selectedDate).some(t=>t.kind===kind&&t.subject===$('taskSubject').value)){tasksFor(selectedDate).push({id:makeId(),title,subject:$('taskSubject').value,kind,done:false,createdAt:new Date().toISOString()});added++}});if(!added){alert('این فهرست از قبل برای امروز ساخته شده است.');return}taskVisibleLimitV61=Math.max(taskVisibleLimitV61,tasksFor(selectedDate).length);save();renderTasks()});if(panel.querySelector('[data-copy-yesterday]'))panel.querySelector('[data-copy-yesterday]').onclick=()=>{const source=tasksFor(addDays(selectedDate,-1)),target=tasksFor(selectedDate);let added=0;source.forEach(t=>{if(!target.some(x=>x.title===t.title&&x.subject===t.subject)){target.push({...t,id:makeId(),done:false,completedAt:null,createdAt:new Date().toISOString()});added++}});if(!added){alert('کار تازه‌ای برای کپی‌کردن پیدا نشد.');return}taskVisibleLimitV61=Math.max(taskVisibleLimitV61,target.length);save();renderTasks()};panel.querySelector('[data-mark-all]').onclick=()=>{const mark=!(list.length&&done===list.length);list.forEach(t=>{t.done=mark;t.completedAt=mark?new Date().toISOString():null});save();renderTasks()};panel.querySelector('[data-clear-done]').onclick=()=>{if(!confirm('کارهای انجام‌شدهٔ این روز پاک شوند؟'))return;data.tasks[selectedDate]=tasksFor(selectedDate).filter(t=>!t.done);save();renderTasks()};panel.querySelectorAll('[data-task-add]').forEach(b=>b.onclick=()=>{const kind=b.dataset.taskAdd,subject=$('taskSubject').value;if(tasksFor(selectedDate).some(t=>t.kind===kind&&t.subject===subject&&!t.done)){alert('این کار برای امروز از قبل در فهرست هست.');return}const names={study:'مطالعه',test:'تست‌زنی',review:'مرور',analysis:'تحلیل آزمون',language:'زبان انگلیسی',summary:'جمع‌بندی',book:'مطالعه کتاب',other:'کار دیگر'};tasksFor(selectedDate).push({id:makeId(),title:names[kind],subject,kind,done:false,createdAt:new Date().toISOString()});taskVisibleLimitV61=Math.max(taskVisibleLimitV61,tasksFor(selectedDate).length);save();renderTasks()});
- $('taskCustomToggle').onclick=()=>{customTaskOpen=!customTaskOpen;renderTasks();if(customTaskOpen)$('customTaskTitle')?.focus()};if($('customTaskSave'))$('customTaskSave').onclick=()=>{const title=$('customTaskTitle').value.trim();if(!title)return;$('customTaskTitle').value='';tasksFor(selectedDate).push({id:makeId(),title,subject:$('taskSubject').value,kind:'custom',done:false,createdAt:new Date().toISOString()});taskVisibleLimitV61=Math.max(taskVisibleLimitV61,tasksFor(selectedDate).length);save();customTaskOpen=false;renderTasks()};
- panel.querySelectorAll('[data-task-done]').forEach(c=>c.onchange=()=>{const t=tasksFor(selectedDate).find(x=>x.id===c.dataset.taskDone);if(t){t.done=c.checked;t.completedAt=c.checked?new Date().toISOString():null;save();renderTasks()}});panel.querySelectorAll('[data-task-delete]').forEach(b=>b.onclick=()=>{data.tasks[selectedDate]=tasksFor(selectedDate).filter(x=>x.id!==b.dataset.taskDelete);save();renderTasks()});panel.querySelectorAll('[data-task-start]').forEach(b=>b.onclick=()=>{const t=tasksFor(selectedDate).find(x=>x.id===b.dataset.taskStart);if(t)startStopwatch({subject:t.subject||getSubjects()[0],targetSeconds:Number(data.settings.selectedGoal??3600),planTitle:t.title})});
-}
-function renderStopwatch(){const t=data.settings.stopwatch,goal=Number(t?.targetSeconds??data.settings.selectedGoal??3600),secs=elapsed(t),logs=data.sessions.slice().sort((a,b)=>(b.createdAt||b.endAt||'').localeCompare(a.createdAt||a.endAt||'')).slice(0,5);const subject=t?.subject||getSubjects()[0];const alarm=goal&&secs>=goal?`<div class="alarm-banner"><span id="swAlarmMessage">${alarmNeedsClick?'برای پخش زنگ، یک بار روی دکمهٔ پخش صدا بزن.':'زمان هدف رسید.'}</span><button class="os-btn subtle ${alarmNeedsClick?'':'hidden'}" id="swPlayAlarm">پخش صدا</button></div>`:'';
- panel.innerHTML=`<div class="page-head"><div><span class="eyebrow">FOCUS SESSION</span><h2>زمان‌سنج مطالعه</h2><p>زمان را رو به جلو اندازه بگیر؛ با رسیدن به هدف، زنگ می‌زند.</p></div><div class="quick-row"><button class="os-btn subtle" id="swSoundTest">آزمایش صدا</button><button class="os-btn subtle" id="swNotification">اعلان پایان</button></div></div><div class="stopwatch-layout"><section class="os-card stopwatch-face"><div class="sw-clock" id="swElapsed">${fmt(secs)}</div><div class="sw-subject">${$safe(subject)}${t?.planTitle?` · ${$safe(t.planTitle)}`:''}</div><div class="sw-target" id="swRemaining">${goal?`تا هدف ${fmt(Math.max(0,goal-secs))}`:'بدون زمان هدف'}</div><div class="sw-controls">${!t?'<button class="os-btn primary" id="swStart">شروع</button>':(t.running?'<button class="os-btn subtle" id="swPause">مکث</button>':'<button class="os-btn primary" id="swResume">ادامه</button>')}<button class="os-btn primary" id="swFinish" ${t?'':'disabled'}>پایان و ذخیره</button><button class="os-btn danger" id="swReset" ${t?'':'disabled'}>لغو</button></div><div id="swStatus" class="muted" style="font-size:.7rem">${t?.running?'در حال اندازه‌گیری':t?'متوقف':'آماده'}</div>${alarm}</section><section class="os-card"><div class="section-head"><h3>تنظیم زمان‌سنج</h3><small>هدف اختیاری</small></div><div class="control"><label>درس</label>${makeSubjectSelect('swSubject',subject)}</div><div style="margin-top:17px"><label>زنگ بعد از</label><div class="quick-row" id="goalChoices">${[0,25,45,60,90,120].map(m=>`<button class="quick-chip ${goal===m*60?'active':''}" data-goal="${m*60}" ${t?'disabled':''}>${m?fa(m)+' دقیقه':'بدون هدف'}</button>`).join('')}</div></div><div class="muted" style="font-size:.68rem;margin-top:14px;line-height:1.8">زمان‌سنج هنگام بسته‌بودن مرورگر صدا پخش نمی‌کند؛ با بازکردن دوباره، زمان سپری‌شده را از روی ساعت واقعی محاسبه می‌کند.</div></section></div><section class="os-card" style="margin-top:14px"><div class="section-head"><h3>جلسه‌های اخیر</h3><button class="os-btn subtle" data-go="reports">همه گزارش‌ها</button></div>${logs.length?logs.map(s=>`<div class="session-row"><span>${$safe(s.date)} · ${$safe(s.subject)}</span><strong>${fmt(s.duration)}</strong></div>`).join(''):'<div class="empty-state">هنوز جلسه‌ای ذخیره نشده.</div>'}</section>`;
- if(!t)$('swStart').onclick=()=>startStopwatch({subject:$('swSubject').value,targetSeconds:Number(data.settings.selectedGoal??3600)});if(t?.running)$('swPause').onclick=pauseStopwatch;if(t&&!t.running)$('swResume').onclick=()=>startStopwatch();if(t)$('swFinish').onclick=finishStopwatch;if(t)$('swReset').onclick=resetStopwatch;
- $('swSoundTest').onclick=()=>playChime().then(ok=>{if(!ok)alert('مرورگر اجازهٔ پخش صدا نداد. یک بار دیگر آزمایش کن یا از دکمهٔ پخش زنگ استفاده کن.')});if($('swPlayAlarm'))$('swPlayAlarm').onclick=()=>playChime().then(ok=>{alarmNeedsClick=!ok;updateAlarmUI()});$('swNotification').onclick=()=>{if(!('Notification'in window)){alert('این مرورگر اعلان را پشتیبانی نمی‌کند.');return}Notification.requestPermission().then(p=>alert(p==='granted'?'اعلان پایان فعال شد.':'اجازهٔ اعلان داده نشد.')).catch(()=>alert('فعال‌سازی اعلان ممکن نشد.'))};panel.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{if(data.settings.stopwatch){alert('برای تغییر هدف، جلسه را اول ذخیره یا لغو کن.');return}data.settings.selectedGoal=Number(b.dataset.goal);save();renderStopwatch()});if(t&&$('swSubject'))$('swSubject').disabled=true;if(!t&&$('swSubject'))$('swSubject').onchange=()=>{};if(t&&t.running)startClock();else if(!t)clearClock();
-}
-
 function getReportRange(){let from=$('reportFrom')?.value||addDays(today(),-6),to=$('reportTo')?.value||today();const subject=$('reportSubject')?.value||'all';if(from>to){[from,to]=[to,from];if($('reportFrom'))$('reportFrom').value=from;if($('reportTo'))$('reportTo').value=to}return {from,to,subject,...getTotals(from,to,subject)}}
 function reportRows(r){
  // One-pass aggregation: avoid filtering every source array again for every day.
@@ -340,38 +375,10 @@ function recalcPlanActual(){
  }
 }
 function deleteSession(id){if(!confirm('این جلسه از گزارش حذف شود؟'))return;const keep={from:$('reportFrom')?.value,to:$('reportTo')?.value,subject:$('reportSubject')?.value,checks:['exSessions','exPlans','exTasks','exTests','exDaily'].map(k=>$(k)?.checked)};data.sessions=data.sessions.filter(s=>s.id!==id);recalcPlanActual();save();renderReports();if(keep.from&&$('reportFrom'))$('reportFrom').value=keep.from;if(keep.to&&$('reportTo'))$('reportTo').value=keep.to;if(keep.subject&&$('reportSubject'))$('reportSubject').value=keep.subject;['exSessions','exPlans','exTasks','exTests','exDaily'].forEach((k,i)=>{if($(k)&&keep.checks[i]!==undefined)$(k).checked=keep.checks[i]});$('reportFrom')?.dispatchEvent(new Event('change'))}
-function aggregateWeeklyRows(rows){const map=new Map();rows.forEach(x=>{const key=weekStart(x.date);if(!map.has(key))map.set(key,{date:key,study:0,planned:0,tests:0});const item=map.get(key);item.study+=x.study;item.planned+=x.planned;item.tests+=x.tests});return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({...x,label:`${dateLabel(x.date)} تا ${dateLabel(addDays(x.date,6))}`,short:dateLabel(x.date)}))}
-function compareBars(dataRows){if(!dataRows.some(x=>x.value>0||x.planned>0))return '<div class="empty-state">برای مقایسه، برنامه و زمان مطالعه ثبت کن.</div>';const max=Math.max(1,...dataRows.flatMap(x=>[x.value,x.planned*60]));return `<div class="paired-chart"><div class="paired-legend"><span><i class="plan-key"></i>برنامه</span><span><i class="actual-key"></i>مطالعه واقعی</span></div><div class="paired-bars">${dataRows.map(x=>`<div class="pair-col" title="${$safe(x.label)} · برنامه ${minuteText(x.planned)} · مطالعه ${minuteText(Math.round(x.value/60))}"><div class="pair-sticks"><i class="plan-stick" style="height:${Math.max(x.planned?3:0,x.planned*60/max*100)}%"></i><i class="actual-stick" style="height:${Math.max(x.value?3:0,x.value/max*100)}%"></i></div><span>${$safe(x.short||x.label)}</span></div>`).join('')}</div></div>`}
-let reportSessionsLimitV60=50;
-let reportDailyLimitV60=100;
-let reportSessionsSourceV60=null;
-let reportSessionsSortedV60=[];
-let reportDailyRowsSourceV61=null;
-let reportDailyRowsSortedV61=[];
-function renderReportSessionList(sessions){
- const root=$('reportSessionList');if(!root)return;
- if(sessions!==reportSessionsSourceV60){reportSessionsSourceV60=sessions;reportSessionsSortedV60=(sessions||[]).slice().sort((a,b)=>(b.createdAt||b.endAt||'').localeCompare(a.createdAt||a.endAt||''));}
- const sorted=reportSessionsSortedV60;
- const visible=sorted.slice(0,reportSessionsLimitV60);
- root.innerHTML=visible.length?visible.map(item=>`<div class="session-row"><span>${$safe(item.date)} · ${$safe(item.subject)} · ${fmt(item.duration)}</span><button class="os-btn danger" data-delete-session="${$safe(item.id)}">حذف</button></div>`).join(''):'<div class="empty-state">جلسه‌ای در این بازه ثبت نشده.</div>';
- if(sorted.length>visible.length)root.insertAdjacentHTML('beforeend',`<button type="button" class="os-btn subtle report-more-v60" id="reportSessionsMore">نمایش ${fa(Math.min(50,sorted.length-visible.length))} جلسهٔ دیگر · ${fa(visible.length)} از ${fa(sorted.length)}</button>`);
- root.querySelectorAll('[data-delete-session]').forEach(button=>button.onclick=()=>deleteSession(button.dataset.deleteSession));
- const more=$('reportSessionsMore');if(more)more.onclick=()=>{reportSessionsLimitV60+=50;renderReportSessionList(sessions)};
-}
-function renderReportDailyTable(rows){
- const body=$('reportDailyRows');if(!body)return;
- if(rows!==reportDailyRowsSourceV61){reportDailyRowsSourceV61=rows;reportDailyRowsSortedV61=(rows||[]).slice().reverse()}
- const sorted=reportDailyRowsSortedV61,visible=sorted.slice(0,reportDailyLimitV60);
- body.innerHTML=visible.map(item=>`<tr><td>${dateLabel(item.date)}</td><td>${fmt(item.study)}</td><td>${minuteText(item.planned)}</td><td>${fa(item.sessions)}</td><td>${fa(item.tasksDone)}/${fa(item.tasks)}</td><td>${fa(item.tests)}</td><td>${fa(item.correct)}</td><td>${fa(item.wrong)}</td><td>${fa(item.blank)}</td><td>${fa(item.answered)}</td><td>${fa(item.unknown)}</td></tr>`).join('');
- const more=$('reportDailyMore');if(more){more.hidden=visible.length>=sorted.length;more.textContent=`نمایش ${fa(Math.min(100,sorted.length-visible.length))} روز دیگر · ${fa(visible.length)} از ${fa(sorted.length)}`;more.onclick=()=>{reportDailyLimitV60+=100;renderReportDailyTable(rows)}}
-}
 function renderReports(){
- const from=addDays(today(),-6),to=today();panel.innerHTML=`<div class="page-head"><div><span class="eyebrow">REPORTS & ANALYTICS</span><h2>گزارش و نمودار</h2><p>زمان مطالعه، برنامه، کارها و تست‌های ثبت‌شده</p></div></div><div class="filter-row"><div class="control"><label>از</label><input type="date" id="reportFrom" value="${from}"></div><div class="control"><label>تا</label><input type="date" id="reportTo" value="${to}"></div><div class="control"><label>درس</label><select id="reportSubject"><option value="all">همه درس‌ها</option>${getSubjects().map(x=>`<option value="${$safe(x)}">${$safe(x)}</option>`).join('')}</select></div><div class="quick-row"><button class="quick-chip active" data-period="7">۷ روز</button><button class="quick-chip" data-period="30">۳۰ روز</button><button class="quick-chip" data-period="month">این ماه</button><button class="quick-chip" data-period="all">همه</button></div></div><div id="reportBody"></div>`;
- const refresh=()=>{reportSessionsLimitV60=50;reportDailyLimitV60=100;const oldExportState=Object.fromEntries(['exSessions','exPlans','exTasks','exTests','exDaily'].map(k=>[k,$(k)?.checked]));const r=getReportRange(),rows=reportRows(r),total=r.sessions.reduce((a,x)=>a+x.duration,0),planned=r.plans.reduce((a,x)=>a+x.minutes,0),testTotal=r.tests.reduce((a,x)=>a+x.count,0),activeDays=new Set(),subjectTimeTotals={};r.sessions.forEach(x=>{activeDays.add(x.date);subjectTimeTotals[x.subject]=(subjectTimeTotals[x.subject]||0)+x.duration});r.plans.forEach(x=>activeDays.add(x.date));r.tasks.forEach(x=>activeDays.add(x.date));r.tests.forEach(x=>activeDays.add(x.date));const daysUsed=activeDays.size;const subRows=Object.entries(subjectTimeTotals).sort((a,b)=>b[1]-a[1]).map(([label,value])=>({label,value}));const testSubjects={};r.tests.forEach(t=>Object.entries(t.bySubject||{}).forEach(([sub,n])=>testSubjects[sub]=(testSubjects[sub]||0)+n));const testSubRows=Object.entries(testSubjects).sort((a,b)=>b[1]-a[1]).map(([label,value])=>({label,value}));const chartRows=rows.length>14?aggregateWeeklyRows(rows):rows;const dayBars=chartRows.map(x=>({label:x.label||dateLabel(x.date),short:x.short||dateObj(x.date).toLocaleDateString('en-US-u-ca-persian-nu-latn',{weekday:'narrow'}),value:x.study}));const testDayBars=chartRows.map(x=>({label:x.label||dateLabel(x.date),short:x.short||dateObj(x.date).toLocaleDateString('en-US-u-ca-persian-nu-latn',{weekday:'narrow'}),value:x.tests}));const kindTotals={};r.sessions.forEach(x=>{const k=x.kind||'study';kindTotals[k]=(kindTotals[k]||0)+(Number(x.duration)||0)});const kindRows=Object.entries(kindTotals).sort((a,b)=>b[1]-a[1]).map(([k,value])=>({label:kindLabelV51(k),value}));const statusTotals={correct:0,wrong:0,blank:0,answered:0,unknown:0};r.tests.forEach(t=>Object.keys(statusTotals).forEach(k=>statusTotals[k]+=t.statuses?.[k]||0));const outcomeRows=[['درست',statusTotals.correct],['غلط',statusTotals.wrong],['نزده',statusTotals.blank],['پاسخ‌داده بدون تصحیح',statusTotals.answered],['نامشخص',statusTotals.unknown]].filter(x=>x[1]>0).map(([label,value])=>({label,value}));$('reportBody').innerHTML=`<div class="metric-grid">${metric('زمان مطالعه',fmt(total),`${fa(daysUsed)} روز فعال · میانگین ${minuteText(Math.round(total/60/Math.max(1,daysUsed)))}`,'◷','#74c8ee')}${metric('جلسه‌ها',fa(r.sessions.length),'در بازه','▤','#a99af6')}${metric('تست‌ها',fa(testTotal),'ثبت‌شده در پاسخ‌برگ','✓','#62d3a6')}${metric('زمان برنامه',minuteText(planned),'فعالیت‌های برنامه‌ریزی‌شده','▦','#e8bf76')}</div><div class="split-grid"><section class="os-card"><div class="section-head"><h3>زمان مطالعه در روزها</h3><small>${minuteText(Math.round(total/60))}</small></div>${bars(dayBars)}</section><section class="os-card"><div class="section-head"><h3>برنامه در برابر مطالعه</h3><small>واقعی در برابر برنامه</small></div>${compareBars(chartRows.map(x=>({...x,value:x.study||0})))}</section><section class="os-card"><div class="section-head"><h3>سهم هر درس از زمان</h3><small>مطالعه</small></div>${donut(subRows,fmt(total),'زمان مطالعه','هنوز زمان مطالعه‌ای ثبت نشده.')}</section><section class="os-card"><div class="section-head"><h3>نوع فعالیت</h3><small>تفکیک زمان جلسه‌ها</small></div>${donut(kindRows,fmt(total),'زمان فعالیت','هنوز جلسه‌ای ثبت نشده.')}</section></div><section class="os-card"><div class="section-head"><h3>تعداد تست در روزها</h3><small>${fa(testTotal)} تست</small></div>${countBars(testDayBars)}</section><section class="os-card"><div class="section-head"><h3>نتیجه تست‌ها</h3><small>براساس کلید پاسخ</small></div>${donut(outcomeRows,fa(testTotal),'نتیجه تست','نتیجه‌ای برای نمایش نداریم.')}</section><section class="os-card" style="margin-top:14px"><div class="section-head"><h3>تعداد تست به تفکیک درس</h3><small>${fa(testTotal)} تست</small></div>${donut(testSubRows,fa(testTotal),'تعداد تست','هنوز تستی ثبت نشده.')}</section><section class="os-card" style="margin-top:14px"><div class="section-head"><h3>گزارش روزانه</h3><small>برنامه در برابر عملکرد</small></div><div class="report-table-wrap"><table><thead><tr><th>روز</th><th>مطالعه</th><th>برنامه</th><th>جلسه</th><th>کارها</th><th>تست</th><th>درست</th><th>غلط</th><th>نزده</th><th>پاسخ‌داده</th><th>نامشخص</th></tr></thead><tbody id="reportDailyRows"></tbody></table><button type="button" class="os-btn subtle report-more-v60" id="reportDailyMore" hidden></button></div></section><section class="os-card" style="margin-top:14px"><div class="section-head"><h3>جلسه‌های ثبت‌شده</h3><small>${fa(r.sessions.length)} جلسه</small></div><div id="reportSessionList"></div></section><section class="os-card" style="margin-top:14px"><div class="section-head"><h3>خروجی گزارش</h3><small>بازه و بخش‌ها را انتخاب کن</small></div><div class="export-fields"><label><input type="checkbox" id="exSessions" checked> جلسه‌ها</label><label><input type="checkbox" id="exPlans" checked> برنامه</label><label><input type="checkbox" id="exTasks" checked> کارها</label><label><input type="checkbox" id="exTests" checked> تست‌ها</label><label><input type="checkbox" id="exDaily" checked> خلاصه روزانه</label></div><div class="report-export"><button class="os-btn primary" id="exportExcel">خروجی Excel</button><button class="os-btn subtle" id="exportCSV">خروجی CSV</button><button class="os-btn subtle" id="exportPDF">PDF روزانه / گزارش تجمیعی بازه</button><button class="os-btn subtle" id="exportDailyWeekPDF">۷ فایل PDF روزانه جداگانه</button><button class="os-btn subtle" id="exportJSON">پشتیبان کامل</button></div></section>`;
- renderReportSessionList(r.sessions);renderReportDailyTable(rows);
- ['exSessions','exPlans','exTasks','exTests','exDaily'].forEach(k=>{if($(k))$(k).checked=oldExportState[k]??true});$('exportExcel').onclick=exportExcel;$('exportCSV').onclick=exportCSV;$('exportPDF').onclick=printPDF;$('exportDailyWeekPDF').onclick=printSevenDailyPDFsV93;$('exportJSON').onclick=fullBackup;
- };$('reportFrom').onchange=refresh;$('reportTo').onchange=refresh;$('reportSubject').onchange=refresh;panel.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{let d=b.dataset.period;$('reportTo').value=today();$('reportFrom').value=d==='all'?'2020-01-01':d==='month'?`${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}-01`:addDays(today(),-(Number(d)-1));panel.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('active',x===b));refresh()});
- refresh();
+ const module=window.StudyOSReportsModuleV172||window.StudyOSReportsModuleV153;
+ if(module&&typeof module.render==='function')return module.render();
+ if(panel)panel.innerHTML='<section class="os-card" role="status">در حال آماده‌سازی بخش گزارش‌ها…</section>';
 }
 function exportTables(range=null){const r=range||getReportRange(),sheets=[];if($('exSessions')?.checked)sheets.push({name:'جلسه‌ها',rows:[['تاریخ','درس','مدت (ثانیه)','شروع','پایان','نوع فعالیت','فعالیت مرتبط'],...r.sessions.map(s=>[s.date,s.subject,s.duration,s.startTime||'',s.endTime||'',kindLabelV51(s.kind),s.planTitle||''])]});if($('exPlans')?.checked)sheets.push({name:'برنامه',rows:[['تاریخ','فعالیت','درس','ساعت شروع','مدت دقیقه','انجام‌شده','زمان واقعی ثانیه'],...r.plans.map(p=>[p.date,p.title,p.subject,p.timeFlexible?'بدون ساعت ثابت':p.start,p.minutes,p.done?'بله':'خیر',p.actualSeconds||0])]});if($('exTasks')?.checked)sheets.push({name:'کارها',rows:[['تاریخ','کار','درس','انجام‌شده'],...r.tasks.map(t=>[t.date,t.title,t.subject||'',t.done?'بله':'خیر'])]});if($('exTests')?.checked)sheets.push({name:'تست‌ها',rows:[['تاریخ','درس','تعداد','درست','غلط','نزده','پاسخ‌داده','نامشخص'],...r.tests.flatMap(t=>Object.entries(t.bySubject).map(([sub,count])=>{const st=t.bySubjectStatus?.[sub]||{};return [t.date,sub,count,st.correct||0,st.wrong||0,st.blank||0,st.answered||0,st.unknown||0]}))]});if($('exDaily')?.checked){const rows=reportRows(r);sheets.push({name:'خلاصه روزانه',rows:[['تاریخ','مطالعه ثانیه','برنامه دقیقه','تعداد جلسه','کار انجام‌شده','کل کار','تست','درست','غلط','نزده','پاسخ‌داده','نامشخص'],...rows.map(x=>[x.date,x.study,x.planned,x.sessions,x.tasksDone,x.tasks,x.tests,x.correct,x.wrong,x.blank,x.answered,x.unknown])]})}return sheets}
 function downloadFile(content,name,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)}
@@ -436,7 +443,14 @@ function openDailyPdfV93(day){
 }
 function fullBackup(){const examDB=getExamDB();const pack={app:'PasokhBargStudyOS',version:49,exportedAt:new Date().toISOString(),examDB,studyData:data,theme:document.documentElement.classList.contains('dark')?'dark':'light'};downloadFile(JSON.stringify(pack,null,2),'pasokh-barg-full-backup.json','application/json')}
 function restoreBackup(file){const reader=new FileReader();reader.onload=()=>{try{const p=JSON.parse(reader.result);if(!p||typeof p!=='object')throw Error('invalid');let nextStudy=null,nextExam=null;if(p.app==='PasokhBargStudyOS'){nextStudy=p.studyData;nextExam=p.examDB}else if(Array.isArray(p.sessions)&&p.tasks){nextStudy=p}else if(Array.isArray(p.books)){nextExam=p}else throw Error('format');if(nextStudy&&!Array.isArray(nextStudy.sessions))throw Error('study');if(nextExam&&!Array.isArray(nextExam.books))throw Error('exam');if(!nextStudy&&!nextExam)throw Error('empty backup');try{localStorage.setItem(STORAGE+'_before_restore',JSON.stringify(data));localStorage.setItem(EXAM_STORAGE+'_before_restore',localStorage.getItem(EXAM_STORAGE)||'{}')}catch(e){alert('پشتیبان موقت ساخته نشد؛ بازیابی لغو شد تا اطلاعات فعلی امن بماند.');return}if(!confirm('اطلاعات انتخاب‌شده جایگزین اطلاعات فعلی شود؟ قبل از جایگزینی یک پشتیبان موقت ساخته شده است.'))return;if(nextStudy)data=normalizeData(nextStudy);if(nextExam)localStorage.setItem(EXAM_STORAGE,JSON.stringify(nextExam));if(p.theme==='dark'||p.theme==='light')applyTheme(p.theme==='dark');if(p.localSettings&&typeof p.localSettings==='object'){const syncKeys=['pasokhBargDigitalV2','pasokhBargStudyOS_v2','pasokhBargLiveCorrectMode','pasokhBargTheme','pasokhBargSidebarCollapsed','pasokhBargAmbientMotion_v1','pasokhBargPrismModeV60','pasokhBargPrismStrengthV60','pasokhBargPrismSpeedV60','pasokhBargPrismPaletteV61','pasokhBargPrismHoverV61','pasokhBargPrismLiftV61','pasokhBargPrismPaletteV63','pasokhBargPrismCustomV63','pasokhBargPrismThicknessV63','pasokhBargPrismGlowV63','pasokhBargPrismPowerV65'];syncKeys.forEach(k=>{if(Object.prototype.hasOwnProperty.call(p.localSettings,k))localStorage.setItem(k,String(p.localSettings[k]));else localStorage.removeItem(k)})}save();alert('بازیابی انجام شد. صفحه دوباره بارگذاری می‌شود.');location.reload()}catch(e){alert('فایل پشتیبان معتبر یا قابل‌شناسایی نیست.')}finally{$('sRestoreFile').value=''}};reader.readAsText(file,'utf-8')}
-function render(){if(activeTab==='dash')renderDash();else if(activeTab==='planner')renderPlanner();else if(activeTab==='tasks')renderTasks();else if(activeTab==='stopwatch')renderStopwatch();else if(activeTab==='reports')renderReports();else if(activeTab==='review')renderReview();else if(['calendar','manual','assistant','admin'].includes(activeTab))window.StudyOSV93?.renderTab(activeTab)}
+function renderCalendar(){
+ const module=window.StudyOSCalendarModuleV160;
+ if(module&&typeof module.render==='function'){module.render();return}
+ if(panel)panel.innerHTML='<section class="os-card" role="status" aria-live="polite"><div class="muted">در حال بارگذاری تقویم…</div></section>';
+ const shell=window.StudyOSAppShellV148;
+ if(shell&&typeof shell.loadModule==='function')shell.loadModule('calendar').then(()=>{if(activeTab==='calendar'&&shell.getCurrentModule?.()?.id==='calendar')window.StudyOSCalendarModuleV160?.render?.()}).catch(error=>{console.error('Unable to load the Calendar module.',error);if(activeTab==='calendar'&&panel)panel.innerHTML='<section class="os-card" role="alert">بارگذاری تقویم انجام نشد. اتصال را بررسی و دوباره وارد تقویم شو.</section>'});
+}
+function render(){if(activeTab==='dash')renderDash();else if(activeTab==='planner')renderPlanner();else if(activeTab==='tasks')renderTasks();else if(activeTab==='stopwatch')renderStopwatch();else if(activeTab==='reports')renderReports();else if(activeTab==='review')renderReview();else if(activeTab==='calendar')renderCalendar();else if(['manual','assistant','admin'].includes(activeTab))window.StudyOSV93?.renderTab(activeTab)}
 const osRoot=$('studyOS');
 function setNavOpen(open){
  osRoot.classList.toggle('nav-open',!!open);
@@ -508,7 +522,6 @@ normalizeData = function(raw){
 data.reviewSchedule = data.reviewSchedule && typeof data.reviewSchedule === 'object' ? data.reviewSchedule : {};
 data.goals = data.goals && typeof data.goals === 'object' ? data.goals : {};
 data.studyOsVersion = 5;
-let taskDragIdV51 = null;
 
 function kindLabelV51(kind){return ({study:'مطالعه',test:'تست‌زنی',review:'مرور',analysis:'تحلیل آزمون',language:'زبان',summary:'جمع‌بندی',book:'مطالعه کتاب'})[kind]||'کار دیگر'}
 function safeSubjectListV51(){return getSubjects().filter(Boolean).slice(0,8)}
@@ -587,71 +600,20 @@ function renderDash(){
 
 
 function renderTasks(){
-  const list=tasksFor(selectedDate),done=list.filter(x=>x.done).length,visibleTasks=list.slice(0,taskVisibleLimitV61),subject=data.settings.taskSubject||getSubjects()[0];
-  const templates={full:[['study','مطالعه'],['test','تست‌زنی'],['analysis','تحلیل آزمون'],['review','مرور'],['language','زبان']],light:[['study','مطالعه'],['review','مرور'],['language','زبان']],exam:[['test','تست‌زنی'],['analysis','تحلیل آزمون'],['review','مرور']],review:[['review','مرور'],['test','تست کوتاه'],['analysis','بررسی غلط‌ها']]};
-  const names={study:'مطالعه',test:'تست‌زنی',analysis:'تحلیل آزمون',review:'مرور',language:'زبان انگلیسی',summary:'جمع‌بندی',book:'مطالعه کتاب',other:'کار دیگر'};
-  panel.innerHTML=`<div class="page-head"><div><span class="eyebrow">چک‌لیست ساده</span><h2>کارهای امروز</h2><p>${dateFull(selectedDate)}</p></div><input type="date" id="taskDate" value="${selectedDate}" style="width:auto"></div>
-  <section class="os-card"><div class="section-head"><h3>یک فهرست آماده بساز</h3><small>${fa(done)} از ${fa(list.length)} انجام‌شده</small></div>
-  <div class="task-v51-top"><div class="control"><label>درس</label>${makeSubjectSelect('taskSubject',subject)}</div><div class="task-v51-templates"><button class="quick-chip" data-task-template="full">روز معمولی</button><button class="quick-chip" data-task-template="light">روز سبک</button><button class="quick-chip" data-task-template="exam">روز آزمون</button><button class="quick-chip" data-task-template="review">روز مرور</button><button class="quick-chip" data-copy-yesterday title="کپی کارهای دیروز">کپی دیروز</button></div></div>
-  <div class="task-presets">${TASK_PRESETS.filter(([v])=>v!=='other').slice(0,7).map(([v,l])=>`<button class="quick-chip" data-task-add="${v}">＋ ${l}</button>`).join('')}</div>
-  <div class="${customTaskOpen?'':'hidden'}" id="customTaskArea"><div class="quick-row"><input id="customTaskTitle" placeholder="نام کار دلخواه" style="flex:1;min-width:180px"><button class="os-btn primary" id="customTaskSave">افزودن</button></div></div><button class="os-btn subtle" id="taskCustomToggle">＋ کار دلخواه</button>
-  <div class="task-v51-footer"><span>${fa(done)} از ${fa(list.length)} انجام‌شده</span><div class="task-progress"><span style="width:${list.length?done/list.length*100:0}%"></span></div><button class="os-btn subtle" data-mark-all>${done===list.length&&list.length?'برداشتن تیک‌ها':'تیک همه'}</button></div>
-  <div class="task-v51-list" id="taskV51List">${visibleTasks.length?visibleTasks.map(t=>`<div class="task-v51-row ${t.done?'is-done':''}" draggable="true" data-task-id="${$safe(t.id)}"><input type="checkbox" data-task-done="${$safe(t.id)}" ${t.done?'checked':''} aria-label="انجام شد"><span class="task-v51-name">${$safe(t.title)}</span><small>${$safe(t.subject||'')}</small><button class="priority-dot ${t.priority==='high'?'high':t.priority==='later'?'later':''}" data-task-priority="${$safe(t.id)}" title="تغییر اولویت">${t.priority==='high'?'★':t.priority==='later'?'·':'☆'}</button><div class="task-v51-actions"><button class="os-btn subtle" data-task-start="${$safe(t.id)}" title="شروع" aria-label="شروع">▶</button><button class="os-btn danger" data-task-delete="${$safe(t.id)}" title="حذف" aria-label="حذف">×</button></div></div>`).join(''):'<div class="empty-state">فهرست امروز خالی است؛ از چند گزینهٔ بالا شروع کن.</div>'}</div>${list.length>visibleTasks.length?`<button type="button" class="os-btn subtle task-more-v61" id="taskShowMoreV61">نمایش ${fa(Math.min(100,list.length-visibleTasks.length))} کار دیگر · ${fa(visibleTasks.length)} از ${fa(list.length)}</button>`:''}
-  <div class="task-v51-footer"><small>برای مرتب‌کردن، هر کار را بکش و جابه‌جا کن.</small><button class="os-btn subtle" data-clear-done>پاک‌کردن انجام‌شده‌ها</button></div></section>`;
-  $('taskDate').onchange=e=>{taskVisibleLimitV61=100;saveSelectedDate(e.target.value);renderTasks()};if($('taskShowMoreV61'))$('taskShowMoreV61').onclick=()=>{taskVisibleLimitV61+=100;renderTasks()};
-  $('taskSubject').onchange=()=>{data.settings.taskSubject=$('taskSubject').value;save()};
-  panel.querySelectorAll('[data-task-template]').forEach(b=>b.onclick=()=>{const arr=templates[b.dataset.taskTemplate]||[];let added=0;arr.forEach(([kind,title])=>{if(!tasksFor(selectedDate).some(t=>t.kind===kind&&t.subject===$('taskSubject').value&&!t.done)){tasksFor(selectedDate).push({id:makeId(),title,subject:$('taskSubject').value,kind,done:false,priority:'normal',createdAt:new Date().toISOString()});added++}});if(added){taskVisibleLimitV61=Math.max(taskVisibleLimitV61,tasksFor(selectedDate).length);save();renderTasks()}else alert('این فهرست از قبل برای امروز ساخته شده است.')});
-  panel.querySelector('[data-copy-yesterday]')?.addEventListener('click',()=>{const source=tasksFor(addDays(selectedDate,-1)),target=tasksFor(selectedDate);let added=0;source.forEach(t=>{if(!target.some(x=>x.title===t.title&&x.subject===t.subject)){const copy={...t,id:makeId(),done:false,priority:t.priority||'normal',completedAt:null,createdAt:new Date().toISOString()};delete copy.planId;target.push(copy);added++}});if(added){taskVisibleLimitV61=Math.max(taskVisibleLimitV61,target.length);save();renderTasks()}else alert('کار تازه‌ای برای کپی‌کردن پیدا نشد.')});
-  panel.querySelectorAll('[data-task-add]').forEach(b=>b.onclick=()=>{const kind=b.dataset.taskAdd,sub=$('taskSubject').value,title=names[kind]||'کار دیگر';if(tasksFor(selectedDate).some(t=>t.kind===kind&&t.subject===sub&&!t.done)){alert('این کار برای امروز از قبل در فهرست هست.');return}tasksFor(selectedDate).push({id:makeId(),title,subject:sub,kind,done:false,priority:'normal',createdAt:new Date().toISOString()});taskVisibleLimitV61=Math.max(taskVisibleLimitV61,tasksFor(selectedDate).length);save();renderTasks()});
-  $('taskCustomToggle').onclick=()=>{customTaskOpen=!customTaskOpen;renderTasks();if(customTaskOpen)$('customTaskTitle')?.focus()};
-  if($('customTaskSave'))$('customTaskSave').onclick=()=>{const title=$('customTaskTitle').value.trim();if(!title)return;tasksFor(selectedDate).push({id:makeId(),title,subject:$('taskSubject').value,kind:'custom',done:false,priority:'normal',createdAt:new Date().toISOString()});taskVisibleLimitV61=Math.max(taskVisibleLimitV61,tasksFor(selectedDate).length);save();customTaskOpen=false;renderTasks()};
-  panel.querySelector('[data-mark-all]').onclick=()=>{const mark=!(list.length&&done===list.length);list.forEach(t=>{t.done=mark;t.completedAt=mark?new Date().toISOString():null});save();renderTasks()};
-  panel.querySelector('[data-clear-done]').onclick=()=>{const old=tasksFor(selectedDate);data.tasks[selectedDate]=old.filter(t=>!t.done);save();renderTasks()};
-  panel.querySelectorAll('[data-task-done]').forEach(c=>c.onchange=()=>{const t=tasksFor(selectedDate).find(x=>x.id===c.dataset.taskDone);if(t){t.done=c.checked;t.completedAt=c.checked?new Date().toISOString():null;save();renderTasks()}});
-  panel.querySelectorAll('[data-task-delete]').forEach(b=>b.onclick=()=>{data.tasks[selectedDate]=tasksFor(selectedDate).filter(x=>x.id!==b.dataset.taskDelete);save();renderTasks()});
-  panel.querySelectorAll('[data-task-priority]').forEach(b=>b.onclick=()=>{const t=tasksFor(selectedDate).find(x=>x.id===b.dataset.taskPriority);if(!t)return;t.priority=t.priority==='normal'?'high':t.priority==='high'?'later':'normal';save();renderTasks()});
-  panel.querySelectorAll('[data-task-start]').forEach(b=>b.onclick=()=>{const t=tasksFor(selectedDate).find(x=>x.id===b.dataset.taskStart);if(t){const linked=t.planId?planFind(t.planId)?.item:null;startStopwatch({subject:t.subject||getSubjects()[0],targetSeconds:linked?Number(linked.minutes||60)*60:Number(data.settings.selectedGoal??3600),planId:t.planId||null,planTitle:t.title,kind:t.kind||'study'})}});
-  panel.querySelectorAll('[data-task-id]').forEach(el=>{el.addEventListener('dragstart',ev=>{taskDragIdV51=el.dataset.taskId;el.classList.add('dragging');ev.dataTransfer.setData('text/plain',taskDragIdV51)});el.addEventListener('dragend',()=>{taskDragIdV51=null;panel.querySelectorAll('.drop-before').forEach(x=>x.classList.remove('drop-before'))});el.addEventListener('dragover',ev=>{ev.preventDefault();if(taskDragIdV51!==el.dataset.taskId)el.classList.add('drop-before')});el.addEventListener('dragleave',()=>el.classList.remove('drop-before'));el.addEventListener('drop',ev=>{ev.preventDefault();el.classList.remove('drop-before');const a=tasksFor(selectedDate),from=a.findIndex(x=>x.id===taskDragIdV51),to=a.findIndex(x=>x.id===el.dataset.taskId);if(from<0||to<0||from===to)return;const [item]=a.splice(from,1);a.splice(to,0,item);save();renderTasks()})});
+ const module=window.StudyOSTasksModuleV158;
+ if(module&&typeof module.render==='function'){module.render();return}
+ if(panel)panel.innerHTML='<section class="os-card" role="status" aria-live="polite"><div class="muted">در حال بارگذاری کارها…</div></section>';
+ const shell=window.StudyOSAppShellV148;
+ if(shell&&typeof shell.loadModule==='function'){
+  shell.loadModule('tasks').then(()=>{if(activeTab==='tasks')window.StudyOSTasksModuleV158?.render?.()}).catch(error=>{
+   console.error('Unable to load the Tasks module.',error);
+   if(activeTab==='tasks'&&panel)panel.innerHTML='<section class="os-card" role="alert">بارگذاری بخش کارها انجام نشد. اتصال را بررسی و دوباره تلاش کن.</section>';
+  });
+ }
 }
 
-// Keep the time planner, but add a few high-value shortcuts and a compact weekly summary.
-const renderPlannerV50 = renderPlanner;
-renderPlanner = function(){
-  renderPlannerV50();
-  const dates=startOfWeekDates(selectedDate),weekPlans=dates.flatMap(d=>plansFor(d)),completed=weekPlans.filter(x=>x.done).length;
-  const totalMin=weekPlans.reduce((a,x)=>a+(Number(x.minutes)||0),0);
-  const toolbar=panel.querySelector('.planner-toolbar .quick-row');
-  if(toolbar){
-    toolbar.insertAdjacentHTML('afterbegin',`<button class="quick-chip" data-copy-tomorrow title="کپی برنامه به فردا">فردا هم همین برنامه</button>`);
-    toolbar.insertAdjacentHTML('afterbegin',`<button class="quick-chip" data-quick-plan="study">+ مطالعه ۴۵</button><button class="quick-chip" data-quick-plan="test">+ تست ۶۰</button><button class="quick-chip" data-quick-plan="review">+ مرور ۲۵</button>`);
-  }
-  const days=panel.querySelector('.week-days');
-  if(days&&!panel.querySelector('.planner-week-summary'))days.insertAdjacentHTML('afterend',`<div class="planner-week-summary"><span><b>${fa(weekPlans.length)}</b><small>فعالیت</small></span><span><b>${minuteText(totalMin)}</b><small>زمان برنامه</small></span><span><b>${fa(completed)} / ${fa(weekPlans.length)}</b><small>انجام‌شده</small></span></div>`);
-  panel.querySelectorAll('[data-quick-plan]').forEach(b=>b.onclick=()=>{
-    const kind=b.dataset.quickPlan,minutes=kind==='test'?60:kind==='review'?25:45,subject=data.settings.plannerSubject||getSubjects()[0];
-    const list=plansFor(selectedDate);let candidate=7*60;
-    if(selectedDate===today()){const now=new Date();candidate=Math.max(candidate,Math.ceil((now.getHours()*60+now.getMinutes()+10)/30)*30)}
-    const fits=m=>!list.some(p=>{const s=Number(p.start.slice(0,2))*60+Number(p.start.slice(3));return m<s+p.minutes&&m+minutes>s});
-    while(candidate+minutes<=22*60&&!fits(candidate))candidate+=30;
-    if(candidate+minutes>22*60){alert('در این روز فضای خالی مناسبی پیدا نشد. ساعت را از فرم فعالیت انتخاب کن.');return}
-    const start=`${String(Math.floor(candidate/60)).padStart(2,'0')}:${String(candidate%60).padStart(2,'0')}`;
-    const title=kindLabelV51(kind);list.push({id:makeId(),title,kind,subject,start,minutes,done:false,actualSeconds:0,createdAt:new Date().toISOString()});save();renderPlanner();
-  });
-  panel.querySelector('[data-copy-tomorrow]')?.addEventListener('click',()=>{
-    const next=addDays(selectedDate,1),source=plansFor(selectedDate),target=plansFor(next);let added=0;
-    source.forEach(p=>{if(!target.some(x=>x.title===p.title&&x.subject===p.subject&&x.start===p.start)){target.push({...p,id:makeId(),done:false,actualSeconds:0,doneBySession:false,completedAt:null,createdAt:new Date().toISOString()});added++}});
-    if(!added){alert('برنامهٔ تازه‌ای برای کپی‌کردن پیدا نشد.');return}saveSelectedDate(next);renderPlanner();
-  });
-};
+// v157: weekly summary and planning shortcuts now live in planning-module-v157.js.
 
-// Keep session provenance: activity type is stored on each session for later analysis.
-const startStopwatchV50 = startStopwatch;
-startStopwatch = function(config={}){
-  const linked=config.planId?planFind(config.planId)?.item:null;
-  const kind=config.kind||linked?.kind||data.settings.sessionKind||'study';
-  startStopwatchV50({...config,kind});
-  if(data.settings.stopwatch){data.settings.stopwatch.kind=kind;save()}
-};
 function finishStopwatch(){
   const t=data.settings.stopwatch;if(!t)return;
   const secs=elapsed(t);if(secs<5&&!confirm('این جلسه خیلی کوتاه است. ذخیره شود؟'))return;
@@ -663,40 +625,35 @@ function finishStopwatch(){
   data.settings.stopwatch=null;clearClock();selectedDate=session.date;data.settings.selectedDate=session.date;save();render();
 }
 function renderStopwatch(){
-  const t=data.settings.stopwatch,goal=Number(t?.targetSeconds??data.settings.selectedGoal??3600),secs=elapsed(t),subject=t?.subject||getSubjects()[0],kind=t?.kind||data.settings.sessionKind||'study';
-  const focusRoot=document.getElementById('studyOS'),focusMode=focusRoot?.classList.contains('v108-focus-active')===true;
-  const focusText=document.documentElement.lang==='en'?(focusMode?'Exit focus':'Focus mode'):(focusMode?'خروج از تمرکز':'حالت تمرکز');
-  const progress=goal?Math.min(100,secs/goal*100):0;
-  const logs=data.sessions.slice().sort((a,b)=>(b.createdAt||b.endAt||'').localeCompare(a.createdAt||a.endAt||'')).slice(0,6);
-  const goalPrompt=!!(t?.autoPausedForGoal&&Number(t.goalPromptUntil)>Date.now());
-  const alarm=goal&&secs>=goal?`<div class="alarm-banner"><span id="swAlarmMessage">${alarmNeedsClick?'برای پخش زنگ، یک بار روی دکمهٔ پخش صدا بزن.':goalPrompt?'زمان هدف رسید؛ در این ۱۰ ثانیه می‌توانی مکث کنی، ذخیره کنی یا ادامه بدهی.':'زمان هدف رسید.'}</span>${alarmNeedsClick?'<button class="os-btn subtle" id="swPlayAlarm">پخش صدا</button>':''}${goalPrompt?`<div class="v93-goal-actions"><span id="swGoalPromptCountdown">${fa(Math.max(0,Math.ceil((Number(t.goalPromptUntil)-Date.now())/1000)))} ثانیه</span><button class="os-btn primary" id="swGoalResume">ادامه همین حالا</button><button class="os-btn subtle" id="swGoalPause">مکث</button></div>`:''}</div>`:'';
-  panel.innerHTML=`<div class="page-head"><div><span class="eyebrow">تمرکز</span><h2>زمان‌سنج</h2><p>زمان واقعی را ثبت کن؛ با رسیدن به هدف، زنگ می‌زند.</p></div><div class="quick-row v108-timer-actions"><button class="os-icon-btn" id="swSoundTest" title="آزمایش صدا" aria-label="آزمایش صدا">♫</button><button class="os-icon-btn" id="swNotification" title="فعال‌کردن اعلان" aria-label="فعال‌کردن اعلان">♧</button><button class="os-icon-btn v108-focus-action" id="v108FocusModeToggle" title="${focusText}" aria-label="${focusText}" aria-pressed="${focusMode}">${focusMode?"×":"⛶"}</button></div></div>
-  <div class="stopwatch-v51-grid"><section class="os-card stopwatch-v51-face"><div class="sw-face-ring" style="--p:${progress}%"><div class="sw-face-inner"><span class="sw-status-dot ${t?.running?'on':''}"></span><strong id="swElapsed">${fmt(secs)}</strong><small>${t?.running?'در حال اندازه‌گیری':t?'متوقف':'آمادهٔ شروع'}</small></div></div><div class="sw-v51-subject">${$safe(subject)}${t?.planTitle?` · ${$safe(t.planTitle)}`:''}</div><div class="sw-target" id="swRemaining">${goal?(secs>=goal?'زمان هدف رسید':`تا هدف ${fmt(goal-secs)}`):'بدون زمان هدف'}</div><div class="sw-controls">${!t?'<button class="os-btn primary" id="swStart">شروع</button>':(t.running?'<button class="os-btn subtle" id="swPause">مکث</button>':goalPrompt?'<span class="v93-muted-note">زمان‌سنج موقتاً متوقف است.</span>':'<button class="os-btn primary" id="swResume">ادامه</button>')}<button class="os-btn primary" id="swFinish" ${t?'':'disabled'}>پایان و ذخیره</button><button class="os-btn subtle" id="swReset" ${t?'':'disabled'}>لغو</button></div>${alarm}</section>
-  <section class="os-card stopwatch-v51-options"><div class="section-head"><h3>تنظیم سریع</h3><small>بدون تایپ</small></div><div class="control"><label>درس</label>${makeSubjectSelect('swSubject',subject)}</div><div class="sw-choice-block"><label>نوع کار</label><div class="sw-kind-choices">${[['study','مطالعه'],['test','تست'],['review','مرور'],['analysis','تحلیل']].map(([k,l])=>`<button class="quick-chip ${kind===k?'active':''}" data-session-kind="${k}" ${t?'disabled':''}>${l}</button>`).join('')}</div></div><div class="sw-choice-block"><label>زنگ بعد از</label><div class="sw-kind-choices">${[0,25,45,60,90,120].map(m=>`<button class="quick-chip ${goal===m*60?'active':''}" data-goal="${m*60}" ${t?'disabled':''}>${m?fa(m)+' دقیقه':'خاموش'}</button>`).join('')}</div></div><div class="sw-hint">هنگام بسته‌بودن کامل مرورگر، صدای زنگ قابل تضمین نیست؛ با بازگشت به صفحه، زمان دوباره محاسبه می‌شود.</div></section></div>
-  <section class="os-card sw-recent"><div class="section-head"><h3>جلسه‌های اخیر</h3><button class="os-btn subtle" data-go="reports">گزارش‌ها</button></div>${logs.length?logs.map(s=>`<div class="session-row"><span>${$safe(s.date)} · ${$safe(s.subject)} · ${kindLabelV51(s.kind)}</span><strong>${fmt(s.duration)}</strong></div>`).join(''):'<div class="empty-state">هنوز جلسه‌ای ثبت نشده.</div>'}</section>`;
-  if(!t)$('swStart').onclick=()=>startStopwatch({subject:$('swSubject').value,targetSeconds:Number(data.settings.selectedGoal??3600),kind:data.settings.sessionKind||'study'});
-  if(t?.running)$('swPause').onclick=pauseStopwatch;if(t&&!t.running&&!goalPrompt)$('swResume').onclick=()=>startStopwatch({kind:t.kind});if(goalPrompt){$('swGoalResume').onclick=()=>resumeAfterGoalPrompt();$('swGoalPause').onclick=keepGoalPaused;}if(t)$('swFinish').onclick=finishStopwatch;if(t)$('swReset').onclick=resetStopwatch;
-  $('swSoundTest').onclick=()=>playChime().then(ok=>{if(!ok)alert('مرورگر اجازهٔ پخش صدا نداد. یک بار دیگر آزمایش کن.')});
-  $('v108FocusModeToggle').onclick=()=>{focusRoot?.classList.toggle('v108-focus-active');renderStopwatch();};
-  if($('swPlayAlarm'))$('swPlayAlarm').onclick=()=>playChime().then(ok=>{alarmNeedsClick=!ok;updateAlarmUI()});
-  $('swNotification').onclick=()=>{if(!('Notification'in window)){alert('این مرورگر اعلان را پشتیبانی نمی‌کند.');return}Notification.requestPermission().then(p=>alert(p==='granted'?'اعلان فعال شد.':'اجازهٔ اعلان داده نشد.')).catch(()=>alert('فعال‌سازی اعلان ممکن نشد.'))};
-  panel.querySelectorAll('[data-session-kind]').forEach(b=>b.onclick=()=>{if(data.settings.stopwatch)return;data.settings.sessionKind=b.dataset.sessionKind;save();renderStopwatch()});
-  panel.querySelectorAll('[data-goal]').forEach(b=>b.onclick=()=>{if(data.settings.stopwatch)return;data.settings.selectedGoal=Number(b.dataset.goal);save();renderStopwatch()});
-  if(t&&$('swSubject'))$('swSubject').disabled=true;
-  if(t&&(t.running||t.autoPausedForGoal))startClock();else if(!t||!t.running)clearClock();
-  panel.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>setTab(b.dataset.go));
+ // The timer renderer is an independent module. Its business logic and persistence
+ // remain in this core until a later, separately tested migration.
+ if(activeTab!=='stopwatch')return;
+ const appShell=window.StudyOSAppShellV148;
+ const current=appShell?.getCurrentModule?.();
+ if(appShell?.navigate&&current?.id!=='timer'){
+  appShell.navigate('timer',{source:'study-core-timer'});
+  return;
+ }
+ const timerModule=window.StudyOSTimerModuleV152;
+ if(timerModule&&typeof timerModule.render==='function'){
+  timerModule.render();
+  return;
+ }
+ if(panel)panel.innerHTML='<section class="os-card" role="status" aria-live="polite"><div class="muted">در حال بارگذاری زمان‌سنج…</div></section>';
+ const load=appShell?.loadModule?.('timer');
+ if(load&&typeof load.then==='function'){
+  load.then(()=>{
+   if(activeTab==='stopwatch'&&appShell.getCurrentModule?.()?.id==='timer')window.StudyOSTimerModuleV152?.render?.();
+  }).catch(error=>{
+   if(activeTab==='stopwatch'&&panel)panel.innerHTML='<section class="os-card" role="alert"><b>زمان‌سنج بارگذاری نشد.</b><p class="muted">اتصال را بررسی کن و دوباره وارد این بخش شو.</p></section>';
+   console.error('Study OS timer module failed to load:',error);
+  });
+ }
 }
 
 // V53 Review Hub: a single source of truth, grouped by subject > book > chapter.
-let reviewUIV53={period:'due',subject:'all',book:'all',chapter:'all',search:'',causes:[]};
-const REVIEW_CAUSES_V53=[
-  {id:'wrong',label:'غلط',tag:'غلط'},
-  {id:'blank',label:'نزده',tag:'نزده'},
-  {id:'important',label:'مهم',tag:'مهم'},
-  {id:'marked',label:'علامت‌دار',tag:'علامت‌دار'}
-];
-function reviewItems(){
-  const db=getExamDB(),items=[],counted=new Set();
+function reviewItems(testCenterDB){
+  const db=testCenterDB||getTestCenterDBSnapshotV164(),items=[],counted=new Set();
   for(const row of db.dailyTestLog||[])if(Array.isArray(row.keys))for(const key of row.keys)counted.add(String(key));
   const subjects=Array.isArray(db.subjects)?db.subjects:[];
   const subjectNames=new Map(),subjectIdsByName=new Map();
@@ -738,7 +695,7 @@ function reviewItems(){
   return items.sort((a,b)=>a.dueDate.localeCompare(b.dueDate)||a.subject.localeCompare(b.subject,'fa')||a.book.localeCompare(b.book,'fa')||a.chapter.localeCompare(b.chapter,'fa')||Number(a.question)-Number(b.question));
 }
 function countDueReviewItemsV61(){
- const db=getExamDB(),now=today(),counted=new Set();let count=0;
+ const db=getTestCenterDBSnapshotV164(),now=today(),counted=new Set();let count=0;
  for(const row of Array.isArray(db.dailyTestLog)?db.dailyTestLog:[])if(Array.isArray(row.keys))for(const key of row.keys)counted.add(String(key));
  for(const book of Array.isArray(db.books)?db.books:[])for(const chapter of Array.isArray(book.chapters)?book.chapters:[])for(const exam of Array.isArray(chapter.exams)?chapter.exams:[])for(const question of Array.isArray(exam.questions)?exam.questions:[]){
   const key=`${exam.id}:${question.n}`;
@@ -772,30 +729,6 @@ function rateReviewQuestionV53(key,rating){
   data.reviewSchedule[key]={...(old||{}),step:nextStep,intervalDays:interval,lastRating:rating,lastReviewedAt:new Date().toISOString(),dueDate:addDays(today(),interval)};
   data.reviewed[key]=new Date().toISOString();save();renderReview();
 }
-function reviewGroupsV53(items){
-  const subjects=new Map();
-  for(const item of items){
-    if(!subjects.has(item.subjectId))subjects.set(item.subjectId,{id:item.subjectId,name:item.subject,books:new Map(),items:[]});
-    const subject=subjects.get(item.subjectId);subject.items.push(item);
-    if(!subject.books.has(item.bookId))subject.books.set(item.bookId,{id:item.bookId,name:item.book,chapters:new Map(),items:[]});
-    const book=subject.books.get(item.bookId);book.items.push(item);
-    if(!book.chapters.has(item.chapterId))book.chapters.set(item.chapterId,{id:item.chapterId,name:item.chapter,items:[]});
-    book.chapters.get(item.chapterId).items.push(item);
-  }
-  return [...subjects.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa')).map(subject=>({...subject,books:[...subject.books.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa')).map(book=>({...book,chapters:[...book.chapters.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa'))}))}));
-}
-function reviewItemCardV53(x){
-  const due=x.dueDate<=today(),late=x.dueDate<today();
-  const dueLabel=late?`معوق · ${dateLabel(x.dueDate)}`:due?'مرور امروز':`نوبت بعد · ${dateLabel(x.dueDate)}`;
-  const tags=x.tags.map(t=>`<span class="review-tag-v53 ${t==='غلط'?'wrong':t==='نزده'?'blank':t==='مهم'?'important':'marked'}">${$safe(t)}</span>`).join('');
-  const next=`${x.step?`مرحله ${fa(x.step)}`:'اولین مرور'}${x.intervalDays?` · فاصله ${fa(x.intervalDays)} روز`:''}`;
-  return `<article class="review-question-v53 ${due?'is-due':''}">
-    <div class="review-q-index"><b>${fa(x.question)}</b><small>سؤال</small></div>
-    <div class="review-q-info"><div class="review-tag-row-v53">${tags}</div><b>${$safe(x.exam)}</b><small>${$safe(x.book)} · ${$safe(x.chapter)}</small><span class="review-due-v53 ${late?'late':''}">${dueLabel} <i>·</i> ${next}</span></div>
-    <div class="review-q-actions">${x.external?`<span class="review-scheduled-note">منبع: ${$safe(x.source||x.exam)}</span>`:`<button class="os-btn subtle" data-open-review="${$safe(x.examId)}" data-review-question="${$safe(x.question)}" title="باز کردن همین سؤال">بازکردن سؤال </button>`}
-    ${due?`<div class="review-ratings-v53"><button class="rate-hard" data-rate-review="hard" data-review-key="${$safe(x.key)}" title="سخت بود؛ فردا دوباره مرور شود">سخت بود</button><button class="rate-good" data-rate-review="good" data-review-key="${$safe(x.key)}" title="یادم بود؛ فاصلهٔ معمولی">یادم بود</button><button class="rate-easy" data-rate-review="easy" data-review-key="${$safe(x.key)}" title="آسان بود؛ فاصلهٔ بیشتر">آسان بود</button></div>`:`<span class="review-scheduled-note">${x.lastReviewedAt?'آخرین مرور ثبت شده':'زمان‌بندی شده'}</span>`}</div>
-  </article>`;
-}
 function scheduleReviewSetV53(rows){
   const candidates=rows.filter(x=>x.dueDate<=today());
   if(!candidates.length){alert('در این فهرست، سؤالِ رسیده برای مرور وجود ندارد.');return}
@@ -814,153 +747,25 @@ function scheduleReviewSetV53(rows){
   list.push({id:makeId(),title:`مرور ${name} · ${fa(keys.length)} سؤال`,kind:'review',subject,start,minutes:mins,done:false,actualSeconds:0,createdAt:new Date().toISOString(),reviewKeys:keys});
   save();setTab('planner');
 }
-let reviewVisibleLimitV60=120;
 function renderReview(){
-  const all=reviewItems(),now=today(),due=all.filter(x=>x.dueDate<=now),overdue=all.filter(x=>x.dueDate<now),nextWeek=all.filter(x=>x.dueDate>now&&x.dueDate<=addDays(now,7)),reviewed=all.filter(x=>!!x.lastReviewedAt);
-  const db=getExamDB(),subjects=Array.isArray(db.subjects)?db.subjects:[],books=Array.isArray(db.books)?db.books:[];
-  const selectedSubject=reviewUIV53.subject,selectedBook=reviewUIV53.book;
-  const subjectMap=new Map(subjects.filter(s=>s&&s.id!=null).map(s=>[String(s.id),{id:String(s.id),name:s.name||'درس'}]));
-  all.forEach(item=>{if(!subjectMap.has(String(item.subjectId)))subjectMap.set(String(item.subjectId),{id:String(item.subjectId),name:item.subject||'درس'})});
-  const subjectOptions=[...subjectMap.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa'));
-  const bookMap=new Map(books.filter(b=>selectedSubject==='all'||String(b.subject||'')===selectedSubject).map(b=>[String(b.id||b.name||''),{id:String(b.id||b.name||''),name:b.name||'منبع'}]));
-  all.filter(item=>selectedSubject==='all'||String(item.subjectId)===selectedSubject).forEach(item=>{if(!bookMap.has(String(item.bookId)))bookMap.set(String(item.bookId),{id:String(item.bookId),name:item.book||'منبع'})});
-  const bookOptions=[...bookMap.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa'));
-  let selectedBookRecord=books.find(b=>String(b.id||b.name||'')===selectedBook);
-  if(selectedBook!=='all'&&!bookOptions.some(x=>x.id===selectedBook)){reviewUIV53.book='all';reviewUIV53.chapter='all';}
-  selectedBookRecord=books.find(b=>String(b.id||b.name||'')===reviewUIV53.book);
-  const chapterMap=new Map((selectedBookRecord?.chapters||[]).map(c=>[String(c.id||c.name||''),{id:String(c.id||c.name||''),name:c.name||'فصل'}]));
-  all.filter(item=>(reviewUIV53.book==='all'||String(item.bookId)===reviewUIV53.book)&&(reviewUIV53.subject==='all'||String(item.subjectId)===reviewUIV53.subject)).forEach(item=>{if(!chapterMap.has(String(item.chapterId)))chapterMap.set(String(item.chapterId),{id:String(item.chapterId),name:item.chapter||'فصل'})});
-  const chapterOptions=[...chapterMap.values()].sort((a,b)=>a.name.localeCompare(b.name,'fa'));
-  if(reviewUIV53.chapter!=='all'&&!chapterOptions.some(x=>x.id===reviewUIV53.chapter))reviewUIV53.chapter='all';
-  const dueText=fa(due.length);
-  panel.innerHTML=`
-  <div class="review-hero-v53"><div class="review-hero-copy"><span class="review-overline-v53">مرور هوشمند · پیوند با آزمون‌ها</span><h2>مرور؛ از ضعف تا تسلط</h2><p>سؤال‌های مهم، علامت‌دار، غلط و نزده؛ مرتب‌شده بر اساس درس، منبع و فصل.</p><div class="review-hero-actions"><button class="os-btn primary" data-review-focus-due>شروع از مرورهای رسیده <b>${dueText}</b></button><button class="os-btn subtle" data-review-reset>پاک‌کردن فیلترها</button></div></div><div class="review-hero-orbit"><div><strong>${dueText}</strong><small>برای مرور</small></div><i>✧</i></div></div>
-  <div class="review-stat-grid-v53">
-    <div class="review-stat-v53"><span>سؤال‌های رسیده</span><b>${fa(due.length)}</b><small>امروز یا عقب‌افتاده</small></div>
-    <div class="review-stat-v53"><span>عقب‌افتاده</span><b>${fa(overdue.length)}</b><small>نیازمند توجه زودتر</small></div>
-    <div class="review-stat-v53"><span>در ۷ روز آینده</span><b>${fa(nextWeek.length)}</b><small>مرورهای زمان‌بندی‌شده</small></div>
-    <div class="review-stat-v53"><span>قبلاً مرورشده</span><b>${fa(reviewed.length)}</b><small>دارای سابقهٔ مرور</small></div>
-  </div>
-  <section class="os-card review-controls-v53">
-    <div class="section-head"><h3>پیدا کردن دقیق سؤال‌ها</h3><small>فیلترها با هم کار می‌کنند</small></div>
-    <div class="review-select-grid-v53">
-      <div class="control"><label for="reviewSubjectV53">درس</label><select id="reviewSubjectV53"><option value="all">همهٔ درس‌ها</option>${subjectOptions.map(x=>`<option value="${$safe(x.id)}" ${reviewUIV53.subject===x.id?'selected':''}>${$safe(x.name)}</option>`).join('')}</select></div>
-      <div class="control"><label for="reviewBookV53">کتاب / منبع</label><select id="reviewBookV53"><option value="all">همهٔ منابع</option>${bookOptions.map(x=>`<option value="${$safe(x.id)}" ${reviewUIV53.book===x.id?'selected':''}>${$safe(x.name)}</option>`).join('')}</select></div>
-      <div class="control"><label for="reviewChapterV53">فصل</label><select id="reviewChapterV53"><option value="all">همهٔ فصل‌ها</option>${chapterOptions.map(x=>`<option value="${$safe(x.id)}" ${reviewUIV53.chapter===x.id?'selected':''}>${$safe(x.name)}</option>`).join('')}</select></div>
-      <div class="control review-search-v53"><label for="reviewSearchV53">جست‌وجو</label><input id="reviewSearchV53" type="search" value="${$safe(reviewUIV53.search)}" placeholder="نام آزمون، فصل یا شماره سؤال…"></div>
-    </div>
-    <div class="review-subfilters-v53"><div class="review-period-tabs-v53">${[['due','رسیده',due.length],['upcoming','آینده',all.filter(x=>x.dueDate>now).length],['all','همه',all.length],['reviewed','مرورشده',reviewed.length]].map(([id,label,n])=>`<button class="quick-chip ${reviewUIV53.period===id?'active':''}" data-review-period="${id}">${label} <b>${fa(n)}</b></button>`).join('')}</div>
-    <div class="review-cause-tabs-v53">${REVIEW_CAUSES_V53.map(c=>{const n=all.filter(x=>x.tags.includes(c.tag)).length;return `<button class="quick-chip ${reviewUIV53.causes.includes(c.id)?'active':''}" data-review-cause="${c.id}" ${n?'':'disabled'}>${c.label} <small>${fa(n)}</small></button>`}).join('')}</div></div>
-  </section>
-  <div class="review-results-head-v53"><div><b id="reviewResultsCountV53"></b><small>مرتب‌شده بر اساس درس، منبع و فصل</small></div><button class="os-btn subtle" id="reviewPlanV53" data-review-plan>＋ برنامه‌ریزی مرورهای این فهرست</button></div>
-  <div id="reviewResultsV53" class="review-groups-v53"></div>`;
-
-  const $r=id=>$(id);
-  const setState=(key,value)=>{reviewUIV53[key]=value;reviewVisibleLimitV60=120;renderReview()};
-  $r('reviewSubjectV53').onchange=e=>{reviewUIV53.subject=e.target.value;reviewUIV53.book='all';reviewUIV53.chapter='all';reviewVisibleLimitV60=120;renderReview()};
-  $r('reviewBookV53').onchange=e=>{reviewUIV53.book=e.target.value;reviewUIV53.chapter='all';reviewVisibleLimitV60=120;renderReview()};
-  $r('reviewChapterV53').onchange=e=>setState('chapter',e.target.value);
-  $r('reviewSearchV53').oninput=e=>{reviewUIV53.search=e.target.value;reviewVisibleLimitV60=120;drawReviewResultsV53(all)};
-  panel.querySelectorAll('[data-review-period]').forEach(b=>b.onclick=()=>setState('period',b.dataset.reviewPeriod));
-  panel.querySelectorAll('[data-review-cause]').forEach(b=>b.onclick=()=>{const id=b.dataset.reviewCause;reviewUIV53.causes=reviewUIV53.causes.includes(id)?reviewUIV53.causes.filter(x=>x!==id):[...reviewUIV53.causes,id];reviewVisibleLimitV60=120;drawReviewResultsV53(all);panel.querySelectorAll('[data-review-cause]').forEach(x=>x.classList.toggle('active',reviewUIV53.causes.includes(x.dataset.reviewCause))) });
-  panel.querySelector('[data-review-reset]').onclick=()=>{reviewUIV53={period:'due',subject:'all',book:'all',chapter:'all',search:'',causes:[]};reviewVisibleLimitV60=120;renderReview()};
-  panel.querySelector('[data-review-focus-due]').onclick=()=>{reviewVisibleLimitV60=120;reviewUIV53.period='due';reviewUIV53.search='';reviewUIV53.causes=[];reviewUIV53.subject='all';reviewUIV53.book='all';reviewUIV53.chapter='all';renderReview()};
-  $r('reviewPlanV53').onclick=()=>scheduleReviewSetV53(getVisibleReviewItemsV53(all));
-  drawReviewResultsV53(all);
-  updateReviewNavBadgeV53(all);
-}
-function getVisibleReviewItemsV53(all){
-  const s=reviewUIV53,now=today(),query=String(s.search||'').trim().toLocaleLowerCase('fa');
-  return all.filter(x=>{
-    if(s.period==='due'&&x.dueDate>now)return false;
-    if(s.period==='upcoming'&&x.dueDate<=now)return false;
-    if(s.period==='reviewed'&&!x.lastReviewedAt)return false;
-    if(s.subject!=='all'&&x.subjectId!==s.subject)return false;
-    if(s.book!=='all'&&x.bookId!==s.book)return false;
-    if(s.chapter!=='all'&&x.chapterId!==s.chapter)return false;
-    if(s.causes.length&&!s.causes.some(c=>c==='wrong'?x.isWrong:c==='blank'?x.isBlank:c==='important'?x.isImportant:x.isMarked))return false;
-    if(query){const hay=[x.subject,x.book,x.chapter,x.exam,x.question,...x.tags].join(' ').toLocaleLowerCase('fa');if(!hay.includes(query))return false;}
-    return true;
+ if(activeTab!=='review')return;
+ const appShell=window.StudyOSAppShellV148;
+ const current=appShell?.getCurrentModule?.();
+ if(appShell?.navigate&&current?.id!=='review'){appShell.navigate('review',{source:'study-core-review'});return;}
+ const module=window.StudyOSReviewModuleV172||window.StudyOSReviewModuleV154;
+ if(module&&typeof module.render==='function'){module.render();return;}
+ if(panel)panel.innerHTML='<section class="os-card" role="status" aria-live="polite"><div class="muted">در حال بارگذاری بخش مرور…</div></section>';
+ const load=appShell?.loadModule?.('review');
+ if(load&&typeof load.then==='function'){
+  load.then(()=>{if(activeTab==='review'&&appShell.getCurrentModule?.()?.id==='review')(window.StudyOSReviewModuleV172||window.StudyOSReviewModuleV154)?.render?.();}).catch(error=>{
+   if(activeTab==='review'&&panel)panel.innerHTML='<section class="os-card" role="alert"><b>بخش مرور بارگذاری نشد.</b><p class="muted">اتصال را بررسی کن و دوباره وارد این بخش شو.</p></section>';
+   console.error('Study OS Review module failed to load:',error);
   });
-}
-function drawReviewResultsV53(all){
-  const results=$('reviewResultsV53');if(!results)return;
-  const rows=getVisibleReviewItemsV53(all),dueRows=rows.filter(x=>x.dueDate<=today());
-  const visibleLimit=Math.max(1,Number(reviewVisibleLimitV60)||120),visibleRows=rows.slice(0,visibleLimit);
-  $('reviewResultsCountV53').textContent=rows.length>visibleRows.length?`${fa(rows.length)} سؤال پیدا شد · نمایش ${fa(visibleRows.length)} مورد`:`${fa(rows.length)} سؤال پیدا شد`;
-  const plan=$('reviewPlanV53');if(plan){plan.disabled=!dueRows.length;plan.title=dueRows.length?`برنامه‌ریزی ${fa(dueRows.length)} سؤال رسیده`:'در این فهرست مرور رسیده‌ای وجود ندارد';plan.innerHTML=`＋ برنامه‌ریزی ${fa(dueRows.length)} مرور`}
-  if(!rows.length){results.innerHTML=`<div class="review-empty-v53"><span>✧</span><b>${all.length?'با این فیلترها سؤالی پیدا نشد':'هنوز سؤالی به صف مرور اضافه نشده'}</b><small>${all.length?'فیلترها را کمی بازتر کن یا عبارت جست‌وجو را تغییر بده.':'در پاسخ‌برگ، سؤال‌ها را مهم یا علامت‌دار کن؛ برای ثبت غلط و نزده هم کلید پاسخ آزمون را اعمال کن.'}</small><button class="os-btn subtle" data-review-reset-inline>نمایش همهٔ مرورها</button></div>`;results.querySelector('[data-review-reset-inline]').onclick=()=>{reviewUIV53={period:'all',subject:'all',book:'all',chapter:'all',search:'',causes:[]};reviewVisibleLimitV60=120;renderReview()};return;}
-  const groups=reviewGroupsV53(visibleRows);
-  results.innerHTML=groups.map(subject=>{
-    const subjectDue=subject.items.filter(x=>x.dueDate<=today()).length;
-    return `<details class="review-subject-v53" open><summary><span class="review-tree-mark">◈</span><span class="review-tree-name">${$safe(subject.name)}</span><span class="review-tree-count">${fa(subject.items.length)} سؤال در این نمایش</span><span class="review-tree-due">${subjectDue?`${fa(subjectDue)} رسیده`: 'بدون مرور فوری'}</span></summary><div class="review-books-v53">${subject.books.map(book=>{
-      const bookDue=book.items.filter(x=>x.dueDate<=today()).length;
-      const bookOpen=reviewUIV53.book===book.id||(reviewUIV53.subject!=='all'&&subject.books.length===1);
-      return `<details class="review-book-v53" ${bookOpen?'open':''}><summary><span class="review-book-icon">▤</span><b>${$safe(book.name)}</b><small>${fa(book.items.length)} سؤال در این نمایش · ${fa(bookDue)} رسیده</small></summary><div class="review-chapters-v53">${book.chapters.map(ch=>{
-        const chDue=ch.items.filter(x=>x.dueDate<=today()).length;
-        const chWrong=ch.items.filter(x=>x.isWrong).length;
-        const chDone=ch.items.filter(x=>x.lastReviewedAt).length;
-        const chOpen=reviewUIV53.chapter===ch.id||(reviewUIV53.book!=='all'&&book.chapters.length===1);
-        return `<details class="review-chapter-v53" ${chOpen?'open':''}><summary><span>${$safe(ch.name)}</span><small>${fa(ch.items.length)} سؤال در این نمایش</small><i>${chWrong?`غلط ${fa(chWrong)}`:' '} ${chDue?`· ${fa(chDue)} رسیده`:''}</i><em>${fa(chDone)}/${fa(ch.items.length)} مرورشده</em></summary><div class="review-chapter-items-v53">${ch.items.map(reviewItemCardV53).join('')}</div></details>`;
-      }).join('')}</div></details>`;
-    }).join('')}</div></details>`;
-  }).join('')+(rows.length>visibleRows.length?`<div class="review-more-wrap-v60"><button type="button" class="os-btn subtle" data-review-show-more>نمایش ${fa(Math.min(120,rows.length-visibleRows.length))} سؤال دیگر · ${fa(visibleRows.length)} از ${fa(rows.length)}</button></div>`:'');
-  results.querySelectorAll('[data-open-review]').forEach(b=>b.onclick=()=>{
-    const id=b.dataset.openReview,question=Number(b.dataset.reviewQuestion);
-    $('studyOS').style.display='none';window.dispatchEvent(new CustomEvent('pasokh-open-exam',{detail:{id,question}}));
-  });
-  results.querySelectorAll('[data-rate-review]').forEach(b=>b.onclick=()=>rateReviewQuestionV53(b.dataset.reviewKey,b.dataset.rateReview));
-  const more=results.querySelector('[data-review-show-more]');if(more)more.onclick=()=>{reviewVisibleLimitV60+=120;drawReviewResultsV53(all)};
+ }
 }
 
 
-// V56: compact task filters. They only hide/show rows; no task data is changed.
-let taskFilterV56='all';
-const renderTasksBaseV56=renderTasks;
-renderTasks=function(){
-  renderTasksBaseV56();
-  const list=$('taskV51List');
-  if(!list)return;
-  const rows=[...list.querySelectorAll('.task-v51-row')];
-  if(!rows.length)return;
-  const counts={all:rows.length,open:0,done:0,high:0};
-  rows.forEach(row=>{
-    const isDone=row.classList.contains('is-done');
-    const isHigh=!!row.querySelector('.priority-dot.high');
-    if(isDone)counts.done++;else counts.open++;
-    if(isHigh)counts.high++;
-  });
-  const filterBar=`<div class="task-filter-v56" role="group" aria-label="فیلتر کارها">
-    <button type="button" class="quick-chip ${taskFilterV56==='all'?'active':''}" data-task-filter-v56="all" aria-pressed="${taskFilterV56==='all'}">همه <b>${fa(counts.all)}</b></button>
-    <button type="button" class="quick-chip ${taskFilterV56==='open'?'active':''}" data-task-filter-v56="open" aria-pressed="${taskFilterV56==='open'}">باقی‌مانده <b>${fa(counts.open)}</b></button>
-    <button type="button" class="quick-chip ${taskFilterV56==='done'?'active':''}" data-task-filter-v56="done" aria-pressed="${taskFilterV56==='done'}">انجام‌شده <b>${fa(counts.done)}</b></button>
-    <button type="button" class="quick-chip ${taskFilterV56==='high'?'active':''}" data-task-filter-v56="high" aria-pressed="${taskFilterV56==='high'}">مهم <b>${fa(counts.high)}</b></button>
-    <small class="task-filter-count-v56" aria-live="polite"></small>
-  </div>`;
-  list.insertAdjacentHTML('beforebegin',filterBar);
-  const applyFilter=()=>{
-    let visible=0;
-    rows.forEach(row=>{
-      const done=row.classList.contains('is-done');
-      const high=!!row.querySelector('.priority-dot.high');
-      const show=taskFilterV56==='all'||(taskFilterV56==='open'&&!done)||(taskFilterV56==='done'&&done)||(taskFilterV56==='high'&&high);
-      row.classList.toggle('hidden',!show);
-      if(show)visible++;
-    });
-    panel.querySelectorAll('[data-task-filter-v56]').forEach(button=>{
-      const active=button.dataset.taskFilterV56===taskFilterV56;
-      button.classList.toggle('active',active);
-      button.setAttribute('aria-pressed',String(active));
-    });
-    const count=panel.querySelector('.task-filter-count-v56');
-    if(count)count.textContent=`نمایش ${fa(visible)} از ${fa(rows.length)} کار`;
-  };
-  panel.querySelectorAll('[data-task-filter-v56]').forEach(button=>button.onclick=()=>{
-    taskFilterV56=button.dataset.taskFilterV56;
-    applyFilter();
-  });
-  applyFilter();
-};
+// v158: Task rendering and its view-only filters are owned by tasks-module-v158.js.
 
 // V56: quick expand/collapse for the existing subject → book → chapter review tree.
 const renderReviewBaseV56=renderReview;
@@ -1297,9 +1102,675 @@ document.addEventListener('focusout',()=>{if(cloudStudyRefreshQueuedV89)requestA
 
 
 
-window.StudyOSV93={
+const legacyStudyApi=window.StudyOSV93={
  get data(){return data},save,setTab,render,getExamDB,getSubjects,makeId,fa,fmt,dateFull,today,addDays,plansFor,planFind,startStopwatch,
+ getTestCenterMetadataSnapshot(){return {reviewSchedule:cloneStudyServiceValue(data.reviewSchedule||{}),reviewed:cloneStudyServiceValue(data.reviewed||{}),plans:cloneStudyServiceValue(data.plans||{})}},
+ replaceTestCenterMetadata(value){
+  if(!value||typeof value!=='object'||Array.isArray(value)||Object.keys(value).some(key=>!['reviewSchedule','reviewed','plans'].includes(key)))return false;
+  const nextSchedule=value.reviewSchedule,nextReviewed=value.reviewed,nextPlans=value.plans;if(!nextSchedule||typeof nextSchedule!=='object'||Array.isArray(nextSchedule)||!nextReviewed||typeof nextReviewed!=='object'||Array.isArray(nextReviewed)||!nextPlans||typeof nextPlans!=='object'||Array.isArray(nextPlans))return false;
+  const previousSchedule=data.reviewSchedule,previousReviewed=data.reviewed,previousPlans=data.plans;
+  data.reviewSchedule=cloneStudyServiceValue(nextSchedule);data.reviewed=cloneStudyServiceValue(nextReviewed);data.plans=cloneStudyServiceValue(nextPlans);
+  if(save())return true;data.reviewSchedule=previousSchedule;data.reviewed=previousReviewed;data.plans=previousPlans;return false;
+ },
  get selectedDate(){return selectedDate},setSelectedDate(value){saveSelectedDate(value)},get reportRange(){return getReportRange()},get testRows(){return testRows()},playChime,
- renderTab:null
+ renderTab:null,renderCalendar:(...args)=>renderCalendar(...args)
 };
+// v151: a stable service boundary for independently loaded Study OS modules.
+// The existing v93 API remains available unchanged as a compatibility adapter.
+function cloneStudyServiceValue(value){
+ if(value==null||typeof value!=='object')return value;
+ try{if(typeof structuredClone==='function')return structuredClone(value)}catch(_){}
+ try{return JSON.parse(JSON.stringify(value))}catch(_){return value}
+}
+// v164: the Test Center remains the owner of its storage. Cross-module readers
+// receive a detached snapshot through this single adapter, never the live DB.
+function getTestCenterDBSnapshotV164(){
+ const source=getExamDB();
+ const snapshot=cloneStudyServiceValue(source&&typeof source==='object'&&!Array.isArray(source)?source:{});
+ if(!Array.isArray(snapshot.subjects))snapshot.subjects=[];
+ if(!Array.isArray(snapshot.books))snapshot.books=[];
+ if(!Array.isArray(snapshot.dailyTestLog))snapshot.dailyTestLog=[];
+ return snapshot;
+}
+function findTestCenterExamV164(db,examId){
+ const target=String(examId??'');if(!target)return null;
+ for(const book of Array.isArray(db.books)?db.books:[])for(const chapter of Array.isArray(book?.chapters)?book.chapters:[])for(const exam of Array.isArray(chapter?.exams)?chapter.exams:[]){if(String(exam?.id??'')===target)return {book,chapter,exam};}
+ return null;
+}
+const studyServiceEventPrefix='studyos:study:';
+function invokeTestCenterCommandV165(name,input){
+ const api=window.StudyOSTestCenterCommandsV165;
+ if(!api)return {ok:false,code:'test-center-not-loaded'};
+ if(typeof api[name]!=='function')return {ok:false,code:'unsupported-command'};
+ try{return api[name](cloneStudyServiceValue(input))}catch(error){console.warn('Test Center command failed:',error);return {ok:false,code:'command-failed'}}
+}
+function invokeTestCenterCommandV166(name,input){
+ const api=window.StudyOSTestCenterCommandsV166;
+ if(!api)return {ok:false,code:'test-center-not-loaded'};
+ if(typeof api[name]!=='function')return {ok:false,code:'unsupported-command'};
+ try{return api[name](cloneStudyServiceValue(input))}catch(error){console.warn('Test Center command failed:',error);return {ok:false,code:'command-failed'}}
+}
+const testCenterServiceV164=Object.freeze({
+ version:1,
+ contract:'test-center-read-v1',
+ getSnapshot(){
+  const db=getTestCenterDBSnapshotV164();
+  return {version:1,subjects:db.subjects,books:db.books,dailyRows:db.dailyTestLog};
+ },
+ getDatabase(){return getTestCenterDBSnapshotV164()},
+ getSubjects(){return getTestCenterDBSnapshotV164().subjects.map(item=>({id:item?.id==null?'':String(item.id),name:String(item?.name||'سایر / عمومی')})).filter(item=>item.id)},
+ getBooks(subjectId){
+  const db=getTestCenterDBSnapshotV164(),books=db.books;
+  return books.filter(book=>subjectId==null||String(book?.subject||'other')===String(subjectId));
+ },
+ getExam(examId){
+  const found=findTestCenterExamV164(getTestCenterDBSnapshotV164(),examId);
+  return found?{book:found.book,chapter:found.chapter,exam:found.exam}:null;
+ },
+ getQuestion(examId,questionNo){
+  const found=findTestCenterExamV164(getTestCenterDBSnapshotV164(),examId);if(!found)return null;
+  const number=Number(questionNo);if(!Number.isFinite(number))return null;
+  const question=(Array.isArray(found.exam.questions)?found.exam.questions:[]).find(item=>Number(item?.n)===number);
+  return question?{book:found.book,chapter:found.chapter,exam:{id:found.exam.id,name:found.exam.name,subject:found.exam.subject},question}:null;
+ },
+ getDailyRows(from,to){
+  const rows=getTestCenterDBSnapshotV164().dailyTestLog;
+  const valid=value=>value==null||/^\d{4}-\d{2}-\d{2}$/.test(String(value));
+  if(!valid(from)||!valid(to))return [];
+  return rows.filter(row=>row&&/^\d{4}-\d{2}-\d{2}$/.test(String(row.date||''))&&(from==null||row.date>=String(from))&&(to==null||row.date<=String(to))).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ },
+ subscribe(listener){
+  if(typeof listener!=='function')throw new TypeError('Test Center subscriber must be a function');
+  const handler=event=>{try{listener({source:String(event?.detail?.source||'unknown'),snapshot:testCenterServiceV164.getSnapshot()})}catch(error){console.warn('Test Center subscriber failed:',error)}};
+  window.addEventListener('studyos:test-center:data-changed',handler);
+  return ()=>window.removeEventListener('studyos:test-center:data-changed',handler);
+ },
+ // Commands are delegated to the Test Center owner. They fail closed until its lazy route is loaded.
+ commands:Object.freeze({
+  invoke:invokeTestCenterCommandV165,
+  createSubject(input){return invokeTestCenterCommandV165('createSubject',input)},
+  createBook(input){return invokeTestCenterCommandV165('createBook',input)},
+  createChapter(input){return invokeTestCenterCommandV165('createChapter',input)},
+  createExam(input){return invokeTestCenterCommandV165('createExam',input)},
+  renameExam(input){return invokeTestCenterCommandV165('renameExam',input)},
+ })
+});
+const testCenterServiceV166=Object.freeze({
+ ...testCenterServiceV164,
+ contract:'test-center-command-v2',
+ commands:Object.freeze({
+  invoke:invokeTestCenterCommandV166,
+  createSubject(input){return invokeTestCenterCommandV166('createSubject',input)},
+  createBook(input){return invokeTestCenterCommandV166('createBook',input)},
+  createChapter(input){return invokeTestCenterCommandV166('createChapter',input)},
+  createExam(input){return invokeTestCenterCommandV166('createExam',input)},
+  renameExam(input){return invokeTestCenterCommandV166('renameExam',input)},
+  updateExam(input){return invokeTestCenterCommandV166('updateExam',input)},
+  deleteExam(input){return invokeTestCenterCommandV166('deleteExam',input)},
+  deleteChapter(input){return invokeTestCenterCommandV166('deleteChapter',input)},
+  deleteBook(input){return invokeTestCenterCommandV166('deleteBook',input)},
+  deleteSubject(input){return invokeTestCenterCommandV166('deleteSubject',input)}
+ })
+});
+function invokeTestCenterCommandV167(name,input){
+ const api=window.StudyOSTestCenterCommandsV167;
+ if(!api)return {ok:false,code:'test-center-not-loaded'};
+ if(typeof api[name]!=='function')return {ok:false,code:'unsupported-command'};
+ try{return api[name](cloneStudyServiceValue(input))}catch(error){console.warn('Test Center session command failed:',error);return {ok:false,code:'command-failed'}}
+}
+const testCenterServiceV167=Object.freeze({
+ ...testCenterServiceV166,
+ contract:'test-center-session-command-v3',
+ commands:Object.freeze({
+  ...testCenterServiceV166.commands,
+  invoke:invokeTestCenterCommandV167,
+  setAnswer(input){return invokeTestCenterCommandV167('setAnswer',input)},
+  clearAnswer(input){return invokeTestCenterCommandV167('clearAnswer',input)},
+  setAnswerKey(input){return invokeTestCenterCommandV167('setAnswerKey',input)},
+  setQuestionFlag(input){return invokeTestCenterCommandV167('setQuestionFlag',input)},
+  setQuestionNote(input){return invokeTestCenterCommandV167('setQuestionNote',input)},
+  setExamNotes(input){return invokeTestCenterCommandV167('setExamNotes',input)},
+  toggleDailyMark(input){return invokeTestCenterCommandV167('toggleDailyMark',input)},
+  reconcileDailyMarks(input){return invokeTestCenterCommandV167('reconcileDailyMarks',input)},
+  refreshDailySnapshots(input){return invokeTestCenterCommandV167('refreshDailySnapshots',input)},
+  clearAnswers(input){return invokeTestCenterCommandV167('clearAnswers',input)},
+  clearAnswerKey(input){return invokeTestCenterCommandV167('clearAnswerKey',input)},
+  setResultsApplied(input){return invokeTestCenterCommandV167('setResultsApplied',input)},
+  recordResult(input){return invokeTestCenterCommandV167('recordResult',input)},
+  deleteHistoryEntry(input){return invokeTestCenterCommandV167('deleteHistoryEntry',input)},
+  setSubtest(input){return invokeTestCenterCommandV167('setSubtest',input)},
+  deleteSubtest(input){return invokeTestCenterCommandV167('deleteSubtest',input)},
+  setTimerRemaining(input){return invokeTestCenterCommandV167('setTimerRemaining',input)},
+  adjustTimer(input){return invokeTestCenterCommandV167('adjustTimer',input)}
+ })
+});
+// v156: typed, core-owned mutation commands for the shared Plans/Tasks domain.
+// These commands intentionally keep the existing data model and V58 link rules.
+const PLAN_KIND_KEYS_V156=new Set(['study','test','review','analysis','language','other']);
+const TASK_KIND_KEYS_V156=new Set(['study','test','review','analysis','language','summary','book','other','custom']);
+const TASK_PRIORITY_KEYS_V156=new Set(['normal','high','later']);
+const PLAN_TITLES_V156={study:'مطالعه',test:'تست‌زنی',review:'مرور',analysis:'تحلیل آزمون',language:'زبان'};
+const TASK_TEMPLATES_V156={
+ full:[['study','مطالعه'],['test','تست‌زنی'],['analysis','تحلیل آزمون'],['review','مرور'],['language','زبان انگلیسی']],
+ light:[['study','مطالعه'],['review','مرور'],['language','زبان انگلیسی']],
+ exam:[['test','تست‌زنی'],['analysis','تحلیل آزمون'],['review','مرور']],
+ review:[['review','مرور'],['test','تست کوتاه'],['analysis','بررسی غلط‌ها']]
+};
+function serviceResultV156(ok,code,value){
+ const result={ok:!!ok,code:String(code|| (ok?'ok':'invalid-input'))};
+ if(value!==undefined)result.value=cloneStudyServiceValue(value);
+ return Object.freeze(result);
+}
+function validStudyDateV156(value){
+ const date=String(value||'');
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return false;
+ const parsed=new Date(date+'T12:00:00Z');
+ return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date;
+}
+function findTaskV156(id,date){
+ const key=String(id||'');if(!key)return null;
+ const entries=date?[[String(date),data.tasks[String(date)]||[]]]:Object.entries(data.tasks||{});
+ for(const [day,list] of entries){const item=(Array.isArray(list)?list:[]).find(task=>task&&String(task.id)===key);if(item)return {date:day,item};}
+ return null;
+}
+function restoreStudyDataV156(snapshot){
+ for(const key of Object.keys(data))if(!Object.prototype.hasOwnProperty.call(snapshot,key))delete data[key];
+ for(const [key,value] of Object.entries(snapshot))data[key]=cloneStudyServiceValue(value);
+}
+function mutateStudyDomainV156(domain,action,detail,mutator){
+ const before=cloneStudyServiceValue(data),previousDate=selectedDate;
+ let outcome;
+ try{outcome=mutator();}
+ catch(error){restoreStudyDataV156(before);selectedDate=previousDate;console.error('Study OS '+domain+' command failed:',error);return serviceResultV156(false,'command-error');}
+ if(!outcome||outcome.changed!==true)return serviceResultV156(false,outcome?.code||'no-change',outcome?.value);
+ if(!save()){
+  restoreStudyDataV156(before);selectedDate=previousDate;
+  return serviceResultV156(false,'persistence-failed');
+ }
+ emitStudyCoreEvent(domain+'-changed',{action,...(detail||{})});
+ return serviceResultV156(true,outcome.code||action,outcome.value);
+}
+function normalizePlanInputV156(input,partial=false){
+ if(!input||typeof input!=='object'||Array.isArray(input))return {ok:false};
+ const allowed=new Set(['title','kind','subject','start','timeFlexible','minutes']);
+ if(Object.keys(input).some(key=>!allowed.has(key)))return {ok:false};
+ const next={};
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'kind')){
+  const kind=String(input.kind||'study');if(!PLAN_KIND_KEYS_V156.has(kind))return {ok:false};next.kind=kind;
+ }
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'title')){
+  const title=String(input.title??(PLAN_TITLES_V156[next.kind||'study']||'')).trim();if(!title||title.length>180)return {ok:false};next.title=title;
+ }
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'subject')){
+  const subject=String(input.subject??(getSubjects()[0]||'عمومی')).trim();if(!subject||subject.length>100)return {ok:false};next.subject=subject;
+ }
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'start')){
+  const start=String(input.start||'08:00');if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(start))return {ok:false};next.start=start;
+ }
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'timeFlexible')){if(input.timeFlexible!==undefined&&typeof input.timeFlexible!=='boolean')return {ok:false};next.timeFlexible=input.timeFlexible===true;}
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'minutes')){
+  const minutes=Number(input.minutes??60);if(!Number.isFinite(minutes)||minutes<5||minutes>1440)return {ok:false};next.minutes=Math.round(minutes);
+ }
+ return {ok:true,value:next};
+}
+function normalizeTaskInputV156(input,partial=false){
+ if(!input||typeof input!=='object'||Array.isArray(input))return {ok:false};
+ const allowed=new Set(['title','subject','kind','priority']);
+ if(Object.keys(input).some(key=>!allowed.has(key)))return {ok:false};
+ const next={};
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'title')){const title=String(input.title??'').trim();if(!title||title.length>180)return {ok:false};next.title=title;}
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'subject')){const subject=String(input.subject??(getSubjects()[0]||'عمومی')).trim();if(!subject||subject.length>100)return {ok:false};next.subject=subject;}
+ if(!partial||Object.prototype.hasOwnProperty.call(input,'kind')){const kind=String(input.kind||'custom');if(!TASK_KIND_KEYS_V156.has(kind))return {ok:false};next.kind=kind;}
+ if(Object.prototype.hasOwnProperty.call(input,'priority')){const priority=String(input.priority);if(!TASK_PRIORITY_KEYS_V156.has(priority))return {ok:false};next.priority=priority;}
+ return {ok:true,value:next};
+}
+function movePlanDataV156(id,targetDate,beforeId){
+ const found=planFind(id);if(!found||!validStudyDateV156(targetDate))return null;
+ const fromDate=found.date,toDate=String(targetDate),item=found.item;
+ const source=Array.isArray(data.plans[fromDate])?data.plans[fromDate]:[];
+ const sourceIndex=source.findIndex(entry=>entry.id===item.id);if(sourceIndex<0)return null;
+ const linkedTasks=fromDate===toDate?[]:(Array.isArray(data.tasks[fromDate])?data.tasks[fromDate]:[]).filter(task=>task.planId===id);
+ source.splice(sourceIndex,1);if(!source.length)delete data.plans[fromDate];
+ const destination=plansFor(toDate);
+ if(beforeId){const at=destination.findIndex(entry=>entry.id===beforeId);destination.splice(at<0?destination.length:at,0,item);}else destination.push(item);
+ if(fromDate!==toDate&&linkedTasks.length){data.tasks[fromDate]=(data.tasks[fromDate]||[]).filter(task=>task.planId!==id);if(!data.tasks[fromDate].length)delete data.tasks[fromDate];tasksFor(toDate).push(...linkedTasks);}
+ selectedDate=toDate;data.settings.selectedDate=toDate;
+ return item;
+}
+// v161: Assistant history and requests remain device-local and use the existing authenticated Edge Function.
+const AI_HISTORY_KEY_V161='studyOS_AI_CHAT_DEVICE_V93';
+const AI_FILE_LIMIT_V161=4.5*1024*1024;
+const AI_FILE_TYPES_V161=Object.freeze({
+ pdf:'application/pdf',txt:'text/plain',csv:'text/csv',
+ xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',json:'application/json'
+});
+function assistantStorageV161(){try{return window.localStorage||null}catch(_){return null}}
+function readAssistantHistoryV161(){
+ try{
+  const storage=assistantStorageV161(),parsed=JSON.parse(storage?.getItem(AI_HISTORY_KEY_V161)||'[]');
+  if(!Array.isArray(parsed))return [];
+  return parsed.slice(-80).filter(item=>item&&typeof item==='object').map(item=>({
+   role:item.role==='assistant'?'assistant':'user',text:String(item.text??''),time:String(item.time??''),filename:String(item.filename??'')
+  }));
+ }catch(_){return []}
+}
+function readAssistantLocalJsonV161(key){try{return JSON.parse(assistantStorageV161()?.getItem(key)||'null')}catch(_){return null}}
+function assistantMimeForNameV161(name){const ext=String(name||'').toLowerCase().split('.').pop();return AI_FILE_TYPES_V161[ext]||'application/octet-stream'}
+function assistantFileToBase64V161(file){
+ return file.arrayBuffer().then(buffer=>{
+  const bytes=new Uint8Array(buffer);let binary='';
+  for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));
+  const encode=window.btoa|| (typeof btoa==='function'?btoa:null);
+  if(!encode)throw new Error('رمزگذاری فایل در این مرورگر پشتیبانی نمی‌شود.');
+  return encode(binary);
+ });
+}
+function createAssistantServiceV161(){
+ let history=readAssistantHistoryV161(),busy=false,requestSequence=0,activeController=null;
+ const persist=()=>{try{assistantStorageV161()?.setItem(AI_HISTORY_KEY_V161,JSON.stringify(history.slice(-80)));return true}catch(_){return false}};
+ const append=(item)=>{history.push(item);history=history.slice(-80);persist()};
+ const nowLabel=()=>new Date().toLocaleString('fa-IR');
+ const summary=()=>{
+  try{const build=window.StudyOSV93?.assistantContextV161?.buildPerformanceSummary;return typeof build==='function'?String(build()):'هنوز خلاصهٔ عملکرد در دسترس نیست.'}
+  catch(_){return 'خلاصهٔ عملکرد در دسترس نیست.'}
+ };
+ const result=(ok,code,value)=>serviceResultV156(ok,code,value);
+ return Object.freeze({
+  version:1,historyKey:AI_HISTORY_KEY_V161,historyLimit:80,fileLimitBytes:AI_FILE_LIMIT_V161,
+  getHistorySnapshot(){return cloneStudyServiceValue(history.slice(-80))},
+  getPerformanceSummary:summary,
+  getStatus(){return Object.freeze({busy,historyCount:history.length})},
+  clearHistory(){
+   requestSequence++;try{activeController?.abort?.()}catch(_){}activeController=null;busy=false;history=[];
+   try{const storage=assistantStorageV161();if(!storage)return result(false,'storage-unavailable');storage.removeItem(AI_HISTORY_KEY_V161);return result(true,'cleared',{count:0})}
+   catch(_){return result(false,'storage-failed')}
+  },
+  async sendMessage(input={}){
+   if(busy)return result(false,'busy');
+   if(!input||typeof input!=='object'||Array.isArray(input))return result(false,'invalid-input');
+   const message=String(input.message??'').trim(),file=input.file||null;
+   if(!message&&!file)return result(false,'message-required');
+   if(input.consent!==true)return result(false,'consent-required');
+   if(input.guardianApproval!==true)return result(false,'guardian-required');
+   if(file&&input.identifiersRemoved!==true)return result(false,'redaction-required');
+   let fileName='',fileMime='';
+   if(file){
+    fileName=String(file.name||'');const ext=fileName.toLowerCase().split('.').pop()||'';fileMime=String(file.type||assistantMimeForNameV161(fileName));
+    if(!Object.prototype.hasOwnProperty.call(AI_FILE_TYPES_V161,ext)||typeof file.arrayBuffer!=='function')return result(false,'unsupported-file');
+    const fileSize=Number(file.size);if(!Number.isFinite(fileSize)||fileSize<0)return result(false,'invalid-file-size');if(fileSize>AI_FILE_LIMIT_V161)return result(false,'file-too-large');
+    const expected=AI_FILE_TYPES_V161[ext];if(fileMime!==expected&&!(ext==='csv'&&fileMime==='application/vnd.ms-excel'))return result(false,'file-type-mismatch');
+   }
+   const savedConfig=readAssistantLocalJsonV161('studyOSCloudConfigV79'),session=readAssistantLocalJsonV161('studyOSCloudSessionV79');
+   const baseUrl=String(savedConfig?.url||'').trim(),publicKey=String(savedConfig?.key||'').trim(),accessToken=String(session?.access_token||'').trim();
+   if(!baseUrl||!publicKey||!accessToken)return result(false,'authentication-required');
+   let endpoint='';
+   try{
+    const parsed=new URL(baseUrl);const localHost=['localhost','127.0.0.1','[::1]'].includes(parsed.hostname);
+    if(parsed.protocol!=='https:'&&!(localHost&&parsed.protocol==='http:'))return result(false,'invalid-endpoint');
+    endpoint=parsed.href.replace(/\/$/,'')+'/functions/v1/study-ai';
+   }catch(_){return result(false,'invalid-endpoint')}
+   const studentContext=summary();
+   const userText=message||'این فایل را بررسی کن و گزارش دقیق عملکرد آموزشی ارائه بده.\n'+studentContext;
+   if(userText.length>12000)return result(false,'message-too-long');
+   busy=true;const sequence=++requestSequence;
+   const userMessage={role:'user',text:userText,time:nowLabel(),filename:fileName};append(userMessage);
+   try{
+    let attachment=null;
+    if(file){const safeRemoteName='report.'+fileName.toLowerCase().split('.').pop();attachment={filename:safeRemoteName,mimeType:fileMime,base64:await assistantFileToBase64V161(file)};}
+    if(sequence!==requestSequence)return result(false,'cancelled');
+    const priorHistory=history.slice(-13,-1).map(item=>({role:item.role==='assistant'?'assistant':'user',content:item.text}));
+    const controller=typeof window.AbortController==='function'?new window.AbortController():null;activeController=controller;
+    const request=window.fetch|| (typeof fetch==='function'?fetch:null);
+    if(typeof request!=='function')throw new Error('درخواست شبکه در این مرورگر در دسترس نیست.');
+    const response=await request(endpoint,{
+     method:'POST',headers:{'Content-Type':'application/json','apikey':publicKey,'Authorization':'Bearer '+accessToken},
+     body:JSON.stringify({action:'chat',message:userText,history:priorHistory,file:attachment,studentContext,guardianApproval:true,fileIdentifiersRemoved:file?true:false}),
+     ...(controller?{signal:controller.signal}:{})
+    });
+    const payload=await response.json().catch(()=>({}));
+    if(sequence!==requestSequence)return result(false,'cancelled');
+    if(!response.ok)throw new Error(payload.error||'خطای سرور ('+response.status+')');
+    const answer=String(payload.text||'پاسخی دریافت نشد.');append({role:'assistant',text:answer,time:nowLabel()});
+    return result(true,'sent',{text:answer,quota:payload.quota||null});
+   }catch(error){
+    if(sequence!==requestSequence)return result(false,'cancelled');
+    const detail=String(error?.message||'خطای ناشناخته');
+    append({role:'assistant',text:'اتصال کامل نشد: '+detail+'\n\nمطمئن شو Edge Function نسخهٔ study-ai روی Supabase منتشر و کلید OPENAI_API_KEY در Secrets تنظیم شده است.',time:nowLabel()});
+    return result(false,'request-failed',{message:detail});
+   }finally{
+    if(sequence===requestSequence){busy=false;activeController=null;}
+   }
+  }
+ });
+}
+const assistantServiceV161=createAssistantServiceV161();
+// v160: Calendar commands are core-owned; the route module receives snapshots and validated operations only.
+function calendarDateToolsV160(){return window.StudyOSV93?.calendarDateTools||null;}
+function normalizeCalendarEventV160(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))return {ok:false};
+ const allowed=new Set(['title','date','note','reminderDays']);
+ if(Object.keys(input).some(key=>!allowed.has(key)))return {ok:false};
+ const title=String(input.title??'').trim(),date=String(input.date||''),note=String(input.note??'').trim(),reminderDays=Number(input.reminderDays??1);
+ if(!title||title.length>180||!validStudyDateV156(date)||note.length>4000||!Number.isInteger(reminderDays)||reminderDays<0||reminderDays>30)return {ok:false};
+ const tools=calendarDateToolsV160();if(!tools||typeof tools.jalaliParts!=='function'||typeof tools.jalaliKey!=='function')return {ok:false,code:'date-tools-unavailable'};
+ let jalaliDate='';try{const [y,m,d]=date.split('-').map(Number);jalaliDate=tools.jalaliKey(tools.jalaliParts(new Date(y,m-1,d,12)));}catch(_){return {ok:false};}
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(jalaliDate))return {ok:false};
+ return {ok:true,value:{title,date,jalaliDate,note,reminderDays}};
+}
+function normalizeCalendarClassV160(input){
+ if(!input||typeof input!=='object'||Array.isArray(input))return {ok:false};
+ const allowed=new Set(['title','subject','weekday','time','color']);if(Object.keys(input).some(key=>!allowed.has(key)))return {ok:false};
+ const title=String(input.title??'').trim(),subject=String(input.subject??'').trim(),weekday=Number(input.weekday),time=String(input.time||''),color=String(input.color||'#79b9ef');
+ if(!title||title.length>180||subject.length>120||!Number.isInteger(weekday)||weekday<0||weekday>6||(time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))||!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color))return {ok:false};
+ return {ok:true,value:{title,subject,weekday,time,color}};
+}
+const studyServicesV151=Object.freeze({
+ version:1,
+ contract:'study-services-v1',
+ state:Object.freeze({
+  getLiveData(){return data},
+  getSnapshot(){return cloneStudyServiceValue(data)},
+  getSelectedDate(){return selectedDate}
+ }),
+ dates:Object.freeze({
+  today,
+  addDays,
+  dateFull,
+  dateLabel,
+  setSelectedDate(value){saveSelectedDate(value);return selectedDate}
+ }),
+ testCenter:testCenterServiceV164,
+ catalog:Object.freeze({
+  getExamDB(){return testCenterServiceV164.getDatabase()},
+  getSubjects(){return getSubjects().slice()},
+  getPlannerSubject(){return data.settings.plannerSubject||getSubjects()[0]||''},
+  getTaskSubject(){return data.settings.taskSubject||getSubjects()[0]||''},
+  setTaskSubject(value){
+   const subject=String(value??'').trim();
+   if(!subject||subject.length>100||!getSubjects().includes(subject))return serviceResultV156(false,'invalid-subject');
+   return mutateStudyDomainV156('settings','task-subject-changed',{subject},()=>{
+    if(data.settings.taskSubject===subject)return {changed:false,code:'no-change'};
+    data.settings.taskSubject=subject;return {changed:true,code:'updated',value:subject};
+   });
+  }
+ }),
+ plans:Object.freeze({
+  forDate(date){const key=date||selectedDate;return cloneStudyServiceValue(Array.isArray(data.plans[key])?data.plans[key]:[])},
+  find(id){return cloneStudyServiceValue(planFind(id))},
+  create(input){
+   const date=String(input?.date||selectedDate);if(!validStudyDateV156(date))return serviceResultV156(false,'invalid-date');
+   const planInput={...input};delete planInput.date;const normalized=normalizePlanInputV156(planInput,false);if(!normalized.ok)return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('plans','created',{date},()=>{
+    const item={id:makeId(),...normalized.value,done:false,actualSeconds:0,createdAt:new Date().toISOString()};
+    plansFor(date).push(item);setPlanTaskStateV58(item.id,false,{source:'manual'});
+    return {changed:true,code:'created',value:item};
+   });
+  },
+  update(id,patch){
+   const found=planFind(id);if(!found)return serviceResultV156(false,'not-found');
+   const normalized=normalizePlanInputV156(patch,true);if(!normalized.ok||!Object.keys(normalized.value).length)return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('plans','updated',{id:String(id),date:found.date},()=>{
+    Object.assign(found.item,normalized.value);
+    const mirror=tasksFor(found.date).find(task=>task.planId===String(id));
+    if(mirror){mirror.title=found.item.title;mirror.subject=found.item.subject;mirror.kind=found.item.kind;}
+    return {changed:true,code:'updated',value:found.item};
+   });
+  },
+  remove(id){
+   const found=planFind(id);if(!found)return serviceResultV156(false,'not-found');
+   return mutateStudyDomainV156('plans','deleted',{id:String(id),date:found.date},()=>{
+    data.plans[found.date]=data.plans[found.date].filter(item=>item.id!==String(id));if(!data.plans[found.date].length)delete data.plans[found.date];
+    for(const list of Object.values(data.tasks||{}))for(const task of Array.isArray(list)?list:[])if(task.planId===String(id))delete task.planId;
+    return {changed:true,code:'deleted',value:{id:String(id),date:found.date}};
+   });
+  },
+  setDone(id,done,options={}){
+   if(typeof done!=='boolean')return serviceResultV156(false,'invalid-input');
+   options=options&&typeof options==='object'?options:{};
+   if(options.source!=null&&!['manual','session'].includes(options.source))return serviceResultV156(false,'invalid-input');
+   if(options.at!=null&&!Number.isFinite(Date.parse(options.at)))return serviceResultV156(false,'invalid-input');
+   const found=planFind(id);if(!found)return serviceResultV156(false,'not-found');
+   return mutateStudyDomainV156('plans','completion-changed',{id:String(id),date:found.date,done},()=>{
+    const changed=setPlanTaskStateV58(String(id),done,{source:options.source||'manual',wasDone:!!options.wasDone,at:options.at});
+    return changed?{changed:true,code:'updated',value:planFind(id)?.item}:{changed:false,code:'not-found'};
+   });
+  },
+  // Backward-compatible legacy operation: preserve its original boolean result and UI refresh behavior.
+  move(id,date,beforeId){const exists=!!planFind(id);if(exists)movePlan(id,date,beforeId||null);return exists},
+  // Transactional command for newly isolated modules; unlike legacy move(), this does not render a UI.
+  moveTo(id,date,beforeId){
+   const found=planFind(id);if(!found)return serviceResultV156(false,'not-found');
+   if(!validStudyDateV156(date))return serviceResultV156(false,'invalid-date');
+   return mutateStudyDomainV156('plans','moved',{id:String(id),fromDate:found.date,date:String(date)},()=>{
+    const moved=movePlanDataV156(String(id),String(date),beforeId||null);
+    return moved?{changed:true,code:'moved',value:moved}:{changed:false,code:'not-found'};
+   });
+  },
+  reorder(date,ids){
+   if(!validStudyDateV156(date))return serviceResultV156(false,'invalid-date');if(!Array.isArray(ids))return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('plans','reordered',{date:String(date)},()=>{
+    const list=Array.isArray(data.plans[date])?data.plans[date]:[];if(!list.length)return {changed:false,code:'not-found'};
+    const byId=new Map(list.map(item=>[String(item.id),item])),ordered=[],used=new Set();
+    for(const id of ids){const key=String(id);if(byId.has(key)&&!used.has(key)){ordered.push(byId.get(key));used.add(key);}}
+    for(const item of list)if(!used.has(String(item.id)))ordered.push(item);
+    if(ordered.every((item,index)=>item===list[index]))return {changed:false,code:'no-change'};
+    data.plans[date]=ordered;return {changed:true,code:'reordered',value:ordered};
+   });
+  },
+  copyDate(sourceDate,targetDate){
+   if(!validStudyDateV156(sourceDate)||!validStudyDateV156(targetDate))return serviceResultV156(false,'invalid-date');if(sourceDate===targetDate)return serviceResultV156(false,'same-date');
+   const source=Array.isArray(data.plans[sourceDate])?data.plans[sourceDate]:[];if(!source.length)return serviceResultV156(false,'empty-source');
+   if((data.plans[targetDate]||[]).length)return serviceResultV156(false,'destination-not-empty');
+   return mutateStudyDomainV156('plans','copied',{sourceDate:String(sourceDate),targetDate:String(targetDate)},()=>{
+    const copied=source.map(original=>{const item={...cloneStudyServiceValue(original),id:makeId(),done:false,actualSeconds:0,createdAt:new Date().toISOString(),taskMirrorHidden:false};delete item.completedAt;delete item.doneBySession;delete item.doneBeforeSession;return item;});
+    data.plans[targetDate]=copied;for(const item of copied)setPlanTaskStateV58(item.id,false,{source:'manual'});
+    return {changed:true,code:'copied',value:copied};
+   });
+  },
+  selectDate(value){if(!validStudyDateV156(value))return selectedDate;saveSelectedDate(value);return selectedDate}
+ }),
+ tasks:Object.freeze({
+  forDate(date){const key=date||selectedDate;return cloneStudyServiceValue(Array.isArray(data.tasks[key])?data.tasks[key]:[])},
+  find(id,date){return cloneStudyServiceValue(findTaskV156(id,date))},
+  create(input){
+   const date=String(input?.date||selectedDate);if(!validStudyDateV156(date))return serviceResultV156(false,'invalid-date');
+   if(input?.planId)return serviceResultV156(false,'use-plan-command');
+   const taskInput={...input};delete taskInput.date;const normalized=normalizeTaskInputV156(taskInput,false);if(!normalized.ok)return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('tasks','created',{date},()=>{
+    const item={id:makeId(),...normalized.value,priority:normalized.value.priority||'normal',done:false,createdAt:new Date().toISOString()};tasksFor(date).push(item);
+    return {changed:true,code:'created',value:item};
+   });
+  },
+  update(id,patch,date){
+   const found=findTaskV156(id,date);if(!found)return serviceResultV156(false,'not-found');
+   const normalized=normalizeTaskInputV156(patch,true);if(!normalized.ok||!Object.keys(normalized.value).length)return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('tasks','updated',{id:String(id),date:found.date},()=>{
+    Object.assign(found.item,normalized.value);
+    if(found.item.planId){const plan=planFind(found.item.planId);if(plan){if(normalized.value.title!==undefined)plan.item.title=found.item.title;if(normalized.value.subject!==undefined)plan.item.subject=found.item.subject;if(normalized.value.kind!==undefined)plan.item.kind=found.item.kind;}}
+    return {changed:true,code:'updated',value:found.item};
+   });
+  },
+  remove(id,date){
+   const found=findTaskV156(id,date);if(!found)return serviceResultV156(false,'not-found');
+   return mutateStudyDomainV156('tasks','deleted',{id:String(id),date:found.date},()=>{
+    if(found.item.planId){const plan=planFind(found.item.planId);if(plan)plan.item.taskMirrorHidden=true;}
+    data.tasks[found.date]=data.tasks[found.date].filter(item=>item.id!==String(id));if(!data.tasks[found.date].length)delete data.tasks[found.date];
+    return {changed:true,code:'deleted',value:{id:String(id),date:found.date}};
+   });
+  },
+  setDone(id,done,date){
+   if(typeof done!=='boolean')return serviceResultV156(false,'invalid-input');const found=findTaskV156(id,date);if(!found)return serviceResultV156(false,'not-found');
+   return mutateStudyDomainV156('tasks','completion-changed',{id:String(id),date:found.date,done},()=>{
+    if(found.item.planId&&planFind(found.item.planId))setPlanTaskStateV58(found.item.planId,done,{source:'manual'});
+    else{found.item.done=done;found.item.completedAt=done?new Date().toISOString():null;}
+    return {changed:true,code:'updated',value:found.item};
+   });
+  },
+  setPriority(id,priority,date){
+   if(!TASK_PRIORITY_KEYS_V156.has(String(priority)))return serviceResultV156(false,'invalid-priority');const found=findTaskV156(id,date);if(!found)return serviceResultV156(false,'not-found');
+   return mutateStudyDomainV156('tasks','priority-changed',{id:String(id),date:found.date,priority:String(priority)},()=>{found.item.priority=String(priority);return {changed:true,code:'updated',value:found.item};});
+  },
+  cyclePriority(id,date){const found=findTaskV156(id,date);if(!found)return serviceResultV156(false,'not-found');const next=found.item.priority==='normal'?'high':found.item.priority==='high'?'later':'normal';return mutateStudyDomainV156('tasks','priority-changed',{id:String(id),date:found.date,priority:next},()=>{found.item.priority=next;return {changed:true,code:'updated',value:found.item};});},
+  markAll(date,done){
+   const key=String(date||selectedDate);if(!validStudyDateV156(key))return serviceResultV156(false,'invalid-date');if(typeof done!=='boolean')return serviceResultV156(false,'invalid-input');
+   const list=Array.isArray(data.tasks[key])?data.tasks[key]:[];if(!list.length)return serviceResultV156(false,'empty-list');
+   return mutateStudyDomainV156('tasks','marked-all',{date:key,done},()=>{
+    const stamp=new Date().toISOString();for(const task of list){if(task.planId&&planFind(task.planId))setPlanTaskStateV58(task.planId,done,{source:'manual',at:stamp});else{task.done=done;task.completedAt=done?stamp:null;}}
+    return {changed:true,code:'updated',value:list};
+   });
+  },
+  clearDone(date){
+   const key=String(date||selectedDate);if(!validStudyDateV156(key))return serviceResultV156(false,'invalid-date');const list=Array.isArray(data.tasks[key])?data.tasks[key]:[];const removed=list.filter(task=>task.done);if(!removed.length)return serviceResultV156(false,'no-completed-tasks');
+   return mutateStudyDomainV156('tasks','cleared-completed',{date:key,count:removed.length},()=>{
+    for(const task of removed)if(task.planId){const plan=planFind(task.planId);if(plan)plan.item.taskMirrorHidden=true;}
+    data.tasks[key]=list.filter(task=>!task.done);if(!data.tasks[key].length)delete data.tasks[key];
+    return {changed:true,code:'cleared',value:{count:removed.length}};
+   });
+  },
+  copyDate(sourceDate,targetDate){
+   if(!validStudyDateV156(sourceDate)||!validStudyDateV156(targetDate))return serviceResultV156(false,'invalid-date');if(sourceDate===targetDate)return serviceResultV156(false,'same-date');
+   const source=Array.isArray(data.tasks[sourceDate])?data.tasks[sourceDate]:[];if(!source.length)return serviceResultV156(false,'empty-source');
+   return mutateStudyDomainV156('tasks','copied',{sourceDate:String(sourceDate),targetDate:String(targetDate)},()=>{
+    const target=tasksFor(targetDate),added=[];
+    for(const original of source){if(target.some(item=>item.title===original.title&&item.subject===original.subject))continue;const copy={...cloneStudyServiceValue(original),id:makeId(),done:false,completedAt:null,priority:original.priority||'normal',createdAt:new Date().toISOString()};delete copy.planId;delete copy.taskMirrorHidden;target.push(copy);added.push(copy);}
+    return added.length?{changed:true,code:'copied',value:added}:{changed:false,code:'nothing-to-copy'};
+   });
+  },
+  applyTemplate(date,template,subject){
+   const key=String(date||selectedDate);if(!validStudyDateV156(key))return serviceResultV156(false,'invalid-date');const entries=TASK_TEMPLATES_V156[String(template)];if(!entries)return serviceResultV156(false,'invalid-template');
+   const sub=String(subject||getSubjects()[0]||'عمومی').trim();if(!sub||sub.length>100)return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('tasks','template-applied',{date:key,template:String(template),subject:sub},()=>{
+    const list=tasksFor(key),added=[];for(const [kind,title] of entries){if(list.some(task=>task.kind===kind&&task.subject===sub&&!task.done))continue;const task={id:makeId(),title,subject:sub,kind,done:false,priority:'normal',createdAt:new Date().toISOString()};list.push(task);added.push(task);}
+    return added.length?{changed:true,code:'created',value:added}:{changed:false,code:'template-already-present'};
+   });
+  },
+  reorder(date,ids){
+   const key=String(date||selectedDate);if(!validStudyDateV156(key))return serviceResultV156(false,'invalid-date');if(!Array.isArray(ids))return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('tasks','reordered',{date:key},()=>{
+    const list=Array.isArray(data.tasks[key])?data.tasks[key]:[];if(!list.length)return {changed:false,code:'empty-list'};
+    const byId=new Map(list.map(item=>[String(item.id),item])),ordered=[],used=new Set();for(const id of ids){const value=String(id);if(byId.has(value)&&!used.has(value)){ordered.push(byId.get(value));used.add(value);}}
+    for(const item of list)if(!used.has(String(item.id)))ordered.push(item);if(ordered.every((item,index)=>item===list[index]))return {changed:false,code:'no-change'};
+    data.tasks[key]=ordered;return {changed:true,code:'reordered',value:ordered};
+   });
+  }
+ }),
+ sessions:Object.freeze({
+  forDate(date){return cloneStudyServiceValue(sessionsFor(date||selectedDate))},
+  all(){return cloneStudyServiceValue(data.sessions)}
+ }),
+ timer:Object.freeze({
+  getSnapshot(){const timer=data.settings.stopwatch;return timer?Object.assign(cloneStudyServiceValue(timer),{elapsedSeconds:elapsed(timer)}):null},
+  getPreferences(){return {selectedGoal:Number(data.settings.selectedGoal??3600),sessionKind:data.settings.sessionKind||'study',alarmNeedsClick:!!alarmNeedsClick}},
+  elapsed(timer){return elapsed(timer===undefined?data.settings.stopwatch:timer)},
+  syncClock(){const timer=data.settings.stopwatch;if(timer&&(timer.running||timer.autoPausedForGoal)){if(!clockHandle)startClock()}else clearClock();return !!clockHandle},
+  setSelectedGoal(value){if(data.settings.stopwatch)return false;const seconds=Number(value);if(!Number.isFinite(seconds)||seconds<0)return false;data.settings.selectedGoal=seconds;return save()},
+  setSessionKind(value){if(data.settings.stopwatch)return false;const allowed=new Set(['study','test','review','analysis']);if(!allowed.has(value))return false;data.settings.sessionKind=value;return save()},
+  start:startStopwatch,
+  pause:pauseStopwatch,
+  finish:finishStopwatch,
+  reset:resetStopwatch,
+  playChime,
+  resumeAfterGoalPrompt,
+  keepGoalPaused
+ }),
+ review:Object.freeze({
+  getSnapshot(){const db=getTestCenterDBSnapshotV164();return {items:cloneStudyServiceValue(reviewItems(db)),subjects:cloneStudyServiceValue((Array.isArray(db.subjects)?db.subjects:[]).map(x=>({id:x.id,name:x.name}))),books:cloneStudyServiceValue((Array.isArray(db.books)?db.books:[]).map(x=>({id:x.id,name:x.name,subject:x.subject,chapters:(Array.isArray(x.chapters)?x.chapters:[]).map(c=>({id:c.id,name:c.name}))}))),today:today()}},
+  rateQuestion(key,rating){rateReviewQuestionV53(String(key),String(rating));return true},
+  scheduleSet(items){scheduleReviewSetV53(Array.isArray(items)?cloneStudyServiceValue(items):[]);return true},
+  updateNavBadge(items){updateReviewNavBadgeV53(Array.isArray(items)?items:null)},
+  openQuestion(id,question){
+   const shell=window.StudyOSAppShellV148;
+   const dispatch=()=>window.dispatchEvent(new CustomEvent('pasokh-open-exam',{detail:{id,question}}));
+   if(!shell||typeof shell.loadModule!=='function'||typeof shell.navigate!=='function'){
+    const root=$('studyOS');if(root)root.style.display='none';dispatch();return true;
+   }
+   let pending;
+   try{
+    pending=shell.loadModule('test-center');
+    if(shell.navigate('test-center',{source:'review-open-question'})===false)return false;
+   }catch(error){console.error('Unable to open the Test Center from Review.',error);return false;}
+   Promise.resolve(pending).then(()=>{
+    if(shell.getCurrentModule?.()?.id!=='test-center')return;
+    const root=$('studyOS');if(root)root.style.display='none';
+    dispatch();
+   }).catch(error=>console.error('Unable to load the Test Center from Review.',error));
+   return true;
+  }
+ }),
+ reports:Object.freeze({
+  getTestRows(){return cloneStudyServiceValue(testRows(getTestCenterDBSnapshotV164()))},
+  getTotals(from,to,subject='all'){return cloneStudyServiceValue(getTotals(from,to,subject,getTestCenterDBSnapshotV164()))},
+  getQuestionAnalytics(from,to,subject='all'){return cloneStudyServiceValue(questionAnalyticsV172(from,to,subject,getTestCenterDBSnapshotV164(),data.externalTests))},
+  getRange(){return cloneStudyServiceValue(getReportRange())},
+  getSubjects(){return getSubjects().slice()},
+  deleteSession(id){const before=data.sessions.length;deleteSession(id);return data.sessions.length<before},
+  exportCSV(){return exportCSV()},
+  exportExcel(){return exportExcel()},
+  printPDF(){return printPDF()},
+  printSevenDailyPDFs(){return printSevenDailyPDFsV93()},
+  exportBackup(){return fullBackup()}
+ }),
+ calendar:Object.freeze({
+  getDateTools(){return calendarDateToolsV160()},
+  getEvents(range){
+   const rows=Array.isArray(data.calendarEvents)?data.calendarEvents:[];
+   if(!range||typeof range!=='object')return cloneStudyServiceValue(rows);
+   const from=range.from==null?'':String(range.from),to=range.to==null?'':String(range.to);
+   if((from&&!validStudyDateV156(from))||(to&&!validStudyDateV156(to)))return [];
+   return cloneStudyServiceValue(rows.filter(item=>{const date=String(item?.date||'');return (!from||date>=from)&&(!to||date<=to)}));
+  },
+  getRecurringClasses(){return cloneStudyServiceValue(Array.isArray(data.recurringClasses)?data.recurringClasses:[])},
+  createEvent(input){
+   const normalized=normalizeCalendarEventV160(input);if(!normalized.ok)return serviceResultV156(false,normalized.code||'invalid-input');
+   return mutateStudyDomainV156('calendar','event-created',{date:normalized.value.date},()=>{
+    const item={id:makeId(),source:'custom',kind:'custom',...normalized.value,budget:'',createdBy:'user'};
+    if(!Array.isArray(data.calendarEvents))data.calendarEvents=[];data.calendarEvents.push(item);
+    return {changed:true,code:'created',value:item};
+   });
+  },
+  removeEvent(id){
+   const key=String(id||'');if(!key)return serviceResultV156(false,'invalid-input');
+   const index=(data.calendarEvents||[]).findIndex(item=>String(item?.id)===key);if(index<0)return serviceResultV156(false,'not-found');
+   return mutateStudyDomainV156('calendar','event-deleted',{id:key},()=>{const removed=data.calendarEvents.splice(index,1)[0];return {changed:true,code:'deleted',value:{id:key,date:removed?.date||''}}});
+  },
+  createClass(input){
+   const normalized=normalizeCalendarClassV160(input);if(!normalized.ok)return serviceResultV156(false,'invalid-input');
+   return mutateStudyDomainV156('calendar','class-created',{weekday:normalized.value.weekday},()=>{
+    const item={id:makeId(),...normalized.value,active:true,createdAt:new Date().toISOString()};
+    if(!Array.isArray(data.recurringClasses))data.recurringClasses=[];data.recurringClasses.push(item);
+    return {changed:true,code:'created',value:item};
+   });
+  },
+  removeClass(id){
+   const key=String(id||'');if(!key)return serviceResultV156(false,'invalid-input');
+   const index=(data.recurringClasses||[]).findIndex(item=>String(item?.id)===key);if(index<0)return serviceResultV156(false,'not-found');
+   return mutateStudyDomainV156('calendar','class-deleted',{id:key},()=>{const removed=data.recurringClasses.splice(index,1)[0];return {changed:true,code:'deleted',value:{id:key}}});
+  }
+ }),
+ assistant:assistantServiceV161,
+ persistence:Object.freeze({save(){const ok=save();return ok}}),
+ navigation:Object.freeze({setTab,render}),
+ events:Object.freeze({
+  on(name,handler){if(typeof handler!=='function')throw new TypeError('Study OS service event handler must be a function');const type=studyServiceEventPrefix+String(name);window.addEventListener(type,handler);return ()=>window.removeEventListener(type,handler)},
+  emit(name,detail){emitStudyCoreEvent(name,detail)}
+ }),
+ compat:Object.freeze({legacy:legacyStudyApi})
+});
+const studyServicesV166=Object.freeze({...studyServicesV151,testCenter:testCenterServiceV166});
+const studyServicesV167=Object.freeze({...studyServicesV151,testCenter:testCenterServiceV167});
+window.StudyOSStudyServicesV151=studyServicesV151;
+window.StudyOSStudyServicesV152=studyServicesV151;
+window.StudyOSStudyServicesV153=studyServicesV151;
+window.StudyOSStudyServicesV154=studyServicesV151;
+window.StudyOSStudyServicesV155=studyServicesV151;
+window.StudyOSStudyServicesV156=studyServicesV151;
+window.StudyOSStudyServicesV157=studyServicesV151;
+window.StudyOSStudyServicesV158=studyServicesV151;
+window.StudyOSStudyServicesV159=studyServicesV151;
+window.StudyOSStudyServicesV160=studyServicesV151;
+window.StudyOSStudyServicesV161=studyServicesV151;
+window.StudyOSStudyServicesV164=studyServicesV151;
+window.StudyOSStudyServicesV165=studyServicesV151;
+window.StudyOSStudyServicesV166=studyServicesV166;
+window.StudyOSStudyServicesV167=studyServicesV167;
 })();

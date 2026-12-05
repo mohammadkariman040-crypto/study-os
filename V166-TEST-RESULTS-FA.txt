@@ -1,0 +1,27 @@
+Study OS v166 automated test report
+===================================
+Command: node --test tests/*.test.cjs
+Total: 404
+Passed: 401
+Failed: 0
+Skipped: 3
+
+Skipped test: Persian timer digit formatting remains byte-identical to stable v91.
+Reason: historical v91 fixture is not present in this source package; the test self-skips when the fixture is unavailable.
+
+Focused v166 safe mutation tests: 12 passed, 0 failed.
+These cover delete cascades, review metadata, plan reviewKeys, range edits, preserving in-range question data, subtest/timer repair, move/rename snapshot updates, fail-closed behavior, persistence failure, rollback success and rollback failure.
+
+Static checks:
+- 45 root JavaScript files pass node --check.
+- 56 test JavaScript files pass node --check.
+- 60 CSS files parse successfully with PostCSS.
+- 90 local HTML src/href references resolve.
+- 74 unique Service Worker shell entries resolve (the ./ root entry maps to index.html).
+- Test Center route remains lazy-loaded.
+- Storage identifiers and cloud allowlist unchanged.
+- cloud-sync.js, manifest.webmanifest and all supabase/ files are byte-identical to v165.
+
+Not performed:
+- Real browser run, Lighthouse, physical phone/tablet QA, installed PWA offline test.
+- Netlify preview, deployment or GitHub push.

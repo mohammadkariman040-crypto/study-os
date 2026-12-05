@@ -1,0 +1,45 @@
+Study OS v164 — Automated Test Results
+Date: 2026-12-04
+Base: full Study OS v163 source package
+Command: node --test tests/*.test.cjs
+
+Full suite:
+  tests: 382
+  passed: 379
+  failed: 0
+  skipped: 3
+  cancelled: 0
+  todo: 0
+  duration: approximately 5.37 seconds (spec reporter run)
+
+Coverage added for v164:
+  - detached Test Center catalog/exam/question/daily-row snapshots
+  - read-only contract (no write methods exposed)
+  - Review and Reports snapshot adapter integration
+  - namespaced subscription and unsubscribe behavior
+  - unchanged two-key storage and Cloud Sync allowlist
+  - local persistence event emitted only after successful write
+  - cloud refresh event emitted after in-memory DB refresh
+
+Static checks:
+  - root JavaScript files: 45, syntax errors: 0
+  - test JavaScript files: 54, syntax errors: 0
+  - CSS files parsed with PostCSS: 60, errors: 0
+  - Service Worker precache URL entries: 73, unique: 73, missing local files: 0
+
+Protected contracts:
+  - cloud-sync.js: byte-identical to v163
+  - manifest.webmanifest: byte-identical to v163
+  - config.toml: byte-identical to v163
+  - supabase/: 11 files, all byte-identical to v163
+  - exam storage key: pasokhBargDigitalV2 (unchanged)
+  - study storage key: pasokhBargStudyOS_v2 (unchanged)
+  - Cloud Sync DATA_KEYS: ['pasokhBargDigitalV2', 'pasokhBargStudyOS_v2'] (unchanged)
+
+Limitations:
+  - no real browser run
+  - no Lighthouse run
+  - no physical phone/tablet test
+  - no installed PWA offline test
+  - patch applied cleanly to a fresh v163 copy; resulting tree matched v164 byte-for-byte
+  - no deployment or GitHub push

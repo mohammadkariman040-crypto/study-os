@@ -1,0 +1,4 @@
+/* v8: unobtrusive progressive disclosure for long task histories. */
+#studyOS .report-more-v60,#studyOS .plan-more-v60{touch-action:manipulation}
+@media(max-width:620px){}
+@media(prefers-reduced-motion:reduce){}

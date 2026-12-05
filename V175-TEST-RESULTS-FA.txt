@@ -1,0 +1,32 @@
+Study OS v175 — Test Results
+============================
+Baseline: Study OS v174 full source (440 files)
+Final source before delivery docs: 442 files
+
+Automated suite:
+- Total: 496
+- Passed: 493
+- Failed: 0
+- Skipped: 3 (historical v91 fixture absent from package)
+- Duration: about 7.9 seconds
+- Final TAP: /mnt/data/V175-TEST-OUTPUT-final.tap
+
+Static audit:
+- Root JavaScript: 59; syntax errors: 0
+- Test JavaScript/CommonJS: 65; syntax errors: 0
+- Root CSS: 68; PostCSS parse errors: 0
+- Service Worker entries: 96; unique: 96; duplicates: 0; missing: 0
+- HTML local references: 89; missing: 0
+- Added code/test files: 2
+- Modified files: 28
+- Deleted files: 0
+- All protected data/sync/auth/Supabase files are byte-identical to v174.
+
+Browser and device QA:
+- Actual application navigation in Chromium: BLOCKED by environment (ERR_BLOCKED_BY_ADMINISTRATOR).
+- Isolated shell fixture: Chromium layout verified at 7 viewport sizes; no horizontal overflow in fixture; important top actions 44x44 CSS px. This is NOT a full application browser test.
+- Lighthouse/Web Vitals: not run.
+- Physical phone/tablet: not run.
+- Installed PWA offline: not run.
+- Real two-device cloud sync: not run.
+- Deployment/preview/commit/push: not performed.

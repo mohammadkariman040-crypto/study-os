@@ -1,0 +1,15 @@
+Study OS v155 — Automated Test Results
+
+Full suite: 295 total; 250 pass; 42 fail; 3 skipped.
+Baseline v154: 291 total; 246 pass; 42 fail; 3 skipped.
+Failure-name comparison: exact multiset match; no new failures and no legacy failure removed.
+Root JavaScript files parsed: 35, all passed.
+CSS files parsed with PostCSS: 15, all passed.
+Review CSS extraction: 33 stylesheet inputs (30 external references, 3 inline style blocks); 290 rules, 643 Review-specific selectors; 14 global stylesheet files changed; 246 mixed selector lists split to preserve non-Review selectors.
+Review CSS asset: 64,179 raw bytes. Review-specific raw bytes moved out of global CSS: 61,744 bytes.
+Service worker shell asset references: 66 unique paths after de-duplication.
+
+Important limitations:
+- Raw byte counts are not compressed transfer measurements.
+- No browser runtime, Netlify Deploy Preview, Lighthouse, Web Vitals, mobile/tablet physical device, or real PWA offline testing was run.
+- Review CSS visual/cascade equivalence remains to be verified in a real browser.

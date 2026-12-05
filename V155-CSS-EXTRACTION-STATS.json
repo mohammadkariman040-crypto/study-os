@@ -1,0 +1,84 @@
+{
+  "sources": 33,
+  "inlineSources": 3,
+  "externalSources": 30,
+  "changedFiles": [
+    {
+      "source": "dashboard-v106.css",
+      "output": "dashboard-v106.base-v155.css",
+      "baseBytes": 89137
+    },
+    {
+      "source": "spatial-ui-v1.css",
+      "output": "spatial-ui-v1.base-v155.css",
+      "baseBytes": 23500
+    },
+    {
+      "source": "study-os-inline-atelier-v124.css",
+      "output": "study-os-inline-atelier-v124.base-v155.css",
+      "baseBytes": 10803
+    },
+    {
+      "source": "study-os-inline-edge-v124.css",
+      "output": "study-os-inline-edge-v124.base-v155.css",
+      "baseBytes": 15507
+    },
+    {
+      "source": "study-os-inline-shell-v124.css",
+      "output": "study-os-inline-shell-v124.base-v155.css",
+      "baseBytes": 46883
+    },
+    {
+      "source": "study-os-inline-theme-v124.css",
+      "output": "study-os-inline-theme-v124.base-v155.css",
+      "baseBytes": 127446
+    },
+    {
+      "source": "study-os-mobile-v126.css",
+      "output": "study-os-mobile-v126.base-v155.css",
+      "baseBytes": 24471
+    },
+    {
+      "source": "study-os-refresh-v127.css",
+      "output": "study-os-refresh-v127.base-v155.css",
+      "baseBytes": 28871
+    },
+    {
+      "source": "study-os-v115-repair.css",
+      "output": "study-os-v115-repair.base-v155.css",
+      "baseBytes": 2510
+    },
+    {
+      "source": "ui-quality-v2.css",
+      "output": "ui-quality-v2.base-v155.css",
+      "baseBytes": 12463
+    },
+    {
+      "source": "ui-quality-v5.css",
+      "output": "ui-quality-v5.base-v155.css",
+      "baseBytes": 2374
+    },
+    {
+      "source": "ui-quality-v7.css",
+      "output": "ui-quality-v7.base-v155.css",
+      "baseBytes": 780
+    },
+    {
+      "source": "ui-quality-v8.css",
+      "output": "ui-quality-v8.base-v155.css",
+      "baseBytes": 661
+    },
+    {
+      "source": "ui-redesign-v1.css",
+      "output": "ui-redesign-v1.base-v155.css",
+      "baseBytes": 45174
+    }
+  ],
+  "movedRules": 290,
+  "movedSelectors": 643,
+  "movedBytes": 61744,
+  "retainedMixedSelectors": 246,
+  "reviewCssBytes": 64179,
+  "totalBaseBytes": 430580,
+  "originalExtractedBytes": 61744
+}

@@ -1,0 +1,25 @@
+Study OS v172 — Test Results
+Date: 2026-12-04
+
+Full Node test suite:
+- Tests: 469
+- Passed: 466
+- Failed: 0
+- Skipped: 3 (historical v91 fixture cases)
+- Duration: 3799 ms
+
+Static validation:
+- Root JavaScript files: 50, syntax errors: 0
+- Test JavaScript/CJS files: 62, syntax errors: 0
+- CSS files: 64, PostCSS parse errors: 0
+- Service-worker precache assets: 82, unique: 82, missing: 0, duplicates: 0
+- HTML local references: 87, missing: 0
+- Protected file byte differences vs v171: 0
+- Supabase tree changed: false
+
+Not performed:
+- Browser visual QA
+- Lighthouse
+- Physical phone/tablet QA
+- Installed PWA offline QA
+- Deploy or GitHub push

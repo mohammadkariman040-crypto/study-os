@@ -1,0 +1,84 @@
+{
+  "version": "Study OS v172 — Report Card, Topic Analytics & Personalized Review",
+  "counts": {
+    "root_js": 50,
+    "test_js": 62,
+    "css": 64,
+    "sw_precache_entries": 82,
+    "sw_precache_unique": 82,
+    "html_local_refs": 87,
+    "total_files": 410
+  },
+  "quality": {
+    "js_syntax_errors": [],
+    "css_parse_errors": [],
+    "sw_missing_assets": [],
+    "sw_duplicate_assets": [],
+    "html_missing_local_refs": [],
+    "protected_file_diffs": [],
+    "supabase_tree_changed": false
+  },
+  "inventory": {
+    "added": [
+      "ARCHITECTURE-V172-STEP25-FA.md",
+      "MANUAL-TEST-CHECKLIST-V172-FA.md",
+      "STUDY-OS-CHECKPOINT-v172-FA.md",
+      "V172-CHANGE-INVENTORY.json",
+      "V172-CHANGELOG-FA.md",
+      "V172-STATIC-AUDIT.json",
+      "V172-TEST-OUTPUT.tap",
+      "V172-TEST-RESULTS-FA.txt",
+      "reports-module-v172.js",
+      "review-module-v172.js",
+      "study-os-analytics-review-v172.css",
+      "tests/v172-report-review.test.cjs"
+    ],
+    "modified": [
+      "VERSION.txt",
+      "study-os-app-shell-v161.js",
+      "study-space-core-v122.js",
+      "sw.js",
+      "tests/v118-release.test.cjs",
+      "tests/v168-design-foundation.test.cjs",
+      "tests/v170-home-dashboard.test.cjs",
+      "tests/v171-test-center-ux.test.cjs"
+    ],
+    "deleted": []
+  },
+  "new_assets_size": {
+    "reports-module-v172.js": {
+      "raw_bytes": 23067,
+      "gzip_bytes": 7171
+    },
+    "review-module-v172.js": {
+      "raw_bytes": 24190,
+      "gzip_bytes": 6514
+    },
+    "study-os-analytics-review-v172.css": {
+      "raw_bytes": 7137,
+      "gzip_bytes": 1576
+    }
+  },
+  "qa": {
+    "automated_tests": {
+      "total": 469,
+      "passed": 466,
+      "failed": 0,
+      "skipped": 3,
+      "tap": "V172-TEST-OUTPUT.tap"
+    },
+    "browser_visual": false,
+    "lighthouse": false,
+    "physical_devices": false,
+    "installed_pwa_offline": false,
+    "deployment": false,
+    "github_push": false
+  },
+  "analytics": {
+    "accuracy_formula": "correct / (correct + wrong) * 100",
+    "chapter_attribution": "current Test Center library hierarchy; unresolved exams remain unclassified",
+    "new_persistent_storage_keys": 0,
+    "new_data_migrations": 0,
+    "review_priority_persisted": false
+  }
+}

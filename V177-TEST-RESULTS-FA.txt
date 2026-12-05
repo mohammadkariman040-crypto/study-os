@@ -1,0 +1,22 @@
+Study OS v177 — Final Integration & Quality Assurance
+
+Full suite: 521 tests
+Passed: 518
+Failed: 0
+Skipped: 3 (historical v91 fixture not included)
+Duration: see V177-TEST-OUTPUT.tap
+
+Dedicated v177 integration tests: 17 passed / 0 failed.
+Root JavaScript syntax: 59 files passed.
+Test JavaScript/CJS syntax: 67 files passed.
+CSS PostCSS parsing: 68 files passed.
+Service Worker shell: 86 unique cached URLs; no missing local assets.
+HTML local dependencies: all checked references resolve.
+PWA manifest: valid JSON, Persian RTL and local icons exist.
+Protected source contracts: answer-sheet core, cloud-sync.js, manifest, Study Space Core and complete Supabase tree byte-identical to v175 baseline.
+
+Browser QA limitation:
+Chromium launch/navigation was blocked by the environment with ERR_BLOCKED_BY_ADMINISTRATOR.
+No real browser UI, Lighthouse, Web Vitals, installed-PWA offline, physical mobile/tablet or multi-device sync QA is claimed.
+
+Release status: Release Candidate only; no deploy, commit, push or merge.

@@ -1,0 +1,77 @@
+/* Study OS UI Quality Pass v5 — calmer hierarchy, readable microcopy, fewer repeated hints. */
+
+/* Remove the generic motivational sentence under the dashboard date; keep the date itself. */
+
+#sPanel .home-head > div > p {
+  display: none !important;
+}
+
+/* Hide instructions that repeat behavior already visible through controls or onboarding. */
+
+#sPanel .home-subject-start > .section-head > small,#sPanel .stopwatch-v51-options > .section-head > small {
+  display: none !important;
+}
+
+/* Improve secondary text contrast/readability without enlarging chart glyphs or checkbox marks. */
+
+#sPanel small,
+#sPanel label,
+#sPanel .eyebrow {
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+
+#sPanel .day-name {
+  font-size: 10.5px !important;
+  line-height: 1.35 !important;
+}
+
+#sPanel .home-kicker,#sPanel .home-live,#sPanel .home-progress-foot,#sPanel .home-metrics .metric-sub,#sPanel .home-metrics .metric-meta,#sPanel .quick-chip,#sPanel .subject-start-chip {
+  font-size: 11px !important;
+}
+
+/* Long Persian labels wrap instead of forcing a narrow page wider. */
+
+#sPanel label,#sPanel small,#sPanel .home-metrics .metric-sub {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 380px) {
+  #sPanel .day-name { font-size: 10px !important; }
+  #sPanel .quick-chip { padding-inline: 7px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #sPanel .home-focus-card,#sPanel .os-card { scroll-behavior: auto !important; }
+}
+
+/* Some legacy inline/component rules use stronger selectors; enforce the type scale
+   at the portal boundary so repeated overrides cannot make labels tiny again. */
+
+#studyNavPortalV67 #sPanel small,
+#studyNavPortalV67 #sPanel label,
+#studyNavPortalV67 #sPanel .eyebrow {
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+
+#studyNavPortalV67 #sPanel .home-progress-foot,#studyNavPortalV67 #sPanel .home-kicker,#studyNavPortalV67 #sPanel .home-live {
+  font-size: 11px !important;
+}
+
+/* The live workspace is mounted inside #studyOS (the navigation portal is a sibling). */
+
+#studyOS #sPanel small,
+#studyOS #sPanel label,
+#studyOS #sPanel th,
+#studyOS #sPanel td,
+#studyOS #sPanel .eyebrow {
+  font-size: 11px !important;
+  line-height: 1.55 !important;
+}
+
+#studyOS #sPanel .sw-hint,
+#studyOS #sPanel .empty-state {
+  font-size: 11px !important;
+  line-height: 1.6 !important;
+}

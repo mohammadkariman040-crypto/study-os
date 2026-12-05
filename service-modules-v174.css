@@ -1,0 +1,41 @@
+#studyOS .s174-page{display:grid;gap:16px;min-width:0;color:var(--v93-text,#edf3ff)}
+#studyOS .s174-hero{padding:clamp(17px,2.5vw,25px);display:flex;align-items:flex-start;justify-content:space-between;gap:18px;border:1px solid rgba(145,174,221,.2);border-radius:22px;background:linear-gradient(130deg,rgba(41,72,127,.42),rgba(12,25,51,.88));}
+#studyOS .s174-eyebrow{font-size:10px;letter-spacing:.12em;color:var(--v93-muted,#a8b8dc);font-weight:750}
+#studyOS .s174-hero h1{margin:7px 0;font-size:clamp(23px,3vw,32px);letter-spacing:-.03em}
+#studyOS .s174-hero p{margin:0;max-width:680px;color:var(--v93-muted,#a8b8dc);font-size:12px;line-height:1.9}
+#studyOS .s174-panel{padding:16px;border:1px solid rgba(145,174,221,.19);border-radius:18px;background:rgba(11,24,49,.68);min-width:0}
+#studyOS .s174-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#studyOS .s174-panel h2{margin:0 0 8px;font-size:15px}
+#studyOS .s174-panel p{margin:0;color:var(--v93-muted,#a8b8dc);font-size:11px;line-height:1.9}
+#studyOS .s174-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#studyOS .s174-meta span{padding:6px 9px;border:1px solid rgba(145,174,221,.15);border-radius:999px;color:var(--v93-muted,#a8b8dc);font-size:10px}
+#studyOS .s174-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid rgba(140,177,239,.26);border-radius:12px;background:rgba(111,148,210,.11);color:var(--v93-text,#edf3ff);font:inherit;font-size:11px;font-weight:750;cursor:pointer;text-decoration:none}
+#studyOS .s174-button.primary{background:linear-gradient(135deg,rgba(64,113,207,.78),rgba(45,78,157,.85));color:#fff;border-color:rgba(145,183,255,.38)}
+#studyOS .s174-button:focus-visible,#studyOS .s174-control:focus-visible{outline:2px solid #9bc0ff;outline-offset:2px}
+#studyOS .s174-button.full{width:100%;box-sizing:border-box;margin-top:12px}
+#studyOS .s174-note{padding:12px 14px;border-inline-start:3px solid rgba(124,169,237,.55);border-radius:10px;background:rgba(86,128,190,.09);color:var(--v93-muted,#a8b8dc);font-size:11px;line-height:1.9}
+#studyOS .s174-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#studyOS .s174-field{display:grid;gap:6px;min-width:0;color:var(--v93-muted,#a8b8dc);font-size:11px}
+#studyOS .s174-control{width:100%;min-width:0;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid rgba(145,174,221,.2);border-radius:11px;background:rgba(3,13,31,.55);color:var(--v93-text,#edf3ff);font:inherit;font-size:12px}
+#studyOS .s174-range-row{display:flex;align-items:center;gap:10px}
+#studyOS .s174-range-row input{flex:1;min-width:0;accent-color:#8db5ff}
+#studyOS .s174-range-row output{min-width:42px;text-align:end;font-variant-numeric:tabular-nums;color:var(--v93-text,#edf3ff);font-size:11px}
+#studyOS .s174-action-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#studyOS .s174-action-row .s174-button{flex:1 1 130px}
+#studyOS .s174-status{margin-top:10px;min-height:1.5em;color:var(--v93-muted,#a8b8dc);font-size:10px;line-height:1.8}
+#studyOS .s174-status.error{color:#ffb7c0}
+#studyOS .s174-divider{height:1px;background:rgba(145,174,221,.13);margin:15px 0}
+#studyOS .s174-feature-list{display:grid;gap:9px;margin-top:12px}
+#studyOS .s174-feature{display:flex;align-items:flex-start;gap:9px;color:var(--v93-muted,#a8b8dc);font-size:11px;line-height:1.8}
+#studyOS .s174-feature b{color:var(--v93-text,#edf3ff)}
+@media(max-width:680px){#studyOS .s174-grid,#studyOS .s174-form-grid{grid-template-columns:minmax(0,1fr)}#studyOS .s174-hero{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){#studyOS .s174-button{transition:none!important;animation:none!important}}
+
+/* v174 keeps the old player service but renders its iframe inside the active Music route. */
+#studyOS .s174-player-frame{width:100%;min-height:180px;margin-top:16px;overflow:hidden;border:1px solid rgba(145,174,221,.2);border-radius:16px;background:rgba(6,12,27,.55)}
+#studyOS .s174-player-frame iframe{display:block;width:100%;min-height:220px;aspect-ratio:16/9;border:0}
+#studyOS .s174-player-placeholder{min-height:180px;display:grid;place-items:center;padding:20px;text-align:center;color:var(--v93-muted,#a8b8dc);font-size:.9rem}
+#v93MusicNavButton{display:none!important}
+@media(max-width:600px){#studyOS .s174-player-frame{min-height:160px}#studyOS .s174-player-frame iframe{min-height:190px}}
+
+#s174PlayerPersistentHost{position:fixed;left:-10000px;top:-10000px;width:1px;height:1px;overflow:hidden;opacity:.001;pointer-events:none;z-index:-1}

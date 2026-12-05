@@ -1,0 +1,13 @@
+Study OS v153 test results
+
+Targeted reports tests: 4/4 passed.
+Targeted integration tests: 73/73 passed.
+Full suite: 285 total, 240 passed, 42 failed, 3 skipped.
+v152 baseline: 281 total, 236 passed, 42 failed, 3 skipped.
+Failure-set comparison: exact match; no new failures and no previous failures resolved or hidden.
+Node syntax checks: 32 JavaScript files passed.
+ZIP integrity: passed.
+Patch apply validation: passed against a clean v152 base; reconstructed tree matched v153 source.
+
+Not performed: real browser smoke test, Netlify Deploy Preview, Lighthouse/Web Vitals, mobile/tablet checks, real offline PWA test.
+No merge or production deployment was performed.

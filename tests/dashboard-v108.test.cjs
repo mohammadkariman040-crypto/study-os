@@ -8,6 +8,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const html = read('index.html');
 const dashboard = read('dashboard-v106.js');
 const studyCore = read('study-space-core-v122.js');
+const timerModuleV152 = read('timer-module-v152.js');
 const css = read('dashboard-v106.css');
 const sw = read('sw.js');
 const manifest = JSON.parse(read('manifest.webmanifest'));
@@ -48,7 +49,7 @@ test('v108 calculator rejects malformed and unsafe expressions without evaluatin
 });
 
 test('v108 reports declare subject totals locally and avoid strict-mode global assignment',()=>{
-  const reports=between(studyCore,'function renderReports(){','\nfunction exportTables');
+  const reports=fs.readFileSync(path.join(ROOT,'reports-module-v153.js'),'utf8');
   assert.match(reports,/activeDays=new Set\(\),subjectTimeTotals=\{\}/);
   assert.match(reports,/Object\.entries\(subjectTimeTotals\)/);
   assert.doesNotMatch(reports,/subjects=\{\}/);
@@ -82,7 +83,7 @@ test('v108 automatic navigation, light-theme contrast and reduced-motion support
 });
 
 test('v108 focus mode can be exited and hides navigation distractions',()=>{
-  assert.match(studyCore,/id="v108FocusModeToggle"/);
+  assert.match(timerModuleV152,/id="v108FocusModeToggle"/);
   assert.match(css,/#studyOS\.v108-focus-active \.stopwatch-v51-options/);
   assert.match(css,/body:has\(#studyOS\.v108-focus-active\) \.v106-rail/);
 });
@@ -111,6 +112,6 @@ test('v120 illustrated sections use on-demand secondary artwork and the selected
   assert.ok(sw.includes('study-os-symbol-v120.png?v=120'));
 });
 test('v120 service worker cache generation matches versioned dashboard assets',()=>{
-  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));assert.ok(sw.includes('dashboard-v106.css?v=120'));assert.ok(sw.includes('dashboard-v106.js?v=141'));
-  assert.ok(html.includes('dashboard-v106.css?v=120'));assert.ok(html.includes('dashboard-v106.js?v=141'));
+  assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));assert.ok(sw.includes('dashboard-v106.base-v161.css?v=161'));assert.ok(sw.includes('dashboard-v106.js?v=178'));
+  assert.ok(html.includes('dashboard-v106.base-v161.css?v=161'));assert.ok(html.includes('dashboard-v106.js?v=178'));
 });

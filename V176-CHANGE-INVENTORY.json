@@ -1,0 +1,73 @@
+{
+  "version": "v176",
+  "baseline": "v175",
+  "baseline_file_count": 449,
+  "current_file_count_before_inventory": 458,
+  "current_file_count_after_inventory": 459,
+  "added_before_inventory": 9,
+  "modified_count": 8,
+  "removed_count": 0,
+  "added_files_before_inventory": [
+    "ARCHITECTURE-V176-STEP29-FA.md",
+    "MANUAL-TEST-CHECKLIST-V176-FA.md",
+    "PERFORMANCE-REPORT-V176-FA.md",
+    "STUDY-OS-CHECKPOINT-v176-FA.md",
+    "V176-CHANGELOG-FA.md",
+    "V176-STATIC-AUDIT.json",
+    "V176-TEST-OUTPUT.tap",
+    "V176-TEST-RESULTS-FA.txt",
+    "tests/v176-performance-optimization.test.cjs"
+  ],
+  "modified_files": [
+    {
+      "path": "VERSION.txt",
+      "old_bytes": 56,
+      "new_bytes": 59,
+      "sha256": "77d0e50578fd51630e4d04a26c5fa774a718cb8cf4c17e880e3e2fedc1c6fae2"
+    },
+    {
+      "path": "index.html",
+      "old_bytes": 70477,
+      "new_bytes": 70582,
+      "sha256": "64716d277177024539175398eaf4b7ae9d2d9f3bb56b107df69f73a6dc6ddf54"
+    },
+    {
+      "path": "sw.js",
+      "old_bytes": 6970,
+      "new_bytes": 7448,
+      "sha256": "c70e9670742015f7805b13410d63b05449c484eaece0c9c4c47b3635eab161ac"
+    },
+    {
+      "path": "tests/v162-regression-foundation.test.cjs",
+      "old_bytes": 7751,
+      "new_bytes": 7751,
+      "sha256": "d336a9f894dc7d73783d7f1205ea16768fc0d9ea709fa4f102abf23bbc073648"
+    },
+    {
+      "path": "tests/v168-design-foundation.test.cjs",
+      "old_bytes": 3044,
+      "new_bytes": 3047,
+      "sha256": "08c66d1d39a04b2ff8fe59d9b6e0439e0a04bdc8516680d188f3d04de339a6ac"
+    },
+    {
+      "path": "tests/v170-home-dashboard.test.cjs",
+      "old_bytes": 9190,
+      "new_bytes": 9193,
+      "sha256": "46647e3a04f8869c251b2fad047d8e170fc0ad48e313df0b44b4e90036249982"
+    },
+    {
+      "path": "tests/v171-test-center-ux.test.cjs",
+      "old_bytes": 5418,
+      "new_bytes": 5421,
+      "sha256": "689bc4e4a15acdb9508a50b83fa522337af80a88d0b42f64850fad0748dbacb6"
+    },
+    {
+      "path": "tests/v175-responsive-accessibility.test.cjs",
+      "old_bytes": 5221,
+      "new_bytes": 5223,
+      "sha256": "71bfe94361e85d8e9e2a04f2dcc99203be9be191921f41c1553a4d6545811684"
+    }
+  ],
+  "removed_files": [],
+  "inventory_note": "This file is excluded from its own added-file list."
+}

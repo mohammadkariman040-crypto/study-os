@@ -1,0 +1,61 @@
+{
+  "version": "v177",
+  "baseline": "v176",
+  "baseline_file_count": 459,
+  "current_file_count_before_inventory": 469,
+  "added_count_before_inventory": 10,
+  "modified_count": 6,
+  "removed_count": 0,
+  "added_files_before_inventory": [
+    "ARCHITECTURE-V177-STEP30-FA.md",
+    "MANUAL-TEST-CHECKLIST-V177-FA.md",
+    "STUDY-OS-CHECKPOINT-v177-FA.md",
+    "V177-CHANGELOG-FA.md",
+    "V177-FINAL-QA-MATRIX-FA.md",
+    "V177-RELEASE-MANIFEST.json",
+    "V177-STATIC-AUDIT.json",
+    "V177-TEST-OUTPUT.tap",
+    "V177-TEST-RESULTS-FA.txt",
+    "tests/v177-final-integration.test.cjs"
+  ],
+  "modified_files": [
+    {
+      "path": "VERSION.txt",
+      "old_bytes": 59,
+      "new_bytes": 76,
+      "sha256": "c1f9dce2fb5c2911be0cf7c17ca09476c29e748871457ade173c0982b123e127"
+    },
+    {
+      "path": "tests/v168-design-foundation.test.cjs",
+      "old_bytes": 3047,
+      "new_bytes": 3064,
+      "sha256": "d68002c0088b04ebd9aa9d679570f122f8d9e4f803a27353f0cb5322e0ae62ab"
+    },
+    {
+      "path": "tests/v170-home-dashboard.test.cjs",
+      "old_bytes": 9193,
+      "new_bytes": 9210,
+      "sha256": "083a596fd4694043d263cfc6f27cc1f7cb33fd5b827861841778500f0de2f1b6"
+    },
+    {
+      "path": "tests/v171-test-center-ux.test.cjs",
+      "old_bytes": 5421,
+      "new_bytes": 5438,
+      "sha256": "8606181175287cf5caaaab8d9eb45d2d226f71bb7554d281664bc9b1053981c9"
+    },
+    {
+      "path": "tests/v175-responsive-accessibility.test.cjs",
+      "old_bytes": 5223,
+      "new_bytes": 5240,
+      "sha256": "720a31b1ff04a32b78cc273a66e9926e11b7a2952edc4a0d3e2a7ad2c44ae146"
+    },
+    {
+      "path": "tests/v176-performance-optimization.test.cjs",
+      "old_bytes": 8005,
+      "new_bytes": 8022,
+      "sha256": "d577a42ca4af25c0904f1a3490117ccb3c6fe8d42f218e55a9246f75327b8f94"
+    }
+  ],
+  "removed_files": [],
+  "note": "Inventory excludes its own file from the added-file list."
+}

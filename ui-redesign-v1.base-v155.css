@@ -1,0 +1,591 @@
+/* Study OS UI Redesign Lab v1 — visual and responsive layer only.
+   This is a private design branch on top of the v95 reference; not a release build. */
+:root {
+  --ui-accent: #6579e8;
+  --ui-accent-2: #8b79e8;
+  --ui-accent-soft: color-mix(in srgb, var(--ui-accent) 11%, transparent);
+  --ui-success: #37ad88;
+  --ui-radius: 18px;
+  --ui-shadow: 0 10px 30px rgba(25, 38, 75, .07);
+  --ui-font: 'Vazirmatn', 'Segoe UI Variable', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+:root:not(.dark) {
+  --ui-page: #f4f6fb;
+  --ui-panel: #ffffff;
+  --ui-panel-soft: #f8f9fd;
+  --ui-line: #e5e9f2;
+  --ui-text: #20283a;
+  --ui-muted: #778196;
+  --ui-shadow: 0 10px 28px rgba(31, 45, 83, .055);
+}
+:root.dark {
+  --ui-page: #0c1220;
+  --ui-panel: #141d2e;
+  --ui-panel-soft: #192438;
+  --ui-line: #29364d;
+  --ui-text: #edf2fb;
+  --ui-muted: #9aa8be;
+  --ui-shadow: 0 14px 36px rgba(0, 0, 0, .22);
+}
+html, body, button, input, select, textarea { font-family: var(--ui-font) !important; }
+html, body { min-height: 100%; }
+body { background: var(--ui-page) !important; color: var(--ui-text); }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ui-accent) 70%, white) !important;
+  outline-offset: 2px !important;
+}
+/* Answer-sheet home: the library is a proper desktop column and a mobile drawer. */
+.answer-app-header-v63 {
+  position: sticky !important; top: 0 !important; z-index: 120 !important;
+  padding: 12px clamp(14px, 2.5vw, 34px) !important;
+  background: color-mix(in srgb, var(--ui-panel) 94%, transparent) !important;
+  color: var(--ui-text) !important;
+  border-bottom: 1px solid var(--ui-line) !important;
+  box-shadow: 0 5px 22px rgba(20, 33, 65, .045) !important;
+  backdrop-filter: blur(16px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.15) !important;
+}
+.answer-app-header-v63 .answer-app-header-wrap-v63 {
+  max-width: 1540px !important; margin: 0 auto !important; padding: 0 !important;
+  display: flex !important; align-items: center !important; gap: 14px !important;
+}
+.answer-app-header-v63 h1 {
+  color: var(--ui-text) !important; font-size: clamp(.9rem, 1.35vw, 1.08rem) !important;
+  font-weight: 750 !important; letter-spacing: -.25px !important; margin: 0 !important;
+}
+.answer-brand-signature {
+  order: -1 !important; background: transparent !important; border: 0 !important;
+  box-shadow: none !important; padding: 0 !important; margin-inline-end: auto !important;
+  color: var(--ui-text) !important; gap: 9px !important;
+}
+.answer-brand-signature img { width: 38px !important; height: 38px !important; border-radius: 12px !important; box-shadow: none !important; }
+.answer-brand-signature strong { font: 800 .88rem/1.15 'Segoe UI', Tahoma, sans-serif !important; letter-spacing: .1px; }
+.answer-brand-signature small { color: var(--ui-muted) !important; font-size: .53rem !important; letter-spacing: .7px; }
+.answer-app-actions-v63 { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 8px !important; flex-wrap: nowrap !important; }
+.answer-app-actions-v63 > #answerPrismPowerToggle,
+.answer-app-actions-v63 > #answerPrismMotionToggle,
+.answer-app-actions-v63 > #answerPrismSettingsToggle,
+.answer-app-actions-v63 > #deviceProfilePickerV85,
+.answer-app-actions-v63 > #themeToggle { display: none !important; }
+.answer-app-actions-v63 .ui-header-action,
+#studyOS .os-top-actions .ui-header-action {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  gap: 7px !important; min-height: 40px !important; height: 40px !important;
+  padding: 0 12px !important; border-radius: 12px !important;
+  border: 1px solid var(--ui-line) !important; background: var(--ui-panel) !important;
+  color: var(--ui-text) !important; box-shadow: none !important; font-size: .77rem !important;
+  font-weight: 700 !important; transition: background .18s ease, border-color .18s ease, transform .18s ease !important;
+}
+.answer-app-actions-v63 .ui-header-action:hover,
+#studyOS .os-top-actions .ui-header-action:hover {
+  transform: translateY(-1px) !important; background: var(--ui-panel-soft) !important;
+  border-color: color-mix(in srgb, var(--ui-accent) 38%, var(--ui-line)) !important;
+}
+#studyOSBtn.os-launch {
+  position: static !important; inset: auto !important; order: 1 !important; z-index: auto !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  gap: 8px !important; min-height: 40px !important; padding: 0 13px !important;
+  border-radius: 12px !important; border: 1px solid color-mix(in srgb, var(--ui-accent) 30%, var(--ui-line)) !important;
+  background: var(--ui-accent-soft) !important; color: var(--ui-accent) !important;
+  box-shadow: none !important; font-weight: 800 !important; font-size: .78rem !important;
+}
+#studyOSBtn.os-launch .launch-mark-v95 { width: 25px !important; height: 25px !important; border-radius: 8px !important; }
+#mobileBooksToggle { display: none !important; }
+body > main {
+  width: min(1540px, calc(100% - 36px)) !important; max-width: 1540px !important;
+  margin: 18px auto 34px !important; padding: 0 !important; gap: 18px !important;
+  grid-template-columns: minmax(285px, 350px) minmax(0, 1fr) !important;
+  align-items: start !important;
+}
+body > main > #sidebarPanel {
+  grid-column: 1 !important; min-width: 0 !important; max-height: calc(100dvh - 100px) !important;
+  overflow: auto !important; overscroll-behavior: contain !important; position: sticky !important;
+  top: 92px !important; padding: 18px !important; border: 1px solid var(--ui-line) !important;
+  border-radius: 20px !important; background: var(--ui-panel) !important; box-shadow: var(--ui-shadow) !important;
+}
+body > main > section.card {
+  grid-column: 2 !important; min-width: 0 !important; padding: clamp(16px, 2vw, 26px) !important;
+  border: 1px solid var(--ui-line) !important; border-radius: 20px !important;
+  background: var(--ui-panel) !important; box-shadow: var(--ui-shadow) !important;
+}
+#sidebarPanel .sidebar-head { position: sticky; top: -18px; z-index: 3; padding: 2px 0 12px; background: var(--ui-panel); }
+#sidebarPanel .sidebar-head h2 { font-size: 1rem !important; font-weight: 800 !important; margin: 0 !important; }
+#sidebarPanel label { display: block; margin: 13px 0 6px !important; color: var(--ui-muted) !important; font-size: .76rem !important; font-weight: 700 !important; }
+#sidebarPanel input, #sidebarPanel select, #sidebarPanel textarea {
+  min-height: 42px !important; border: 1px solid var(--ui-line) !important; border-radius: 11px !important;
+  background: var(--ui-panel-soft) !important; color: var(--ui-text) !important; box-shadow: none !important;
+  padding: 9px 11px !important; font-size: .82rem !important; min-width: 0 !important;
+}
+#sidebarPanel .row { display: flex !important; align-items: stretch !important; gap: 8px !important; flex-wrap: nowrap !important; min-width: 0 !important; }
+#sidebarPanel .row > input, #sidebarPanel .row > div { flex: 1 1 auto !important; min-width: 0 !important; }
+#sidebarPanel .row > button { flex: 0 0 auto !important; min-height: 40px !important; white-space: nowrap !important; font-size: .74rem !important; }
+#sidebarPanel .delete-category { min-height: 28px !important; width: 28px !important; border-radius: 8px !important; background: transparent !important; color: var(--ui-muted) !important; box-shadow: none !important; }
+#sidebarPanel .divider { margin: 15px 0 !important; border-color: var(--ui-line) !important; }
+#sidebarPanel h3 { margin: 4px 0 8px !important; font-size: .86rem !important; font-weight: 800 !important; }
+#sidebarPanel .daily-test-panel { background: var(--ui-panel-soft) !important; border: 1px solid var(--ui-line) !important; border-radius: 14px !important; box-shadow: none !important; }
+#sidebarPanel .tree-list { display: grid !important; gap: 7px !important; }
+#sidebarPanel .tree-item { border: 1px solid var(--ui-line) !important; border-radius: 12px !important; background: var(--ui-panel-soft) !important; padding: 7px !important; }
+#sidebarPanel button, body > main > section.card button { min-height: 39px; }
+#sidebarPanel button:not(.delete-category), body > main > section.card button:not(.danger) { box-shadow: none !important; }
+body > main.sidebar-collapsed { grid-template-columns: minmax(0, 1fr) !important; }
+body > main.sidebar-collapsed > section.card { grid-column: 1 !important; }
+/* Study OS shell: calm, structured and consistent at every viewport size. */
+#studyOS {
+  background: var(--ui-page) !important; color: var(--ui-text) !important;
+  background-image: none !important; animation: none !important; overflow-x: clip !important;
+}
+#studyOS .os-topbar {
+  height: 68px !important; min-height: 68px !important; padding: 0 clamp(18px, 2.5vw, 34px) !important;
+  background: color-mix(in srgb, var(--ui-panel) 94%, transparent) !important;
+  border-bottom: 1px solid var(--ui-line) !important; box-shadow: 0 4px 18px rgba(20, 33, 65, .035) !important;
+  backdrop-filter: blur(16px) saturate(1.1) !important; -webkit-backdrop-filter: blur(16px) saturate(1.1) !important;
+  transform: none !important; top: 0 !important; z-index: 60 !important;
+}
+#studyOS.os-topbar-hidden-v65 .os-topbar { transform: none !important; opacity: 1 !important; pointer-events: auto !important; }
+#studyOS .os-brand { gap: 10px !important; min-width: 0 !important; }
+#studyOS .os-brand-mark-v95 { width: 37px !important; height: 37px !important; border-radius: 11px !important; box-shadow: none !important; }
+#studyOS .os-brand-copy-v95 strong { font-size: .92rem !important; color: var(--ui-text) !important; }
+#studyOS .os-brand-copy-v95 small { font-size: .52rem !important; color: var(--ui-muted) !important; }
+#studyOS .os-save { font-size: .69rem !important; color: var(--ui-muted) !important; }
+#studyOS .os-top-actions { display: flex !important; align-items: center !important; gap: 8px !important; }
+#studyOS .os-top-actions > #osPrismPowerToggle,
+#studyOS .os-top-actions > #osMotionToggle,
+#studyOS .os-top-actions > #osPrismSettingsToggle,
+#studyOS .os-top-actions > #themeMode,
+#studyOS .os-top-actions > #sExport,
+#studyOS .os-top-actions > #sRestore { display: none !important; }
+#studyOS .os-icon-btn.close { width: 40px !important; height: 40px !important; border-radius: 12px !important; }
+#studyOS .os-main { min-height: calc(100dvh - 68px) !important; padding: 0 !important; }
+#studyOS .scontent {
+  box-sizing: border-box !important; width: auto !important; max-width: 1500px !important;
+  margin: 0 262px 0 24px !important; padding: 28px clamp(18px, 2.6vw, 42px) 54px !important;
+}
+#studyOS .page-head { align-items: center !important; gap: 14px !important; margin-bottom: 20px !important; }
+#studyOS .page-head h2 { color: var(--ui-text) !important; font-size: clamp(1.2rem, 1.7vw, 1.55rem) !important; font-weight: 800 !important; letter-spacing: -.45px !important; }
+#studyOS .page-head p { color: var(--ui-muted) !important; font-size: .8rem !important; }
+#studyOS .os-brand-ribbon-v95 { max-height: 106px !important; margin: 0 0 18px !important; border-radius: 16px !important; overflow: hidden !important; }
+#studyOS .os-brand-ribbon-v95 img { display: block !important; width: 100% !important; height: auto !important; max-height: 106px !important; object-fit: cover !important; object-position: center 48% !important; }
+#studyOS .os-card,#studyOS .card,#studyOS .plan-item,#studyOS .task-row {
+  border: 1px solid var(--ui-line) !important; border-radius: 17px !important;
+  background: var(--ui-panel) !important; color: var(--ui-text) !important; box-shadow: var(--ui-shadow) !important;
+}
+#studyOS .os-card { padding: 18px !important; }
+#studyOS .metric { min-height: 118px !important; padding: 16px !important; }
+#studyOS .metric-label, #studyOS .metric-foot { color: var(--ui-muted) !important; }
+#studyOS .metric-value { color: var(--ui-text) !important; font-size: 1.5rem !important; }
+#studyOS .section-head { align-items: center !important; gap: 10px !important; }
+#studyOS .section-head h3 { color: var(--ui-text) !important; font-size: .94rem !important; font-weight: 800 !important; }
+#studyOS .os-card::before, #studyOS .os-card::after,
+#studyOS .rgb-test-surface-v63::before, #studyOS .rgb-test-surface-v63::after,
+#studyOS .os-card:not(.metric)::before, #studyOS .os-card:not(.metric)::after {
+  animation: none !important; opacity: 0 !important; box-shadow: none !important;
+}
+#studyOS .os-card,#studyOS .plan-item,#studyOS .task-row {
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease !important;
+}
+#studyOS .os-card:hover,#studyOS .plan-item:hover,#studyOS .task-row:hover {
+  transform: none !important; border-color: color-mix(in srgb, var(--ui-accent) 28%, var(--ui-line)) !important;
+  box-shadow: 0 12px 28px rgba(30, 44, 82, .07) !important;
+}
+#studyOS button, #studyOS input, #studyOS select, #studyOS textarea {
+  min-height: 40px; border-radius: 11px !important; box-shadow: none !important;
+}
+#studyOS input, #studyOS select, #studyOS textarea {
+  background: var(--ui-panel-soft) !important; border: 1px solid var(--ui-line) !important; color: var(--ui-text) !important;
+}
+#studyOS .os-btn, #studyOS .quick-chip { font-family: var(--ui-font) !important; }
+#studyOS .os-btn.primary, #studyOS button.primary { background: var(--ui-accent) !important; border-color: var(--ui-accent) !important; color: #fff !important; }
+#studyOS .os-btn.subtle, #studyOS .quick-chip { background: var(--ui-panel-soft) !important; border: 1px solid var(--ui-line) !important; color: var(--ui-text) !important; }
+#studyOS .quick-chip.active { background: var(--ui-accent-soft) !important; border-color: color-mix(in srgb, var(--ui-accent) 34%, var(--ui-line)) !important; color: var(--ui-accent) !important; }
+#studyOS .os-top-actions .ui-header-action { min-width: 40px !important; }
+/* Primary navigation: grouped labels on desktop; five/six clear destinations on mobile. */
+#studyNavPortalV67 #sTabs, #studyOS #sTabs, .os-rail {
+  position: fixed !important; top: 84px !important; right: 20px !important; bottom: 18px !important;
+  left: auto !important; width: 218px !important; height: auto !important; max-height: none !important;
+  display: flex !important; flex-direction: column !important; align-items: stretch !important;
+  justify-content: flex-start !important; gap: 5px !important; padding: 14px 11px !important;
+  border: 1px solid var(--ui-line) !important; border-radius: 20px !important;
+  background: var(--ui-panel) !important; box-shadow: var(--ui-shadow) !important;
+  overflow-y: auto !important; overflow-x: hidden !important; backdrop-filter: none !important;
+}
+#studyNavPortalV67 #sTabs .rail-head, #studyOS #sTabs .rail-head {
+  display: flex !important; align-items: center !important; justify-content: space-between !important;
+  min-height: 40px !important; padding: 0 7px 10px !important; margin-bottom: 4px !important;
+  border-bottom: 1px solid var(--ui-line) !important;
+}
+#studyNavPortalV67 #sTabs .rail-brand-v95 { color: var(--ui-muted) !important; font-size: .72rem !important; font-weight: 800 !important; }
+#studyNavPortalV67 #sTabs .rail-section-label {
+  display: block !important; margin: 10px 8px 2px !important; color: var(--ui-muted) !important;
+  font-size: .64rem !important; font-weight: 800 !important; letter-spacing: .15px !important;
+}
+#studyNavPortalV67 #sTabs button[data-tab], #studyOS #sTabs button[data-tab],
+#studyNavPortalV67 #sTabs #studyOSMoreToggle, #studyOS #sTabs #studyOSMoreToggle {
+  display: flex !important; flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important;
+  min-height: 43px !important; height: 43px !important; flex-direction: row !important;
+  align-items: center !important; justify-content: flex-start !important; gap: 12px !important;
+  padding: 0 11px !important; border: 1px solid transparent !important; border-radius: 12px !important;
+  background: transparent !important; color: var(--ui-muted) !important; box-shadow: none !important;
+  text-align: right !important; font-size: .78rem !important; font-weight: 650 !important;
+  transition: color .16s ease, background .16s ease, border-color .16s ease !important;
+}
+#studyNavPortalV67 #sTabs button[data-tab]:hover, #studyOS #sTabs button[data-tab]:hover,
+#studyNavPortalV67 #sTabs #studyOSMoreToggle:hover {
+  color: var(--ui-text) !important; background: var(--ui-panel-soft) !important;
+}
+#studyNavPortalV67 #sTabs button[data-tab].activeTab, #studyOS #sTabs button[data-tab].activeTab {
+  color: var(--ui-accent) !important; background: var(--ui-accent-soft) !important;
+  border-color: color-mix(in srgb, var(--ui-accent) 22%, transparent) !important;
+  box-shadow: none !important; font-weight: 800 !important;
+}
+#studyNavPortalV67 #sTabs .rail-svg, #studyOS #sTabs .rail-svg { width: 19px !important; height: 19px !important; flex: 0 0 19px !important; color: currentColor !important; }
+#studyNavPortalV67 #sTabs .rail-label, #studyOS #sTabs .rail-label { display: block !important; font-size: .77rem !important; white-space: nowrap !important; }
+#studyNavPortalV67 #sTabs .rail-bottom, #studyOS #sTabs .rail-bottom { display: none !important; }
+#studyOS #osNavToggle, #studyOS #osNavBackdrop, #studyOS #osTopbarPeekV65 { display: none !important; }
+#studyOS #sTabs button[data-tab="admin"] { margin-top: 5px !important; }
+#studyOS .scontent { min-width: 0 !important; }
+/* More panel: secondary academic tools live here, not in the main navigation. */
+#studyOSMorePanel {
+  position: fixed; z-index: 100120; right: 252px; bottom: 22px; width: min(340px, calc(100vw - 28px));
+  max-height: min(72dvh, 620px); overflow: auto; padding: 14px;
+  border: 1px solid var(--ui-line); border-radius: 19px; background: var(--ui-panel);
+  color: var(--ui-text); box-shadow: 0 20px 60px rgba(6, 13, 30, .22); display: none;
+}
+#studyOSMorePanel.open { display: block; animation: uiPanelIn .18s ease both; }
+#studyOSMorePanel .more-panel-title { margin: 1px 4px 10px; font-size: .82rem; font-weight: 850; }
+#studyOSMorePanel .more-group-label { margin: 13px 4px 5px; font-size: .66rem; font-weight: 800; color: var(--ui-muted); }
+#studyOSMorePanel button[data-more-tab], #studyOSMorePanel #v93MusicNavButton {
+  display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 11px !important;
+  width: 100% !important; min-height: 44px !important; margin: 3px 0 !important; padding: 0 11px !important;
+  border: 1px solid transparent !important; border-radius: 12px !important; background: transparent !important;
+  color: var(--ui-text) !important; text-align: right !important; font-size: .78rem !important;
+}
+#studyOSMorePanel button[data-more-tab]:hover, #studyOSMorePanel #v93MusicNavButton:hover { background: var(--ui-panel-soft) !important; border-color: var(--ui-line) !important; }
+#studyOSMorePanel .rail-svg { width: 19px !important; height: 19px !important; }
+#studyOSMoreBackdrop { position: fixed; inset: 0; z-index: 100110; display: none; background: rgba(3, 9, 22, .18); }
+#studyOSMoreBackdrop.open { display: block; }
+/* One shared settings surface for appearance and backup; not part of primary navigation. */
+#studyOSSettingsOverlay {
+  position: fixed; inset: 0; z-index: 100500; display: none; align-items: center; justify-content: center;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  background: rgba(5, 10, 23, .58); backdrop-filter: blur(9px); -webkit-backdrop-filter: blur(9px);
+}
+#studyOSSettingsOverlay.open { display: flex; }
+#studyOSSettingsDialog {
+  width: min(760px, 100%); max-height: min(88dvh, 820px); overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--ui-line); border-radius: 23px; padding: clamp(17px, 2.5vw, 26px);
+  background: var(--ui-panel); color: var(--ui-text); box-shadow: 0 26px 80px rgba(0, 0, 0, .30);
+  animation: uiDialogIn .2s cubic-bezier(.2,.8,.2,1) both;
+}
+#studyOSSettingsDialog .ui-settings-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid var(--ui-line); }
+#studyOSSettingsDialog .ui-settings-head small { display: block; color: var(--ui-muted); font-size: .61rem; letter-spacing: 1px; direction: ltr; text-align: right; }
+#studyOSSettingsDialog .ui-settings-head h2 { margin: 3px 0 0; font-size: 1.18rem; font-weight: 850; }
+#uiSettingsClose { width: 40px !important; height: 40px !important; min-height: 40px !important; border: 1px solid var(--ui-line) !important; background: var(--ui-panel-soft) !important; color: var(--ui-muted) !important; border-radius: 12px !important; font-size: 1.25rem !important; }
+#studyOSSettingsDialog .ui-settings-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding-top: 15px; }
+#studyOSSettingsDialog .ui-settings-card { min-width: 0; padding: 15px; border: 1px solid var(--ui-line); border-radius: 16px; background: var(--ui-panel-soft); }
+#studyOSSettingsDialog .ui-settings-card h3 { margin: 0 0 4px; font-size: .85rem; font-weight: 850; }
+#studyOSSettingsDialog .ui-settings-card p { margin: 0 0 11px; color: var(--ui-muted); font-size: .72rem; line-height: 1.8; }
+#studyOSSettingsDialog .ui-theme-options { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+#studyOSSettingsDialog .ui-theme-options button {
+  display: grid; place-items: center; gap: 5px; min-width: 0; min-height: 66px !important; padding: 8px 4px !important;
+  border: 1px solid var(--ui-line) !important; border-radius: 12px !important; background: var(--ui-panel) !important;
+  color: var(--ui-muted) !important; box-shadow: none !important; font-size: .7rem !important;
+}
+#studyOSSettingsDialog .ui-theme-options button[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--ui-accent) 48%, var(--ui-line)) !important;
+  background: var(--ui-accent-soft) !important; color: var(--ui-accent) !important; font-weight: 850 !important;
+}
+#studyOSSettingsDialog .ui-theme-options svg { width: 20px; height: 20px; }
+#studyOSSettingsDialog details.ui-settings-card { padding: 0; }
+#studyOSSettingsDialog details.ui-settings-card summary { cursor: pointer; padding: 15px; font-size: .82rem; font-weight: 850; list-style: none; }
+#studyOSSettingsDialog details.ui-settings-card summary::-webkit-details-marker { display: none; }
+#studyOSSettingsDialog details.ui-settings-card summary:after { content: '＋'; float: left; color: var(--ui-muted); }
+#studyOSSettingsDialog details[open].ui-settings-card summary:after { content: '−'; }
+#uiAppearanceAdvanced { padding: 0 14px 14px; }
+#uiAppearanceAdvanced .ui-prism-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+#uiAppearanceAdvanced .ui-prism-controls .os-icon-btn,
+#uiAppearanceAdvanced .ui-prism-controls .answer-rgb-icon-v63 {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  min-width: 40px !important; min-height: 40px !important; border: 1px solid var(--ui-line) !important;
+  border-radius: 11px !important; background: var(--ui-panel) !important; color: var(--ui-text) !important;
+}
+#uiAppearanceAdvanced #osPrismSettings { max-width: 100% !important; }
+#uiPrismSettingsHint { color: var(--ui-muted); font-size: .69rem; line-height: 1.8; margin: 2px 0 9px; }
+#uiDataTools { display: flex; flex-wrap: wrap; gap: 8px; }
+#uiDataTools button { flex: 1 1 150px; min-height: 42px !important; border: 1px solid var(--ui-line) !important; border-radius: 11px !important; background: var(--ui-panel) !important; color: var(--ui-text) !important; }
+#uiDataTools .ui-settings-note { flex-basis: 100%; color: var(--ui-muted); font-size: .69rem; line-height: 1.8; }
+#uiLegacyThemeControls { display: none !important; }
+#deviceProfileReselectV90, #deviceProfilePickerV85 { display: none !important; }
+@keyframes uiDialogIn { from { opacity: 0; transform: translateY(9px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes uiPanelIn { from { opacity: 0; transform: translateY(7px) scale(.99); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  #studyOS *, #studyOS *::before, #studyOS *::after, #studyOSSettingsOverlay *, #studyOSMorePanel * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* Tablet: use the same information architecture, just a denser workspace. */
+@media (max-width: 1120px) and (min-width: 901px) {
+  #studyOS .scontent { margin-inline-start: 240px !important; margin-inline-end: 16px !important; padding-inline: 18px !important; }
+  #studyNavPortalV67 #sTabs, #studyOS #sTabs, .os-rail { right: 12px !important; width: 204px !important; }
+  body > main { grid-template-columns: minmax(260px, 310px) minmax(0, 1fr) !important; gap: 12px !important; }
+}
+/* Narrow viewports: no device picker, no stacked library panel, no cramped side rail. */
+@media (max-width: 900px) {
+  body > main { width: calc(100% - 24px) !important; margin: 12px auto 28px !important; display: block !important; }
+  body > main > #sidebarPanel {
+    position: fixed !important; z-index: 100300 !important; top: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: min(390px, 90vw) !important; max-height: 100dvh !important; height: 100dvh !important;
+    margin: 0 !important; border-radius: 0 0 0 22px !important; padding: 18px !important;
+    transform: translateX(105%) !important; transition: transform .24s cubic-bezier(.2,.8,.2,1) !important;
+    overflow-y: auto !important; box-shadow: -18px 0 55px rgba(0,0,0,.18) !important;
+  }
+  body.mobile-book-open > main > #sidebarPanel { transform: translateX(0) !important; }
+  body > main > section.card { width: 100% !important; max-width: none !important; padding: 15px !important; }
+  #mobileBooksToggle { display: inline-flex !important; order: 0 !important; }
+  #studyOS .os-topbar { height: 61px !important; min-height: 61px !important; padding-inline: 13px !important; }
+  #studyOS .os-brand-mark-v95 { width: 34px !important; height: 34px !important; }
+  #studyOS .os-brand-copy-v95 small { display: none !important; }
+  #studyOS .os-save { display: none !important; }
+  #studyOS .os-top-actions { gap: 6px !important; }
+  #studyOS .scontent { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 21px 16px 116px !important; }
+  #studyOS .os-main { min-height: calc(100dvh - 61px) !important; }
+  #studyNavPortalV67 #sTabs, #studyOS #sTabs, .os-rail {
+    top: auto !important; right: 8px !important; left: 8px !important; bottom: max(8px, env(safe-area-inset-bottom)) !important;
+    width: auto !important; height: 70px !important; max-height: 70px !important; min-height: 70px !important;
+    padding: 6px 7px !important; border-radius: 18px !important; flex-direction: row !important;
+    align-items: stretch !important; justify-content: space-between !important; gap: 2px !important;
+    overflow: visible !important; box-shadow: 0 12px 36px rgba(9,17,37,.16) !important;
+  }
+  #studyNavPortalV67 #sTabs .rail-head, #studyOS #sTabs .rail-head,
+  #studyNavPortalV67 #sTabs .rail-section-label, #studyOS #sTabs .rail-section-label,
+  #studyNavPortalV67 #sTabs .rail-bottom, #studyOS #sTabs .rail-bottom { display: none !important; }
+  #studyNavPortalV67 #sTabs button[data-tab], #studyOS #sTabs button[data-tab],
+  #studyNavPortalV67 #sTabs #studyOSMoreToggle, #studyOS #sTabs #studyOSMoreToggle {
+    display: flex !important; flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;
+    height: 57px !important; min-height: 57px !important; max-height: 57px !important;
+    flex-direction: column !important; justify-content: center !important; align-items: center !important;
+    gap: 3px !important; padding: 4px 2px !important; border-radius: 12px !important;
+    white-space: nowrap !important; font-size: .61rem !important; line-height: 1.2 !important;
+  }
+  #studyNavPortalV67 #sTabs .rail-svg, #studyOS #sTabs .rail-svg { width: 19px !important; height: 19px !important; flex: 0 0 19px !important; }
+  #studyNavPortalV67 #sTabs .rail-label, #studyOS #sTabs .rail-label { display: block !important; font-size: .59rem !important; max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; }
+  #studyNavPortalV67 #sTabs button[data-tab="calendar"], #studyNavPortalV67 #sTabs button[data-tab="manual"],
+  #studyNavPortalV67 #sTabs button[data-tab="reports"], #studyNavPortalV67 #sTabs button[data-tab="assistant"], #studyNavPortalV67 #sTabs button[data-tab="admin"],
+  #studyOS #sTabs button[data-tab="calendar"], #studyOS #sTabs button[data-tab="manual"],
+  #studyOS #sTabs button[data-tab="reports"], #studyOS #sTabs button[data-tab="assistant"], #studyOS #sTabs button[data-tab="admin"] { display: none !important; }
+  #studyOSMorePanel { right: 10px !important; left: 10px !important; bottom: calc(88px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: min(68dvh, 540px) !important; }
+  #studyOS #osNavToggle, #studyOS #osNavBackdrop, #studyOS #osTopbarPeekV65 { display: none !important; }
+}
+@media (max-width: 620px) {
+  .answer-app-header-v63 { padding: 9px 10px !important; }
+  .answer-app-header-v63 .answer-app-header-wrap-v63 { gap: 7px !important; flex-wrap: nowrap !important; }
+  .answer-app-header-v63 h1 { display: none !important; }
+  .answer-brand-signature img { width: 32px !important; height: 32px !important; }
+  .answer-brand-signature strong { font-size: .78rem !important; }
+  .answer-brand-signature small { display: none !important; }
+  .answer-app-actions-v63 { gap: 5px !important; }
+  .answer-app-actions-v63 .ui-header-action { min-width: 39px !important; width: 39px !important; height: 39px !important; min-height: 39px !important; padding: 0 8px !important; font-size: 0 !important; }
+  #studyOSBtn.os-launch { width: 42px !important; min-width: 42px !important; height: 39px !important; min-height: 39px !important; padding: 0 !important; }
+  #studyOSBtn.os-launch span { display: none !important; }
+  #studyOSBtn.os-launch .launch-mark-v95 { width: 26px !important; height: 26px !important; }
+  #mobileBooksToggle svg, .ui-header-action svg { width: 19px; height: 19px; }
+  #studyOS .page-head { align-items: flex-start !important; flex-direction: column !important; gap: 9px !important; }
+  #studyOS .page-head .quick-row { width: 100% !important; flex-wrap: wrap !important; }
+  #studyOS .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 9px !important; }
+  #studyOS .metric { min-height: 98px !important; padding: 12px !important; }
+  #studyOS .metric-value { font-size: 1.26rem !important; }
+  #studyOS .os-card { padding: 14px !important; }
+  #studyOS .cards, #studyOS .report-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  #studyOS .planner-form-grid, #studyOS .plan-form { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  #studyOSSettingsDialog .ui-settings-grid { grid-template-columns: 1fr !important; }
+  #studyOSSettingsDialog { border-radius: 19px !important; max-height: min(90dvh, 820px) !important; }
+}
+@media (max-width: 380px) {
+  #studyOS .scontent { padding-inline: 11px !important; }
+  #studyOS #sTabs { right: 5px !important; left: 5px !important; }
+  #studyNavPortalV67 #sTabs .rail-label { font-size: .55rem !important; }
+  #studyOS .metric-grid { gap: 7px !important; }
+  #studyOS .metric { padding: 10px !important; }
+}
+/* v1 finishing pass: ensure the portal and its drawer use one responsive system. */
+#studyNavPortalV67 { z-index: 100005 !important; }
+#studyNavPortalV67 #osNavBackdrop, #studyNavPortalV67 #osNavToggle, #studyNavPortalV67 #osTopbarPeekV65 { display: none !important; }
+#studyNavPortalV67 #sTabs {
+  transform: none !important; opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
+  z-index: 100006 !important; right: 20px !important; left: auto !important; width: 218px !important;
+  top: 84px !important; bottom: 18px !important; max-height: none !important; overflow: auto !important;
+  box-sizing: border-box !important;
+}
+#studyNavPortalV67 #sTabs .rail-section-label { flex: 0 0 auto !important; }
+#studyNavPortalV67 #sTabs #studyOSMoreToggle { margin-top: auto !important; }
+#studyOS .scontent { margin-inline: 262px 24px !important; }
+#studyOSSettingsOverlay[aria-hidden="true"] { pointer-events: none !important; }
+#studyOSSettingsOverlay[aria-hidden="false"] { pointer-events: auto !important; }
+#studyOSMorePanel { z-index: 100120 !important; }
+#uiPrismPanelHost #osPrismSettings {
+  position: static !important; inset: auto !important; width: 100% !important; max-width: none !important;
+  max-height: none !important; margin-top: 10px !important; transform: none !important; opacity: 1 !important;
+  box-sizing: border-box !important; box-shadow: none !important; backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+#uiPrismPanelHost #osPrismSettings[hidden] { display: none !important; }
+#uiPrismPanelHost #deviceProfileReselectV90 { display: none !important; }
+#uiPrismButtons #osPrismPowerToggle, #uiPrismButtons #osMotionToggle, #uiPrismButtons #osPrismSettingsToggle {
+  display: inline-flex !important; min-width: 42px !important; min-height: 42px !important; width: 42px !important;
+  height: 42px !important; align-items: center !important; justify-content: center !important;
+  border: 1px solid var(--ui-line) !important; border-radius: 12px !important;
+  background: var(--ui-panel) !important; color: var(--ui-muted) !important; box-shadow: none !important;
+}
+#uiPrismButtons #osPrismSettingsToggle[aria-expanded="true"] { color: var(--ui-accent) !important; background: var(--ui-accent-soft) !important; }
+#uiLegacyThemeControls, #deviceProfilePickerV85, #deviceProfileReselectV90 { display: none !important; }
+#mobileLibraryBackdrop { display: none; }
+#mobileBooksToggle { display: none !important; }
+#studyOS .os-top-actions .ui-header-action { min-width: 40px !important; }
+#studyOSMorePanel .ui-more-music { justify-content: flex-start !important; }
+.ui-inline-icon { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+@media (max-width: 1120px) and (min-width: 901px) {
+  #studyNavPortalV67 #sTabs { right: 12px !important; width: 204px !important; }
+  #studyOS .scontent { margin-inline-start: 240px !important; margin-inline-end: 16px !important; }
+}
+@media (max-width: 900px) {
+  #studyNavPortalV67 #sTabs {
+    top: auto !important; right: 8px !important; left: 8px !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important; width: auto !important;
+    height: 70px !important; min-height: 70px !important; max-height: 70px !important;
+    flex-direction: row !important; align-items: stretch !important; justify-content: space-between !important;
+    gap: 2px !important; padding: 6px 7px !important; overflow: visible !important;
+    border-radius: 18px !important;
+  }
+  #studyNavPortalV67 #sTabs .rail-head, #studyNavPortalV67 #sTabs .rail-bottom,
+  #studyNavPortalV67 #sTabs .rail-section-label { display: none !important; }
+  #studyNavPortalV67 #sTabs button[data-tab], #studyNavPortalV67 #sTabs #studyOSMoreToggle {
+    display: flex !important; flex: 1 1 0 !important; min-width: 0 !important; width: auto !important;
+    height: 57px !important; min-height: 57px !important; max-height: 57px !important;
+    flex-direction: column !important; justify-content: center !important; align-items: center !important;
+    gap: 3px !important; padding: 4px 2px !important; border-radius: 12px !important;
+    white-space: nowrap !important; font-size: .61rem !important; line-height: 1.2 !important;
+  }
+  #studyNavPortalV67 #sTabs button[data-tab="calendar"], #studyNavPortalV67 #sTabs button[data-tab="manual"],
+  #studyNavPortalV67 #sTabs button[data-tab="reports"], #studyNavPortalV67 #sTabs button[data-tab="assistant"],
+  #studyNavPortalV67 #sTabs button[data-tab="admin"] { display: none !important; }
+  #studyOS .scontent { margin: 0 !important; padding: 21px 16px 116px !important; }
+  #studyOS .os-main { min-height: calc(100dvh - 61px) !important; padding-bottom: 0 !important; }
+  #studyOSMorePanel { right: 10px !important; left: 10px !important; bottom: calc(88px + env(safe-area-inset-bottom)) !important; width: auto !important; max-height: min(68dvh, 540px) !important; }
+  #mobileBooksToggle { display: inline-flex !important; }
+  #mobileLibraryBackdrop {
+    position: fixed; inset: 0; z-index: 100290; display: block; opacity: 0; visibility: hidden;
+    pointer-events: none; background: rgba(7, 13, 28, .42); backdrop-filter: blur(2px);
+    transition: opacity .22s ease, visibility .22s ease;
+  }
+  body.mobile-book-open #mobileLibraryBackdrop { opacity: 1; visibility: visible; pointer-events: auto; }
+  body > main > #sidebarPanel { z-index: 100300 !important; top: 0 !important; bottom: 0 !important; height: 100dvh !important; max-height: 100dvh !important; }
+  #collapseSidebar { position: sticky !important; top: 2px !important; z-index: 5 !important; }
+  #showSidebar { display: none !important; }
+  body.ui-settings-open { overflow: hidden !important; }
+}
+@media (max-width: 620px) {
+  .answer-app-header-v63 { padding: 9px 10px !important; }
+  .answer-app-header-v63 .answer-app-header-wrap-v63 { gap: 7px !important; }
+  .answer-app-actions-v63 { gap: 5px !important; }
+  .answer-app-actions-v63 .ui-header-action { min-width: 39px !important; width: 39px !important; height: 39px !important; min-height: 39px !important; padding: 0 8px !important; font-size: 0 !important; }
+  #mobileBooksToggle, #uiSettingsGearAnswer { width: 39px !important; min-width: 39px !important; padding: 0 !important; }
+  #studyOSBtn.os-launch { width: 42px !important; min-width: 42px !important; height: 39px !important; min-height: 39px !important; padding: 0 !important; }
+  #studyOSBtn.os-launch span { display: none !important; }
+  #studyOSSettingsDialog .ui-settings-grid { grid-template-columns: 1fr !important; }
+  #studyOSSettingsDialog details.ui-settings-card { grid-column: auto !important; }
+  #studyOSSettingsDialog { border-radius: 19px !important; max-height: min(90dvh, 820px) !important; }
+}
+@media (max-width: 380px) {
+  #studyNavPortalV67 #sTabs { right: 5px !important; left: 5px !important; }
+  #studyNavPortalV67 #sTabs .rail-label { font-size: .55rem !important; }
+}
+/* Scroll locking and desktop overflow-menu simplification. */
+body.ui-settings-open, body.mobile-book-open { overflow: hidden !important; }
+@media (min-width: 901px) {
+  #uiMoreAcademic, #uiMoreTools,
+  #studyOSMorePanel .more-group-label:nth-of-type(2),
+  #studyOSMorePanel .more-group-label:nth-of-type(3) { display: none !important; }
+}
+/* Override legacy UA-class rules as well: viewport width is the single layout authority. */
+@media (max-width: 900px) {
+  html.sos-device-phone body > main,
+  html.sos-device-tablet.sos-tablet-portrait body > main,
+  html.sos-device-tablet.sos-tablet-landscape body > main {
+    display: block !important; width: calc(100% - 24px) !important; max-width: 1540px !important;
+    padding: 0 !important; margin: 12px auto 28px !important; grid-template-columns: minmax(0,1fr) !important;
+  }
+  html.sos-device-phone body > main > #sidebarPanel,
+  html.sos-device-tablet.sos-tablet-portrait body > main > #sidebarPanel,
+  html.sos-device-tablet.sos-tablet-landscape body > main > #sidebarPanel {
+    position: fixed !important; z-index: 100300 !important; top: 0 !important; right: 0 !important; bottom: 0 !important;
+    width: min(390px, 90vw) !important; height: 100dvh !important; max-height: 100dvh !important;
+    margin: 0 !important; border-radius: 0 0 0 22px !important; transform: translateX(105%) !important;
+    overflow-y: auto !important; transition: transform .24s cubic-bezier(.2,.8,.2,1) !important;
+  }
+  html.sos-device-phone body.mobile-book-open > main > #sidebarPanel,
+  html.sos-device-tablet.sos-tablet-portrait body.mobile-book-open > main > #sidebarPanel,
+  html.sos-device-tablet.sos-tablet-landscape body.mobile-book-open > main > #sidebarPanel { transform: translateX(0) !important; }
+  html.sos-device-phone #sidebarPanel,
+  html.sos-device-tablet.sos-tablet-portrait #sidebarPanel,
+  html.sos-device-tablet.sos-tablet-landscape #sidebarPanel { max-height: 100dvh !important; }
+  html.sos-device-phone .answer-app-header-wrap-v63,
+  html.sos-device-tablet .answer-app-header-wrap-v63 { flex-wrap: nowrap !important; }
+  html.sos-device-phone #studyOS .scontent,
+  html.sos-device-tablet #studyOS .scontent { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 21px 16px 116px !important; }
+  html.sos-device-phone #studyNavPortalV67 #sTabs,
+  html.sos-device-tablet.sos-tablet-portrait #studyNavPortalV67 #sTabs,
+  html.sos-device-tablet.sos-tablet-landscape #studyNavPortalV67 #sTabs {
+    top: auto !important; right: 8px !important; left: 8px !important;
+    bottom: max(8px, env(safe-area-inset-bottom)) !important; width: auto !important;
+    height: 70px !important; min-height: 70px !important; max-height: 70px !important;
+    max-width: none !important; flex-direction: row !important; align-items: stretch !important;
+    justify-content: space-between !important; gap: 2px !important; padding: 6px 7px !important;
+    overflow: visible !important; border-radius: 18px !important;
+  }
+  html.sos-device-phone #studyNavPortalV67 #sTabs button[data-tab],
+  html.sos-device-tablet.sos-tablet-portrait #studyNavPortalV67 #sTabs button[data-tab],
+  html.sos-device-tablet.sos-tablet-landscape #studyNavPortalV67 #sTabs button[data-tab],
+  html.sos-device-phone #studyNavPortalV67 #sTabs #studyOSMoreToggle,
+  html.sos-device-tablet #studyNavPortalV67 #sTabs #studyOSMoreToggle {
+    flex: 1 1 0 !important; width: auto !important; max-width: none !important; height: 57px !important;
+    min-height: 57px !important; max-height: 57px !important; flex-direction: column !important;
+    justify-content: center !important; align-items: center !important; gap: 3px !important; padding: 4px 2px !important;
+  }
+  html.sos-device-phone #studyNavPortalV67 #sTabs .rail-label,
+  html.sos-device-tablet #studyNavPortalV67 #sTabs .rail-label { font-size: .59rem !important; }
+  html.sos-device-tablet.sos-tablet-landscape #studyOS #sPanel.scontent { padding: 21px 16px 116px !important; }
+}
+@media (min-width: 901px) {
+  html.sos-device-tablet.sos-tablet-landscape #studyOS .scontent { margin-inline-start: 240px !important; margin-inline-end: 16px !important; padding: 28px 24px 54px !important; }
+  html.sos-device-tablet.sos-tablet-landscape #studyNavPortalV67 #sTabs {
+    top: 84px !important; right: 12px !important; left: auto !important; bottom: 18px !important;
+    width: 204px !important; max-width: 204px !important; height: auto !important; max-height: none !important;
+    flex-direction: column !important; align-items: stretch !important; justify-content: flex-start !important;
+  }
+  html.sos-device-tablet.sos-tablet-landscape #studyNavPortalV67 #sTabs button[data-tab] {
+    flex: 0 0 auto !important; width: 100% !important; max-width: none !important; height: 43px !important;
+    min-height: 43px !important; flex-direction: row !important; justify-content: flex-start !important; gap: 12px !important;
+  }
+  html.sos-device-tablet.sos-tablet-landscape #studyNavPortalV67 #sTabs .rail-label { font-size: .77rem !important; }
+}
+@media (max-width: 900px) {
+  html.sos-device-tablet.sos-tablet-landscape body > main:not(.sidebar-collapsed),
+  html.sos-device-tablet.sos-tablet-landscape body > main.sidebar-collapsed { display: block !important; grid-template-columns: minmax(0,1fr) !important; }
+  html.sos-device-tablet.sos-tablet-portrait #studyOS #sPanel.scontent,
+  html.sos-device-tablet.sos-tablet-landscape #studyOS #sPanel.scontent,
+  html.sos-device-phone #studyOS #sPanel.scontent { width: 100% !important; max-width: none !important; margin: 0 !important; padding: 21px 16px 116px !important; }
+}
+@media (min-width: 901px) {
+  html.sos-device-tablet.sos-tablet-landscape #studyOS #sPanel.scontent { margin: 0 240px 0 16px !important; padding: 28px 24px 54px !important; }
+}
+@media (max-width: 900px) {
+  #studyNavPortalV67 #sTabs #studyOSMoreToggle { margin: 0 !important; }
+}
+@media (min-width: 901px) {
+  #uiMoreAcademic, #uiMoreTools,
+  #studyOSMorePanel .more-group-label:nth-of-type(2),
+  #studyOSMorePanel .more-group-label:nth-of-type(4) { display: none !important; }
+}
+@media (max-width: 900px) {
+  #studyNavPortalV67 #sTabs button[data-tab="reports"] { display: none !important; }
+  html.sos-device-phone #studyNavPortalV67 #sTabs button[data-tab="reports"],
+  html.sos-device-tablet #studyNavPortalV67 #sTabs button[data-tab="reports"] { display: none !important; }
+}

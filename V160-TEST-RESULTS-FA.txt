@@ -1,0 +1,19 @@
+Study OS v160 — Automated validation results
+
+Full suite (`node --test tests/*.test.cjs`)
+- Total: 337
+- Passed: 292
+- Failed: 42
+- Skipped: 3
+- Baseline v159: 327 total / 282 passed / 42 failed / 3 skipped
+- Failure-name comparison: exact multiset match with v159 baseline; no new failures and no baseline failure removed.
+
+New Calendar-specific suite (`node --test tests/v160-calendar-lazy-module.test.cjs`)
+- Passed: 10 / 10
+- Covers service snapshots, input validation, event/class create/remove, transactional rollback, route CSS-before-JS loading, renderer, stale-route guard, always-on reminders/seed, global CSS extraction, and legacy CSS-loader duplicate prevention.
+
+Static validation
+- 44 root JavaScript files plus `sw.js`: `node --check` passed.
+- 29 unique global CSS stylesheet files plus `calendar-module-v160.css`: PostCSS parsing passed.
+- Service Worker precache: 71 unique asset references; no duplicates and no missing files.
+- No real browser/Netlify/Lighthouse/device/PWA-offline tests were run.

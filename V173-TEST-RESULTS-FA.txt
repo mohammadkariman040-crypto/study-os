@@ -1,0 +1,21 @@
+Study OS v173 — Test Results
+============================
+Command: node --test tests/*.test.cjs
+Exit code: 0
+Total: 477
+Passed: 474
+Failed: 0
+Skipped: 3 (historical legacy fixtures)
+Duration: approximately 5.8 seconds
+
+New v173 tests: 8 passed, 0 failed.
+Coverage includes lazy route registration and SW precache, compatibility aliases, Library chapter-to-Plan creation and duplicate guard, recurring class filters, real-session snapshot helper, Calendar today/selected-month behavior and Planning handoff, Timer route navigation, and unchanged command ownership in Tasks/Timer.
+
+Static checks:
+- Root JavaScript files: 55; syntax errors: 0
+- Test JavaScript files: 63; syntax errors: 0
+- CSS files: 65; PostCSS parse errors: 0
+- Service Worker precache lines: 88; missing: 0; duplicates: 0
+- index.html local references: missing: 0
+- Protected core/cloud/Supabase files: identical to v172
+- Browser visual QA / Lighthouse / physical device QA / installed PWA offline QA: not performed

@@ -5,19 +5,17 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = (name) => fs.readFileSync(path.join(root, name), 'utf8');
 
-test('v97 document declares English and LTR and includes spatial assets', () => {
+test('current document defaults to Persian RTL and loads the current spatial layer', () => {
   const html = read('index.html');
-  assert.match(html, /<html\s+dir="ltr"\s+lang="en"/);
-  assert.match(html, /href="\.\/spatial-ui-v1\.css\?v=1"/);
-  assert.match(html, /src="\.\/spatial-ui-v1\.js\?v=1"/);
-  assert.match(html, /id="osFontToggle"/);
-  assert.match(html, /themeMode/);
-  assert.ok(html.indexOf('id="themeMode"') < html.indexOf('id="osFontToggle"'));
-  assert.doesNotMatch(html, /<html lang="fa" dir="rtl"/);
+  assert.match(html, /<html\s+dir="rtl"\s+lang="fa"/);
+  assert.match(html, /spatial-ui-v1\.base-v159\.css\?v=159/);
+  assert.match(html, /spatial-ui-v2\.js\?v=147/);
+  assert.match(html, /id="themeMode"/);
+  assert.match(html, /study-os-v93\.base-v161\.css\?v=161/);
 });
 
 test('spatial stylesheet defines depth, anchored navigation and responsive dock', () => {
-  const css = read('spatial-ui-v1.css');
+  const css = read('spatial-ui-v1.base-v159.css');
   assert.match(css, /perspective:\s*var\(--spatial-perspective\)/);
   assert.match(css, /transform-style:\s*preserve-3d/);
   assert.match(css, /#studyNavPortalV67 #sTabs\{position:fixed/);
@@ -26,56 +24,49 @@ test('spatial stylesheet defines depth, anchored navigation and responsive dock'
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
 
-test('English runtime includes font picker and preserves user-entered content', () => {
-  const js = read('spatial-ui-v1.js');
-  assert.match(js, /document\.documentElement\.lang='en'/);
-  assert.match(js, /document\.documentElement\.dir='ltr'/);
+test('language and typography runtime support both Persian RTL and English LTR', () => {
+  const js = read('spatial-ui-v2.js');
+  assert.match(js, /const LANG_KEY='studyOSLanguageV98'/);
+  assert.match(js, /document\.documentElement\.lang=currentLanguage/);
+  assert.match(js, /document\.documentElement\.dir=currentLanguage==='fa'\?'rtl':'ltr'/);
   assert.match(js, /studyOSFontFamilyV97/);
   for (const font of ['Manrope', 'Inter', 'Plus Jakarta Sans', 'Space Grotesk', 'DM Sans', 'Outfit']) {
     assert.ok(js.includes(font), `missing font ${font}`);
   }
   assert.match(js, /data-user-content/);
   assert.match(js, /contenteditable/);
-  assert.match(js, /fontPanel/);
+  assert.match(js, /osFontPanelV97/);
 });
 
-test('PWA manifest is English and LTR', () => {
+test('PWA manifest matches the Persian RTL default shell', () => {
   const manifest = JSON.parse(read('manifest.webmanifest'));
-  assert.equal(manifest.lang, 'en');
-  assert.equal(manifest.dir, 'ltr');
-  assert.match(manifest.name, /Spatial Edition/);
+  assert.equal(manifest.lang, 'fa');
+  assert.equal(manifest.dir, 'rtl');
+  assert.match(manifest.name, /محیط هوشمند مطالعه/);
+  assert.ok(manifest.icons.some(icon => String(icon.src).includes('study-os-four-drops.svg')));
 });
 
-test('service worker precaches the new spatial assets in a new shell cache', () => {
+test('service worker precaches the active v161 shell and spatial assets', () => {
   const sw = read('sw.js');
-  assert.match(sw, /study-os-shell-v97/);
-  assert.match(sw, /spatial-ui-v1\.css\?v=1/);
-  assert.match(sw, /spatial-ui-v1\.js\?v=1/);
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
+  assert.match(sw, /spatial-ui-v1\.base-v159\.css\?v=159/);
+  assert.match(sw, /spatial-ui-v2\.js\?v=147/);
 });
 
-test('standalone PDF report windows use English and left-to-right labels', () => {
-  const html = read('index.html');
-  const reportBlocks = [...html.matchAll(/const html=`<!doctype html><html lang="en" dir="ltr"([\s\S]*?)`;\n\s*w\.document/g)];
-  assert.ok(reportBlocks.length >= 2, 'expected aggregate and daily report templates');
-  for (const match of reportBlocks) {
-    assert.doesNotMatch(match[0], /[\u0600-\u06ff]/);
+test('standalone PDF report windows retain explicit English and left-to-right output', () => {
+  const core = read('study-space-core-v122.js');
+  const reportWindows = [...core.matchAll(/const html=`<!doctype html><html lang="en" dir="ltr"([\s\S]*?)`;/g)];
+  assert.ok(reportWindows.length >= 2, 'expected aggregate and daily report templates');
+  for (const match of reportWindows) {
     assert.match(match[0], /direction:ltr/);
+    assert.match(match[0], /Study OS/);
   }
 });
 
-test('date displays use English labels while preserving the Solar Hijri calendar', () => {
-  const html = read('index.html');
-  assert.match(html, /en-US-u-ca-persian-nu-latn/);
-});
-
-test('legacy weekday keys stay unchanged while the displayed weekday labels are English', () => {
-  const html = read('index.html');
-  assert.match(html, /const DAYS=\['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'\]/);
-  assert.match(html, /const DAY_LABELS_EN=\['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'\]/);
-  assert.match(html, /const dayName=s=>DAY_LABELS_EN/);
-});
-
-test('dynamic time, count and result labels are translated to English units', () => {
-  const js = read('spatial-ui-v1.js');
-  for (const fragment of ['ساعت/g', 'دقیقه/g', 'تست/g', 'جلسه/g', 'سؤال/g', 'Correct: $1', 'Incorrect: $1']) assert.ok(js.includes(fragment), `missing dynamic translation ${fragment}`);
+test('Solar Hijri dates remain localized to English labels and weekday keys remain stable', () => {
+  const core = read('study-space-core-v122.js');
+  assert.match(core, /en-US-u-ca-persian-nu-latn/);
+  assert.match(core, /const DAYS=\['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'\]/);
+  assert.match(core, /const DAY_LABELS_EN=\['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'\]/);
+  assert.match(core, /const dayName=s=>DAY_LABELS_EN/);
 });

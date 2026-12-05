@@ -1,0 +1,86 @@
+{
+  "version": "v164",
+  "base": "v163",
+  "automated_tests": {
+    "total": 382,
+    "passed": 379,
+    "failed": 0,
+    "skipped": 3,
+    "cancelled": 0,
+    "duration_ms": 5369
+  },
+  "syntax": {
+    "root_javascript_files": 45,
+    "test_javascript_files": 54,
+    "errors": 0
+  },
+  "css": {
+    "files": 60,
+    "parser": "PostCSS",
+    "errors": 0
+  },
+  "service_worker": {
+    "active_cache": "study-os-shell-v164",
+    "precache_entries": 73,
+    "unique_entries": 73,
+    "missing_local_files": []
+  },
+  "protected_files": {
+    "cloud-sync.js": {
+      "sha256_v163": "258a0cc89ea702a88a686a799a4effdfe12c5ffedb55edfa1542aaaf08f67aca",
+      "sha256_v164": "258a0cc89ea702a88a686a799a4effdfe12c5ffedb55edfa1542aaaf08f67aca",
+      "identical": true
+    },
+    "manifest.webmanifest": {
+      "sha256_v163": "40b8d4cab24af51acf6c403e8813194faafacc4c8d8b319e8bf3c3d5384c9737",
+      "sha256_v164": "40b8d4cab24af51acf6c403e8813194faafacc4c8d8b319e8bf3c3d5384c9737",
+      "identical": true
+    },
+    "config.toml": {
+      "sha256_v163": "8246e5d8617ab27c1f9b316b6ef8ac11d92d9d35e8416601b74c8a6ec36b9567",
+      "sha256_v164": "8246e5d8617ab27c1f9b316b6ef8ac11d92d9d35e8416601b74c8a6ec36b9567",
+      "identical": true
+    }
+  },
+  "supabase": {
+    "files_v163": 11,
+    "files_v164": 11,
+    "identical": {
+      "supabase/config.toml": true,
+      "supabase/functions/.env.example": true,
+      "supabase/migrations/202611290004_cloud_sync_publication_hardening.sql": true,
+      "supabase/migrations/202611270001_study_os_ai_and_access.sql": true,
+      "supabase/migrations/202611290001_account_devices_approval.sql": true,
+      "supabase/migrations/202611290002_v98_server_permissions.sql": true,
+      "supabase/migrations/202611290005_account_suspension.sql": true,
+      "supabase/migrations/202611300001_fix_sync_save_updated_at_ambiguity.sql": true,
+      "supabase/migrations/202611290003_restrict_rls_auto_enable.sql": true,
+      "supabase/functions/study-admin/index.ts": true,
+      "supabase/functions/study-ai/index.ts": true
+    }
+  },
+  "storage_contract": {
+    "exam_key": "pasokhBargDigitalV2",
+    "study_key": "pasokhBargStudyOS_v2",
+    "cloud_data_keys": [
+      "pasokhBargDigitalV2",
+      "pasokhBargStudyOS_v2"
+    ],
+    "unchanged": true
+  },
+  "patch": {
+    "verified_clean_apply_to_v163": true,
+    "resulting_tree_matches_v164_byte_for_byte": true
+  },
+  "runtime_qa": {
+    "real_browser": false,
+    "lighthouse": false,
+    "physical_mobile_tablet": false,
+    "installed_pwa_offline": false
+  },
+  "deployment": {
+    "netlify": false,
+    "github_push": false,
+    "main_modified": false
+  }
+}

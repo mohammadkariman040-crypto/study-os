@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const js = fs.readFileSync(path.join(root, 'ui-redesign-v1.js'), 'utf8');
-const css = fs.readFileSync(path.join(root, 'ui-redesign-v1.css'), 'utf8');
+const css = fs.readFileSync(path.join(root, 'ui-redesign-v1.base-v155.css'), 'utf8');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
 test('responsive device profile is automatic and manual device picker is not exposed', () => {
@@ -45,13 +45,13 @@ test('mobile book drawer and overlays expose accessible expanded/hidden state', 
   assert.match(css, /#studyOSMoreBackdrop/);
 });
 
-test('legacy redesign layer remains present beneath the final v97 spatial override', () => {
-  assert.match(html, /ui-redesign-v1\.css/);
+test('legacy redesign layer remains present beneath the current v161 spatial override', () => {
+  assert.match(html, /ui-redesign-v1\.base-v155\.css/);
   assert.match(html, /ui-redesign-v1\.js/);
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-  assert.match(sw, /study-os-shell-v97/);
-  assert.equal(manifest.name, 'Study OS — Spatial Edition');
-  assert.equal(manifest.lang, 'en');
-  assert.equal(manifest.dir, 'ltr');
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
+  assert.match(manifest.name, /محیط هوشمند مطالعه/);
+  assert.equal(manifest.lang, 'fa');
+  assert.equal(manifest.dir, 'rtl');
 });

@@ -9,7 +9,6 @@ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const fa=n=>API.fa(n);
 const STORAGE_KEY='pasokhBargStudyOS_v2';
 const DEVICE_PREF_KEY='studyOSDevicePrefsV93';
-const AI_HISTORY_KEY='studyOS_AI_CHAT_DEVICE_V93';
 const LOCAL_REMINDER_KEY='studyOSCalendarReminderLedgerV93';
 const weekdays=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
 const months=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
@@ -18,11 +17,9 @@ const SOURCE_META={
   maz:{label:'ماز',desc:'برنامهٔ آزمون‌های یازدهم تجربی ۱۴۰۵–۱۴۰۶'},
   arman:{label:'آرمان',desc:'برنامهٔ آزمون آزمایشی آرمان، پایهٔ یازدهم'}
 };
-let mediaPrefs=readPrefs();let aiHistory=readAIHistory();let selectedCalendarMonth=null;let selectedCalendarDay=null;let activeAiFile=null;let aiBusy=false;let reminderTimer=null;let externalRefreshGuard=false;
+let mediaPrefs=readPrefs();let selectedCalendarMonth=null;let selectedCalendarDay=null;let reminderTimer=null;let externalRefreshGuard=false;
 function readPrefs(){try{return {...{musicVolume:35,alertVolume:.085,alertTone:'bright',playlist:'quietLatest',customPlaylist:''},...(JSON.parse(localStorage.getItem(DEVICE_PREF_KEY)||'{}')||{})}}catch{return {musicVolume:35,alertVolume:.085,alertTone:'bright',playlist:'quietLatest',customPlaylist:''}}}
 function savePrefs(){try{localStorage.setItem(DEVICE_PREF_KEY,JSON.stringify(mediaPrefs))}catch(e){console.warn('Device preferences not saved',e)}}
-function readAIHistory(){try{const x=JSON.parse(localStorage.getItem(AI_HISTORY_KEY)||'[]');return Array.isArray(x)?x.slice(-80):[]}catch{return []}}
-function saveAIHistory(){try{localStorage.setItem(AI_HISTORY_KEY,JSON.stringify(aiHistory.slice(-80)))}catch(e){console.warn('AI history not saved',e)}}
 function state(){return API.data;}
 function persist(){API.save();try{document.dispatchEvent(new CustomEvent('study-os-external-tests-updated',{detail:{date:new Date().toISOString().slice(0,10)}}))}catch{}}
 function pad(n){return String(n).padStart(2,'0')}
@@ -58,6 +55,8 @@ function weekdayFromISO(iso){const [y,m,d]=iso.split('-').map(Number);return (gD
 function formatJalali(value){const j=typeof value==='string'?parseJ(value):value;return j?`${fa(j.d)} ${months[j.m-1]} ${fa(j.y)}`:''}
 function daysInJalaliMonth(y,m){if(m<1||m>12)return 0;if(m<=6)return 31;if(m<=11)return 30;return jalaliYearStart(y+1)-jalaliYearStart(y)-336}
 function shiftJalaliMonth(y,m,delta){let z=y*12+(m-1)+delta;return {y:Math.floor(z/12),m:(z%12+12)%12+1}}
+// Calendar UI is route-lazy; the legacy extension remains the canonical owner of the Jalali conversion helpers.
+API.calendarDateTools=Object.freeze({parseJ,jalaliParts,jalaliKey,dateIsoFromJalali,weekdayFromISO,formatJalali,daysInJalaliMonth,shiftJalaliMonth});
 function addJDays(y,m,d,days){let iso=dateIsoFromJalali({y,m,d});const [gy,gm,gd]=iso.split('-').map(Number);const dt=gDate(gy,gm,gd);dt.setDate(dt.getDate()+days);return jalaliParts(dt)}
 function initData(){const d=state();let changed=false;for(const key of ['externalTests','externalReviewItems','calendarEvents','recurringClasses'])if(!Array.isArray(d[key])){d[key]=[];changed=true}if(!d.legacy||typeof d.legacy!=='object'){d.legacy={};changed=true}if(seedCalendar(d))changed=true;if(changed)persist();}
 function seedCalendar(d){
@@ -156,41 +155,8 @@ function bindExternalTestsCount(){
  const refresh=()=>{try{document.dispatchEvent(new CustomEvent('study-os-external-tests-updated',{detail:{date:new Date().toISOString().slice(0,10)}}))}catch{}};
  window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY)refresh()});
 }
-function appendStyles(){if($('studyOsV93Style'))return;const l=document.createElement('link');l.id='studyOsV93Style';l.rel='stylesheet';l.href='./study-os-v93.css?v=93.2.1-preview';document.head.appendChild(l);}
-function renderTab(tab){if(tab==='calendar')renderCalendar();else if(tab==='manual')renderManual();else if(tab==='assistant')renderAssistant();else if(tab==='admin')renderAdmin();}
-function monthEvents(y,m){return state().calendarEvents.filter(e=>{const j=parseJ(e.jalaliDate);return j&&j.y===y&&j.m===m});}
-function classForDay(iso){const day=weekdayFromISO(iso);return state().recurringClasses.filter(c=>c.active!==false&&Number(c.weekday)===day)}
-function eventDateForCalendar(event){const j=parseJ(event.jalaliDate||'');return j?formatJalali(j):event.date||''}
-function renderCalendar(){
- const d=state();const cur=selectedCalendarMonth||jalaliParts(new Date());selectedCalendarMonth=cur;
- const count=daysInJalaliMonth(cur.y,cur.m),firstISO=dateIsoFromJalali({y:cur.y,m:cur.m,d:1}),offset=weekdayFromISO(firstISO),cells=[];
- for(let i=0;i<offset;i++)cells.push('<div class="v93-cal-empty"></div>');
- for(let day=1;day<=count;day++){
-  const j={y:cur.y,m:cur.m,d:day},iso=dateIsoFromJalali(j),evs=(d.calendarEvents||[]).filter(e=>e.jalaliDate===jalaliKey(j)),classes=classForDay(iso),selected=selectedCalendarDay===jalaliKey(j),todayKey=jalaliKey(jalaliParts(new Date()));
-  const types=[...new Set([...evs.map(e=>e.source),...(classes.length?['class']:[])])];
-  cells.push(`<button type="button" class="v93-cal-day ${selected?'selected':''} ${todayKey===jalaliKey(j)?'today':''}" data-calendar-day="${jalaliKey(j)}"><b>${fa(day)}</b><span>${types.map(t=>`<i class="v93-dot v93-dot-${safe(t)}"></i>`).join('')}</span></button>`);
- }
- const key=selectedCalendarDay||`${cur.y}-${pad(cur.m)}-01`,sel=parseJ(key)||{y:cur.y,m:cur.m,d:1};
- const iso=dateIsoFromJalali(sel),events=(d.calendarEvents||[]).filter(e=>e.jalaliDate===jalaliKey(sel)).sort((a,b)=>String(a.source).localeCompare(String(b.source)));
- const classes=classForDay(iso);
- const renderEvent=e=>`<article class="v93-cal-event"><div class="v93-cal-event-top"><div><span class="v93-source v93-source-${safe(e.source)}">${safe(SOURCE_META[e.source]?.label||'شخصی')}</span><h4>${safe(e.title)}</h4><small>${eventDateForCalendar(e)}${e.endJalali?` تا ${safe(formatJalali(e.endJalali))}`:''}</small></div><button class="v93-icon-action" type="button" data-calendar-delete="${safe(e.id)}" title="حذف رویداد">×</button></div>${e.windowStart?`<p>پنجرهٔ آزمون: ${safe(e.windowStart)} تا ${safe(e.windowEnd)} · پاسخنامه/کارنامه: ${safe(e.answerKeyAt)}</p>`:''}${e.note?`<p>${safe(e.note)}</p>`:''}${e.budget?`<details><summary>بودجه‌بندی / توضیحات</summary><p>${safe(e.budget)}</p></details>`:''}<div class="v93-cal-event-foot"><span>یادآوری: ${e.reminderDays===0?'همان روز':`${fa(e.reminderDays||1)} روز قبل`}</span><span>${e.kind==='review'?'جمع‌بندی و مرور':e.kind==='exam-window'?'پنجرهٔ آزمون':'آزمون'}</span></div></article>`;
- panelCalendar.innerHTML=`<div class="page-head"><div><span class="eyebrow">CALENDAR & EXAMS</span><h2>تقویم آزمون‌ها و کلاس‌ها</h2><p>تقویم شمسی · برنامه‌های کانون، ماز و آرمان به‌علاوهٔ کلاس‌های هفتگی</p></div><div class="quick-row"><button class="os-btn subtle" id="v93ReminderPermission">فعال‌سازی یادآوری</button><button class="os-btn primary" id="v93AddEvent">＋ رویداد شخصی</button></div></div>
- <section class="os-card v93-calendar-card"><div class="v93-month-head"><button class="os-btn subtle" id="v93PrevMonth">ماه قبل</button><strong>${months[cur.m-1]} ${fa(cur.y)}</strong><button class="os-btn subtle" id="v93NextMonth">ماه بعد</button></div><div class="v93-calendar-grid v93-calendar-weekdays">${weekdays.map(x=>`<b>${x}</b>`).join('')}</div><div class="v93-calendar-grid">${cells.join('')}</div><div class="v93-calendar-legend"><span><i class="v93-dot v93-dot-kanoon"></i>کانون</span><span><i class="v93-dot v93-dot-maz"></i>ماز</span><span><i class="v93-dot v93-dot-arman"></i>آرمان</span><span><i class="v93-dot v93-dot-class"></i>کلاس</span><span><i class="v93-dot v93-dot-custom"></i>شخصی</span></div></section>
- <div class="v93-calendar-lower"><section class="os-card"><div class="section-head"><h3>${formatJalali(sel)} · رویدادها</h3><small>${fa(events.length+classes.length)} مورد</small></div>${events.length?events.map(renderEvent).join(''):'<div class="empty-state">برای این روز رویدادی ثبت نشده.</div>'}${classes.map(c=>`<article class="v93-cal-class" style="border-inline-start:4px solid ${safe(c.color||'#58b98e')}"><b>${safe(c.title)}</b><span>${safe(c.time||'بدون ساعت')} · ${safe(c.subject||'کلاس')}</span><button type="button" class="v93-icon-action" data-class-delete="${safe(c.id)}">×</button></article>`).join('')}</section><section class="os-card"><div class="section-head"><h3>کلاس هفتگی</h3><small>در همهٔ دستگاه‌ها همگام می‌شود</small></div><div class="v93-form-grid"><label>نام کلاس<input id="v93ClassTitle" placeholder="مثلاً کلاس زیست"></label><label>درس / توضیح<input id="v93ClassSubject" placeholder="مثلاً زیست‌شناسی"></label><label>روز هفته<select id="v93ClassDay">${weekdays.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></label><label>ساعت (اختیاری)<input id="v93ClassTime" type="time"></label><label>رنگ<select id="v93ClassColor"><option value="#79b9ef">آبی</option><option value="#75cfa7">سبز</option><option value="#b2a0ed">بنفش</option><option value="#e7b46e">کهربایی</option><option value="#de8db4">صورتی</option></select></label><button class="os-btn primary" id="v93ClassSave">افزودن کلاس هفتگی</button></div><div class="v93-muted-note">یادآوری‌ها در زمان فعال بودن سایت بررسی می‌شوند. اعلان پس‌زمینه هنگام بسته‌بودن کامل مرورگر بدون راه‌اندازی سرویس اعلان سروری تضمین نمی‌شود.</div></section></div>
- <section class="os-card v93-calendar-custom"><div class="section-head"><h3>افزودن رویداد دلخواه</h3><small>برای آزمون‌های مدرسه، کلاس جبرانی یا موعد شخصی</small></div><div class="v93-form-grid"><label>عنوان<input id="v93EventTitle" placeholder="عنوان رویداد"></label><label>تاریخ<input id="v93EventDate" type="date" value="${iso}"></label><label>منبع / دسته<input id="v93EventSource" placeholder="مدرسه، کلاس، شخصی"></label><label>یادآوری<select id="v93EventReminder"><option value="1">یک روز قبل</option><option value="0">همان روز</option><option value="2">دو روز قبل</option><option value="3">سه روز قبل</option></select></label><label class="v93-wide">توضیح یا بودجه‌بندی<textarea id="v93EventNote" rows="2" placeholder="توضیحات و مباحث"></textarea></label><button class="os-btn primary" id="v93EventSave">ذخیرهٔ رویداد</button></div></section>`;
- bindCalendarControls(sel);
-}
-const panelCalendar={set innerHTML(v){const panel=$('sPanel');panel.innerHTML=v;}};
-function bindCalendarControls(sel){
- $('v93PrevMonth').onclick=()=>{selectedCalendarMonth=shiftJalaliMonth(selectedCalendarMonth.y,selectedCalendarMonth.m,-1);renderCalendar()};$('v93NextMonth').onclick=()=>{selectedCalendarMonth=shiftJalaliMonth(selectedCalendarMonth.y,selectedCalendarMonth.m,1);renderCalendar()};
- document.querySelectorAll('[data-calendar-day]').forEach(b=>b.onclick=()=>{selectedCalendarDay=b.dataset.calendarDay;renderCalendar()});
- $('v93ReminderPermission').onclick=async()=>{if(!('Notification'in window)){alert('این مرورگر اعلان را پشتیبانی نمی‌کند.');return}const p=await Notification.requestPermission();alert(p==='granted'?'یادآوری‌های تقویم فعال شدند.':'اجازهٔ اعلان داده نشد.')};
- $('v93AddEvent').onclick=()=>{document.getElementById('v93EventTitle')?.focus();$('v93EventTitle')?.scrollIntoView({behavior:'smooth',block:'center'})};
- $('v93ClassSave').onclick=()=>{const title=$('v93ClassTitle').value.trim();if(!title){$('v93ClassTitle').focus();return alert('نام کلاس را وارد کن.')}state().recurringClasses.push({id:API.makeId(),title,subject:$('v93ClassSubject').value.trim(),weekday:Number($('v93ClassDay').value),time:$('v93ClassTime').value||'',color:$('v93ClassColor').value,active:true,createdAt:new Date().toISOString()});persist();renderCalendar()};
- $('v93EventSave').onclick=()=>{const title=$('v93EventTitle').value.trim(),date=$('v93EventDate').value;if(!title||!date)return alert('عنوان و تاریخ رویداد را وارد کن.');const parts=date.split('-').map(Number),j=jalaliParts(gDate(parts[0],parts[1],parts[2]));state().calendarEvents.push({id:API.makeId(),source:'custom',kind:'custom',title,date,jalaliDate:jalaliKey(j),note:$('v93EventNote').value.trim(),budget:'',reminderDays:Number($('v93EventReminder').value),createdBy:'user'});persist();selectedCalendarDay=jalaliKey(j);selectedCalendarMonth=j;renderCalendar()};
- document.querySelectorAll('[data-calendar-delete]').forEach(b=>b.onclick=()=>{if(!confirm('این رویداد حذف شود؟'))return;state().calendarEvents=state().calendarEvents.filter(x=>x.id!==b.dataset.calendarDelete);persist();renderCalendar()});
- document.querySelectorAll('[data-class-delete]').forEach(b=>b.onclick=()=>{if(!confirm('این کلاس هفتگی حذف شود؟'))return;state().recurringClasses=state().recurringClasses.filter(x=>x.id!==b.dataset.classDelete);persist();renderCalendar()});
-}
+function appendStyles(){if($('studyOsV93Style'))return;const l=document.createElement('link');l.id='studyOsV93Style';l.rel='stylesheet';l.href='./study-os-v93.base-v161.css?v=161';document.head.appendChild(l);}
+function renderTab(tab){if(tab==='calendar'){API.renderCalendar?.();return;}else if(tab==='manual')renderManual();else if(tab==='assistant')renderAssistantLazy();else if(tab==='admin')renderAdmin();}
 function renderManual(){
  const db=API.getExamDB(),subjects=(db.subjects||[]).map(x=>x.name).filter(Boolean);const defaults=['زیست‌شناسی','شیمی','فیزیک','ریاضی','زمین‌شناسی','عمومی'];const opts=[...new Set([...subjects,...defaults])];
  const rows=state().externalTests.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -204,13 +170,20 @@ function renderManual(){
  document.querySelectorAll('[data-manual-delete]').forEach(b=>b.onclick=()=>{if(!confirm('این آزمون دستی و آمار مربوط به آن حذف شود؟'))return;const id=b.dataset.manualDelete;state().externalTests=state().externalTests.filter(x=>x.id!==id);state().externalReviewItems=state().externalReviewItems.filter(x=>!String(x.key).startsWith(`external:${id}:`));persist();renderManual()});
 }
 function parseQuestionNumbers(raw){const value=String(raw||'').replace(/[۰-۹]/g,d=>'0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]).replace(/[٠-٩]/g,d=>'0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);const set=new Set();for(const part of value.split(/[،,\s]+/).filter(Boolean)){const m=part.match(/^(\d+)(?:[-–](\d+))?$/);if(!m)continue;let a=+m[1],b=+(m[2]||m[1]);if(b<a)[a,b]=[b,a];if(b-a>200)continue;for(let n=a;n<=b;n++)set.add(n)}return [...set].sort((a,b)=>a-b)}
-function renderAssistant(){
- const messages=aiHistory.map((m,i)=>`<article class="v93-chat-message ${m.role==='user'?'user':'assistant'}"><small>${m.role==='user'?'تو':'Study OS AI'} · ${safe(m.time||'')}</small><div>${safe(m.text).replace(/\n/g,'<br>')}</div>${m.filename?`<span class="v93-file-chip">پیوست: ${safe(m.filename)}</span>`:''}</article>`).join('');
- $('sPanel').innerHTML=`<div class="page-head"><div><span class="eyebrow">PRIVATE STUDY ASSISTANT</span><h2>دستیار هوشمند Study OS</h2><p>گفت‌وگوی مستقل این برنامه؛ تاریخچه روی همین دستگاه نگهداری می‌شود.</p></div><div class="quick-row"><button class="os-btn subtle" id="v93AiClear">پاک‌کردن گفت‌وگو</button></div></div><section class="os-card v93-ai-notice"><b>اتصال امن، نیازمند راه‌اندازی سمت سرور</b><p>کلید OpenAI داخل مرورگر یا مخزن عمومی قرار نمی‌گیرد. این بخش تا زمانی که سرپرست قانونی موافقت نکرده و شناسهٔ حساب در Secret سروری <code>STUDY_OS_AI_GUARDIAN_APPROVED_USER_IDS</code> ثبت نشده باشد، از سمت سرور مسدود می‌ماند. ارسال کارنامه فقط پس از حذف دستی اطلاعات شناسایی و تأیید جداگانهٔ آن انجام می‌شود.</p></section><section class="os-card"><div class="v93-chat-history" id="v93AiHistory">${messages||'<div class="empty-state">گفت‌وگو هنوز شروع نشده است. می‌توانی دربارهٔ تحلیل آزمون، برنامه‌ریزی یا یک مبحث درسی سؤال کنی.</div>'}</div><div class="v93-ai-attach"><label class="os-btn subtle" for="v93AiFile">افزودن فایل کارنامه / گزارش</label><input id="v93AiFile" type="file" accept=".pdf,.txt,.csv,.xlsx,.json" hidden><span id="v93AiFileName">فایلی انتخاب نشده</span><button class="os-btn subtle" id="v93AiAnalyze">تحلیل عملکرد آزمون‌ها</button></div><label class="v93-consent"><input id="v93AiConsent" type="checkbox"> می‌دانم پیام من برای پردازش به API هوش مصنوعی ارسال می‌شود و تاریخچهٔ گفت‌وگو روی همین دستگاه ذخیره می‌شود. درخواست با store:false می‌رود؛ بااین‌حال ثبت‌های پایش سوءاستفادهٔ API ممکن است طبق تنظیم پیش‌فرض تا ۳۰ روز نگهداری شوند؛ داده‌های API به‌طور پیش‌فرض برای آموزش مدل استفاده نمی‌شوند مگر سازمان صریحاً موافقت کرده باشد.</label><label class="v93-consent"><input id="v93AiGuardianConsent" type="checkbox"> سرپرست قانونی من پس از بررسی حریم خصوصی و هزینهٔ احتمالی API، با استفاده از این سرویس موافقت کرده است. علاوه بر این تأیید، حساب باید از سمت سرور نیز در فهرست مجاز قرار گرفته باشد.</label><label class="v93-consent" id="v93AiRedactionWrap" style="display:none"><input id="v93AiIdentifiersRemoved" type="checkbox"> پیش از انتخاب و ارسال این فایل، نام، نام پدر، شماره تماس، شناسهٔ دانش‌آموزی، بارکد و هر اطلاعات شناسایی را از خود فایل حذف کرده‌ام. سامانه این اطلاعات را به‌طور خودکار از PDF پاک نمی‌کند.</label><div class="v93-ai-compose"><textarea id="v93AiInput" rows="3" placeholder="پیامت را بنویس…"></textarea><button class="os-btn primary" id="v93AiSend" ${aiBusy?'disabled':''}>${aiBusy?'در حال ارسال…':'ارسال'}</button></div><div class="v93-muted-note">برای فایل‌های حساس، نام، شماره تماس یا شناسه‌های شخصی را پیش از ارسال حذف کن. هزینهٔ API جدا از اشتراک ChatGPT محاسبه می‌شود؛ فعال‌سازی پرداخت باید با نظارت سرپرست انجام شود.</div></section>`;
- $('v93AiFile').onchange=async e=>{const f=e.target.files?.[0];activeAiFile=null;$('v93AiRedactionWrap').style.display='none';$('v93AiIdentifiersRemoved').checked=false;if(!f){$('v93AiFileName').textContent='فایلی انتخاب نشده';return}const allowed=['application/pdf','text/plain','text/csv','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','application/json'];if(!allowed.includes(f.type)&&! /\.(pdf|txt|csv|xlsx|json)$/i.test(f.name)){alert('این نوع فایل پشتیبانی نمی‌شود.');$('v93AiFileName').textContent='فایلی انتخاب نشده';e.target.value='';return}if(f.size>4.5*1024*1024){alert('برای ارسال مطمئن، حجم فایل باید حداکثر ۴٫۵ مگابایت باشد.');$('v93AiFileName').textContent='فایلی انتخاب نشده';e.target.value='';return}activeAiFile=f;$('v93AiFileName').textContent=`${f.name} · ${fa(Math.ceil(f.size/1024))} کیلوبایت`;$('v93AiRedactionWrap').style.display='flex'};
- $('v93AiClear').onclick=()=>{if(!confirm('تاریخچهٔ گفت‌وگوی محلی پاک شود؟'))return;aiHistory=[];saveAIHistory();activeAiFile=null;renderAssistant()};
- $('v93AiAnalyze').onclick=()=>{const summary=buildPerformanceSummary();$('v93AiInput').value='لطفاً این گزارش عملکرد را مثل یک مشاور آموزشی دقیق تحلیل کن. تحلیل را به تفکیک هر درس و سپس کلی ارائه بده. نقاط قوت، ضعف، روند و پیشنهادهای عملی را جدا کن. درصد و تراز رسمی را از هم تفکیک کن و تراز را از روی درصد حدس نزن. نسبت غلط به درست را هم محاسبه کن.\n\n'+summary;$('v93AiInput').focus()};
- $('v93AiSend').onclick=sendAiMessage;
+function renderAssistantLazy(){
+ const shell=window.StudyOSAppShellV148;
+ const show=()=>{
+  const current=shell?.getCurrentModule?.();if(current&&current.id!=='study-assistant')return;
+  const module=window.StudyOSAssistantModuleV161;
+  if(module&&typeof module.render==='function'){module.render();return;}
+  const panel=$('sPanel');if(panel)panel.innerHTML='<section class="os-card" role="alert">ماژول دستیار مطالعه بارگذاری نشد. صفحه را دوباره باز کن.</section>';
+ };
+ if(shell&&typeof shell.loadModule==='function'){
+  shell.loadModule('study-assistant').then(show).catch(error=>{
+   console.error('Unable to load Study Assistant.',error);
+   const panel=$('sPanel');if(panel)panel.innerHTML='<section class="os-card" role="alert">بارگذاری دستیار انجام نشد. اتصال را بررسی و دوباره وارد این بخش شو.</section>';
+  });
+ }else show();
 }
 function answerSheetRowsOnly(){
  // API.testRows already includes off-platform tests for the reports UI.
@@ -270,21 +243,13 @@ function buildPerformanceSummary(){
  return lines.join('\n');
 }
 async function sendAiMessage(){
- if(aiBusy)return;const text=$('v93AiInput')?.value.trim();if(!text&&!activeAiFile)return alert('پیام یا فایل پیوست کن.');const guardianApproval=$('v93AiGuardianConsent')?.checked===true;const identifiersRemoved=activeAiFile?$('v93AiIdentifiersRemoved')?.checked===true:false;if(!$('v93AiConsent')?.checked)return alert('برای پردازش پیام در سرویس هوش مصنوعی، رضایت آگاهانه را علامت بزن.');if(!guardianApproval)return alert('ابتدا باید سرپرست قانونی پس از بررسی هزینه و حریم خصوصی موافقت کند.');if(activeAiFile&&!identifiersRemoved)return alert('پیش از ارسال فایل، اطلاعات شناسایی را از خود فایل حذف کن و سپس تأیید کن.');
- const savedCfg=readJSONSafe('studyOSCloudConfigV79'),cfg={url:savedCfg?.url||'',key:savedCfg?.key||''},session=readJSONSafe('studyOSCloudSessionV79');if(!cfg.url||!cfg.key||!session?.access_token){alert('ابتدا وارد حساب ابری Study OS شو تا اتصال امن به Edge Function ممکن باشد.');return;}
- aiBusy=true;renderAssistant();const userText=text||`این فایل را بررسی کن و گزارش دقیق عملکرد آموزشی ارائه بده.\n${buildPerformanceSummary()}`;const userMsg={role:'user',text:userText,time:new Date().toLocaleString('fa-IR'),filename:activeAiFile?.name||''};aiHistory.push(userMsg);saveAIHistory();
- try{
-  let file=null;if(activeAiFile)file={filename:activeAiFile.name,mimeType:activeAiFile.type||guessMime(activeAiFile.name),base64:await fileToBase64(activeAiFile)};
-  const history=aiHistory.slice(-13,-1).map(x=>({role:x.role==='assistant'?'assistant':'user',content:x.text}));
-  const res=await fetch(cfg.url.replace(/\/$/,'')+'/functions/v1/study-ai',{method:'POST',headers:{'Content-Type':'application/json','apikey':cfg.key,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({action:'chat',message:userText,history,file,studentContext:buildPerformanceSummary(),guardianApproval,fileIdentifiersRemoved:identifiersRemoved})});
-  const payload=await res.json().catch(()=>({}));if(!res.ok)throw new Error(payload.error||`خطای سرور (${res.status})`);
-  aiHistory.push({role:'assistant',text:String(payload.text||'پاسخی دریافت نشد.'),time:new Date().toLocaleString('fa-IR')});saveAIHistory();activeAiFile=null;
- }catch(e){aiHistory.push({role:'assistant',text:`اتصال کامل نشد: ${e.message}\n\nمطمئن شو Edge Function نسخهٔ study-ai روی Supabase منتشر و کلید OPENAI_API_KEY در Secrets تنظیم شده است.`,time:new Date().toLocaleString('fa-IR')});saveAIHistory();}
- finally{aiBusy=false;renderAssistant()}
+ const button=$('v93AiSend');
+ if(button&&typeof button.onclick==='function')return button.onclick();
+ return {ok:false,code:'assistant-ui-not-ready'};
 }
+API.assistantContextV161=Object.freeze({buildPerformanceSummary});
+API.sendAiMessageV161=sendAiMessage;
 function readJSONSafe(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch{return null}}
-function guessMime(name){const ext=String(name).toLowerCase().split('.').pop();return ({pdf:'application/pdf',txt:'text/plain',csv:'text/csv',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',json:'application/json'})[ext]||'application/octet-stream'}
-async function fileToBase64(file){const bytes=new Uint8Array(await file.arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(binary)}
 function renderAdmin(){
  const session=readJSONSafe('studyOSCloudSessionV79');
  $('sPanel').innerHTML=`<div class="page-head"><div><span class="eyebrow">ACCOUNT & ACCESS</span><h2>مدیریت حساب‌ها و مجوزها</h2><p>دعوت کاربر، نقش مدیریتی و دسترسی شفاف به داده‌های اشتراک‌گذاری‌شده</p></div></div>
@@ -340,7 +305,7 @@ function playMusic(fromClick){
 }
 function pauseMusic(){const f=$('v93YouTubePlayer');if(f?.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:'pauseVideo',args:[]}), '*')}
 function setPlayerVolume(value){const f=$('v93YouTubePlayer');if(f?.contentWindow)f.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[Math.max(0,Math.min(100,Number(value)||0))]}),'*')}
-function openMusicExternally(){const p=currentPlaylist();if(p)window.open(p.url,'_blank','noopener,noreferrer')}
+function openMusicExternally(){const p=currentPlaylist();if(!p)return false;try{return !!window.open(p.url,'_blank','noopener,noreferrer')}catch{return false}}
 let duckTimer=null;function duckMusic(duration=3500){const f=$('v93YouTubePlayer');if(!f?.contentWindow)return;clearTimeout(duckTimer);setPlayerVolume(Math.max(4,Math.round(mediaPrefs.musicVolume*.22)));duckTimer=setTimeout(()=>setPlayerVolume(mediaPrefs.musicVolume),Math.max(1000,duration))}
 function maybeNotify(){
  if(!('Notification'in window)||Notification.permission!=='granted')return;const now=new Date();const todayIso=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,ledger=readLedger();
@@ -349,6 +314,32 @@ function maybeNotify(){
 }
 function addDaysISO(iso,days){const [y,m,d]=String(iso||'').split('-').map(Number);if(!y)return '';const date=gDate(y,m,d);date.setDate(date.getDate()+days);return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`}
 function readLedger(){try{return JSON.parse(localStorage.getItem(LOCAL_REMINDER_KEY)||'{}')}catch{return {}}}function writeLedger(x){try{localStorage.setItem(LOCAL_REMINDER_KEY,JSON.stringify(x))}catch{}}
-function install(){initData();mountNav();moveSidebarClose();bindExternalTestsCount();appendStyles();mountMusic();window.StudyOSMediaV93={prefs:()=>mediaPrefs,duck:duckMusic,playAlert:()=>API.playChime?.(),openPanel:()=>{const button=$('v93MusicNavButton');if(!button)return false;button.click();return true;}};API.renderTab=renderTab;maybeNotify();reminderTimer=setInterval(()=>{if(!document.hidden)maybeNotify()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeNotify()});}
+function install(){initData();mountNav();moveSidebarClose();bindExternalTestsCount();appendStyles();mountMusic();window.StudyOSMediaV93={
+  prefs:()=>({...mediaPrefs}),
+  getSnapshot:()=>({musicVolume:Number(mediaPrefs.musicVolume)||0,alertVolumePercent:Math.max(20,Math.min(100,Math.round((Number(mediaPrefs.alertVolume)||.026)/.13*100))),alertTone:mediaPrefs.alertTone||'bright',playlist:mediaPrefs.playlist||'quietLatest',customPlaylist:mediaPrefs.customPlaylist||''}),
+  duck:duckMusic,
+  playAlert:()=>API.playChime?.(),
+  openPanel:()=>{const button=$('v93MusicNavButton');if(!button)return false;button.click();return true;},
+  selectPlaylist:(key,custom)=>{
+    const allowed=['quietLatest','quietNoVocals','quietClassic','quietThinking','custom'];
+    if(!allowed.includes(String(key)))return false;
+    const select=$('v93Playlist'),input=$('v93CustomPlaylist');
+    if(!select||!input)return false;
+    select.value=String(key);input.value=String(custom??mediaPrefs.customPlaylist??'');
+    mediaPrefs.playlist=String(key);if(key==='custom')mediaPrefs.customPlaylist=input.value.trim();
+    $('v93CustomPlaylistWrap')?.classList.toggle('hidden',key!=='custom');savePrefs();return true;
+  },
+  play:(key,custom)=>{
+    if(key!=null&&!window.StudyOSMediaV93.selectPlaylist(key,custom))return {ok:false,code:'playlist-invalid'};
+    const playlist=currentPlaylist();if(!playlist)return {ok:false,code:'playlist-invalid'};
+    playMusic(true);return {ok:true,kind:playlist.kind};
+  },
+  pause:()=>{pauseMusic();return true;},
+  openExternally:()=>openMusicExternally()===true,
+  setMusicVolume:value=>{const number=Number(value);if(!Number.isFinite(number))return Number(mediaPrefs.musicVolume)||0;mediaPrefs.musicVolume=Math.max(0,Math.min(100,Math.round(number)));savePrefs();$('v93MusicVolume')&&($('v93MusicVolume').value=String(mediaPrefs.musicVolume));$('v93MusicVolumeText')&&($('v93MusicVolumeText').textContent=fa(mediaPrefs.musicVolume)+'٪');setPlayerVolume(mediaPrefs.musicVolume);return mediaPrefs.musicVolume;},
+  setAlertTone:value=>{const tone=['bright','soft','playful'].includes(String(value))?String(value):'bright';mediaPrefs.alertTone=tone;savePrefs();if($('v93AlertTone'))$('v93AlertTone').value=tone;return tone;},
+  setAlertVolume:value=>{const number=Number(value);if(!Number.isFinite(number))return Math.max(20,Math.min(100,Math.round(mediaPrefs.alertVolume/.13*100)));const percent=Math.max(20,Math.min(100,Math.round(number)));mediaPrefs.alertVolume=Math.max(.02,Math.min(.13,percent/100*.13));savePrefs();if($('v93AlertVolume'))$('v93AlertVolume').value=String(percent);if($('v93AlertVolumeText'))$('v93AlertVolumeText').textContent=fa(percent)+'٪';return percent;},
+  testAlert:()=>API.playChime?.()
+};API.renderTab=renderTab;maybeNotify();reminderTimer=setInterval(()=>{if(!document.hidden)maybeNotify()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)maybeNotify()});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();

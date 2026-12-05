@@ -1,0 +1,40 @@
+Study OS v163 — Test Center Architecture Map
+Date: 2026-12-04
+
+Full test suite:
+- Total: 376
+- Passed: 373
+- Failed: 0
+- Skipped: 3
+- Duration: 3.34 seconds
+
+Baseline v162:
+- Total: 365
+- Passed: 362
+- Failed: 0
+- Skipped: 3
+
+v163 additions:
+- 11 new Test Center architecture/contract tests in tests/v163-test-center-architecture-contract.test.cjs.
+- All 11 passed.
+- Tests cover lazy route registration, storage ownership, daily-log migration, cloud allowlist and refresh event, external test counts, Review navigation and schedule bridge, Reports aggregation, independent timer state, and offline precache.
+
+Static checks:
+- Root JavaScript syntax: 45/45 passed with node --check.
+- Test JavaScript syntax: 54/54 passed with node --check.
+- CSS parse: 60/60 passed with PostCSS.
+- Service Worker precache: 74 entries, 74 unique, 0 missing local assets.
+- Manifest: lang=fa, dir=rtl.
+
+Scope:
+- No runtime HTML/CSS/JavaScript files changed.
+- No Service Worker, manifest, cloud-sync, Supabase, Edge Function, schema, storage key, or API contract changes.
+- Changed files: architecture/service-contract/checkpoint/manual QA docs, VERSION.txt, and one new test file.
+- Runtime files compare byte-identical to v162.
+
+Not performed:
+- Real-browser functional testing.
+- Lighthouse / Core Web Vitals.
+- Physical phone/tablet testing.
+- Real installed-PWA offline testing.
+- GitHub push/merge/PR, Netlify Preview or Deploy.

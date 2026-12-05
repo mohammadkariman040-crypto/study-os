@@ -27,7 +27,7 @@ test('v134 removes the test header and lighting while preserving the answer tool
 test('v134 restores cloud access and rotates the offline shell without changing study schemas',()=>{
  const sw=read('sw.js'),cloud=read('cloud-sync.js'),js=read('dashboard-v106.js');
  assert.match(sw,/study-os-shell-v143/);
- assert.ok(sw.includes("'./dashboard-v106.js?v=141'"));
+ assert.ok(sw.includes("'./dashboard-v106.js?v=178'"));
  assert.ok(cloud.includes('sw.js?v=143'));
  assert.match(js,/id="v133Cloud"/);
  assert.match(js,/pasokhBargStudyOS_v2/);
@@ -39,6 +39,7 @@ test('v141 keeps Management in the dashboard module grid instead of the global h
  const js=read('dashboard-v106.js');
  const css=read('study-os-navigation-v141.css');
  assert.match(js,/\["admin","assets-v106\/tile-admin\.svg"/);
- assert.match(js,/management\.remove\(\)/);
- assert.match(css,/#v133Management\{[\s\S]*?display:none!important/);
+ assert.doesNotMatch(js,/management\.remove\(\)/);
+ assert.match(js,/management\.onclick=\(\)=>go\(\"admin\"\)/);
+ assert.match(read('study-os-polish-v137.css'),/body \.v134-global-topbar #v133Management\{[\s\S]*?display:inline-flex!important/);
 });

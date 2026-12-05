@@ -1,0 +1,24 @@
+Study OS v167 — Test Results
+Date: 2026-12-04
+Command: node --test tests/*.test.cjs
+
+Total tests: 429
+Passed: 426
+Failed: 0
+Skipped: 3
+Duration: 8489.594 ms (Node test runner output)
+
+Skipped tests are optional historical comparisons against a stable v91 fixture that is not part of the current source package.
+
+Static validation:
+- Root JavaScript files: 45; syntax errors: 0
+- Test JavaScript files: 57; syntax errors: 0
+- CSS files parsed by PostCSS: 60; errors: 0
+- Service Worker precache entries: 73; unique: 73; missing: 0
+- Local HTML references checked: 88; missing: 0
+- cloud-sync.js: byte-identical to v166
+- manifest.webmanifest: byte-identical to v166
+- supabase/config.toml: byte-identical to v166
+- Complete supabase/ tree: byte-identical to v166
+
+Browser/device QA, Lighthouse and installed-PWA offline tests were not performed.

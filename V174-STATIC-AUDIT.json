@@ -1,0 +1,122 @@
+{
+  "version": "v174",
+  "baseline": "v173",
+  "baseline_file_count": 425,
+  "current_file_count": 440,
+  "added_file_count": 15,
+  "modified_file_count": 30,
+  "deleted_file_count": 0,
+  "added": [
+    "ARCHITECTURE-V174-STEP27-FA.md",
+    "MANUAL-TEST-CHECKLIST-V174-FA.md",
+    "STUDY-OS-CHECKPOINT-v174-FA.md",
+    "V174-CHANGE-INVENTORY.json",
+    "V174-CHANGELOG-FA.md",
+    "V174-SERVICE-CONTRACT-FA.md",
+    "V174-STATIC-AUDIT.json",
+    "V174-TEST-RESULTS-FA.txt",
+    "assistant-module-v174.css",
+    "assistant-module-v174.js",
+    "cloud-space-module-v174.js",
+    "management-module-v174.js",
+    "music-module-v174.js",
+    "service-modules-v174.css",
+    "tests/v174-tools-services.test.cjs"
+  ],
+  "modified": [
+    "VERSION.txt",
+    "dashboard-v106.js",
+    "index.html",
+    "study-os-app-shell-v161.js",
+    "study-os-v93.js",
+    "sw.js",
+    "tests/dashboard-v106.test.cjs",
+    "tests/v118-release.test.cjs",
+    "tests/v127-global-refresh.test.cjs",
+    "tests/v132-navigation-management.test.cjs",
+    "tests/v134-global-header.test.cjs",
+    "tests/v148-app-shell.test.cjs",
+    "tests/v149-module-lazy-loading.test.cjs",
+    "tests/v152-timer-lazy-module.test.cjs",
+    "tests/v153-reports-lazy-module.test.cjs",
+    "tests/v154-review-lazy-module.test.cjs",
+    "tests/v155-review-css-lazy.test.cjs",
+    "tests/v156-plan-task-commands.test.cjs",
+    "tests/v157-planning-lazy-module.test.cjs",
+    "tests/v158-tasks-lazy-module.test.cjs",
+    "tests/v159-tasks-css-lazy.test.cjs",
+    "tests/v161-assistant-lazy-module.test.cjs",
+    "tests/v162-regression-foundation.test.cjs",
+    "tests/v165-test-center-command-service.test.cjs",
+    "tests/v168-design-foundation.test.cjs",
+    "tests/v170-home-dashboard.test.cjs",
+    "tests/v171-test-center-ux.test.cjs",
+    "tests/v93-regression.test.cjs",
+    "tests/v94-release.test.cjs",
+    "tests/v95-branding.test.cjs"
+  ],
+  "deleted": [],
+  "root_javascript_files": 59,
+  "test_javascript_files": 64,
+  "root_css_files": 67,
+  "service_worker_shell_entries": 95,
+  "service_worker_unique_entries": 95,
+  "intentional_root_alias_entries": 1,
+  "explicit_precache_files": 94,
+  "missing_precache_files": [],
+  "duplicate_precache_paths": [],
+  "html_local_references": 87,
+  "html_missing_references": [],
+  "protected_files_byte_identical": {
+    "answer-sheet-core-v146.js": true,
+    "cloud-sync.js": true,
+    "manifest.webmanifest": true,
+    "study-space-core-v122.js": true,
+    "supabase/config.toml": true,
+    "supabase/functions/study-ai/index.ts": true
+  },
+  "entire_supabase_tree_byte_identical": true,
+  "new_assets_size_bytes": {
+    "assistant-module-v174.js": {
+      "raw_bytes": 15951,
+      "gzip_bytes": 5833
+    },
+    "assistant-module-v174.css": {
+      "raw_bytes": 8765,
+      "gzip_bytes": 1896
+    },
+    "service-modules-v174.css": {
+      "raw_bytes": 4594,
+      "gzip_bytes": 1441
+    },
+    "music-module-v174.js": {
+      "raw_bytes": 9530,
+      "gzip_bytes": 3459
+    },
+    "cloud-space-module-v174.js": {
+      "raw_bytes": 4098,
+      "gzip_bytes": 1844
+    },
+    "management-module-v174.js": {
+      "raw_bytes": 4524,
+      "gzip_bytes": 1981
+    }
+  },
+  "full_suite": {
+    "tests": 486,
+    "passed": 483,
+    "failed": 0,
+    "skipped": 3,
+    "duration_ms": 5180.573187
+  },
+  "v174_dedicated_tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "browser_visual_qa": false,
+  "lighthouse": false,
+  "physical_device_qa": false,
+  "installed_pwa_offline_qa": false,
+  "deployment_preview_or_production": false,
+  "github_main_modified": false
+}

@@ -1,0 +1,36 @@
+{
+  "added": [
+    "ARCHITECTURE-V173-STEP26-FA.md",
+    "MANUAL-TEST-CHECKLIST-V173-FA.md",
+    "STUDY-OS-CHECKPOINT-v173-FA.md",
+    "V173-CHANGE-INVENTORY.json",
+    "V173-CHANGELOG-FA.md",
+    "V173-STATIC-AUDIT.json",
+    "V173-TEST-OUTPUT.tap",
+    "V173-TEST-RESULTS-FA.txt",
+    "calendar-module-v173.js",
+    "dashboard-library-v173.js",
+    "planning-module-v173.js",
+    "study-os-learning-workflow-v173.css",
+    "tasks-module-v173.js",
+    "tests/v173-learning-workflow.test.cjs",
+    "timer-module-v173.js"
+  ],
+  "modified": [
+    "VERSION.txt",
+    "study-os-app-shell-v161.js",
+    "sw.js",
+    "tests/v118-release.test.cjs",
+    "tests/v149-module-lazy-loading.test.cjs",
+    "tests/v150-library-lazy-loading.test.cjs",
+    "tests/v152-timer-lazy-module.test.cjs",
+    "tests/v158-tasks-lazy-module.test.cjs",
+    "tests/v159-tasks-css-lazy.test.cjs",
+    "tests/v160-calendar-lazy-module.test.cjs",
+    "tests/v165-test-center-command-service.test.cjs",
+    "tests/v168-design-foundation.test.cjs",
+    "tests/v170-home-dashboard.test.cjs",
+    "tests/v171-test-center-ux.test.cjs"
+  ],
+  "deleted": []
+}

@@ -1,0 +1,47 @@
+{
+  "version": "v160",
+  "calendarModule": {
+    "javascript": {
+      "file": "calendar-module-v160.js",
+      "rawBytes": 13749,
+      "gzip9Bytes": 4580
+    },
+    "stylesheet": {
+      "file": "calendar-module-v160.css",
+      "rawBytes": 9728,
+      "gzip9Bytes": 3118
+    }
+  },
+  "cssExtraction": {
+    "routeRules": 65,
+    "routeSelectors": 70,
+    "globalBaseFiles": [
+      {
+        "file": "study-os-v93.base-v160.css",
+        "previousFile": "study-os-v93.css",
+        "previousRawBytes": 10301,
+        "currentRawBytes": 7275
+      },
+      {
+        "file": "dashboard-v106.base-v160.css",
+        "previousFile": "dashboard-v106.base-v155.css",
+        "previousRawBytes": 89137,
+        "currentRawBytes": 86019
+      }
+    ]
+  },
+  "alwaysLoadedJs": {
+    "baseline": {
+      "coreRawBytes": 132819,
+      "extensionRawBytes": 75597,
+      "coreGzip9Bytes": 37368,
+      "extensionGzip9Bytes": 22300
+    },
+    "current": {
+      "coreRawBytes": 138398,
+      "extensionRawBytes": 66275,
+      "coreGzip9Bytes": 38612,
+      "extensionGzip9Bytes": 20199
+    }
+  }
+}

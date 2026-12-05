@@ -1,0 +1,10 @@
+Study OS v156 — Test Results
+
+Dedicated Plan/Task command tests: 15 passed / 15 total.
+Full suite: 310 total; 265 passed; 42 failed; 3 skipped.
+Baseline v155: 295 total; 250 passed; same 42 failed; 3 skipped.
+Failure-name comparison: exact multiset match with v155. No new failure was introduced and no baseline failure disappeared.
+
+Tests cover command registration, Plans create/update/remove/completion/move/reorder/copy, Task create/update/remove/completion/priority/bulk/clear/copy/templates/reorder, linked Plan↔Task mirrors, rollback on persistence failure, input validation, event timing, storage contract, legacy move API compatibility, and v156 shell/core/SW version alignment.
+
+Browser runtime, Netlify Deploy Preview, Lighthouse/Web Vitals, physical mobile/tablet, and installed PWA offline tests were not run in this environment.

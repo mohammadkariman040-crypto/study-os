@@ -1,0 +1,155 @@
+{
+  "version": "v170",
+  "base": "v169",
+  "title": "Home / Today Experience",
+  "summary": {
+    "added_files": 9,
+    "modified_files": 17,
+    "removed_files": 0,
+    "inventory_file_is_additional": true
+  },
+  "added": [
+    {
+      "path": "ARCHITECTURE-V170-STEP23-FA.md",
+      "sha256": "fa66806ab93111762e3faea5f4f5e20bc63c503dd6acb807a23775d634b6b839"
+    },
+    {
+      "path": "MANUAL-TEST-CHECKLIST-V170-FA.md",
+      "sha256": "3500aa15d9598d7913742a18e427afe8bdf8c373773a00dadf44844af1f631f5"
+    },
+    {
+      "path": "STUDY-OS-CHECKPOINT-v170-FA.md",
+      "sha256": "14d8481dc7ab3fc57a7245b8a34d4fba0f2c2c350e6b475d0bdd96d3da6cc9fc"
+    },
+    {
+      "path": "V170-CHANGELOG-FA.md",
+      "sha256": "95d731f1caa17634870f9762a674177ac6a45a30a7f6a7693cf0188f78b23744"
+    },
+    {
+      "path": "V170-STATIC-AUDIT.json",
+      "sha256": "ea63f0d4eaa2af4341359b4843a80898393e9005c2f4888fb557ac29f4a2b932"
+    },
+    {
+      "path": "V170-TEST-RESULTS-FA.txt",
+      "sha256": "d68d64e33e474838d73b5a9580c49ea65382991f3a371e1775854d983648b386"
+    },
+    {
+      "path": "home-dashboard-v170.js",
+      "sha256": "60ad45e38f9058ad68a6450b43d9cb08fc21591d2b9a6e9ca62e4912f2a6925b"
+    },
+    {
+      "path": "study-os-home-v170.css",
+      "sha256": "e41bbe98bb1e281c8cde20a36f5dae64299f269c6c444dc4f841cf3184944643"
+    },
+    {
+      "path": "tests/v170-home-dashboard.test.cjs",
+      "sha256": "7a9fe7e1ee14de213d505097af87a68d6c56cd67d0db491eb1e49dc746f653fc"
+    }
+  ],
+  "modified": [
+    {
+      "path": "VERSION.txt",
+      "before_sha256": "8d8be9fc4c025802cafff5654bea8fde07871ea58ccdb2bcc9b05050a53117aa",
+      "after_sha256": "f6a726cf9878ffb7544382bcb5a1333dbc52567561516051071126a2fb9a9446"
+    },
+    {
+      "path": "dashboard-v106.js",
+      "before_sha256": "8b4a4398606bccd647fbe24cab53042250239e536a099c3839a0af4026483582",
+      "after_sha256": "d1c7d8744778f2d70278b0c4562b1702481d1e2ef2980edfb173172428bb44ca"
+    },
+    {
+      "path": "index.html",
+      "before_sha256": "b186fbdcae16eaf362f8399c651ec3b5a866852a13b3f28cebc067cfe4308d13",
+      "after_sha256": "4d716433f562ebdd634170bb367a00ef5e2b7c1e32662da0cffbb0806c10681f"
+    },
+    {
+      "path": "sw.js",
+      "before_sha256": "c191501a748042a54873cea213b8079ec05c39cd4e57bbb6092abf76c1edddb6",
+      "after_sha256": "855b1e1b2d96a416c62f359b4b3f9c685d6c6e1ffba9644e47f95c1be98a473e"
+    },
+    {
+      "path": "tests/dashboard-v106.test.cjs",
+      "before_sha256": "74de5a48bc126c0a2b6b33718e0fa72026988a3f569e0a3f32b326f72f2fde6a",
+      "after_sha256": "b1bec6d2e1987c356b4a9fb6efa98262f6ff8902a4c020c6247c8e131c7a2fbe"
+    },
+    {
+      "path": "tests/dashboard-v108.test.cjs",
+      "before_sha256": "1272991db46e37b0c64cc5b75ce11a57877f0ca29d3a159008c8f3666ee18022",
+      "after_sha256": "2127253326b05feb68467fef43c85fd398552c6f6fbfc94ce260ab28c601de80"
+    },
+    {
+      "path": "tests/dashboard-v109.test.cjs",
+      "before_sha256": "bbcfc2f7539647d376ae21aced0583c0e28697024326babf01641fbe87ea85bc",
+      "after_sha256": "9e6740d24cd9353d0128405763c64043895def970e01bb0236f7ece26a7ddbdd"
+    },
+    {
+      "path": "tests/dashboard-v110.test.cjs",
+      "before_sha256": "9c54f1f97acc0693af9a83eacceeea0b534d3bfe86cac89ba0625b8b6f808c3d",
+      "after_sha256": "02c930cda22a621393352140baee2ecf0503c27e39dd9e093e2afebd53644f11"
+    },
+    {
+      "path": "tests/dashboard-v111.test.cjs",
+      "before_sha256": "bd97fa68b225ba6fddf6dd8d4edf68599a6f991ce9bde903196fd56f16d656d8",
+      "after_sha256": "a3fef941749e898e6ece5c44ce54f3778b8511ebacf97a23967e56d8cbff7f9f"
+    },
+    {
+      "path": "tests/v118-release.test.cjs",
+      "before_sha256": "f8f180ec439a58b3162657452a422d5d59fc012778d09b859c65a6942d11fc69",
+      "after_sha256": "a0ad3806a1eb71fdf1eba76dfe25b46125ba8daf140cf3b05e46029f92bfe662"
+    },
+    {
+      "path": "tests/v132-navigation-management.test.cjs",
+      "before_sha256": "58704644dec9d72e76a615ccdab32a75de9a33897d8a7bc93acbc8eec7b5b8bf",
+      "after_sha256": "cbefd6b9c5684a172e28f1ffb0a7864db52e7ef5a80e1eeeb0ab6a08f9a3e699"
+    },
+    {
+      "path": "tests/v134-global-header.test.cjs",
+      "before_sha256": "22083edbec25e1c7795c688c02bc1383d8ca9ae69438fd5bef9a4cf88cedc7fb",
+      "after_sha256": "ceaddd78c4a4cdb1fe4849ec6747d96d5d63ccee28cbba098a3cf6b52cb294ea"
+    },
+    {
+      "path": "tests/v148-app-shell.test.cjs",
+      "before_sha256": "6dad17435c7a8ab6542666772ba7b05bdd157066ccea3b4ebf804c7acefda8fb",
+      "after_sha256": "fbd9f7494807ca574f5cdbbc703312c700b0884db938ec69e1ff76bd0be98c79"
+    },
+    {
+      "path": "tests/v150-library-lazy-loading.test.cjs",
+      "before_sha256": "f3db9671875c86508c8553518ca0a40a815aa8a40184dca1978bb2551657cde3",
+      "after_sha256": "cea3de757d72c2d5aa78e6c774ab38391cfc00b883da8b45bee44d4520d9789c"
+    },
+    {
+      "path": "tests/v151-study-services.test.cjs",
+      "before_sha256": "08a8b8d51218e4ba35663879abecd7ade1644c250b49f418e72aea23818d483b",
+      "after_sha256": "40157f848ad4687181f2bac3d52fab1c354a0ad7b7e09607fd4d0ffa641f72ba"
+    },
+    {
+      "path": "tests/v168-design-foundation.test.cjs",
+      "before_sha256": "807bb0904958e1a77103e93c83959b4c0041c118d50cc8c64fca4360ea90e71c",
+      "after_sha256": "bf9df69de348c0c6a686acdea16e55986366a906a02fc7ede63770e16e665a58"
+    },
+    {
+      "path": "tests/v169-shell-navigation.test.cjs",
+      "before_sha256": "4e48591efb217c3639ad69f1c62c9458b9bc69c0bc90f45cb251ec6b899802d6",
+      "after_sha256": "97221559b26b0c1e02232ca978fa888f1fe40d020321be905f7f28fe3b133f13"
+    }
+  ],
+  "removed": [],
+  "protected": {
+    "cloud-sync.js": true,
+    "manifest.webmanifest": true,
+    "study-space-core-v122.js": true,
+    "supabase_tree_identical": true,
+    "supabase_file_count": 11
+  },
+  "deployment": {
+    "preview": false,
+    "deploy": false,
+    "github_commit": false,
+    "github_push": false,
+    "main_modified": false
+  },
+  "notes": [
+    "This inventory excludes its own file hash to avoid a recursive self-reference.",
+    "The full changes-only package includes this inventory file as an additional new file."
+  ]
+}

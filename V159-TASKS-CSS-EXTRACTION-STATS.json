@@ -1,0 +1,66 @@
+{
+  "sources": 4,
+  "changedFiles": [
+    {
+      "source": "spatial-ui-v1.base-v155.css",
+      "output": "spatial-ui-v1.base-v159.css",
+      "movedRules": 1,
+      "movedSelectors": 1,
+      "baseBytes": 23477
+    },
+    {
+      "source": "study-os-inline-theme-v124.base-v155.css",
+      "output": "study-os-inline-theme-v124.base-v159.css",
+      "movedRules": 32,
+      "movedSelectors": 33,
+      "baseBytes": 124567
+    },
+    {
+      "source": "ui-quality-v5.base-v155.css",
+      "output": "ui-quality-v5.base-v159.css",
+      "movedRules": 1,
+      "movedSelectors": 1,
+      "baseBytes": 2341
+    },
+    {
+      "source": "ui-quality-v8.base-v155.css",
+      "output": "ui-quality-v8.base-v159.css",
+      "movedRules": 5,
+      "movedSelectors": 5,
+      "baseBytes": 212
+    }
+  ],
+  "movedRules": 39,
+  "movedSelectors": 40,
+  "tasksCssBytes": 3970,
+  "stats": [
+    {
+      "source": "spatial-ui-v1.base-v155.css",
+      "output": "spatial-ui-v1.base-v159.css",
+      "movedRules": 1,
+      "movedSelectors": 1,
+      "baseBytes": 23477
+    },
+    {
+      "source": "study-os-inline-theme-v124.base-v155.css",
+      "output": "study-os-inline-theme-v124.base-v159.css",
+      "movedRules": 32,
+      "movedSelectors": 33,
+      "baseBytes": 124567
+    },
+    {
+      "source": "ui-quality-v5.base-v155.css",
+      "output": "ui-quality-v5.base-v159.css",
+      "movedRules": 1,
+      "movedSelectors": 1,
+      "baseBytes": 2341
+    },
+    {
+      "source": "ui-quality-v8.base-v155.css",
+      "output": "ui-quality-v8.base-v159.css",
+      "movedRules": 5,
+      "movedSelectors": 5,
+      "baseBytes": 212
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+Study OS v174 — Test Results
+============================
+Baseline: v173 full source archive uploaded by user (425 files)
+Full test suite: 486
+Passed: 483
+Failed: 0
+Skipped: 3 (historical v91 fixture not present in package)
+Duration: 5180.573187 ms
+Dedicated v174 tests: 9/9 passed
+
+Static checks (final source state)
+----------------------------------
+Root JavaScript files: 59 (node --check: all pass)
+Test JavaScript files: 64 (node --check: all pass)
+Root CSS files: 67 (PostCSS parse: all pass)
+Service Worker SHELL entries: 95 unique; includes one intentional ./ root alias and 94 explicit file assets
+Missing explicit precache assets: 0
+Duplicate precache paths: 0
+HTML local src/href references: 87
+Missing local HTML references: 0
+
+Protected files compared with v173
+----------------------------------
+answer-sheet-core-v146.js: identical
+cloud-sync.js: identical
+manifest.webmanifest: identical
+study-space-core-v122.js: identical
+supabase/config.toml: identical
+supabase/functions/study-ai/index.ts: identical
+Entire supabase/ tree: identical
+
+Not performed
+-------------
+Real browser visual QA, Lighthouse/Web Vitals, physical phone/tablet checks, and installed PWA offline verification.
+No deployment, preview, commit, push, merge, or main-branch change.

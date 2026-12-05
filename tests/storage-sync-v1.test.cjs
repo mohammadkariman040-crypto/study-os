@@ -18,7 +18,7 @@ let passed = 0;
 function check(name, fn) { test(name, () => { fn(); passed++; }); }
 
 check('recovery module is included after the application and UI layers', () => {
-  assert.ok(html.indexOf('ui-quality-v8.css?v=8') < html.indexOf('study-os-recovery-v1.js?v=1'));
+  assert.ok(html.indexOf('ui-quality-v8.base-v155.css?v=155') < html.indexOf('study-os-recovery-v1.js?v=1'));
 });
 check('automatic recovery uses IndexedDB and keeps a bounded snapshot history', () => {
   assert.match(recovery, /indexedDB\.open\(DB_NAME, DB_VERSION\)/);

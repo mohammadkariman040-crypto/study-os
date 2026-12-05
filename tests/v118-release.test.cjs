@@ -45,6 +45,7 @@ test('v120 Service Worker precaches existing, unique identity and shell assets',
   assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
   const assets = [...sw.matchAll(/^\s*'\.\/([^']+)'[,]?$/gm)].map(match => match[1].split('?')[0]);
   assert.equal(new Set(assets).size, assets.length);
+  assert.equal(assets.length, 95, 'v175 adds its responsive stylesheet to the unique offline shell');
   for (const asset of assets) assert.ok(fs.existsSync(path.join(root, asset)), asset);
 });
 
@@ -52,12 +53,14 @@ test('v120 script and manifest cache versions are aligned', () => {
   const html = read('index.html');
   const sw = read('sw.js');
   const cloud = read('cloud-sync.js');
-  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=142','dashboard-v106.js?v=141']) {
+  for (const token of ['manifest.webmanifest?v=120','cloud-sync.js?v=142','dashboard-v106.js?v=178']) {
     assert.ok(html.includes(token), token);
     assert.ok(sw.includes(token), token);
   }
-  assert.ok(html.includes('dashboard-v106.css?v=120'));
-  assert.ok(sw.includes('dashboard-v106.css?v=120'));
+  assert.ok(html.includes('dashboard-v106.base-v161.css?v=161'));
+  assert.ok(sw.includes('dashboard-v106.base-v161.css?v=161'));
+  assert.ok(html.includes('tasks-module-v159.css') === false, 'Tasks CSS must not be loaded in the initial HTML');
+  assert.ok(sw.includes("'./tasks-module-v159.css?v=159'"));
   const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
   const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
   assert.ok(shellVersion >= 124);

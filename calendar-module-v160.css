@@ -1,0 +1,127 @@
+/* Calendar route styles extracted from the former global v93 and dashboard layers. */
+/* Study OS v93 responsive extensions */
+.v93-calendar-card{padding:clamp(12px,2vw,22px)}
+.v93-month-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.v93-month-head strong{font-size:1.12rem;color:var(--v93-text)}
+.v93-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.v93-calendar-weekdays{margin-bottom:6px}
+.v93-calendar-weekdays b{text-align:center;font-size:.75rem;color:var(--v93-muted);padding:7px 0}
+.v93-cal-empty{min-height:48px}
+.v93-cal-day{border:1px solid var(--v93-border);border-radius:10px;background:var(--v93-panel);color:var(--v93-text);min-height:54px;padding:7px 5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px}
+.v93-cal-day.selected{outline:2px solid var(--v93-accent);background:color-mix(in srgb,var(--v93-accent) 12%,var(--v93-panel))}
+.v93-cal-day.today{border-color:var(--v93-accent)}
+.v93-cal-day span{display:flex;gap:3px;min-height:6px}
+.v93-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#9ba6ba}
+.v93-dot-kanoon{background:#eab34b}
+.v93-dot-maz{background:#6cafe8}
+.v93-dot-arman{background:#a18be7}
+.v93-dot-class{background:#58b98e}
+.v93-dot-custom{background:#dc8ab6}
+.v93-calendar-legend{display:flex;gap:15px;flex-wrap:wrap;margin-top:14px;color:var(--v93-muted);font-size:.75rem}
+.v93-calendar-legend span{display:inline-flex;align-items:center;gap:5px}
+.v93-calendar-lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:14px;margin-top:14px}
+.v93-cal-event{border:1px solid var(--v93-border);border-radius:12px;padding:12px;margin:9px 0;background:var(--v93-panel)}
+.v93-cal-event-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.v93-cal-event h4{margin:7px 0 3px;color:var(--v93-text)}
+.v93-cal-event small,.v93-cal-event p{color:var(--v93-muted);font-size:.79rem;line-height:1.8}
+.v93-cal-event p{margin:7px 0}
+.v93-cal-event details{border-top:1px dashed var(--v93-border);padding-top:7px;margin-top:7px;font-size:.8rem}
+.v93-cal-event-foot{display:flex;justify-content:space-between;gap:8px;color:var(--v93-muted);font-size:.72rem;margin-top:8px}
+.v93-source{font-size:.7rem;padding:3px 8px;border-radius:999px;background:rgba(124,140,190,.12);color:var(--v93-muted)}
+.v93-source-kanoon{background:rgba(233,177,69,.16);color:#9a6d1c}
+.v93-source-maz{background:rgba(89,166,226,.15);color:#347cac}
+.v93-source-arman{background:rgba(151,127,221,.15);color:#765ac2}
+.v93-source-custom{background:rgba(216,125,173,.15);color:#a34e7a}
+.v93-cal-class{display:flex;align-items:center;gap:8px;border-top:1px solid var(--v93-border);padding:10px 0}
+.v93-cal-class span{color:var(--v93-muted);font-size:.78rem;margin-inline-start:auto}
+.v93-calendar-custom{margin-top:14px}
+@media(max-width:760px){.v93-calendar-lower{grid-template-columns:1fr}.v93-calendar-grid{gap:3px}.v93-cal-day{min-height:45px;padding:5px 2px;border-radius:8px}.v93-cal-empty{min-height:40px}.v93-calendar-weekdays b{font-size:.66rem}.v93-month-head strong{font-size:.93rem}}
+@media(orientation:landscape) and (max-height:540px){.v93-calendar-lower{grid-template-columns:1fr 1fr}}
+
+/* Study OS v106 — Neon spatial design system */
+/* Dashboard */
+/* Library */
+/* Native environments inherit a different visual personality without replacing their working logic. */
+#studyOS[data-v106-section="calendar"] .os-card,#studyOS[data-v106-section="calendar"] .page-head{border-radius:20px!important;background:linear-gradient(145deg,rgba(13,44,74,.93),rgba(9,26,58,.96))!important;border-color:rgba(86,203,208,.25)!important;}
+#studyOS[data-v106-section="calendar"] .v93-cal-day{border-radius:12px!important;}
+/* V93 music, cloud panel and AI notices align with the prism palette */
+/* Dialogs and quick tools */
+/* Full RTL/LTR mirroring under the existing v105 language controller */
+/* Tablet and phone */
+/* Refine v93 native modules with the same readable dark glass palette. */
+#studyOS[data-v106-section="calendar"]{
+ --v93-border:rgba(143,177,255,.25);
+ --v93-text:#edf3ff;
+ --v93-muted:#a8b8dc;
+ --v93-panel:rgba(8,21,55,.82);
+ --v93-accent:#83aaff;
+}
+#studyOS[data-v106-section="calendar"] .v93-calendar-card,#studyOS[data-v106-section="calendar"] .v93-calendar-lower>.os-card{
+ border-radius:20px!important;
+ background:linear-gradient(145deg,rgba(13,36,81,.94),rgba(8,22,55,.95))!important;
+ border:1px solid rgba(86,203,208,.25)!important;
+ box-shadow:0 15px 34px rgba(0,0,0,.19)!important;
+}
+#studyOS[data-v106-section="calendar"] .v93-month-head strong{color:#f3f8ff!important;}
+#studyOS[data-v106-section="calendar"] .v93-month-head .os-btn{border-radius:11px!important;}
+#studyOS[data-v106-section="calendar"] .v93-calendar-weekdays b{color:#a7bedf!important;}
+#studyOS[data-v106-section="calendar"] .v93-cal-day{
+ min-height:58px!important;border-radius:12px!important;
+ background:linear-gradient(145deg,rgba(31,67,113,.75),rgba(13,34,72,.88))!important;
+ color:#f1f7ff!important;border-color:rgba(134,191,233,.21)!important;
+}
+#studyOS[data-v106-section="calendar"] .v93-cal-day.selected{
+ outline:2px solid #61d9d4!important;background:rgba(30,132,142,.3)!important;
+}
+#studyOS[data-v106-section="calendar"] .v93-cal-day.today{border-color:#65d8d1!important;box-shadow:0 0 15px rgba(75,215,203,.13);}
+#studyOS[data-v106-section="calendar"] .v93-cal-event,#studyOS[data-v106-section="calendar"] .v93-cal-class{
+ border-radius:13px!important;background:rgba(21,51,91,.62)!important;border-color:rgba(143,184,221,.21)!important;color:#eff7ff!important;
+}
+#studyOS[data-v106-section="calendar"] .v93-cal-event h4,#studyOS[data-v106-section="calendar"] .v93-cal-class b{color:#f1f7ff!important;}
+#studyOS[data-v106-section="calendar"] .v93-calendar-legend{color:#a8bddb!important;}
+/* RTL and narrow devices retain touch-friendly forms and calendar cells. */
+@media(max-width:700px){
+ #studyOS[data-v106-section="calendar"] .v93-calendar-lower{grid-template-columns:1fr!important;}
+ #studyOS[data-v106-section="calendar"] .v93-cal-day{min-height:43px!important;padding:5px 2px!important;font-size:.75rem!important;}
+ #studyOS[data-v106-section="calendar"] .v93-calendar-grid{gap:3px!important;}
+}
+/* v107 single-rail fix:
+   The legacy V67 dock is portalled to <body>, outside #studyOS. Hiding
+   #studyOS #sTabs therefore leaves the old dock visible beside the V106 rail.
+   Keep the V106 rail and suppress only the obsolete portal while the workspace
+   is active. The portal remains available to the legacy shell when inactive. */
+/* v108 — automatic workspace rail, consolidated settings, accessible focus tools. */
+/* Scientific calculator — tactile keys, large result and compact history. */
+/* v108: settings that now live in Settings & Support are removed from the chrome. */
+/* v108.1 — a reversible focus canvas and tidy timer controls. */
+/* Illustrated cards across native Study OS spaces. */
+#studyOS[data-v106-section="calendar"] .page-head{background-image:url("assets-v106/tile-calendar.svg");background-repeat:no-repeat;background-position:right 16px center;background-size:100px auto;}
+@media(max-width:620px){
+ #studyOS[data-v106-section="calendar"] .page-head{background-size:72px auto;background-position:right 8px center;padding-inline-end:88px;}
+}
+/* v108 — richly illustrated native spaces and automatic answer-sheet navigation. */
+#studyOS[data-v106-section="calendar"] .page-head{background-image:url("assets-v106/tile-calendar.svg");background-repeat:no-repeat;background-position:right 16px center;background-size:100px auto;}
+@media(max-width:620px){
+ #studyOS[data-v106-section="calendar"] .page-head{background-size:72px auto;background-position:right 8px center;padding-inline-end:88px;}
+}
+/* Single answer-sheet hover/focus drawer rule above; duplicate removed. */
+/* v109 — true off-canvas rails: slide behind the canvas without resizing it. */
+/* Answer-sheet books and exams: an overlay drawer, not a layout column. */
+/* The real four-colour prism is layered onto each illustrated module. */
+/* Illustrated native workspace headers, signed with the official prism. */
+#studyOS[data-v106-section="calendar"] .page-head {
+  position:relative !important;min-height:96px !important;overflow:hidden !important;padding-inline-end:126px !important;background-repeat:no-repeat !important;background-position:right 12px center !important;background-size:104px auto !important;
+}
+#studyOS[data-v106-section="calendar"] .page-head {background-image:url("assets-v106/tile-calendar.svg") !important;}
+#studyOS[data-v106-section="calendar"] .page-head::after {
+  content:"" !important;position:absolute !important;z-index:2 !important;right:18px !important;top:50% !important;width:40px !important;height:40px !important;
+  transform:translateY(-50%) !important;pointer-events:none !important;background:url("study-os-four-drops.svg?v=120") center/contain no-repeat !important;filter:drop-shadow(0 0 9px rgba(78,168,255,.55)) !important;
+}
+/* Library hierarchy: book → chapter → clickable exam. */
+/* v110 — keep the answer-sheet drawer strictly inside the answer-sheet view. */
+/* v110 — a quieter study-desk illustration replaces the oversized cosmic artwork. */
+/* v111 — restore the original OS auto-hide controller (v65/v68), including touch screens. */
+/* v111 — test-book drawer stays off-canvas until the right-edge handle is used. */
+/* v112 keeps the topbar close affordance hidden while restoring Settings. */
+/* v114 — the live dashboard rail is an edge-revealing drawer, not a permanently expanded column. */
+/* v119 original four-drop identity */

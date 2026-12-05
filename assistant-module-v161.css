@@ -1,0 +1,68 @@
+.v93-ai-compose textarea{width:100%;min-width:0;border:1px solid var(--v93-border);border-radius:10px;background:var(--v93-panel);color:var(--v93-text);padding:10px 11px;font:inherit;box-sizing:border-box}
+.v93-ai-notice{border-color:rgba(119,135,203,.32);background:color-mix(in srgb,var(--v93-accent) 5%,var(--v93-panel))}
+.v93-ai-notice p{color:var(--v93-muted);font-size:.84rem;line-height:1.9}
+.v93-chat-history{display:flex;flex-direction:column;gap:10px;max-height:45vh;overflow:auto;padding:2px 4px 16px}
+.v93-chat-message{max-width:min(88%,720px);border:1px solid var(--v93-border);border-radius:14px;padding:11px 13px;line-height:1.9;white-space:normal;overflow-wrap:anywhere}
+.v93-chat-message.user{align-self:flex-start;background:color-mix(in srgb,var(--v93-accent) 10%,var(--v93-panel))}
+.v93-chat-message.assistant{align-self:flex-end;background:var(--v93-panel)}
+.v93-chat-message small{display:block;color:var(--v93-muted);font-size:.68rem;margin-bottom:5px}
+.v93-file-chip{display:inline-block;margin-top:7px;font-size:.72rem;color:var(--v93-muted);border:1px solid var(--v93-border);padding:2px 7px;border-radius:999px}
+.v93-ai-attach{display:flex;gap:9px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--v93-border);padding-top:12px;margin-top:6px}
+.v93-ai-attach span{color:var(--v93-muted);font-size:.75rem}
+.v93-consent{display:flex;align-items:flex-start;gap:8px;margin:12px 0;color:var(--v93-muted);font-size:.76rem;line-height:1.8}
+.v93-consent input{margin-top:5px}
+.v93-ai-compose{display:flex;gap:10px;align-items:stretch}
+.v93-ai-compose textarea{flex:1;resize:vertical;min-height:70px}
+.v93-ai-compose button{min-width:92px}
+@media(max-width:760px){.v93-chat-message{max-width:96%}.v93-ai-compose{flex-direction:column}.v93-ai-compose button{min-height:42px}}
+@media(orientation:landscape) and (max-height:540px){.v93-chat-history{max-height:34vh}}
+#studyOS[data-v106-section="assistant"] .os-card{border-radius:20px!important;background:rgba(12,27,62,.93)!important;border-color:rgba(137,170,238,.22)!important;}
+#studyOS[data-v106-section="assistant"] .v93-chat-history{max-height:54vh!important;min-height:270px!important;background:rgba(4,14,36,.58)!important;border:1px solid rgba(142,178,255,.14)!important;border-radius:16px!important;}
+#studyOS[data-v106-section="assistant"] .v93-chat-message{max-width:88%;border-radius:17px!important;}
+#studyOS[data-v106-section="assistant"] .v93-chat-message.user{margin-left:auto;background:linear-gradient(130deg,rgba(52,107,204,.42),rgba(41,63,137,.5))!important;}
+#studyOS[data-v106-section="assistant"]{
+ --v93-border:rgba(143,177,255,.25);
+ --v93-text:#edf3ff;
+ --v93-muted:#a8b8dc;
+ --v93-panel:rgba(8,21,55,.82);
+ --v93-accent:#83aaff;
+}
+#studyOS[data-v106-section="assistant"] .v93-ai-notice{
+ border:1px solid rgba(144,177,255,.24)!important;border-radius:17px!important;
+ background:linear-gradient(120deg,rgba(29,56,111,.52),rgba(12,28,66,.72))!important;
+}
+#studyOS[data-v106-section="assistant"] .v93-ai-notice b{color:#e8f0ff!important;}
+#studyOS[data-v106-section="assistant"] .v93-ai-notice p,#studyOS[data-v106-section="assistant"] .v93-muted-note{color:#9eb4dd!important;}
+#studyOS[data-v106-section="assistant"] .v93-chat-history{
+ max-height:56vh!important;min-height:290px!important;padding:14px!important;
+ border:1px solid rgba(142,178,255,.17)!important;border-radius:17px!important;background:rgba(4,14,36,.62)!important;
+}
+#studyOS[data-v106-section="assistant"] .v93-chat-message{
+ max-width:90%;border-radius:16px!important;border-color:rgba(143,178,255,.2)!important;color:#edf4ff!important;
+}
+#studyOS[data-v106-section="assistant"] .v93-chat-message.user{
+ background:linear-gradient(130deg,rgba(52,107,204,.42),rgba(41,63,137,.5))!important;
+}
+#studyOS[data-v106-section="assistant"] .v93-chat-message.assistant{background:rgba(30,51,94,.66)!important;}
+#studyOS[data-v106-section="assistant"] .v93-ai-compose textarea{
+ background:rgba(4,16,43,.78)!important;color:#f1f6ff!important;border-color:rgba(143,178,255,.3)!important;border-radius:13px!important;
+}
+#studyOS[data-v106-section="assistant"] .v93-consent{color:#adbee0!important;}
+html[dir="rtl"] #studyOS[data-v106-section="assistant"] .v93-chat-message.user{align-self:flex-end!important;margin-left:0!important;margin-right:auto!important;}
+html[dir="rtl"] #studyOS[data-v106-section="assistant"] .v93-chat-message.assistant{align-self:flex-start!important;margin-right:0!important;margin-left:auto!important;}
+#studyOS[data-v106-section="assistant"] .page-head{background-image:url("assets-v106/tile-assistant.svg");background-repeat:no-repeat;background-position:right 16px center;background-size:104px auto;}
+@media(max-width:620px){
+ #studyOS[data-v106-section="assistant"] .page-head{background-size:72px auto;background-position:right 8px center;padding-inline-end:88px;}
+}
+#studyOS[data-v106-section="assistant"] .page-head{background-image:url("assets-v106/tile-assistant.svg");background-repeat:no-repeat;background-position:right 16px center;background-size:104px auto;}
+@media(max-width:620px){
+ #studyOS[data-v106-section="assistant"] .page-head{background-size:72px auto;background-position:right 8px center;padding-inline-end:88px;}
+}
+#studyOS[data-v106-section="assistant"] .page-head {
+  position:relative !important;min-height:96px !important;overflow:hidden !important;padding-inline-end:126px !important;background-repeat:no-repeat !important;background-position:right 12px center !important;background-size:104px auto !important;
+}
+#studyOS[data-v106-section="assistant"] .page-head {background-image:url("assets-v106/tile-assistant.svg") !important;}
+#studyOS[data-v106-section="assistant"] .page-head::after {
+  content:"" !important;position:absolute !important;z-index:2 !important;right:18px !important;top:50% !important;width:40px !important;height:40px !important;
+  transform:translateY(-50%) !important;pointer-events:none !important;background:url("study-os-four-drops.svg?v=120") center/contain no-repeat !important;filter:drop-shadow(0 0 9px rgba(78,168,255,.55)) !important;
+}

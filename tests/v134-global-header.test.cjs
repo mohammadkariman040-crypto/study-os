@@ -25,7 +25,7 @@ test('v137 cloud and management actions open their own panels instead of togglin
  assert.match(dashboard,/management\.onclick=\(\)=>go\("admin"\)/);
  assert.match(dashboard,/typeof cloudAPI\?\.openCloudPanel === "function"/);
  assert.match(dashboard,/typeof cloudAPI\?\.openAdminConsole === "function"/);
- assert.match(dashboard,/Management is still initializing/);
+ assert.match(dashboard,/Management is unavailable; check Cloud Space/);
  assert.match(cloud,/openCloudPanel:\s*function\s*\(\)/);
  assert.match(cloud,/openAdminConsole:\s*function\s*\(\)/);
  assert.match(cloud,/if \(adminPanel\) adminPanel\.hidden = false/);
@@ -46,12 +46,12 @@ test('v137 polishes the mobile exam drawer and moves desktop content inward from
 
 test('v137 loads and precaches the current global header assets without changing study storage keys',()=>{
  assert.ok(html.includes('study-os-polish-v137.css?v=137'));
- assert.ok(html.includes('dashboard-v106.js?v=141'));
+ assert.ok(html.includes('dashboard-v106.js?v=178'));
  assert.ok(html.includes('cloud-sync.js?v=142'));
  assert.ok(sw.includes('study-os-shell-v143'));
  assert.ok(sw.includes('cloud-sync.js?v=142'));
  assert.ok(sw.includes('study-os-polish-v137.css?v=137'));
- assert.ok(sw.includes('dashboard-v106.js?v=141'));
+ assert.ok(sw.includes('dashboard-v106.js?v=178'));
  assert.ok(cloud.includes('sw.js?v=143'));
  assert.ok(dashboard.includes('pasokhBargStudyOS_v2'));
  assert.ok(dashboard.includes('pasokhBargDigitalV2'));
@@ -95,7 +95,7 @@ test('v138 exposes separately named Cloud and Management workspaces without chan
  assert.ok(sw.includes('study-os-shell-v143'));
  assert.ok(sw.includes('study-os-navigation-v138.js?v=138'));
  assert.ok(sw.includes('study-os-navigation-v138.css?v=138'));
- assert.ok(sw.includes('dashboard-v106.js?v=141'));
+ assert.ok(sw.includes('dashboard-v106.js?v=178'));
  assert.ok(cloud.includes('sw.js?v=143'));
 });
 
@@ -107,8 +107,10 @@ test('v141 presents Cloud and Management as dashboard modules and Music in Quick
  assert.match(dashboard,/\["cloud","assets-v106\/tile-cloud\.svg"/);
  assert.match(dashboard,/\["admin","assets-v106\/tile-admin\.svg"/);
  assert.match(dashboard,/data-v106-route="music" class="v141-music-access"/);
- assert.match(dashboard,/cloud\.remove\(\)/);
- assert.match(dashboard,/management\.remove\(\)/);
+ assert.doesNotMatch(dashboard,/cloud\.remove\(\)|management\.remove\(\)/);
+ assert.match(dashboard,/cloud\.onclick=\(\)=>go\(\"cloud\"\)/);
+ assert.match(dashboard,/management\.onclick=\(\)=>go\(\"admin\"\)/);
+ assert.match(read('study-os-polish-v137.css'),/body \.v134-global-topbar #v133Cloud,[\s\S]*?display:inline-flex!important/);
  assert.match(navigation,/#studyOS \.v106-rail[\s\S]*?display:none!important/);
  assert.match(navigation,/#studyOS #sTabs[\s\S]*?display:none!important/);
  assert.match(navigation,/#v133Cloud[\s\S]*?display:none!important/);

@@ -1,0 +1,191 @@
+{
+  "version": "Study OS v178 — Navigation Restoration Hotfix (QA build)",
+  "base": "Study OS v177 full source Release Candidate",
+  "change_count": 35,
+  "added": 10,
+  "modified": 25,
+  "removed": 0,
+  "runtime_files_changed": [
+    "dashboard-v106.js",
+    "index.html",
+    "sw.js",
+    "study-os-responsive-v175.css"
+  ],
+  "changes": [
+    {
+      "path": "MANUAL-TEST-CHECKLIST-V178-FA.md",
+      "change": "added",
+      "bytes": 3026
+    },
+    {
+      "path": "STUDY-OS-CHECKPOINT-v178-FA.md",
+      "change": "added",
+      "bytes": 1768
+    },
+    {
+      "path": "V178-CHANGELOG-FA.md",
+      "change": "added",
+      "bytes": 1889
+    },
+    {
+      "path": "V178-NAVIGATION-RESULTS.json",
+      "change": "added",
+      "bytes": 4044
+    },
+    {
+      "path": "V178-QA-REPORT-FA.md",
+      "change": "added",
+      "bytes": 4140
+    },
+    {
+      "path": "V178-STATIC-AUDIT.json",
+      "change": "added",
+      "bytes": 543
+    },
+    {
+      "path": "V178-TEST-OUTPUT.tap",
+      "change": "added",
+      "bytes": 125402
+    },
+    {
+      "path": "V178-TEST-RESULTS-FA.txt",
+      "change": "added",
+      "bytes": 873
+    },
+    {
+      "path": "V178-VISUAL-QA.json",
+      "change": "added",
+      "bytes": 7099
+    },
+    {
+      "path": "VERSION.txt",
+      "change": "modified",
+      "bytes": 59
+    },
+    {
+      "path": "dashboard-v106.js",
+      "change": "modified",
+      "bytes": 56798
+    },
+    {
+      "path": "index.html",
+      "change": "modified",
+      "bytes": 70583
+    },
+    {
+      "path": "study-os-responsive-v175.css",
+      "change": "modified",
+      "bytes": 13537
+    },
+    {
+      "path": "sw.js",
+      "change": "modified",
+      "bytes": 7533
+    },
+    {
+      "path": "tests/dashboard-v106.test.cjs",
+      "change": "modified",
+      "bytes": 3784
+    },
+    {
+      "path": "tests/dashboard-v108.test.cjs",
+      "change": "modified",
+      "bytes": 6044
+    },
+    {
+      "path": "tests/dashboard-v109.test.cjs",
+      "change": "modified",
+      "bytes": 2925
+    },
+    {
+      "path": "tests/dashboard-v110.test.cjs",
+      "change": "modified",
+      "bytes": 1361
+    },
+    {
+      "path": "tests/dashboard-v111.test.cjs",
+      "change": "modified",
+      "bytes": 4687
+    },
+    {
+      "path": "tests/v118-release.test.cjs",
+      "change": "modified",
+      "bytes": 3844
+    },
+    {
+      "path": "tests/v126-mobile-ux.test.cjs",
+      "change": "modified",
+      "bytes": 3360
+    },
+    {
+      "path": "tests/v127-global-refresh.test.cjs",
+      "change": "modified",
+      "bytes": 5342
+    },
+    {
+      "path": "tests/v132-navigation-management.test.cjs",
+      "change": "modified",
+      "bytes": 2323
+    },
+    {
+      "path": "tests/v134-global-header.test.cjs",
+      "change": "modified",
+      "bytes": 7366
+    },
+    {
+      "path": "tests/v143-liquid-glass.test.cjs",
+      "change": "modified",
+      "bytes": 6384
+    },
+    {
+      "path": "tests/v148-app-shell.test.cjs",
+      "change": "modified",
+      "bytes": 7686
+    },
+    {
+      "path": "tests/v150-library-lazy-loading.test.cjs",
+      "change": "modified",
+      "bytes": 6654
+    },
+    {
+      "path": "tests/v151-study-services.test.cjs",
+      "change": "modified",
+      "bytes": 18612
+    },
+    {
+      "path": "tests/v168-design-foundation.test.cjs",
+      "change": "modified",
+      "bytes": 3047
+    },
+    {
+      "path": "tests/v169-shell-navigation.test.cjs",
+      "change": "modified",
+      "bytes": 3761
+    },
+    {
+      "path": "tests/v170-home-dashboard.test.cjs",
+      "change": "modified",
+      "bytes": 9193
+    },
+    {
+      "path": "tests/v171-test-center-ux.test.cjs",
+      "change": "modified",
+      "bytes": 5421
+    },
+    {
+      "path": "tests/v175-responsive-accessibility.test.cjs",
+      "change": "modified",
+      "bytes": 5223
+    },
+    {
+      "path": "tests/v176-performance-optimization.test.cjs",
+      "change": "modified",
+      "bytes": 8005
+    },
+    {
+      "path": "tests/v178-navigation-restoration.test.cjs",
+      "change": "added",
+      "bytes": 3267
+    }
+  ]
+}

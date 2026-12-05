@@ -1,0 +1,80 @@
+{
+  "version": "v171",
+  "base": "v170",
+  "added": [
+    {
+      "path": "ARCHITECTURE-V171-STEP24-FA.md",
+      "sha256": "1c6eca5f1ad95c4edf9d16bf9adf1b226704f8aff3b951d00c47bc26a68e4489"
+    },
+    {
+      "path": "MANUAL-TEST-CHECKLIST-V171-FA.md",
+      "sha256": "76bf614bf2fecc40f112297d440898ba862c6112191725d73f788da952a371e6"
+    },
+    {
+      "path": "STUDY-OS-CHECKPOINT-v171-FA.md",
+      "sha256": "d863e996eb149f11d0be603ee85824cea67b90d72f50ae05d358fa5ba0a377a8"
+    },
+    {
+      "path": "V171-CHANGELOG-FA.md",
+      "sha256": "a3d43c94794e87a7df1092cb0af8fffe682638afba2d06156dcf2f1a0285555f"
+    },
+    {
+      "path": "V171-STATIC-AUDIT.json",
+      "sha256": "543e0ef448ea68f32e97f37e11f77cb8f21c69f7c6dfa0059567bd0d7d7961be"
+    },
+    {
+      "path": "V171-TEST-RESULTS-FA.txt",
+      "sha256": "89f1e0609de968f44a7415d7c08bf4ea9ec6e47f46975b8a8e9adf4e1bc5301d"
+    },
+    {
+      "path": "study-os-test-center-v171.css",
+      "sha256": "72f114d855d920745ddad58ce4de5c4b5da6ba694a6148cacb1674eff6899df0"
+    },
+    {
+      "path": "test-center-ux-v171.js",
+      "sha256": "22d42e6edc4b024d46daf5a6b64ecfa411bde403cc4c91c11a909f9bca4357d2"
+    },
+    {
+      "path": "tests/v171-test-center-ux.test.cjs",
+      "sha256": "798d02787a2d40b94d03c5451496d4ee014a42d02a9ef62a46f980e7890df96a"
+    }
+  ],
+  "modified": [
+    {
+      "path": "VERSION.txt",
+      "before_sha256": "f6a726cf9878ffb7544382bcb5a1333dbc52567561516051071126a2fb9a9446",
+      "after_sha256": "05ec97e3435c273961e06a831462cc21dd33ba199694db32c3366bcbbbaac8f9"
+    },
+    {
+      "path": "study-os-app-shell-v161.js",
+      "before_sha256": "57ac3d2f3ea982c499001b43e6bd9f023858dbb14d3e26079dac1fe637f0e91e",
+      "after_sha256": "e8daf486028bbdd49bd67af94697b333da27f0e003f33dbefa3897a2b48fce28"
+    },
+    {
+      "path": "sw.js",
+      "before_sha256": "855b1e1b2d96a416c62f359b4b3f9c685d6c6e1ffba9644e47f95c1be98a473e",
+      "after_sha256": "ed3adc6ca55baf8190f28219e9b2da6c35512a4564fbc3832df17a2867087198"
+    },
+    {
+      "path": "tests/v118-release.test.cjs",
+      "before_sha256": "a0ad3806a1eb71fdf1eba76dfe25b46125ba8daf140cf3b05e46029f92bfe662",
+      "after_sha256": "e64018ec462bb92c9c72ff5b21b879349484cebf6fec230cfa97d6d01e6befba"
+    },
+    {
+      "path": "tests/v149-module-lazy-loading.test.cjs",
+      "before_sha256": "6ba063590bc48140cdec35f817c7cb5e6ef4c45a28a1d63ec3d3b44242c35fce",
+      "after_sha256": "09c699f908762c2e8339ee0a5007a160b9a400f9021f9e43f4fe87fe9eba267f"
+    },
+    {
+      "path": "tests/v168-design-foundation.test.cjs",
+      "before_sha256": "bf9df69de348c0c6a686acdea16e55986366a906a02fc7ede63770e16e665a58",
+      "after_sha256": "f6ef3b80fe4e14693546fa90b56cd07c3ac44354ea506a03595c6a6a4facd5fa"
+    },
+    {
+      "path": "tests/v170-home-dashboard.test.cjs",
+      "before_sha256": "7a9fe7e1ee14de213d505097af87a68d6c56cd67d0db491eb1e49dc746f653fc",
+      "after_sha256": "e6a8eb1c52ee509e62583047a1bd56ff5f7e6744832ee8ddf0a9016133b90caa"
+    }
+  ],
+  "deleted": []
+}

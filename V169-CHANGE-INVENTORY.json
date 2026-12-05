@@ -1,0 +1,95 @@
+{
+  "version": "v169",
+  "base": "v168",
+  "added": [
+    {
+      "path": "ARCHITECTURE-V169-STEP22-FA.md",
+      "sha256": "ff48972cb760b64ed011be37fdbe46d74e3596c857f79bd627e766ae20cba2b7"
+    },
+    {
+      "path": "MANUAL-TEST-CHECKLIST-V169-FA.md",
+      "sha256": "f1dd22b53eee34d9305c958f545d256de7ed1ef6147e933b396a0326e5319791"
+    },
+    {
+      "path": "STUDY-OS-CHECKPOINT-v169-FA.md",
+      "sha256": "a96c13dd0d8ea2bfc37ee979296076429637a0a9825fcda7179b859831efd324"
+    },
+    {
+      "path": "STUDY-OS-NAVIGATION-CONTRACT-V169-FA.md",
+      "sha256": "82a7789df2859431d9ec9e78d0b1a93338df8a884f485761301c90287c3a28f1"
+    },
+    {
+      "path": "V169-CHANGELOG-FA.md",
+      "sha256": "6e5abaa73397fff7a7d5566f4c49902968d63fbe2da670519a8b66f80dc4c1a7"
+    },
+    {
+      "path": "V169-STATIC-AUDIT.json",
+      "sha256": "d5708aa7816771e67c8f8e23436f9dbbe9e88183d3214c3a053a9f0c3132e4d2"
+    },
+    {
+      "path": "V169-TEST-RESULTS-FA.txt",
+      "sha256": "1e9fb46091c171083e01e3e18a7304f9a01441e2da0cd62b1597a8c3ee2bc896"
+    },
+    {
+      "path": "study-os-navigation-v169.css",
+      "sha256": "e6382f76aaa88810f3eb9b21f279616835f27115a75313618eecac4f7cf1c28b"
+    },
+    {
+      "path": "study-os-navigation-v169.js",
+      "sha256": "f9307ce9688d308ea6fcdfd7e46c8f1c7fb900c363068eb8a3e333e146237f4b"
+    },
+    {
+      "path": "tests/v169-shell-navigation.test.cjs",
+      "sha256": "4e48591efb217c3639ad69f1c62c9458b9bc69c0bc90f45cb251ec6b899802d6"
+    }
+  ],
+  "modified": [
+    {
+      "path": "VERSION.txt",
+      "before_sha256": "9f36e982cffa10723aafa8fce0cb965615d52f1fe217bfdc6d606bcae97355df",
+      "after_sha256": "8d8be9fc4c025802cafff5654bea8fde07871ea58ccdb2bcc9b05050a53117aa"
+    },
+    {
+      "path": "index.html",
+      "before_sha256": "bc9aae16369fe31b28dc63bd65839c5f965c3eadd8e00baa1c6d70bfa74d1e89",
+      "after_sha256": "b186fbdcae16eaf362f8399c651ec3b5a866852a13b3f28cebc067cfe4308d13"
+    },
+    {
+      "path": "sw.js",
+      "before_sha256": "7c694ea9c261a87557ece99a65c78e1c165c9fac537dc1760f4efb4926ceeecb",
+      "after_sha256": "c191501a748042a54873cea213b8079ec05c39cd4e57bbb6092abf76c1edddb6"
+    },
+    {
+      "path": "tests/v118-release.test.cjs",
+      "before_sha256": "3c804c402ee035b9ea1c5b71af4d46713eeebc22c15917a3d4cff27646e726d2",
+      "after_sha256": "f8f180ec439a58b3162657452a422d5d59fc012778d09b859c65a6942d11fc69"
+    },
+    {
+      "path": "tests/v126-mobile-ux.test.cjs",
+      "before_sha256": "1c9977aee5a16b4ab434dc89b848b667e077511197497e1d16696a44f21261e4",
+      "after_sha256": "70cabde8b90c675f216b94283e822a8bcae393d9921f9a16b1e0b49dcf263f6a"
+    },
+    {
+      "path": "tests/v127-global-refresh.test.cjs",
+      "before_sha256": "3cfc0f25310bbf10192a9a06074ef95f4231f36ead2c9c379e741623a3f2b121",
+      "after_sha256": "3ad4813b23149d724e7ab1012f6be645dedcf1a1556c06496c300d62714c9a95"
+    },
+    {
+      "path": "tests/v143-liquid-glass.test.cjs",
+      "before_sha256": "ca285c13424eef6dbc1c2270a241c51040026bef5a55c50085756d2f86eb06fe",
+      "after_sha256": "05ac2ded3d3bc6aaa34b19d453a8846511cf89a7a93039beb6be9bd5a6fa75c3"
+    },
+    {
+      "path": "tests/v168-design-foundation.test.cjs",
+      "before_sha256": "dd65a444ed65dcd243a59a0d5775c760af7432242ca4d73f948f4ae77cd51c4d",
+      "after_sha256": "807bb0904958e1a77103e93c83959b4c0041c118d50cc8c64fca4360ea90e71c"
+    }
+  ],
+  "deleted": [],
+  "summary": {
+    "added_files": 10,
+    "modified_files": 8,
+    "deleted_files": 0,
+    "inventory_manifest_excluded_from_added_list": true
+  }
+}

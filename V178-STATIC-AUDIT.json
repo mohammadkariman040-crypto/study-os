@@ -1,0 +1,18 @@
+{
+  "root_js_files": 59,
+  "test_js_files": 68,
+  "syntax_errors": [],
+  "css_files": 68,
+  "css_parse_errors": [],
+  "html_local_reference_count": 98,
+  "missing_html_references": [],
+  "service_worker_shell_entries": 86,
+  "service_worker_unique_entries": 86,
+  "missing_service_worker_assets": [],
+  "app_shell_module_entries": 15,
+  "primary_nav_route_entries": 13,
+  "protected_file_differences_vs_v177": [],
+  "supabase_tree_identical_vs_v177": true,
+  "supabase_diff_output": "",
+  "service_worker_root_entry_maps_to_index_html": true
+}

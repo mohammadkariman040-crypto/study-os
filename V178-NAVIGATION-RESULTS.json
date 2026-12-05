@@ -1,0 +1,132 @@
+{
+  "test_start_route": "test-center",
+  "start_hash": "#/test-center",
+  "transition_from_closed_test_center": true,
+  "results": [
+    {
+      "destination": "library",
+      "expected_hash": "#/library",
+      "observed_hash": "#/library",
+      "current_module": "library",
+      "active_navigation_route": "library",
+      "legacy_dashboard_route": "library",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "timer",
+      "expected_hash": "#/timer",
+      "observed_hash": "#/timer",
+      "current_module": "timer",
+      "active_navigation_route": "timer",
+      "legacy_dashboard_route": "stopwatch",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "planning",
+      "expected_hash": "#/planning",
+      "observed_hash": "#/planning",
+      "current_module": "planning",
+      "active_navigation_route": "planning",
+      "legacy_dashboard_route": "planner",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "calendar",
+      "expected_hash": "#/calendar",
+      "observed_hash": "#/calendar",
+      "current_module": "calendar",
+      "active_navigation_route": "calendar",
+      "legacy_dashboard_route": "calendar",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "tasks",
+      "expected_hash": "#/tasks",
+      "observed_hash": "#/tasks",
+      "current_module": "tasks",
+      "active_navigation_route": "tasks",
+      "legacy_dashboard_route": "tasks",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "cloud-space",
+      "expected_hash": "#/cloud",
+      "observed_hash": "#/cloud",
+      "current_module": "cloud-space",
+      "active_navigation_route": "cloud-space",
+      "legacy_dashboard_route": "cloud",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": "Cloud Space intentionally maps to #/cloud."
+    },
+    {
+      "destination": "review",
+      "expected_hash": "#/review",
+      "observed_hash": "#/review",
+      "current_module": "review",
+      "active_navigation_route": "review",
+      "legacy_dashboard_route": "review",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "study-assistant",
+      "expected_hash": "#/study-assistant",
+      "observed_hash": "#/study-assistant",
+      "current_module": "study-assistant",
+      "active_navigation_route": "study-assistant",
+      "legacy_dashboard_route": "assistant",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "reports",
+      "expected_hash": "#/reports",
+      "observed_hash": "#/reports",
+      "current_module": "reports",
+      "active_navigation_route": "reports",
+      "legacy_dashboard_route": "reports",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "management",
+      "expected_hash": "#/management",
+      "observed_hash": "#/management",
+      "current_module": "management",
+      "active_navigation_route": "management",
+      "legacy_dashboard_route": "admin",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    },
+    {
+      "destination": "settings",
+      "expected_hash": "#/settings",
+      "observed_hash": "#/settings",
+      "current_module": "settings",
+      "active_navigation_route": "settings",
+      "legacy_dashboard_route": "settings",
+      "workspace_active_after_transition": true,
+      "passed": true,
+      "notes": ""
+    }
+  ],
+  "passed": 11,
+  "failed": 0,
+  "total": 11,
+  "evidence_note": "These routes were checked in isolated Chromium runs in small batches after the route-preservation fix; no single 11-page batch was used."
+}

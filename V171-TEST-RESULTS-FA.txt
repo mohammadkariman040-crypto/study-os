@@ -1,0 +1,32 @@
+Study OS v171 — Test Results
+Date: 2026-12-04
+Base: full Study OS v170 source package
+Command: node --test tests/*.test.cjs
+
+Total tests: 461
+Passed: 458
+Failed: 0
+Skipped: 3
+
+New v171 coverage: 6 tests
+- lazy route asset ordering and offline precache
+- question visual state derivation
+- responsive and reduced-motion CSS requirements
+- accessibility semantics and fullscreen state
+- shortcut help against current core handlers
+- unchanged storage, cloud and server contracts
+
+Static validation:
+- Root JavaScript files: 48; syntax errors: 0
+- Test JavaScript files: 61; syntax errors: 0
+- CSS files parsed by PostCSS: 63; errors: 0
+- Service Worker precache entries: 79; unique: 79; missing: 0; duplicates: 0
+- Local HTML references checked: 87; missing: 0
+- answer-sheet-core-v146.js: byte-identical to v170
+- cloud-sync.js: byte-identical to v170
+- manifest.webmanifest: byte-identical to v170
+- study-space-core-v122.js: byte-identical to v170
+- Complete supabase/ tree: byte-identical to v170
+
+Browser/device QA, Lighthouse, physical mobile/tablet and installed-PWA offline tests were not performed.
+No preview, deployment, commit or push was performed.

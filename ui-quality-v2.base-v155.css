@@ -1,0 +1,266 @@
+/* Study OS UI Quality Pass v2
+   Motion, icon consistency, content hierarchy and responsive finishing layer.
+   Additive presentation-only layer; no study records or sync behavior changed. */
+:root {
+  --ui-motion-fast: 140ms;
+  --ui-motion-base: 220ms;
+  --ui-motion-slow: 320ms;
+  --ui-ease-out: cubic-bezier(.2,.75,.25,1);
+  --ui-ease-spring: cubic-bezier(.2,.82,.22,1);
+  --ui-accent-glow: color-mix(in srgb, var(--ui-accent) 22%, transparent);
+}
+/* A calmer visual signature: depth comes from layered surfaces, not constant motion. */
+#studyOS {
+  background-image:
+    radial-gradient(ellipse at 82% -8%, color-mix(in srgb, var(--ui-accent) 8%, transparent), transparent 38%),
+    radial-gradient(ellipse at 4% 92%, color-mix(in srgb, #42b9d4 5%, transparent), transparent 34%),
+    linear-gradient(145deg, var(--ui-page), color-mix(in srgb, var(--ui-page) 94%, var(--ui-accent))) !important;
+  background-attachment: scroll !important;
+}
+#studyOS .os-topbar {
+  background: color-mix(in srgb, var(--ui-panel) 90%, transparent) !important;
+  border-bottom-color: color-mix(in srgb, var(--ui-line) 78%, transparent) !important;
+  box-shadow: 0 5px 24px rgba(12, 22, 45, .045) !important;
+}
+#studyOS .os-brand-mark-v95,
+.answer-brand-signature img,
+#studyOSBtn .launch-mark-v95 {
+  transition: filter var(--ui-motion-base) ease, transform var(--ui-motion-base) var(--ui-ease-out) !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  #studyOS .os-brand:hover .os-brand-mark-v95,
+  .answer-brand-signature:hover img,
+  #studyOSBtn.os-launch:hover .launch-mark-v95 {
+    filter: drop-shadow(0 0 9px var(--ui-accent-glow)) !important;
+    transform: translateY(-1px) scale(1.035) !important;
+  }
+}
+/* One coherent outline-icon family. The SVGs retain their semantic shapes. */
+#studyOS .rail-svg,
+#studyOS .ui-inline-icon,
+#studyOS .os-top-actions svg,
+#studyNavPortalV67 #sTabs .rail-svg,
+#studyOSMorePanel .rail-svg {
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  vector-effect: non-scaling-stroke;
+  flex: 0 0 auto;
+  transition: color var(--ui-motion-fast) ease, transform var(--ui-motion-fast) var(--ui-ease-out), opacity var(--ui-motion-fast) ease;
+}
+#studyOS .rail-svg,
+#studyNavPortalV67 #sTabs .rail-svg,
+#studyOSMorePanel .rail-svg { width: 20px !important; height: 20px !important; }
+#studyOS .ui-inline-icon { width: 19px; height: 19px; }
+#studyOS #sTabs button[data-tab],
+#studyNavPortalV67 #sTabs button[data-tab],
+#studyOS #sTabs #studyOSMoreToggle,
+#studyNavPortalV67 #sTabs #studyOSMoreToggle {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  transition: color var(--ui-motion-fast) ease, background-color var(--ui-motion-fast) ease,
+    border-color var(--ui-motion-fast) ease, transform var(--ui-motion-fast) var(--ui-ease-out) !important;
+}
+#studyOS #sTabs button[data-tab]::before,
+#studyNavPortalV67 #sTabs button[data-tab]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset-inline-start: 0;
+  top: 50%;
+  width: 3px;
+  height: 17px;
+  border-radius: 0 5px 5px 0;
+  background: currentColor;
+  opacity: 0;
+  transform: translateY(-50%) scaleY(.55);
+  transition: opacity var(--ui-motion-fast) ease, transform var(--ui-motion-fast) var(--ui-ease-spring);
+}
+#studyOS #sTabs button[data-tab].activeTab::before,
+#studyNavPortalV67 #sTabs button[data-tab].activeTab::before {
+  opacity: .9;
+  transform: translateY(-50%) scaleY(1);
+}
+#studyOS #sTabs button[data-tab].activeTab,
+#studyNavPortalV67 #sTabs button[data-tab].activeTab {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--ui-accent) 13%, var(--ui-panel)), color-mix(in srgb, var(--ui-accent) 6%, var(--ui-panel))) !important;
+  border-color: color-mix(in srgb, var(--ui-accent) 24%, var(--ui-line)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+#studyOS #sTabs button.activeTab .rail-svg,
+#studyNavPortalV67 #sTabs button.activeTab .rail-svg { transform: scale(1.07); }
+#studyOSMorePanel button[data-more-tab] { transition: background-color var(--ui-motion-fast) ease, border-color var(--ui-motion-fast) ease, color var(--ui-motion-fast) ease; }
+#studyOSMorePanel button[data-more-tab][aria-current="page"] {
+  color: var(--ui-accent) !important;
+  background: var(--ui-accent-soft) !important;
+  border-color: color-mix(in srgb, var(--ui-accent) 24%, var(--ui-line)) !important;
+}
+/* Controlled interaction feedback. Hover is reserved for real pointer devices. */
+#studyOS button,
+#studyOS a,
+.answer-app-actions-v63 .ui-header-action,
+#studyOS .os-top-actions .ui-header-action,
+#studyOSMorePanel button {
+  touch-action: manipulation;
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity !important;
+  transition-duration: var(--ui-motion-fast) !important;
+  transition-timing-function: var(--ui-ease-out) !important;
+}
+#studyOS button:active,
+#studyOSMorePanel button:active,
+.answer-app-actions-v63 .ui-header-action:active { transform: scale(.975) !important; }
+@media (hover:hover) and (pointer:fine) {
+  #studyOS .os-btn:hover,
+  #studyOS .quick-chip:hover,
+  #studyOSMorePanel button:hover,
+  .answer-app-actions-v63 .ui-header-action:hover { box-shadow: 0 5px 16px rgba(30, 44, 82, .075) !important; }
+  #studyOS .os-card:hover {
+    border-color: color-mix(in srgb, var(--ui-accent) 26%, var(--ui-line)) !important;
+    box-shadow: 0 12px 32px rgba(20, 32, 65, .075) !important;
+  }
+  #studyOS #sTabs button[data-tab]:hover .rail-svg,
+  #studyNavPortalV67 #sTabs button[data-tab]:hover .rail-svg { transform: translateY(-1px) scale(1.04); }
+}
+/* Page transitions are event-driven; timer ticks and live counters do not retrigger them. */
+#studyOS #sPanel.ui-page-change > :first-child {
+  animation: uiPageEnterV2 300ms var(--ui-ease-out) both;
+}
+@keyframes uiPageEnterV2 {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#studyOSMorePanel.open { animation: uiPanelIn 210ms var(--ui-ease-spring) both !important; }
+#studyOSSettingsOverlay.open #studyOSSettingsDialog { animation: uiDialogIn 230ms var(--ui-ease-spring) both !important; }
+#mobileLibraryBackdrop { transition: opacity 210ms ease, visibility 210ms ease !important; }
+body > main > #sidebarPanel { transition: transform 250ms var(--ui-ease-spring) !important; }
+/* Cleaner hierarchy: redundant eyebrow labels and duplicate helper copy disappear. */
+#studyOS #sPanel .page-head .eyebrow { display: none !important; }
+#studyOS #sPanel .page-head { margin-bottom: 17px !important; }
+#studyOS #sPanel .page-head h2 { margin-top: 0 !important; }
+#studyOS #sPanel .page-head h2::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 3px;
+  margin-top: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ui-accent), color-mix(in srgb, var(--ui-accent) 15%, transparent));
+}
+#studyOS #sPanel .v93-plan-note { display: none !important; }
+#studyOSSettingsDialog .ui-settings-card > p,
+#studyOSSettingsDialog > .ui-settings-note { display: none !important; }
+#uiMoreFocus:empty { display: none !important; }
+#studyOSMorePanel .more-group-label:has(+ #uiMoreFocus:empty) { display: none !important; }
+/* First-run guidance is deliberately brief and disappears permanently after dismissal. */
+#studyOSFirstRunV2 {
+  position: fixed;
+  z-index: 100400;
+  top: 82px;
+  left: max(18px, env(safe-area-inset-left));
+  width: min(370px, calc(100vw - 290px));
+  padding: 15px 16px 13px;
+  border: 1px solid color-mix(in srgb, var(--ui-accent) 30%, var(--ui-line));
+  border-radius: 18px;
+  color: var(--ui-text);
+  background: color-mix(in srgb, var(--ui-panel) 96%, transparent);
+  box-shadow: 0 18px 54px rgba(5, 12, 28, .18), 0 0 0 1px rgba(255,255,255,.035) inset;
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  animation: uiFirstRunInV2 260ms var(--ui-ease-spring) both;
+}
+#studyOSFirstRunV2[hidden] { display: none !important; }
+#studyOSFirstRunV2 .ui-first-run-head { display: flex; align-items: center; gap: 9px; margin-bottom: 6px; }
+#studyOSFirstRunV2 .ui-first-run-mark {
+  display: grid; place-items: center; width: 30px; height: 30px; flex: 0 0 30px;
+  border-radius: 10px; color: var(--ui-accent); background: var(--ui-accent-soft);
+}
+#studyOSFirstRunV2 .ui-first-run-mark svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#studyOSFirstRunV2 strong { font-size: .84rem; font-weight: 850; }
+#studyOSFirstRunV2 p { margin: 0 0 11px; color: var(--ui-muted); font-size: .73rem; line-height: 1.85; }
+#studyOSFirstRunV2 .ui-first-run-actions { display: flex; justify-content: flex-end; gap: 7px; }
+#studyOSFirstRunV2 button { min-height: 36px !important; padding: 0 12px !important; border-radius: 10px !important; font-size: .72rem !important; }
+#studyOSFirstRunV2 .ui-first-run-close { border: 1px solid var(--ui-line) !important; background: var(--ui-panel-soft) !important; color: var(--ui-muted) !important; }
+#studyOSFirstRunV2 .ui-first-run-done { border: 1px solid var(--ui-accent) !important; background: var(--ui-accent) !important; color: #fff !important; }
+@keyframes uiFirstRunInV2 { from { opacity: 0; transform: translateY(-7px) scale(.985); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  #studyOSFirstRunV2 {
+    top: auto;
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    left: max(12px, env(safe-area-inset-left));
+    right: max(12px, env(safe-area-inset-right));
+    width: auto;
+  }
+}
+/* Mobile/tablet finishing: safe areas, comfortable touch targets and no horizontal spill. */
+@media (max-width: 900px) {
+  #studyOS .os-topbar {
+    padding-inline-start: max(12px, env(safe-area-inset-left)) !important;
+    padding-inline-end: max(12px, env(safe-area-inset-right)) !important;
+  }
+  #studyOS .scontent {
+    padding-bottom: calc(116px + env(safe-area-inset-bottom)) !important;
+    overflow-wrap: anywhere;
+  }
+  #studyNavPortalV67 #sTabs,
+  #studyOS #sTabs {
+    padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
+    min-height: calc(70px + env(safe-area-inset-bottom)) !important;
+    height: calc(70px + env(safe-area-inset-bottom)) !important;
+    bottom: 0 !important;
+  }
+  #studyNavPortalV67 #sTabs button[data-tab],
+  #studyOS #sTabs button[data-tab],
+  #studyNavPortalV67 #sTabs #studyOSMoreToggle,
+  #studyOS #sTabs #studyOSMoreToggle {
+    min-width: 0 !important;
+    min-height: 54px !important;
+    gap: 4px !important;
+  }
+  #studyNavPortalV67 #sTabs .rail-label,
+  #studyOS #sTabs .rail-label { font-size: clamp(.56rem, 2.3vw, .65rem) !important; }
+  #studyOS .os-card,
+  #studyOS .report-table-wrap,
+  #studyOS .table-scroll,
+  #studyOS .scroll { min-width: 0 !important; max-width: 100% !important; }
+  #studyOS input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  #studyOS select,
+  #studyOS textarea { font-size: 16px !important; }
+}
+@media (pointer:coarse) {
+  #studyOS .os-top-actions button,
+  #studyOS .os-btn,
+  #studyOS .quick-chip,
+  #studyOSMorePanel button,
+  #studyOSSettingsDialog button { min-height: 44px !important; }
+}
+@media (max-width: 620px) {
+  #studyOS .page-head p { font-size: .74rem !important; line-height: 1.65 !important; }
+  #studyOS .section-head { gap: 8px !important; align-items: center !important; }
+  #studyOS .quick-row { max-width: 100%; }
+  #studyOS .quick-row > * { min-width: 0; }
+  #studyOS table { min-width: 620px; }
+}
+@media (max-width: 380px) {
+  #studyNavPortalV67 #sTabs,
+  #studyOS #sTabs { gap: 1px !important; padding-inline: 4px !important; }
+  #studyNavPortalV67 #sTabs .rail-label,
+  #studyOS #sTabs .rail-label { font-size: .54rem !important; }
+}
+@media (min-width: 901px) {
+  #studyOS #sPanel.scontent { scroll-margin-top: 82px; }
+  #studyOS .page-head { align-items: center !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #studyOS *, #studyOS *::before, #studyOS *::after,
+  #studyOSSettingsOverlay *, #studyOSMorePanel *, #studyOSFirstRunV2 *,
+  #mobileLibraryBackdrop, body > main > #sidebarPanel {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  #studyOS #sPanel.ui-page-change > :first-child { animation: none !important; }
+}
+#studyOS #sPanel .page-head p[hidden] { display: none !important; }

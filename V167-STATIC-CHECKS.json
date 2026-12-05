@@ -1,0 +1,33 @@
+{
+  "root_javascript_files": 45,
+  "test_javascript_files": 57,
+  "javascript_syntax_errors": [],
+  "css_files": 60,
+  "css_parse_ok": true,
+  "css_parse_error": null,
+  "sw_precache_entries": 73,
+  "sw_unique_entries": 73,
+  "sw_missing_assets": [],
+  "html_local_reference_count": 88,
+  "html_missing_local_references": [],
+  "protected_files_identical_to_v166": {
+    "cloud-sync.js": true,
+    "manifest.webmanifest": true,
+    "supabase/config.toml": true
+  },
+  "supabase_tree_identical_to_v166": true,
+  "storage_keys_present": {
+    "pasokhBargDigitalV2": true,
+    "pasokhBargStudyOS_v2": true,
+    "pasokhBargLiveCorrectMode": true
+  },
+  "active_cache": "study-os-shell-v167",
+  "test_center_route_css": "study-os-test-center-v146.css?v=167",
+  "test_center_route_js": "answer-sheet-core-v146.js?v=167",
+  "test_center_css_precached": true,
+  "test_center_js_precached": true,
+  "v167_service_facade_present": true,
+  "question_note_control_present": true,
+  "daily_mark_reconciliation_delegated": true,
+  "live_snapshot_refresh_delegated": true
+}

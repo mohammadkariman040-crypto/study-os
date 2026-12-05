@@ -1,0 +1,50 @@
+Study OS v161 — Final Verification Report
+Date: 2026-12-04
+Base: v160
+
+FULL TEST SUITE
+- Total: 349
+- Passed: 304
+- Failed: 42
+- Skipped: 3
+- v160 baseline: 337 total / 292 passed / 42 failed / 3 skipped
+- Exact failed-test-name multiset comparison: identical
+- New failures: 0
+- Baseline failures no longer present: 0
+- Dedicated v161 Assistant tests: 12/12 passed
+- Full suite command: node --test tests/*.test.cjs
+- Machine-readable TAP: /mnt/data/v161-final-suite.tap
+
+STATIC / STRUCTURAL CHECKS
+- 45 root JavaScript files passed node --check.
+- 60 root CSS stylesheets parsed successfully with PostCSS.
+- Service Worker cache: study-os-shell-v161.
+- Precache: 73 references, 73 unique; 0 missing local assets; 0 duplicates.
+- Assistant JS and CSS are absent from initial index.html and preload references.
+- Protected files byte-identical to v160: cloud-sync.js, supabase/functions/study-ai/index.ts, supabase/config.toml, manifest.webmanifest.
+- Full test suite still includes 42 known baseline failures; do not interpret the suite as entirely green.
+
+FILE-SIZE COMPARISON (raw bytes / gzip-9 bytes)
+- Combined delta across the five changed always-loaded files compared with v160: -5,259 raw / -596 gzip.
+- New route-lazy Assistant JS: 10,507 raw / 3,898 gzip.
+- New route-lazy Assistant CSS: 6,094 raw / 1,567 gzip.
+- Combined Assistant route-lazy assets: 16,601 raw / 5,465 gzip.
+- These are local file-size calculations, not browser load-time or Web Vitals measurements.
+
+PRIVACY / SCOPE VERIFICATION
+- History key unchanged: studyOS_AI_CHAT_DEVICE_V93.
+- Existing Edge Function route and request body shape unchanged.
+- No cloud-sync history key or migration added.
+- No Supabase function, secrets, auth schema, config or database migrations changed.
+- File send requires explicit user consent, guardian consent in UI, redaction acknowledgment, supported type/MIME and <=4.5 MiB.
+- Server-side guardian allowlist remains authoritative; client checkbox is not treated as authorization.
+
+NOT PERFORMED
+- Real browser / DevTools network inspection.
+- Netlify Deploy Preview.
+- Lighthouse / Web Vitals.
+- Physical mobile/tablet validation.
+- Actual PWA offline route test.
+- Production deployment or merge.
+
+Conclusion: no new automated regression failures relative to the v160 baseline. v161 is a development preview and still requires manual browser/device verification before release.

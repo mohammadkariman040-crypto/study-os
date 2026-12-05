@@ -1,0 +1,36 @@
+Study OS v168 — Test Results
+Date: 2026-12-04
+Base: Full Study OS v167 source archive
+Command: node --test tests/*.test.cjs
+
+Total tests: 437
+Passed: 434
+Failed: 0
+Skipped: 3
+
+New v168 tests: 8 passed, 0 failed.
+The three skips are the existing optional historical comparisons against a stable v91 fixture that is not included in the current source archive.
+
+Static validation:
+- Root JavaScript files: 45; syntax errors: 0
+- Test JavaScript files: 58; syntax errors: 0
+- CSS files: 60; PostCSS parse errors: 0
+- Local HTML references checked: 90; missing: 0
+- Service Worker precache entries: 74; unique: 74; missing: 0
+- Active initial CSS references: 30; unique stylesheet files: 29
+- Active initial CSS unique-file total: 476,298 raw bytes; 98,609 gzip bytes when compressed file-by-file
+- Active initial JavaScript references: 17; total 600,668 raw bytes; 168,966 gzip bytes when compressed file-by-file
+- Initial script tags: 15 parser-blocking, 2 defer, 0 async
+- Inline style blocks: 3; 40,268 bytes total
+- index.html: 69,941 raw bytes
+- One CSS file is referenced twice: spatial-ui-v1.base-v159.css?v=159. The later reference may influence cascade precedence; it was documented rather than removed without visual regression coverage.
+
+Protected files compared with v167:
+- cloud-sync.js: byte-identical
+- manifest.webmanifest: byte-identical
+- sw.js: byte-identical
+- Supabase tree: byte-identical
+- Runtime HTML/CSS/JS: unchanged
+- Storage keys: unchanged
+
+Browser screenshot QA, Lighthouse, network waterfall and physical-device QA were not completed in this milestone. CSS/JS payload figures are static file-size measurements, not browser transfer or runtime performance measurements.

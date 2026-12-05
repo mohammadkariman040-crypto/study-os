@@ -9,7 +9,7 @@ const sw = fs.readFileSync('sw.js', 'utf8');
 const cloud = fs.readFileSync('cloud-sync.js', 'utf8');
 
 test('v126 mobile layer remains preloaded and offline after the v127 global layer', () => {
-  const ref = './study-os-mobile-v126.css?v=126';
+  const ref = './study-os-mobile-v126.base-v155.css?v=155';
   const styles = [...html.matchAll(/<link\b[^>]*>/g)].map(m => {
     const tag = m[0];
     const rel = (tag.match(/\brel=["']([^"']+)["']/i) || [])[1] || '';
@@ -18,9 +18,10 @@ test('v126 mobile layer remains preloaded and offline after the v127 global laye
   }).filter(Boolean);
   const preloads = [...html.matchAll(/<link\b[^>]*rel=["']preload["'][^>]*>/gi)].map(m => (m[0].match(/\bhref=["']([^"']+)["']/i) || [])[1] || '');
   assert.ok(styles.includes(ref), 'mobile overrides must follow the legacy cascade');
-  assert.ok(styles.includes('./study-os-refresh-v127.css?v=127'), 'v127 global layer must remain in the cascade');
-  assert.equal(styles.at(-1), './study-os-liquid-glass-v143.css?v=143', 'v141 navigation layer must be the final cascade');
-  assert.ok(preloads.includes('./study-os-refresh-v127.css?v=127'));
+  assert.ok(styles.includes('./study-os-refresh-v127.base-v155.css?v=155'), 'v127 global layer must remain in the cascade');
+  assert.equal(styles.at(-1), './study-os-responsive-v175.css?v=178', 'v175 responsive/accessibility layer must be the final cascade');
+  assert.ok(styles.includes('./study-os-navigation-v169.css?v=169'), 'v169 navigation remains in the cascade before v175');
+  assert.ok(preloads.includes('./study-os-refresh-v127.base-v155.css?v=155'));
   assert.ok(preloads.includes(ref), 'mobile stylesheet should be preloaded');
   assert.ok(sw.includes("'" + ref + "'"), 'mobile stylesheet should be part of the offline shell');
   assert.match(sw, /const CACHE = 'study-os-shell-v143'/);

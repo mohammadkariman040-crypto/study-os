@@ -17,12 +17,13 @@ test('v3 and v4 responsive quality layers are included inside the document body 
   assert.ok(html.indexOf('ui-quality-v3.js') < html.indexOf('ui-quality-v4.js'));
 });
 
-test('late-mounted focus music control is moved from the rail into More > Focus', () => {
+test('late-mounted music control remains in the navigation rail and avoids the More panel', () => {
   assert.match(js, /new MutationObserver/);
   assert.match(js, /byId\('v93MusicNavButton'\)/);
-  assert.match(js, /byId\('uiMoreFocus'\)/);
-  assert.match(js, /focusSlot\.appendChild\(musicButton\)/);
+  assert.match(js, /nav\.insertBefore\(musicButton, railBottom \|\| null\)/);
+  assert.match(js, /musicButton\.classList\.remove\('ui-more-music'\)/);
   assert.match(js, /uiV4Bound/);
+  assert.doesNotMatch(js, /focusSlot\.appendChild\(musicButton\)/);
 });
 
 test('selecting music closes More and the cloud panel so the music dialog remains topmost', () => {
@@ -50,13 +51,13 @@ test('report export labels provide a large hit area while native checkbox indica
   assert.match(css, /input\[type="checkbox"\][\s\S]*width: 18px !important/);
 });
 
-test('release manifest identifies the English Spatial Edition and the service-worker shell moves to v97', () => {
+test('release manifest identifies the Persian RTL edition and the service-worker shell moves to v161', () => {
   const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'manifest.webmanifest'), 'utf8'));
-  assert.match(sw, /study-os-shell-v97/);
-  assert.equal(manifest.name, 'Study OS — Spatial Edition');
-  assert.equal(manifest.lang, 'en');
-  assert.equal(manifest.dir, 'ltr');
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
+  assert.match(manifest.name, /محیط هوشمند مطالعه/);
+  assert.equal(manifest.lang, 'fa');
+  assert.equal(manifest.dir, 'rtl');
 });
 
 test('answer-sheet library controls preserve 44px touch targets on portrait and landscape tablets', () => {

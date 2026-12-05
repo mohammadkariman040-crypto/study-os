@@ -1,0 +1,42 @@
+v97 document declares English and LTR and includes spatial assets
+PWA manifest is English and LTR
+service worker precaches the new spatial assets in a new shell cache
+standalone PDF report windows use English and left-to-right labels
+date displays use English labels while preserving the Solar Hijri calendar
+legacy weekday keys stay unchanged while the displayed weekday labels are English
+v2 quality layer remains compatible with the English Spatial Edition manifest and v97 shell cache
+late-mounted focus music control is moved from the rail into More > Focus
+release manifest identifies the English Spatial Edition and the service-worker shell moves to v97
+opening an exam preserves its subject and rebuilds book and chapter selectors
+tests/ui-quality-v8.test.cjs
+legacy redesign layer remains present beneath the final v97 spatial override
+v93 app extension, sync layer and service worker pass JavaScript syntax parsing
+goal prompt pauses measured time for 10 seconds then auto-resumes
+multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+question and key cards update in place for one answer or key change
+external review questions are included in subject, source and chapter filters
+account-data access is owner-consented, audited and summary scope returns counts only
+daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+primary admin profile initialization fails closed when its database write fails
+all inline scripts parse and required local assets are included
+v94 app extension, sync layer and service worker pass JavaScript syntax parsing
+goal prompt pauses measured time for 10 seconds then auto-resumes
+multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+question and key cards update in place for one answer or key change
+external review questions are included in subject, source and chapter filters
+account-data access is owner-consented, audited and summary scope returns counts only
+daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+primary admin profile initialization fails closed when its database write fails
+all inline scripts parse and required local assets are included
+production build preserves existing Supabase account while sharing only learning data
+v95 app extension, sync layer and service worker pass JavaScript syntax parsing
+goal prompt pauses measured time for 10 seconds then auto-resumes
+multi-day PDF is one aggregate report; seven daily PDFs are selected separately
+question and key cards update in place for one answer or key change
+external review questions are included in subject, source and chapter filters
+account-data access is owner-consented, audited and summary scope returns counts only
+daily PDF includes sessions, plans, tasks and subject-wise test breakdown
+primary admin profile initialization fails closed when its database write fails
+all inline scripts parse and required local assets are included
+production build preserves existing Supabase account while sharing only learning data
+Study OS brand assets are wired into the English Spatial Edition shell
