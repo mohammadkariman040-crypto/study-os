@@ -33,13 +33,13 @@ test('all classic startup scripts are deferred and retain document execution ord
   assert.ok(firstExternal >= 0);
   assert.ok(allScriptTags.slice(firstExternal).every(m => /\bsrc=/i.test(m[0])), 'no inline script may interrupt the ordered deferred startup sequence');
   const requiredOrder = [
-    'study-space-core-v122.js?v=167',
+    'study-space-core-v122.js?v=181',
     'study-os-ui-controls-v122.js?v=122',
     'cloud-sync.js?v=142',
     'study-os-ui-late-v122.js?v=122',
     'study-os-v93.js?v=161',
     'spatial-ui-v2.js?v=147',
-    'study-os-app-shell-v161.js?v=180',
+    'study-os-app-shell-v161.js?v=181',
     'dashboard-v106.js?v=178',
     'study-os-navigation-v169.js?v=169',
     'study-os-v115-repair.js?v=115',
@@ -91,7 +91,7 @@ test('all active route assets remain in the offline shell', () => {
   const routeAssets = [
     './study-os-test-center-v146.css?v=167', './study-os-test-center-v171.css?v=171', './study-os-test-center-quiet-v179.css?v=179', './study-os-test-center-map-v180.css?v=180', './answer-sheet-core-v146.js?v=167', './test-center-ux-v171.js?v=180', './test-center-quiet-v179.js?v=179',
     './study-os-learning-workflow-v173.css?v=173', './dashboard-library-v173.js?v=173', './timer-module-v173.js?v=173', './planning-module-v173.js?v=173',
-    './calendar-module-v160.css?v=160', './calendar-module-v173.js?v=173', './tasks-module-v159.css?v=159', './tasks-module-v173.js?v=173',
+    './calendar-module-v160.css?v=160', './calendar-module-v173.js?v=173', './tasks-module-v159.css?v=181', './tasks-module-v173.js?v=181',
     './review-module-v155.css?v=155', './study-os-analytics-review-v172.css?v=172', './review-module-v172.js?v=172', './reports-module-v172.js?v=172',
     './assistant-module-v174.css?v=174', './assistant-module-v174.js?v=174', './service-modules-v174.css?v=174', './music-module-v174.js?v=174',
     './cloud-space-module-v174.js?v=174', './management-module-v174.js?v=174'

@@ -1,3 +1,4 @@
+// v181: connect task IDs to timer sessions and show accumulated task study time.
 // v180: question-map status colours, foreground Test Center routing and Persian word wrapping.
 // v179: quiet Test Center controls; consolidate question notes into one toolbar action.
 // v178: dashboard navigation keeps its selected route when reopening the workspace.
@@ -52,7 +53,7 @@ const SHELL = [
   './study-os-test-center-quiet-v179.css?v=179',
   './study-os-test-center-map-v180.css?v=180',
   './test-center-quiet-v179.js?v=179',
-  './study-space-core-v122.js?v=167',
+  './study-space-core-v122.js?v=181',
   './study-os-ui-controls-v122.js?v=122',
   './study-os-ui-late-v122.js?v=122',
   './study-os-recovery-v1.js?v=1',
@@ -90,20 +91,20 @@ const SHELL = [
   './study-os-navigation-v169.css?v=169',
   './study-os-responsive-v175.css?v=180',
   './study-os-navigation-v169.js?v=169',
-  './study-os-app-shell-v161.js?v=180',
+  './study-os-app-shell-v161.js?v=181',
   './dashboard-v106.js?v=178',
   './home-dashboard-v170.js?v=170',
   './study-os-home-v170.css?v=170',
   './reports-module-v172.js?v=172',
   './review-module-v172.js?v=172',
   './study-os-analytics-review-v172.css?v=172',
-  './tasks-module-v159.css?v=159',
+  './tasks-module-v159.css?v=181',
   './calendar-module-v160.css?v=160',
   './dashboard-library-v173.js?v=173',
   './timer-module-v173.js?v=173',
   './planning-module-v173.js?v=173',
   './calendar-module-v173.js?v=173',
-  './tasks-module-v173.js?v=173',
+  './tasks-module-v173.js?v=181',
   './study-os-learning-workflow-v173.css?v=173',
   './assistant-module-v174.css?v=174',
   './assistant-module-v174.js?v=174',

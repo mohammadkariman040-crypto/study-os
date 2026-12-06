@@ -168,14 +168,14 @@ function bootTasksModule() {
 }
 
 test('Tasks module is route-lazy and available in the offline shell, not in initial HTML or preload', () => {
-  assert.match(shell, /id: "tasks", path: "\/tasks", legacyId: "tasks"[\s\S]*tasks-module-v159\.css\?v=159[\s\S]*study-os-learning-workflow-v173\.css\?v=173[\s\S]*tasks-module-v173\.js\?v=173/);
+  assert.match(shell, /id: "tasks", path: "\/tasks", legacyId: "tasks"[\s\S]*tasks-module-v159\.css\?v=181[\s\S]*study-os-learning-workflow-v173\.css\?v=173[\s\S]*tasks-module-v173\.js\?v=181/);
   assert.doesNotMatch(html, /<script[^>]+tasks-module-v158\.js/);
   assert.doesNotMatch(html, /rel="preload"[^>]+tasks-module-v158\.js/);
-  assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
-  assert.match(html, /study-space-core-v122\.js\?v=167/);
+  assert.match(html, /study-os-app-shell-v161\.js\?v=181/);
+  assert.match(html, /study-space-core-v122\.js\?v=181/);
   assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
-  assert.ok(sw.includes("'./tasks-module-v159.css?v=159'"));
-  assert.ok(sw.includes("'./tasks-module-v173.js?v=173'"));
+  assert.ok(sw.includes("'./tasks-module-v159.css?v=181'"));
+  assert.ok(sw.includes("'./tasks-module-v173.js?v=181'"));
   assert.ok(sw.includes("'./study-os-learning-workflow-v173.css?v=173'"));
 });
 
@@ -190,11 +190,11 @@ test('Tasks route and legacy alias resolve to one de-duplicated lazy asset load'
   assert.equal(module.id, 'tasks');
   assert.equal(appended.length, 3);
   assert.equal(appended[0].tagName, 'LINK');
-  assert.match(appended[0].href, /tasks-module-v159\.css\?v=159$/);
+  assert.match(appended[0].href, /tasks-module-v159\.css\?v=181$/);
   assert.equal(appended[1].tagName, 'LINK');
   assert.match(appended[1].href, /study-os-learning-workflow-v173\.css\?v=173$/);
   assert.equal(appended[2].tagName, 'SCRIPT');
-  assert.match(appended[2].src, /tasks-module-v173\.js\?v=173$/);
+  assert.match(appended[2].src, /tasks-module-v173\.js\?v=181$/);
   assert.equal(window.StudyOSAppShellV159, api);
 });
 

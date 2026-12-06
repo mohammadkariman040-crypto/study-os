@@ -44,7 +44,7 @@ test('Timer module is absent from initial HTML and registered only in the route 
   assert.match(shell, /id: "timer", path: "\/timer"[\s\S]*timer-module-v173\.js\?v=173/);
   assert.doesNotMatch(html, /<script[^>]+timer-module-v152\.js/);
   assert.doesNotMatch(html, /rel="preload"[^>]+timer-module-v152\.js/);
-  assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
+  assert.match(html, /study-os-app-shell-v161\.js\?v=181/);
   assert.match(sw, /'\.\/timer-module-v173\.js\?v=173'/);
   assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
 });

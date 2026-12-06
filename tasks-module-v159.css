@@ -98,3 +98,7 @@
 @media(max-width:620px){#studyOS .task-more-v61{width:100%;max-width:100%}}
 
 @media(prefers-reduced-motion:reduce){#studyOS .task-more-v61{transition:none!important;scroll-behavior:auto}}
+
+/* v181: show actual study progress on task rows without adding a second task store. */
+#studyOS .task-v181-study-time{display:block;margin-top:2px;font-size:.62rem;font-weight:400;line-height:1.35;color:var(--os-muted);text-decoration:none;opacity:.9}
+#studyOS .task-v51-row.is-done .task-v181-study-time{text-decoration:none;opacity:.9}

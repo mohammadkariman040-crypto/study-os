@@ -189,7 +189,7 @@ test('dashboard prefers the v151 facade and retains the v93 compatibility fallba
 });
 
 test('v151 core is cache-busted consistently and remains available in the offline shell', () => {
-  assert.match(html, /study-space-core-v122\.js\?v=167/);
+  assert.match(html, /study-space-core-v122\.js\?v=181/);
   assert.match(sw, /study-space-core-v122\.js\?v=167/);
   assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
   assert.match(html, /dashboard-v106\.js\?v=178/);

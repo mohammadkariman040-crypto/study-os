@@ -74,7 +74,7 @@
     const taskMarkup = visibleTasks.map(task => `
       <div class="task-v51-row ${task.done ? 'is-done' : ''}" draggable="true" data-task-id="${safe(task.id)}">
         <input type="checkbox" data-task-done="${safe(task.id)}" ${task.done ? 'checked' : ''} aria-label="انجام شد">
-        <span class="task-v51-name">${safe(task.title)}</span><small>${safe(task.subject || '')}</small>
+        <span class="task-v51-name">${safe(task.title)}${Number(task.actualSeconds)>0?`<span class="task-v181-study-time">${Math.floor(Number(task.actualSeconds)/3600)?`${Math.floor(Number(task.actualSeconds)/3600)} ساعت `:''}${Math.floor(Number(task.actualSeconds)%3600/60)} دقیقه مطالعه‌شده</span>`:''}</span><small>${safe(task.subject || '')}</small>
         <button class="priority-dot ${task.priority === 'high' ? 'high' : task.priority === 'later' ? 'later' : ''}" data-task-priority="${safe(task.id)}" title="تغییر اولویت" aria-label="تغییر اولویت">${task.priority === 'high' ? '★' : task.priority === 'later' ? '·' : '☆'}</button>
         <div class="task-v51-actions"><button class="os-btn subtle" data-task-start="${safe(task.id)}" title="شروع" aria-label="شروع">▶</button><button class="os-btn danger" data-task-delete="${safe(task.id)}" title="حذف" aria-label="حذف">×</button></div>
       </div>`).join('');
@@ -194,6 +194,8 @@
         subject: task.subject || subjects[0] || 'عمومی',
         targetSeconds: linked ? Number(linked.minutes || 60) * 60 : Number(preferences.selectedGoal ?? 3600),
         planId: task.planId || null,
+        taskId: task.id,
+        taskDate: date,
         planTitle: task.title,
         kind: task.kind || 'study'
       });

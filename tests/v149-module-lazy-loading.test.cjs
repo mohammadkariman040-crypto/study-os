@@ -45,7 +45,7 @@ test('Test Center script and stylesheet are no longer loaded or preloaded by the
   assert.doesNotMatch(html, /<script[^>]+src=["']\.\/answer-sheet-core-v146\.js\?v=167["']/);
   assert.doesNotMatch(html, /<link[^>]+rel=["']preload["'][^>]+href=["']\.\/answer-sheet-core-v146\.js\?v=167["']/);
   assert.doesNotMatch(html, /<link[^>]+rel=["']stylesheet["'][^>]+href=["']\.\/study-os-test-center-v146\.css\?v=167["']/);
-  assert.match(html, /study-os-app-shell-v161\.js\?v=180/);
+  assert.match(html, /study-os-app-shell-v161\.js\?v=181/);
 });
 
 test('Test Center module assets load on demand, once, with CSS before the answer-sheet script', async () => {
