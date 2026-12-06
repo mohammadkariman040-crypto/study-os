@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const version = 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)';
+const version = 'Study OS v181 — Unified Task & Focus Session (QA build)';
 const dashboard = read('dashboard-v106.js');
 const html = read('index.html');
 const sw = read('sw.js');

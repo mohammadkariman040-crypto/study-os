@@ -96,5 +96,5 @@ test('v171 keeps existing storage, cloud and server contracts untouched', () => 
   assert.ok(cloud.includes('pasokhBargStudyOS_v2'));
   assert.ok(config.length > 0);
   assert.ok(manifest.includes('Study OS'));
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v181 — Unified Task & Focus Session (QA build)');
 });
