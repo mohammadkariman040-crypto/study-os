@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const ROOT=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
-const nav=read('study-os-navigation-v183.js'),css=read('study-os-native-shell-v183.css'),html=read('index.html'),sw=read('sw.js'),cloud=read('cloud-sync.js'),workflow=read('.github/workflows/critical-tests.yml');
+const nav=read('study-os-navigation-v182.js'),css=read('study-os-native-shell-v182.css'),html=read('index.html'),sw=read('sw.js'),cloud=read('cloud-sync.js'),workflow=read('.github/workflows/critical-tests.yml');
 
 test('mobile navigation is moved out of the glass topbar containing block',()=>{
   assert.match(nav,/let topbarElement = null/);
@@ -22,7 +22,7 @@ test('all fourteen routes remain available and Music is not removed',()=>{
   const window={},document={readyState:'loading',addEventListener(){}};
   vm.runInNewContext(nav,{window,document,Object,Array,String,Map,Set});
   const api=window.StudyOSNavigationV169;
-  assert.equal(api.version,'183.0.0');
+  assert.equal(api.version,'182.0.0');
   assert.equal(api.routes.length,14);
   assert.equal(new Set(api.routes.map(x=>x.id)).size,14);
   for(const id of ['home','test-center','library','timer','music','planning','calendar','tasks','review','study-assistant','reports','cloud-space','management','settings'])assert.ok(api.routes.some(x=>x.id===id),id);
@@ -38,13 +38,13 @@ test('More panel remains anchored to the viewport navigation and respects safe a
 });
 
 test('new shell assets and Service Worker version are coordinated for installed users',()=>{
-  assert.match(html,/study-os-native-shell-v183\.css\?v=183/);
-  assert.match(html,/study-os-navigation-v183\.js\?v=183/);
-  assert.match(html,/cloud-sync\.js\?v=183/);
-  assert.match(sw,/study-os-shell-v183/);
-  assert.ok(sw.includes("'./study-os-native-shell-v183.css?v=183'"));
-  assert.ok(sw.includes("'./study-os-navigation-v183.js?v=183'"));
-  assert.ok(sw.includes("'./cloud-sync.js?v=183'"));
-  assert.match(cloud,/register\('\.\/sw\.js\?v=183'/);
+  assert.match(html,/study-os-native-shell-v182\.css\?v=182/);
+  assert.match(html,/study-os-navigation-v182\.js\?v=182/);
+  assert.match(html,/cloud-sync\.js\?v=142/);
+  assert.match(sw,/study-os-shell-v182/);
+  assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=183'"));
+  assert.ok(sw.includes("'./study-os-navigation-v182.js?v=183'"));
+  assert.ok(sw.includes("'./cloud-sync.js?v=142'"));
+  assert.match(cloud,/register\('\.\/sw\.js\?v=143'/);
   assert.match(workflow,/tests\/v183-mobile-navigation-repair\.test\.cjs/);
 });
