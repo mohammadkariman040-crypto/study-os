@@ -44,6 +44,7 @@
   const isFa = () => (document.documentElement.lang || 'fa').toLowerCase().startsWith('fa');
   const labelFor = item => isFa() ? item.fa : item.en;
   let navElement = null;
+  let topbarElement = null;
   let activeId = 'home';
   let moreOpen = false;
   const PRIMARY_ROUTES = new Set(['home','test-center','library','timer']);
@@ -64,6 +65,10 @@
   function renderLayout() {
     if(!navElement||!overflowList)return;
     const mobile=!!(window.matchMedia&&window.matchMedia('(max-width: 900px)').matches);
+    // A fixed descendant of the glass top bar is not viewport-fixed on several mobile browsers.
+    // Keep the bottom navigation as a body-level sibling on phones; restore the desktop grid on wide screens.
+    if(mobile&&navElement.parentElement!==document.body)document.body.appendChild(navElement);
+    else if(!mobile&&topbarElement&&navElement.parentElement!==topbarElement)topbarElement.appendChild(navElement);
     const list=navElement.querySelector('.v169-nav-list');
     ROUTES.forEach(item=>{
       const button=routeButtons.get(item.id);if(!button)return;
@@ -154,7 +159,8 @@
 
   function buildNavigation(topbar) {
     if(!topbar)return false;
-    if(navElement&&navElement.isConnected)return true;
+    topbarElement=topbar;
+    if(navElement&&navElement.isConnected){renderLayout();return true;}
     navElement=document.getElementById('studyOSMainNavigationV169');
     if(!navElement){
       navElement=document.createElement('nav');navElement.id='studyOSMainNavigationV169';
