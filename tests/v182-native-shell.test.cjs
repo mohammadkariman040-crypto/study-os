@@ -6,8 +6,8 @@ test('v182 preserves all unique navigation routes',()=>{
  const window={},document={readyState:'loading',addEventListener(){}};
  vm.runInNewContext(nav,{window,document,Object,Array,String,Map,Set});
  const api=window.StudyOSNavigationV169;
- assert.equal(api.version,'182.0.0');assert.equal(api.routes.length,13);assert.equal(new Set(api.routes.map(x=>x.id)).size,13);
- for(const id of ['home','test-center','library','timer','planning','calendar','tasks','review','study-assistant','reports','cloud-space','management','settings'])assert.ok(api.routes.some(x=>x.id===id));
+ assert.equal(api.version,'182.0.0');assert.equal(api.routes.length,14);assert.equal(new Set(api.routes.map(x=>x.id)).size,13);
+ for(const id of ['home','test-center','library','timer','music','planning','calendar','tasks','review','study-assistant','reports','cloud-space','management','settings'])assert.ok(api.routes.some(x=>x.id===id));
 });
 test('mobile has four primary destinations and an accessible More panel',()=>{
  assert.match(nav,/v182-more-panel/);assert.match(nav,/data-v182-more-toggle/);assert.match(nav,/function renderLayout\(\)/);
@@ -18,6 +18,8 @@ test('bottom navigation respects safe areas, landscape and content clearance',()
  assert.match(css,/env\(safe-area-inset-bottom,0px\)/);assert.match(css,/grid-template-columns:repeat\(5,minmax\(0,1fr\)\)/);
  assert.match(css,/padding-bottom:calc\(104px \+ env\(safe-area-inset-bottom,0px\)\)/);
  assert.match(css,/body\[data-v106-route="test"\] #studyOSMainNavigationV169/);assert.match(css,/orientation:landscape/);
+ assert.match(css,/#studyOSMainNavigationV169\.v182-native-navigation\{position:fixed!important/);
+ assert.match(css,/#studyOSMainNavigationV169 \.v182-more-panel\{z-index:100501!important/);
 });
 test('desktop retains all route buttons in the full navigation row',()=>{
  assert.match(nav,/mobile&&!PRIMARY_ROUTES\.has\(item\.id\)\?overflowList:list/);assert.match(css,/@media\(max-width:900px\)/);
@@ -32,4 +34,10 @@ test('PWA manifest and shell assets are versioned and precached',()=>{
  assert.match(html,/study-os-native-shell-v182\.css\?v=182/);assert.match(html,/study-os-navigation-v182\.js\?v=182/);
  assert.match(sw,/study-os-shell-v182/);assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=182'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
  assert.match(shell,/const VERSION = "181\.0\.0"/);
+});
+
+test('Music remains a first-class route and is reachable from the mobile More panel',()=>{
+ assert.match(nav,/\{ id: 'music', fa: 'موسیقی', en: 'Music', icon: 'music' \}/);
+ assert.match(nav,/music: '<path d="M9 18V5l12-2v13"/);
+ assert.match(nav,/mobile&&!PRIMARY_ROUTES\.has\(item\.id\)\?overflowList:list/);
 });
