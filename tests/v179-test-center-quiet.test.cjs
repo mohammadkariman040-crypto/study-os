@@ -30,7 +30,7 @@ test('daily marks retain their 44px touch target but no longer draw the green ri
   assert.match(mark, /border:\s*0 !important/);
   assert.match(mark, /background:\s*transparent !important/);
   assert.match(mark, /opacity:\s*\.42 !important/);
-  const active = css.slice(css.indexOf('.daily-test-mark.active,'), css.indexOf('.daily-test-mark:focus-visible'));
+  assert.match(css, /#answerWorkspace\.tc-v171-workspace #questions \.daily-test-mark:focus-visible[\s\S]*?outline:\s*2px solid/);
   assert.match(active, /border:\s*0 !important/);
   assert.match(active, /background:\s*transparent !important/);
   assert.match(active, /opacity:\s*\.66 !important/);
@@ -121,8 +121,8 @@ test('the toolbar note action invokes the selected card note control and reflect
 });
 
 test('quiet controls keep accessible focus feedback and honour reduced motion', () => {
-  assert.match(css, /\.daily-test-mark:focus-visible[\\s\\S]*?outline:\s*2px solid/);
-  assert.match(css, /#tcV179QuestionNoteButton:focus-visible[\\s\\S]*?outline:\s*2px solid/);
+  assert.match(css, /#answerWorkspace\.tc-v171-workspace #questions \.daily-test-mark:focus-visible[\s\S]*?outline:\s*2px solid/);
+  assert.match(css, /#answerToolbar #tcV179QuestionNoteButton:focus-visible[\s\S]*?outline:\s*2px solid/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(js, /aria-label/);
   assert.match(js, /disabled = !noteAction/);

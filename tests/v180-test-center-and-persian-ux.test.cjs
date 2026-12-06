@@ -39,7 +39,7 @@ test('question map assigns one primary colour state and keeps review/important f
 });
 
 test('question map refreshes after answer/tick interactions and preserves direct navigation', () => {
-  assert.match(ux, /grid\.addEventListener\('click',[\\s\\S]*?scheduleRefresh\(\)/);
+  assert.match(ux, /grid\.addEventListener\('click',[\s\S]*?scheduleRefresh\(\)/);
   assert.match(ux, /data-target-question/);
   assert.match(ux, /card\.scrollIntoView/);
   assert.match(mapCss, /\.tc-v171-q-chip\[data-state="answered"\]/);
@@ -48,16 +48,16 @@ test('question map refreshes after answer/tick interactions and preserves direct
 });
 
 test('Test Center route immediately removes the full-screen Home workspace from the foreground', () => {
-  assert.match(read('dashboard-v106.js'), /if \(id === "test"\) \{ route="test"; hideWorkspace\(\); return; \}/);
-  assert.match(globalCss, /body\[data-v106-route="test"\] #studyOS\s*\{[^}]*display:\s*none !important/);
+  assert.match(read('dashboard-v106.js'), /if \(id === "test"\) \{ route="test"; setPageTheme\("test"\); hideWorkspace\(\); return; \}/);
+  assert.match(globalCss, /body\[data-v106-route="test"\] #studyOS\s*\{[^}]*display:\s*none\s*!important/);
   assert.match(globalCss, /visibility:\s*hidden !important/);
   assert.match(html, /study-os-responsive-v175\.css\?v=180/);
 });
 
 test('Persian UI text avoids anywhere wrapping that can split a word into stacked letters', () => {
-  assert.match(globalCss, /word-break:\s*normal !important/);
-  assert.match(globalCss, /overflow-wrap:\s*break-word !important/);
-  assert.match(globalCss, /hyphens:\s*none !important/);
+  assert.match(globalCss, /word-break:\s*normal\s*!important/);
+  assert.match(globalCss, /overflow-wrap:\s*break-word\s*!important/);
+  assert.match(globalCss, /hyphens:\s*none\s*!important/);
   const repair = globalCss.slice(globalCss.lastIndexOf('/* Study OS v180'));
   assert.doesNotMatch(repair, /overflow-wrap:\s*anywhere/);
 });

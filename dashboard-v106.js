@@ -154,7 +154,7 @@
       return;
     }
     if (id === "manual") { ensureStudyWorkspace(); route="native"; setStudyTab("manual"); setPageTheme("manual"); return; }
-    if (id === "test") { route="test"; hideWorkspace(); return; }
+    if (id === "test") { route="test"; setPageTheme("test"); hideWorkspace(); return; }
     if (id === "cloud") {
       ensureStudyWorkspace(); route="cloud"; setPageTheme("cloud");
       if (window.StudyOSCloudSpaceModuleV174?.render?.()) return;

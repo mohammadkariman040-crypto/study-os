@@ -21,6 +21,6 @@
   "supabase_files_checked":11,
   "supabase_tree_byte_identical":true,
   "browser_visual_qa":"not completed in this environment",
-  "deployed":false,
-  "main_branch_modified":false
+  "deployed_to_main":true,
+  "main_branch_modified":true
 }
