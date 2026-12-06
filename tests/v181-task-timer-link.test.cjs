@@ -59,6 +59,10 @@ test('Tasks shows accumulated study time without creating a second task store', 
   assert.match(core, /task\.studySessionCount=Math\.max\(0,Number\(task\.studySessionCount\)\|\|0\)\+1/);
 });
 
+test('copying a task to another day starts a fresh progress record', () => {
+  assert.ok(core.includes('actualSeconds:0,studySessionCount:0,lastStudiedAt:null'));
+});
+
 test('v181 assets are cache-busted and included in the offline shell', () => {
   assert.match(html, /study-space-core-v122\.js\?v=181/);
   assert.match(html, /study-os-app-shell-v161\.js\?v=181/);

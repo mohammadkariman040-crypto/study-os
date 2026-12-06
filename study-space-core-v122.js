@@ -1636,7 +1636,7 @@ const studyServicesV151=Object.freeze({
    const source=Array.isArray(data.tasks[sourceDate])?data.tasks[sourceDate]:[];if(!source.length)return serviceResultV156(false,'empty-source');
    return mutateStudyDomainV156('tasks','copied',{sourceDate:String(sourceDate),targetDate:String(targetDate)},()=>{
     const target=tasksFor(targetDate),added=[];
-    for(const original of source){if(target.some(item=>item.title===original.title&&item.subject===original.subject))continue;const copy={...cloneStudyServiceValue(original),id:makeId(),done:false,completedAt:null,priority:original.priority||'normal',createdAt:new Date().toISOString()};delete copy.planId;delete copy.taskMirrorHidden;target.push(copy);added.push(copy);}
+    for(const original of source){if(target.some(item=>item.title===original.title&&item.subject===original.subject))continue;const copy={...cloneStudyServiceValue(original),id:makeId(),done:false,completedAt:null,priority:original.priority||'normal',actualSeconds:0,studySessionCount:0,lastStudiedAt:null,createdAt:new Date().toISOString()};delete copy.planId;delete copy.taskMirrorHidden;target.push(copy);added.push(copy);}
     return added.length?{changed:true,code:'copied',value:added}:{changed:false,code:'nothing-to-copy'};
    });
   },
