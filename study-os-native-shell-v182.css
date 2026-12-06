@@ -10,6 +10,10 @@
 .v182-more-list .v169-nav-label{min-width:0;overflow-wrap:break-word}
 .v182-more-toggle{display:none!important}
 @media(max-width:900px){
+/* Keep the More sheet anchored to the fixed bottom navigation, not the top toolbar. */
+body .v134-global-topbar #studyOSMainNavigationV169{position:fixed!important;}
+#studyOSMainNavigationV169.v182-native-navigation{position:fixed!important;isolation:isolate!important;}
+#studyOSMainNavigationV169 .v182-more-panel{z-index:100501!important;}
 :root{--v134-global-offset:calc(72px + env(safe-area-inset-top,0px))}
 body .v134-global-topbar{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"brand actions"!important;grid-auto-rows:auto!important;top:calc(5px + env(safe-area-inset-top,0px))!important;left:max(8px,env(safe-area-inset-left,0px))!important;right:max(8px,env(safe-area-inset-right,0px))!important;min-height:0!important;height:auto!important;padding:7px 9px!important;gap:5px!important;border-radius:16px!important;background:color-mix(in srgb,var(--os-panel,#152139) 88%,transparent)!important;border:1px solid color-mix(in srgb,var(--os-line,#8090aa) 42%,transparent)!important;box-shadow:0 8px 30px rgba(2,8,22,.14)!important}
 body .v134-global-topbar #studyOSMainNavigationV169{position:fixed!important;top:auto!important;right:max(0px,env(safe-area-inset-right,0px))!important;bottom:0!important;left:max(0px,env(safe-area-inset-left,0px))!important;z-index:100500!important;display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px))!important;border:1px solid color-mix(in srgb,var(--os-line,#8090aa) 42%,transparent)!important;border-bottom:0!important;border-radius:19px 19px 0 0!important;background:color-mix(in srgb,var(--os-panel,#152139) 92%,transparent)!important;-webkit-backdrop-filter:blur(24px) saturate(1.35)!important;backdrop-filter:blur(24px) saturate(1.35)!important;box-shadow:0 -10px 38px rgba(2,8,22,.18)!important}
