@@ -42,8 +42,8 @@ test('new shell assets and Service Worker version are coordinated for installed 
   assert.match(html,/study-os-navigation-v182\.js\?v=182/);
   assert.match(html,/cloud-sync\.js\?v=142/);
   assert.match(sw,/study-os-shell-v182/);
-  assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=183'"));
-  assert.ok(sw.includes("'./study-os-navigation-v182.js?v=183'"));
+  assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=182'"));
+  assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
   assert.ok(sw.includes("'./cloud-sync.js?v=142'"));
   assert.match(cloud,/register\('\.\/sw\.js\?v=143'/);
   assert.match(workflow,/tests\/v183-mobile-navigation-repair\.test\.cjs/);
