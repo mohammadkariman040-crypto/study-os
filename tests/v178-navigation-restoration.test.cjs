@@ -11,7 +11,7 @@ const dashboard = read('dashboard-v106.js');
 const html = read('index.html');
 const sw = read('sw.js');
 
-test('v178 release marker identifies this as a QA hotfix, not a production release', () => {
+test('v180 source stays marked as a QA build until browser/device visual checks are complete', () => {
   assert.equal(read('VERSION.txt').trim(), version);
 });
 
