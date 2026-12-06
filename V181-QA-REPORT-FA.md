@@ -2,14 +2,14 @@
 
 ## وضعیت
 
-- Commit نهایی: `0cc3c45f5e8eb9edf4e2f6d51599887ac5689589`
+- Commit نهایی: `08cc1783c9151a67c09c04f9111715d7905a5cec`
 - شاخه: `main`
 - GitHub Actions: موفق
-- اجرای گردش‌کار: [Critical Study OS tests](https://github.com/mohammadkariman040-crypto/study-os/actions/runs/47649735573)
+- اجرای گردش‌کار: [Critical Study OS tests](https://github.com/mohammadkariman040-crypto/study-os/actions/runs/47650424918)
 
 ## نتایج خودکار
 
-- مرحلهٔ رگرسیون اصلی: ۱۳۵ موفق، صفر ناموفق، صفر ردشده.
+- مرحلهٔ رگرسیون اصلی: ۱۳۶ موفق، صفر ناموفق، صفر ردشده.
 - مرحلهٔ داشبورد، آیکون‌ها و پوستهٔ آفلاین: ۳۱ موفق، صفر ناموفق، صفر ردشده.
 - تست اختصاصی v181 شامل انتقال شناسهٔ کار، نگهداری پیوند در جلسه، انباشت زمان واقعی، شمارش جلسات، جابه‌جایی تاریخ، جلوگیری از انتساب اشتباه و بررسی cache-bust است.
 - اعتبارسنجی JavaScript، Service Worker و فایل manifest در مرحلهٔ دوم CI موفق شد.
