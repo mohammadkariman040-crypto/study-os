@@ -1,10 +1,10 @@
-// v182: native-style mobile shell, fixed bottom navigation and app installation entry point.
+// v183: detach mobile fixed navigation from the glass topbar and repair viewport anchoring.
 // v181: connect task IDs to timer sessions and show accumulated task study time.
 // v180: question-map status colours, foreground Test Center routing and Persian word wrapping.
 // v179: quiet Test Center controls; consolidate question notes into one toolbar action.
 // v178: dashboard navigation keeps its selected route when reopening the workspace.
 const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
-const ACTIVE_CACHE = 'study-os-shell-v182';
+const ACTIVE_CACHE = 'study-os-shell-v183';
 // v176: Defer ordered startup scripts and prune retired route assets from the shared offline cache.
 // v175: Responsive, RTL/LTR and accessibility layer; retire duplicate legacy rail while preserving module contracts.
 // v174: Route-lazy Assistant, Music, Cloud Space and Management workspaces; preserve service-owned data and permissions.
@@ -37,7 +37,7 @@ const SHELL = [
   './app-icon-v106.svg?v=120',
   './study-os-mark.svg?v=120',
   './study-os-wordmark-banner.svg?v=120',
-  './cloud-sync.js?v=142',
+  './cloud-sync.js?v=183',
   './study-os-liquid-glass-v143.css?v=143',
   './study-os-liquid-glass-v144.css?v=144',
   './study-os-liquid-glass-v145.css?v=145',
@@ -91,8 +91,8 @@ const SHELL = [
 
   './study-os-navigation-v169.css?v=169',
   './study-os-responsive-v175.css?v=180',
-  './study-os-native-shell-v182.css?v=182',
-  './study-os-navigation-v182.js?v=182',
+  './study-os-native-shell-v183.css?v=183',
+  './study-os-navigation-v183.js?v=183',
   './study-os-app-shell-v161.js?v=181',
   './dashboard-v106.js?v=178',
   './home-dashboard-v170.js?v=170',
