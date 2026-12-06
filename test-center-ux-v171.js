@@ -8,12 +8,13 @@
   const $ = id => document.getElementById(id);
   const stateOf = card => {
     if (!card) return { answered:false, blank:true, wrong:false, marked:false, important:false, correct:false };
-    const selected = !!card.querySelector('.opt.selected');
-    const wrong = card.classList.contains('wrong') || !!card.querySelector('.opt.answer-wrong');
-    const correct = card.classList.contains('answer-correct-state') || !!card.querySelector('.opt.answer-correct');
+    const selected = !!card.querySelector('.opt.selected, [data-a].selected');
+    const wrong = card.classList.contains('wrong') || !!card.querySelector('.opt.answer-wrong, [data-a].answer-wrong');
+    const correct = card.classList.contains('answer-correct-state');
+    const answered = selected || wrong || correct || card.classList.contains('answered-ungraded');
     return {
-      answered: selected,
-      blank: !selected || card.classList.contains('unanswered'),
+      answered,
+      blank: !answered,
       wrong,
       marked: card.classList.contains('marked-for-review'),
       important: card.classList.contains('important'),
@@ -69,6 +70,12 @@
     const workspace = $('answerWorkspace');
     const grid = $('questions');
     if (!workspace || !grid) return;
+    if (!grid.dataset.tcMapClickBound) {
+      grid.dataset.tcMapClickBound = 'true';
+      grid.addEventListener('click', event => {
+        if (event.target.closest('.opt, [data-daily-mark]')) scheduleRefresh();
+      }, true);
+    }
     if (workspace.querySelector('.tc-v171-question-map')) {
       mapRoot = workspace.querySelector('.tc-v171-question-map');
       return;
@@ -139,9 +146,13 @@
       const chip = create('button', 'tc-v171-q-chip', n);
       chip.type = 'button';
       chip.dataset.targetQuestion = String(n);
-      chip.classList.toggle('is-answered', state.answered);
-      chip.classList.toggle('is-blank', state.blank);
-      chip.classList.toggle('is-wrong', state.wrong);
+      const primaryState = state.wrong ? 'wrong' : state.answered ? 'answered' : 'blank';
+      chip.dataset.state = primaryState;
+      chip.dataset.marked = String(state.marked);
+      chip.dataset.important = String(state.important);
+      chip.classList.toggle('is-answered', primaryState === 'answered');
+      chip.classList.toggle('is-blank', primaryState === 'blank');
+      chip.classList.toggle('is-wrong', primaryState === 'wrong');
       chip.classList.toggle('is-marked', state.marked);
       chip.classList.toggle('is-important', state.important);
       chip.classList.toggle('is-correct', state.correct);
@@ -247,7 +258,7 @@
   }
 
   window.StudyOSTestCenterUXV171 = Object.freeze({
-    version: '171.0.0',
+    version: '180.0.0',
     stateOf,
     enhance,
     refreshQuestionMap,

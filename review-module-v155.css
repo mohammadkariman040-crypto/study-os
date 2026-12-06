@@ -3,7 +3,7 @@
 /* Extracted from study-os-inline-shell-v124.css — original cascade order */
 
 html.sos-device-tablet #studyOS .review-stat-v53,html.sos-device-tablet #studyOS .review-subject-v53,html.sos-device-tablet #studyOS .review-book-v53,html.sos-device-tablet #studyOS .review-chapter-v53,html.sos-device-tablet #studyOS .review-question-v53 {
-  min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;
+  min-width:0!important;max-width:100%!important;overflow-wrap:break-word!important;
 }
 html.sos-device-tablet #studyOS .review-select-grid-v53 {
   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
@@ -66,7 +66,7 @@ html.sos-device-tablet.sos-tablet-landscape #studyOS .review-select-grid-v53 { g
 #studyOS .review-list-v51{display:flex;flex-direction:column;gap:9px}
 #studyOS .review-card-v51{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:14px 16px;border:1px solid var(--os-line);border-radius:17px;background:var(--os-panel);box-shadow:0 6px 20px #02071113;animation:softAppear .3s ease both}
 #studyOS .review-card-main{display:flex;flex-direction:column;gap:3px;min-width:0}
-#studyOS .review-card-main>b{font-size:.78rem;overflow-wrap:anywhere}
+#studyOS .review-card-main>b{font-size:.78rem;overflow-wrap:break-word}
 #studyOS .review-card-main>small{font-size:.65rem;color:var(--os-muted)}
 #studyOS .review-due-label{font-size:.62rem;color:var(--os-purple);margin-top:2px}
 #studyOS .review-card-actions{display:flex;align-items:flex-end;flex-direction:column;gap:7px;flex:none}
@@ -136,8 +136,8 @@ html.sos-device-tablet.sos-tablet-landscape #studyOS .review-select-grid-v53 { g
 #studyOS .review-q-index b{font-size:.95rem;line-height:1.2}
 #studyOS .review-q-index small{font-size:.55rem;color:var(--os-muted)}
 #studyOS .review-q-info{display:flex;flex-direction:column;gap:3px;min-width:0}
-#studyOS .review-q-info>b{font-size:.69rem;overflow-wrap:anywhere}
-#studyOS .review-q-info>small{font-size:.61rem;color:var(--os-muted);overflow-wrap:anywhere}
+#studyOS .review-q-info>b{font-size:.69rem;overflow-wrap:break-word}
+#studyOS .review-q-info>small{font-size:.61rem;color:var(--os-muted);overflow-wrap:break-word}
 #studyOS .review-tag-row-v53{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1px}
 #studyOS .review-tag-v53{padding:2px 7px;border-radius:7px;font-size:.56rem;font-weight:700;background:var(--os-panel-2);color:var(--os-muted)}
 #studyOS .review-tag-v53.wrong{background:#bf63731c;color:#df8c99}
@@ -443,7 +443,7 @@ html.ui-is-scrolling #studyOS .review-stat-v53:hover,html.ui-is-scrolling #study
   font-size: 10.5px !important;
 }
 #sPanel .review-stat-v53 span {
-  overflow-wrap: anywhere;
+  overflow-wrap:break-word;
 }
 @media (prefers-reduced-motion: reduce) {
   #sPanel .review-hero-v53 { scroll-behavior: auto !important; }

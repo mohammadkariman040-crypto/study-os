@@ -25,7 +25,7 @@
 .v93-admin-banner{border-color:rgba(119,135,203,.32);background:color-mix(in srgb,var(--v93-accent) 5%,var(--v93-panel))}
 .v93-admin-banner p{color:var(--v93-muted);font-size:.84rem;line-height:1.9}
 .v93-admin-rules{color:var(--v93-muted);font-size:.85rem;line-height:2.1}
-.v93-admin-result{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px dashed var(--v93-border);border-radius:10px;margin-top:12px;color:var(--v93-muted);font-size:.82rem}
+.v93-admin-result{white-space:pre-wrap;overflow-wrap:break-word;padding:12px;border:1px dashed var(--v93-border);border-radius:10px;margin-top:12px;color:var(--v93-muted);font-size:.82rem}
 #studyNavPortalV67 #sTabs .v93-music-nav-button{margin-top:9px!important;border-top:1px solid color-mix(in srgb,var(--os-line) 78%,transparent)!important;padding-top:8px!important}
 #studyNavPortalV67 #sTabs .v93-music-nav-button.music-open{background:color-mix(in srgb,var(--os-purple) 16%,var(--os-panel))!important;color:var(--os-purple)!important}
 #studyNavPortalV67 #sTabs .v93-music-nav-button .rail-svg{width:21px;height:21px}

@@ -13,7 +13,7 @@ const core = read('study-space-core-v122.js');
 const cloud = read('cloud-sync.js');
 
 test('v168 project version marker is synchronized with its checkpoint', () => {
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v178 — Navigation Restoration Hotfix (QA build)');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)');
   assert.match(read('STUDY-OS-CHECKPOINT-v168-FA.md'), /Study OS v168/);
 });
 

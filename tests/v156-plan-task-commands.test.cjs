@@ -256,8 +256,8 @@ test('v156 app shell, core and service-worker cache versions are aligned', () =>
   assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
   assert.match(html, /study-space-core-v122\.js\?v=167/);
   assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/);
-  assert.ok(sw.includes("'./study-os-app-shell-v161.js?v=175'"));
+  assert.ok(sw.includes("'./study-os-app-shell-v161.js?v=180'"));
   assert.ok(sw.includes("'./study-space-core-v122.js?v=167'"));
-  assert.match(shell, /const VERSION = "175\.0\.0"/);
+  assert.match(shell, /const VERSION = "180\.0\.0"/);
   assert.match(shell, /window\.StudyOSAppShellV156 = window\.StudyOSAppShellV148/);
 });

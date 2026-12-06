@@ -45,7 +45,7 @@ test('Test Center script and stylesheet are no longer loaded or preloaded by the
   assert.doesNotMatch(html, /<script[^>]+src=["']\.\/answer-sheet-core-v146\.js\?v=167["']/);
   assert.doesNotMatch(html, /<link[^>]+rel=["']preload["'][^>]+href=["']\.\/answer-sheet-core-v146\.js\?v=167["']/);
   assert.doesNotMatch(html, /<link[^>]+rel=["']stylesheet["'][^>]+href=["']\.\/study-os-test-center-v146\.css\?v=167["']/);
-  assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
+  assert.match(html, /study-os-app-shell-v161\.js\?v=180/);
 });
 
 test('Test Center module assets load on demand, once, with CSS before the answer-sheet script', async () => {
@@ -57,13 +57,17 @@ test('Test Center module assets load on demand, once, with CSS before the answer
   assert.equal(first, second, 'concurrent entry points share one module-load promise');
   const module = await first;
   assert.equal(module.id, 'test-center');
-  assert.deepEqual(appended.map(node => node.tagName), ['LINK', 'LINK', 'SCRIPT', 'SCRIPT']);
+  assert.deepEqual(appended.map(node => node.tagName), ['LINK', 'LINK', 'LINK', 'LINK', 'SCRIPT', 'SCRIPT', 'SCRIPT']);
   assert.match(appended[0].href, /study-os-test-center-v146\.css\?v=167$/);
   assert.match(appended[1].href, /study-os-test-center-v171\.css\?v=171$/);
-  assert.match(appended[2].src, /answer-sheet-core-v146\.js\?v=167$/);
-  assert.match(appended[3].src, /test-center-ux-v171\.js\?v=171$/);
-  assert.equal(appended[2].async, false);
-  assert.equal(appended[3].async, false);
+  assert.match(appended[2].href, /study-os-test-center-quiet-v179\.css\?v=179$/);
+  assert.match(appended[3].href, /study-os-test-center-map-v180\.css\?v=180$/);
+  assert.match(appended[4].src, /answer-sheet-core-v146\.js\?v=167$/);
+  assert.match(appended[5].src, /test-center-ux-v171\.js\?v=180$/);
+  assert.match(appended[6].src, /test-center-quiet-v179\.js\?v=179$/);
+  assert.equal(appended[4].async, false);
+  assert.equal(appended[5].async, false);
+  assert.equal(appended[6].async, false);
   assert.equal(api.isModuleLoaded('test-center'), true);
   assert.deepEqual(loadedEvents, ['test-center']);
 });
@@ -78,9 +82,8 @@ test('navigation adapter waits until lazy module assets load and does not run fo
   assert.deepEqual(calls, []);
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(calls, ['library'], 'late Test Center load cannot steal navigation from a newer route');
-  assert.deepEqual(appended.map(node => node.tagName).sort(), ['LINK', 'LINK', 'LINK', 'SCRIPT', 'SCRIPT', 'SCRIPT'].sort());
+  assert.deepEqual(appended.map(node => node.tagName).sort(), ['LINK', 'LINK', 'LINK', 'LINK', 'LINK', 'SCRIPT', 'SCRIPT', 'SCRIPT', 'SCRIPT'].sort());
 });
-
 
 test('re-entering the same module during one pending load dispatches only the newest navigation once', async () => {
   const { api, appended } = bootLazyShell();
@@ -92,7 +95,7 @@ test('re-entering the same module during one pending load dispatches only the ne
   assert.deepEqual(calls, []);
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(calls, ['test-center']);
-  assert.deepEqual(appended.map(node => node.tagName).sort(), ['LINK', 'LINK', 'LINK', 'SCRIPT', 'SCRIPT', 'SCRIPT'].sort());
+  assert.deepEqual(appended.map(node => node.tagName).sort(), ['LINK', 'LINK', 'LINK', 'LINK', 'LINK', 'SCRIPT', 'SCRIPT', 'SCRIPT', 'SCRIPT'].sort());
 });
 
 test('offline shell still precaches lazy Test Center assets for first-visit offline use', () => {
@@ -101,8 +104,10 @@ test('offline shell still precaches lazy Test Center assets for first-visit offl
   assert.ok(sw.includes("'./answer-sheet-core-v146.js?v=167'"));
   assert.ok(sw.includes("'./study-os-test-center-v146.css?v=167'"));
   assert.ok(sw.includes("'./study-os-test-center-v171.css?v=171'"));
-  assert.ok(sw.includes("'./test-center-ux-v171.js?v=171'"));
-  for (const asset of ['answer-sheet-core-v146.js', 'study-os-test-center-v146.css', 'study-os-test-center-v171.css', 'test-center-ux-v171.js']) {
+  assert.ok(sw.includes("'./test-center-ux-v171.js?v=180'"));
+  assert.ok(sw.includes("'./study-os-test-center-quiet-v179.css?v=179'"));
+  assert.ok(sw.includes("'./test-center-quiet-v179.js?v=179'"));
+  for (const asset of ['answer-sheet-core-v146.js', 'study-os-test-center-v146.css', 'study-os-test-center-v171.css', 'test-center-ux-v171.js', 'study-os-test-center-quiet-v179.css', 'test-center-quiet-v179.js', 'study-os-test-center-map-v180.css']) {
     assert.ok(fs.existsSync(path.join(ROOT, asset)), asset);
   }
 });

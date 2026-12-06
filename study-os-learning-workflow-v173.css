@@ -15,7 +15,7 @@
 .v173-planner-classes { display:grid; gap:10px; }
 .v173-planner-class { display:grid; grid-template-columns:minmax(78px,auto) 1fr auto; align-items:center; gap:12px; padding:11px 13px; border:1px solid var(--border,rgba(127,142,161,.18)); border-radius:13px; background:var(--surface-1,rgba(127,142,161,.04)); }
 .v173-planner-class > span:nth-child(2) { display:grid; gap:3px; min-width:0; }
-.v173-planner-class b { overflow-wrap:anywhere; }
+.v173-planner-class b { overflow-wrap:break-word; }
 .v173-planner-class small,.v173-muted-note { color:var(--muted,#7d8793); font-size:.78rem; }
 .v173-class-time { direction:ltr; text-align:center; font-variant-numeric:tabular-nums; font-weight:650; }
 .v173-calendar-day-actions { gap:10px; }

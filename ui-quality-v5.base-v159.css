@@ -33,7 +33,7 @@
 /* Long Persian labels wrap instead of forcing a narrow page wider. */
 
 #sPanel label,#sPanel small,#sPanel .home-metrics .metric-sub {
-  overflow-wrap: anywhere;
+  overflow-wrap:break-word;
 }
 
 @media (max-width: 380px) {

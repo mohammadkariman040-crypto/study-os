@@ -171,5 +171,5 @@ test('Home styling is responsive, scoped, keyboard-visible and respects reduced 
 });
 
 test('v170 version marker is synchronized with its Home / Today release identity', () => {
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v178 — Navigation Restoration Hotfix (QA build)');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)');
 });

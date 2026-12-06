@@ -1,0 +1,30 @@
+{
+  "base": "Study-OS-v178-navigation-restoration-qa (2).zip",
+  "version": "Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)",
+  "changes": [
+    {"path":"MANUAL-TEST-CHECKLIST-V179-FA.md","status":"added","size_bytes":2357},
+    {"path":"MANUAL-TEST-CHECKLIST-V180-FA.md","status":"added","size_bytes":3205},
+    {"path":"STUDY-OS-CHECKPOINT-v179-FA.md","status":"added","size_bytes":2463},
+    {"path":"STUDY-OS-CHECKPOINT-v180-FA.md","status":"added","size_bytes":1543},
+    {"path":"V179-CHANGE-INVENTORY.json","status":"added","size_bytes":6685},
+    {"path":"V179-CHANGELOG-FA.md","status":"added","size_bytes":2890},
+    {"path":"V179-QA-REPORT-FA.md","status":"added","size_bytes":3643},
+    {"path":"V179-STATIC-AUDIT.json","status":"added","size_bytes":3606},
+    {"path":"V179-TEST-OUTPUT.tap","status":"added","size_bytes":126650},
+    {"path":"V179-TEST-RESULTS-FA.txt","status":"added","size_bytes":595},
+    {"path":"V180-CHANGELOG-FA.md","status":"added","size_bytes":3880},
+    {"path":"V180-QA-REPORT-FA.md","status":"added","size_bytes":2679},
+    {"path":"V180-STATIC-AUDIT.json","status":"added","size_bytes":789},
+    {"path":"V180-TEST-RESULTS-FA.txt","status":"added","size_bytes":540},
+    {"path":"VERSION.txt","status":"modified","size_bytes":85}
+  ],
+  "protected_contracts_unchanged": [
+    "answer-sheet-core-v146.js",
+    "study-space-core-v122.js",
+    "cloud-sync.js",
+    "manifest.webmanifest",
+    "supabase/config.toml"
+  ],
+  "browser_visual_qa": "not completed in this environment",
+  "deployment_status": "QA build; this manifest describes the pre-deployment package"
+}

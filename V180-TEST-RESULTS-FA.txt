@@ -1,0 +1,19 @@
+Study OS v180 — Final QA
+
+Tests: 538
+Passed: 535
+Failed: 0
+Cancelled: 0
+Skipped: 3 (pre-existing)
+Duration ms: 5580.319
+
+Static audit:
+Root JS: 60; syntax errors: 0
+Test JS/CJS: 70; syntax errors: 0
+CSS: 70; parse errors: 0
+HTML local references: 96; missing: 0
+Active stylesheets checked: 43; active overflow-wrap:anywhere: 0
+Service Worker references: 98; unique: 98; missing: 0; duplicates: 0
+Protected storage/cloud/Supabase files: byte-identical to uploaded v178 baseline.
+Browser/device visual QA: not completed in this environment.
+Deployment: not performed; main untouched.

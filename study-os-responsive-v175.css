@@ -58,7 +58,7 @@ html[dir="rtl"] body.study-os-active-v63 #studyOS .scontent {
 }
 
 #studyOS .scontent :where(h1, h2, h3, h4, p, li, label, small, strong, span, a, button) {
-  overflow-wrap: anywhere;
+  overflow-wrap:break-word;
 }
 
 #studyOS :where(img, video, canvas, svg),
@@ -368,4 +368,21 @@ body .v134-global-topbar :where(#v133Cloud, #v133Management) {
   body .v134-global-topbar .os-top-actions > #v169MusicQuickAccess .v169-quick-label {
     display: none !important;
   }
+}
+
+
+/* Study OS v180 — foreground routing and Persian text-flow repair. */
+body[data-v106-route="test"] #studyOS{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html.sos-device-tablet body #studyOS .scontent *,
+html.sos-device-phone body #studyOS .scontent *,
+html body #studyOS .scontent * {
+  word-break:normal!important;overflow-wrap:break-word!important;hyphens:none!important;
+}
+html.sos-device-tablet body > main *,
+html.sos-device-phone body > main *,
+html body > main * {
+  word-break:normal!important;overflow-wrap:break-word!important;hyphens:none!important;
+}
+html body #studyOS .scontent :where(.v106-item-copy,.v170-plan-copy,.v170-task-copy,.planner-entry-main,.review-card-main,.review-q-info,.page-head>div,.section-head>div) {
+  min-inline-size:0;text-align:start;
 }

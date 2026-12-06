@@ -12,9 +12,9 @@ test('v171 Test Center UX assets remain lazy and ordered after the existing owne
   const sw = read('sw.js');
   const html = read('index.html');
   assert.match(shell, /id:\s*["']test-center["'][\s\S]*?styles:\s*\[[^\]]*study-os-test-center-v146\.css\?v=167[^\]]*study-os-test-center-v171\.css\?v=171/);
-  assert.match(shell, /scripts:\s*\[[^\]]*answer-sheet-core-v146\.js\?v=167[^\]]*test-center-ux-v171\.js\?v=171/);
+  assert.match(shell, /scripts:\s*\[[^\]]*answer-sheet-core-v146\.js\?v=167[^\]]*test-center-ux-v171\.js\?v=180/);
   assert.ok(sw.includes("'./study-os-test-center-v171.css?v=171'"));
-  assert.ok(sw.includes("'./test-center-ux-v171.js?v=171'"));
+  assert.ok(sw.includes("'./test-center-ux-v171.js?v=180'"));
   for (const file of ['study-os-test-center-v171.css', 'test-center-ux-v171.js']) {
     assert.ok(fs.existsSync(path.join(ROOT, file)), `${file} exists`);
   }
@@ -34,7 +34,7 @@ test('v171 UX layer maps question visual states without creating an alternate da
   vm.runInNewContext(read('test-center-ux-v171.js'), context, { filename: 'test-center-ux-v171.js' });
   const api = window.StudyOSTestCenterUXV171;
   assert.ok(api);
-  assert.equal(api.version, '171.0.0');
+  assert.equal(api.version, '180.0.0');
   const card = {
     classList: { contains: key => ['wrong', 'marked-for-review', 'important'].includes(key) },
     querySelector: selector => selector === '.opt.selected' ? {} : selector === '.opt.answer-wrong' ? {} : null
@@ -96,5 +96,5 @@ test('v171 keeps existing storage, cloud and server contracts untouched', () => 
   assert.ok(cloud.includes('pasokhBargStudyOS_v2'));
   assert.ok(config.length > 0);
   assert.ok(manifest.includes('Study OS'));
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v178 — Navigation Restoration Hotfix (QA build)');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)');
 });

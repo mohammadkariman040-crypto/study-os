@@ -23,7 +23,7 @@
 
 #studyOS .task-v51-row input[type=checkbox]{width:17px;height:17px;min-height:17px;accent-color:var(--os-green)}
 
-#studyOS .task-v51-name{flex:1;min-width:0;font-size:.76rem;overflow-wrap:anywhere}
+#studyOS .task-v51-name{flex:1;min-width:0;font-size:.76rem;overflow-wrap:break-word}
 
 #studyOS .task-v51-row small{font-size:.63rem;color:var(--os-muted)}
 

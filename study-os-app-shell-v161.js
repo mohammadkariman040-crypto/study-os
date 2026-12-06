@@ -6,10 +6,10 @@
   "use strict";
   if (window.StudyOSAppShellV148) return;
 
-  const VERSION = "175.0.0";
+  const VERSION = "180.0.0";
   const MODULES = [
     { id: "home", path: "/", legacyId: "home", fa: "خانه", en: "Home", group: "core" },
-    { id: "test-center", path: "/test-center", legacyId: "test", fa: "مرکز آزمون", en: "Test Center", group: "study", critical: true, assets: { styles: ["./study-os-test-center-v146.css?v=167", "./study-os-test-center-v171.css?v=171"], scripts: ["./answer-sheet-core-v146.js?v=167", "./test-center-ux-v171.js?v=171"] } },
+    { id: "test-center", path: "/test-center", legacyId: "test", fa: "مرکز آزمون", en: "Test Center", group: "study", critical: true, assets: { styles: ["./study-os-test-center-v146.css?v=167", "./study-os-test-center-v171.css?v=171", "./study-os-test-center-quiet-v179.css?v=179", "./study-os-test-center-map-v180.css?v=180"], scripts: ["./answer-sheet-core-v146.js?v=167", "./test-center-ux-v171.js?v=180", "./test-center-quiet-v179.js?v=179"] } },
     { id: "library", path: "/library", legacyId: "library", fa: "کتابخانه", en: "Library", group: "study", assets: { styles: ["./study-os-learning-workflow-v173.css?v=173"], scripts: ["./dashboard-library-v173.js?v=173"] } },
     { id: "timer", path: "/timer", legacyId: "stopwatch", fa: "زمان‌سنج", en: "Timer", group: "study", assets: { styles: ["./study-os-learning-workflow-v173.css?v=173"], scripts: ["./timer-module-v173.js?v=173"] } },
     { id: "planning", path: "/planning", legacyId: "planner", fa: "برنامه‌ریزی", en: "Planning", group: "study", assets: { styles: ["./study-os-learning-workflow-v173.css?v=173"], scripts: ["./planning-module-v173.js?v=173"] } },
@@ -346,5 +346,6 @@
   window.StudyOSAppShellV161 = window.StudyOSAppShellV148;
   window.StudyOSAppShellV174 = window.StudyOSAppShellV148;
   window.StudyOSAppShellV175 = window.StudyOSAppShellV148;
+  window.StudyOSAppShellV180 = window.StudyOSAppShellV148;
   emit("ready", { version: VERSION, module: activeModule });
 })();

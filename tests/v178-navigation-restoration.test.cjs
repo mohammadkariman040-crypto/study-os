@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const version = 'Study OS v178 — Navigation Restoration Hotfix (QA build)';
+const version = 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)';
 const dashboard = read('dashboard-v106.js');
 const html = read('index.html');
 const sw = read('sw.js');
@@ -45,8 +45,8 @@ test('direct Home navigation and initial boot remain explicit Home operations', 
 test('the current shell and service-worker precache use the v178 dashboard and mobile polish assets', () => {
   assert.ok(html.includes('dashboard-v106.js?v=178'));
   assert.ok(sw.includes("'./dashboard-v106.js?v=178'"));
-  assert.ok(html.includes('study-os-responsive-v175.css?v=178'));
-  assert.ok(sw.includes("'./study-os-responsive-v175.css?v=178'"));
+  assert.ok(html.includes('study-os-responsive-v175.css?v=180'));
+  assert.ok(sw.includes("'./study-os-responsive-v175.css?v=180'"));
   assert.ok(!html.includes('dashboard-v106.js?v=170'));
   assert.ok(!sw.includes('dashboard-v106.js?v=170'));
   assert.ok(fs.existsSync(path.join(ROOT, 'dashboard-v106.js')));

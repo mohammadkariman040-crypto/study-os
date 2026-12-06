@@ -27,8 +27,8 @@ function hasMedia(needle) {
 }
 
 test('v175 responsive layer remains active under the v176 release marker', () => {
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v178 — Navigation Restoration Hotfix (QA build)');
-  assert.match(shell, /const VERSION = "175\.0\.0"/);
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)');
+  assert.match(shell, /const VERSION = "180\.0\.0"/);
   assert.match(shell, /window\.StudyOSAppShellV174 = window\.StudyOSAppShellV148/);
   assert.match(shell, /window\.StudyOSAppShellV175 = window\.StudyOSAppShellV148/);
   assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
@@ -37,7 +37,7 @@ test('v175 responsive layer remains active under the v176 release marker', () =>
 test('responsive stylesheet is the last global stylesheet, preloaded and precached', () => {
   const lastStyle = [...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*href=["']([^"']+)["'][^>]*>/gi)].at(-1)?.[1]
     || [...html.matchAll(/<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']stylesheet["'][^>]*>/gi)].at(-1)?.[1];
-  assert.equal(lastStyle, './study-os-responsive-v175.css?v=178');
+  assert.equal(lastStyle, './study-os-responsive-v175.css?v=180');
   assert.match(html, /rel="preload" as="style" href="\.\/study-os-responsive-v175\.css\?v=178"/);
   assert.match(sw, /'\.\/study-os-responsive-v175\.css\?v=178'/);
   assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/, 'the compatible shared shell cache is retained');

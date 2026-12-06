@@ -388,7 +388,7 @@ label{color:#c7d0e1!important;font-size:.82rem!important}
 
 #studyOS .plan-check{width:19px;height:19px;accent-color:var(--os-green);flex:none}
 
-#studyOS .plan-title{font-size:.81rem;font-weight:750;overflow-wrap:anywhere}
+#studyOS .plan-title{font-size:.81rem;font-weight:750;overflow-wrap:break-word}
 
 #studyOS .plan-meta{font-size:.67rem;color:var(--os-muted);margin-top:3px}
 
@@ -674,7 +674,7 @@ body{line-height:1.72!important}
 
 #studyOS .timeline-event{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden;text-align:right;white-space:normal;padding:6px 8px!important;border-radius:11px!important;border:1px solid color-mix(in srgb,var(--os-purple) 42%,var(--os-line))!important;background:linear-gradient(135deg,color-mix(in srgb,var(--os-purple) 24%,var(--os-panel-2)),color-mix(in srgb,var(--os-blue) 14%,var(--os-panel-2)))!important;color:var(--os-text)!important;box-shadow:0 5px 14px #0002!important}
 
-#studyOS .timeline-event b{font-size:.68rem;line-height:1.4;overflow-wrap:anywhere}
+#studyOS .timeline-event b{font-size:.68rem;line-height:1.4;overflow-wrap:break-word}
 
 #studyOS .timeline-event small{font-size:.59rem;color:var(--os-muted);direction:rtl}
 
@@ -794,7 +794,7 @@ body{line-height:1.78!important}
 
 #studyOS .timeline-event{position:absolute;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;overflow:hidden;text-align:right;white-space:normal;padding:6px 8px!important;border-radius:11px!important;border:1px solid color-mix(in srgb,var(--os-purple) 42%,var(--os-line))!important;background:linear-gradient(135deg,color-mix(in srgb,var(--os-purple) 24%,var(--os-panel-2)),color-mix(in srgb,var(--os-blue) 14%,var(--os-panel-2)))!important;color:var(--os-text)!important;box-shadow:0 5px 14px #0002!important}
 
-#studyOS .timeline-event b{font-size:.68rem;line-height:1.4;overflow-wrap:anywhere}
+#studyOS .timeline-event b{font-size:.68rem;line-height:1.4;overflow-wrap:break-word}
 
 #studyOS .timeline-event small{font-size:.59rem;color:var(--os-muted);direction:rtl}
 

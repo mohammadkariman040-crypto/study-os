@@ -136,6 +136,6 @@ test('Timer presentation actions are isolated in the module and service actions 
   assert.equal(api.resolve('stopwatch').id, 'timer');
   assert.equal(window.StudyOSAppShellV152, api);
   assert.equal(window.StudyOSAppShellV148, api);
-  assert.equal(api.version, '175.0.0');
+  assert.equal(api.version, '180.0.0');
   assert.equal(window.StudyOSAppShellV153, api);
 });

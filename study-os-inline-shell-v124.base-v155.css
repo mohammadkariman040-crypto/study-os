@@ -154,7 +154,7 @@ html.sos-device-tablet .answer-app-header-wrap-v63 {
 
 html.sos-device-tablet .answer-app-header-wrap-v63>h1 {
   flex:1 1 220px!important;min-width:0!important;margin:0!important;
-  font-size:clamp(1.05rem,1.7vw,1.4rem)!important;line-height:1.4!important;overflow-wrap:anywhere!important;
+  font-size:clamp(1.05rem,1.7vw,1.4rem)!important;line-height:1.4!important;overflow-wrap:break-word!important;
 }
 
 html.sos-device-tablet .answer-app-actions-v63 {
@@ -242,7 +242,7 @@ html.sos-device-tablet #sidebarPanel .tree-item {
 }
 
 html.sos-device-tablet #sidebarPanel .tree-item [data-open] {
-  flex:1 1 0!important;min-width:0!important;overflow-wrap:anywhere!important;white-space:normal!important;
+  flex:1 1 0!important;min-width:0!important;overflow-wrap:break-word!important;white-space:normal!important;
 }
 
 html.sos-device-tablet #sidebarPanel .daily-test-panel,
@@ -281,7 +281,7 @@ html.sos-device-tablet .stats {
   width:100%!important;min-width:0!important;gap:9px!important;margin:10px 0 14px!important;
 }
 
-html.sos-device-tablet .stat { min-width:0!important;padding:10px 8px!important;overflow-wrap:anywhere!important; }
+html.sos-device-tablet .stat { min-width:0!important;padding:10px 8px!important;overflow-wrap:break-word!important; }
 
 html.sos-device-tablet .stat strong { font-size:clamp(1.05rem,2vw,1.35rem)!important; }
 
@@ -425,7 +425,7 @@ html.sos-device-tablet #studyOS .page-head {
 html.sos-device-tablet #studyOS .page-head>* { min-width:0!important;max-width:100%!important; }
 
 html.sos-device-tablet #studyOS .os-card,html.sos-device-tablet #studyOS .planner-day,html.sos-device-tablet #studyOS .planner-entry,html.sos-device-tablet #studyOS .task-row,html.sos-device-tablet #studyOS .plan-item {
-  min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important;
+  min-width:0!important;max-width:100%!important;overflow-wrap:break-word!important;
 }
 
 html.sos-device-tablet #studyOS .home-grid-main,html.sos-device-tablet #studyOS .home-layout-grid,html.sos-device-tablet #studyOS .split-grid,html.sos-device-tablet #studyOS .planner-week-grid,html.sos-device-tablet #studyOS .metric-grid,html.sos-device-tablet #studyOS .cards,html.sos-device-tablet #studyOS .report-grid {
@@ -463,7 +463,7 @@ html.sos-device-tablet #studyOS .report-table-wrap table { min-width:640px!impor
 
 html.sos-device-tablet #studyOS .week-days { display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px!important;min-width:0!important; }
 
-html.sos-device-tablet #studyOS .week-day { min-width:0!important;padding:8px 2px!important;overflow-wrap:anywhere!important; }
+html.sos-device-tablet #studyOS .week-day { min-width:0!important;padding:8px 2px!important;overflow-wrap:break-word!important; }
 
 html.sos-device-tablet #studyOS .week-day .day-name { font-size:.65rem!important; }
 

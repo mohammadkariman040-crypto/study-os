@@ -147,9 +147,9 @@ test('the shell loads before the dashboard, is included in the offline shell, an
   const html = read('index.html');
   const sw = read('sw.js');
   const dashboard = read('dashboard-v106.js');
-  assert.ok(html.indexOf('study-os-app-shell-v161.js?v=175') < html.indexOf('dashboard-v106.js?v=178'));
+  assert.ok(html.indexOf('study-os-app-shell-v161.js?v=180') < html.indexOf('dashboard-v106.js?v=178'));
   assert.ok(sw.includes("const ACTIVE_CACHE = 'study-os-shell-v167'"));
-  assert.ok(sw.includes("'./study-os-app-shell-v161.js?v=175'"));
+  assert.ok(sw.includes("'./study-os-app-shell-v161.js?v=180'"));
   assert.match(dashboard, /appShell\.navigate\(id, \{ source: "dashboard" \}\)/);
   assert.match(dashboard, /appShellV148\.setNavigationAdapter/);
   assert.match(dashboard, /openingWorkspaceFromBoot/);

@@ -32,7 +32,7 @@
 #studyOSMorePanel #sosCloudPill .ui-cloud-more-label {
   display: inline !important; min-width: 0 !important; order: 2 !important;
   color: inherit !important; font: 700 .76rem/1.5 var(--ui-font, Tahoma, sans-serif) !important;
-  white-space: normal !important; overflow-wrap: anywhere !important;
+  white-space: normal !important; overflow-wrap:break-word !important;
 }
 #studyOSMorePanel #sosCloudPanel {
   position: static !important; inset: auto !important; z-index: auto !important;

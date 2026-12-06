@@ -116,6 +116,6 @@ test('Tasks route loads its stylesheet before the existing Tasks renderer and sh
   assert.equal(appended[2].tagName, 'SCRIPT');
   assert.match(appended[2].src, /tasks-module-v173\.js\?v=173$/);
   assert.equal(window.StudyOSAppShellV159, api);
-  assert.equal(api.version, '175.0.0');
+  assert.equal(api.version, '180.0.0');
   assert.equal(api.isModuleLoaded('tasks'), true);
 });

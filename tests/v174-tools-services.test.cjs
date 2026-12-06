@@ -64,7 +64,7 @@ test('v174 registers Assistant, Music, Cloud Space and Management as independent
     ['cloud-space', 'service-modules-v174.css', 'cloud-space-module-v174.js'],
     ['management', 'service-modules-v174.css', 'management-module-v174.js']
   ];
-  assert.match(shell, /const VERSION = "175\.0\.0"/);
+  assert.match(shell, /const VERSION = "180\.0\.0"/);
   assert.match(html, /study-os-app-shell-v161\.js\?v=175/);
   for (const [route, css, js] of routes) {
     const routeBlock = shell.slice(shell.indexOf(`id: "${route}"`), shell.indexOf('},', shell.indexOf(`id: "${route}"`)) + 2);

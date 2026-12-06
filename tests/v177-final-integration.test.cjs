@@ -205,7 +205,7 @@ test('app-shell loads each module stylesheet before its scripts and serializes s
   const module = modules.find(item => item.id === 'test-center');
   const loaded = await harness.api.loadModule('test-center');
   assert.equal(loaded.id, 'test-center');
-  assert.deepEqual(harness.records.map(record => record.kind), ['style', 'style', 'script', 'script']);
+  assert.deepEqual(harness.records.map(record => record.kind), ['style', 'style', 'style', 'style', 'script', 'script', 'script']);
   assert.deepEqual(harness.records.map(record => record.url), [...module.assets.styles, ...module.assets.scripts]);
   assert.ok(harness.records.every(record => record.element.attributes['data-studyos-module-asset'] === 'test-center'));
   assert.equal(harness.api.isModuleLoaded('test-center'), true);

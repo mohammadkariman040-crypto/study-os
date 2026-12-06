@@ -1,3 +1,5 @@
+// v180: question-map status colours, foreground Test Center routing and Persian word wrapping.
+// v179: quiet Test Center controls; consolidate question notes into one toolbar action.
 // v178: dashboard navigation keeps its selected route when reopening the workspace.
 const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
 const ACTIVE_CACHE = 'study-os-shell-v167';
@@ -46,7 +48,10 @@ const SHELL = [
   './answer-sheet-core-v146.js?v=167',
   './study-os-test-center-v146.css?v=167',
   './study-os-test-center-v171.css?v=171',
-  './test-center-ux-v171.js?v=171',
+  './test-center-ux-v171.js?v=180',
+  './study-os-test-center-quiet-v179.css?v=179',
+  './study-os-test-center-map-v180.css?v=180',
+  './test-center-quiet-v179.js?v=179',
   './study-space-core-v122.js?v=167',
   './study-os-ui-controls-v122.js?v=122',
   './study-os-ui-late-v122.js?v=122',
@@ -83,9 +88,9 @@ const SHELL = [
 
 
   './study-os-navigation-v169.css?v=169',
-  './study-os-responsive-v175.css?v=178',
+  './study-os-responsive-v175.css?v=180',
   './study-os-navigation-v169.js?v=169',
-  './study-os-app-shell-v161.js?v=175',
+  './study-os-app-shell-v161.js?v=180',
   './dashboard-v106.js?v=178',
   './home-dashboard-v170.js?v=170',
   './study-os-home-v170.css?v=170',
