@@ -45,7 +45,7 @@ test('v120 Service Worker precaches existing, unique identity and shell assets',
   assert.ok(/const CACHE = 'study-os-shell-v\d+'/.test(sw));
   const assets = [...sw.matchAll(/^\s*'\.\/([^']+)'[,]?$/gm)].map(match => match[1].split('?')[0]);
   assert.equal(new Set(assets).size, assets.length);
-  assert.equal(assets.length, 98, 'v180 adds map and text-flow assets to the offline shell');
+  assert.equal(assets.length, 99, 'v182 adds the native mobile shell stylesheet to the offline shell');
   for (const asset of assets) assert.ok(fs.existsSync(path.join(root, asset)), asset);
 });
 

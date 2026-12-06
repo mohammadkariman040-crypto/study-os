@@ -19,7 +19,7 @@ test('v126 mobile layer remains preloaded and offline after the v127 global laye
   const preloads = [...html.matchAll(/<link\b[^>]*rel=["']preload["'][^>]*>/gi)].map(m => (m[0].match(/\bhref=["']([^"']+)["']/i) || [])[1] || '');
   assert.ok(styles.includes(ref), 'mobile overrides must follow the legacy cascade');
   assert.ok(styles.includes('./study-os-refresh-v127.base-v155.css?v=155'), 'v127 global layer must remain in the cascade');
-  assert.equal(styles.at(-1), './study-os-responsive-v175.css?v=180', 'v175 responsive/accessibility layer must be the final cascade');
+  assert.equal(styles.at(-1), './study-os-native-shell-v182.css?v=182', 'v182 native app shell must be the final cascade');
   assert.ok(styles.includes('./study-os-navigation-v169.css?v=169'), 'v169 navigation remains in the cascade before v175');
   assert.ok(preloads.includes('./study-os-refresh-v127.base-v155.css?v=155'));
   assert.ok(preloads.includes(ref), 'mobile stylesheet should be preloaded');

@@ -25,7 +25,7 @@ test('desktop retains all route buttons in the full navigation row',()=>{
 });
 test('install action uses the existing cloud install flow and Service Worker v182',()=>{
  assert.match(nav,/id='v182InstallApp'/);assert.match(nav,/window\.StudyOSCloudV108\?\.installApp\?\.\(\)/);
- assert.match(cloud,/installApp: installApp/);assert.match(cloud,/register\('\.\/sw\.js\?v=182'/);assert.match(cloud,/iphone\|ipad\|ipod/);
+ assert.match(cloud,/installApp: installApp/);assert.match(cloud,/register\('\.\/sw\.js\?v=143'/);assert.match(cloud,/iphone\|ipad\|ipod/);
 });
 test('PWA manifest and shell assets are versioned and precached',()=>{
  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');

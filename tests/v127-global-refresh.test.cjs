@@ -20,7 +20,7 @@ test('v127 global layer is the final responsive stylesheet and cached offline',(
   assert.match(sw,/study-os-shell-v143/);
   assert.match(cloud,/sw\.js\?v=143/);
   const links=[...html.matchAll(/<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(x=>x[0]);
-  assert.match(links.at(-1),/study-os-responsive-v175\.css\?v=180/);
+  assert.match(links.at(-1),/study-os-native-shell-v182\.css\?v=182/);
   assert.ok(links.some(link=>/study-os-navigation-v169\.css\?v=169/.test(link)),'v169 navigation remains loaded before v175 responsive layer');
   assert.ok(mobile130.includes('display:none!important'));
   assert.ok(html.includes('study-os-navigation-v141.css?v=141'));

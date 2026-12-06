@@ -93,7 +93,6 @@ const SHELL = [
   './study-os-responsive-v175.css?v=180',
   './study-os-native-shell-v182.css?v=182',
   './study-os-navigation-v182.js?v=182',
-  './study-os-navigation-v182.js?v=182',
   './study-os-app-shell-v161.js?v=181',
   './dashboard-v106.js?v=178',
   './home-dashboard-v170.js?v=170',
