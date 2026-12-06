@@ -27,12 +27,12 @@ test('desktop retains all route buttons in the full navigation row',()=>{
 });
 test('install action uses the existing cloud install flow and Service Worker v182',()=>{
  assert.match(nav,/id='v182InstallApp'/);assert.match(nav,/window\.StudyOSCloudV108\?\.installApp\?\.\(\)/);
- assert.match(cloud,/installApp: installApp/);assert.match(cloud,/register\('\.\/sw\.js\?v=143'/);assert.match(cloud,/iphone\|ipad\|ipod/);
+ assert.match(cloud,/installApp: installApp/);assert.match(cloud,/register\('\.\/sw\.js\?v=183'/);assert.match(cloud,/iphone\|ipad\|ipod/);
 });
 test('PWA manifest and shell assets are versioned and precached',()=>{
  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');
- assert.match(html,/study-os-native-shell-v182\.css\?v=182/);assert.match(html,/study-os-navigation-v182\.js\?v=182/);
- assert.match(sw,/study-os-shell-v182/);assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=182'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
+ assert.match(html,/study-os-native-shell-v183\.css\?v=183/);assert.match(html,/study-os-navigation-v183\.js\?v=183/);
+ assert.match(sw,/study-os-shell-v183/);assert.ok(sw.includes("'./study-os-native-shell-v183.css?v=183'"));assert.ok(sw.includes("'./study-os-navigation-v183.js?v=183'"));
  assert.match(shell,/const VERSION = "181\.0\.0"/);
 });
 
