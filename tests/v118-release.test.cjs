@@ -60,7 +60,7 @@ test('v120 script and manifest cache versions are aligned', () => {
   assert.ok(html.includes('dashboard-v106.base-v161.css?v=161'));
   assert.ok(sw.includes('dashboard-v106.base-v161.css?v=161'));
   assert.ok(html.includes('tasks-module-v159.css') === false, 'Tasks CSS must not be loaded in the initial HTML');
-  assert.ok(sw.includes("'./tasks-module-v159.css?v=159'"));
+  assert.ok(sw.includes("'./tasks-module-v159.css?v=181'"));
   const shellVersion = Number((sw.match(/const CACHE = 'study-os-shell-v(\d+)'/) || [])[1] || 0);
   const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
   assert.ok(shellVersion >= 124);

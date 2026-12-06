@@ -59,7 +59,7 @@ function normalizeData(raw){
   d.tasks[date]=Array.isArray(list)?list.filter(x=>x&&typeof x==='object'&&!Array.isArray(x)).map((x,i)=>{
    const next={...x};let id=next.id==null||next.id===''?`task-${date}-${i}`:String(next.id);
    if(taskIds.has(id))id=stableRepairId('task',date,i,x,taskIds);
-   next.id=id;taskIds.add(id);next.title=String(x.title||'کار روزانه');next.done=!!x.done;return next;
+   next.id=id;taskIds.add(id);next.title=String(x.title||'کار روزانه');next.done=!!x.done;next.actualSeconds=Math.max(0,Number(x.actualSeconds)||0);next.studySessionCount=Math.max(0,Number(x.studySessionCount)||0);next.lastStudiedAt=x.lastStudiedAt||null;return next;
   }):[];
  }
  const planIds=new Set();
@@ -179,7 +179,7 @@ function startStopwatch(config={}){
  let t=data.settings.stopwatch;
  if(t&&t.running){if(config.planId&&t.planId!==config.planId){alert('اول جلسهٔ فعلی را ذخیره یا متوقف کن.');return}setTab('stopwatch');return}
  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioContext=audioContext||new AC();if(audioContext.state==='suspended')audioContext.resume()}}catch(e){}
- if(!t){t={id:makeId(),subject:config.subject||$('swSubject')?.value||getSubjects()[0],targetSeconds:config.targetSeconds??Number(data.settings.selectedGoal??3600),accumulatedSeconds:0,startedAt:Date.now(),firstStartedAt:new Date().toISOString(),running:true,alarmPlayed:false,autoPausedForGoal:false,planId:config.planId||null,planTitle:config.planTitle||'',planWasDone:!!(config.planId&&planFind(config.planId)?.item.done),kind:config.kind||data.settings.sessionKind||'study'};data.settings.stopwatch=t;}
+ if(!t){t={id:makeId(),subject:config.subject||$('swSubject')?.value||getSubjects()[0],targetSeconds:config.targetSeconds??Number(data.settings.selectedGoal??3600),accumulatedSeconds:0,startedAt:Date.now(),firstStartedAt:new Date().toISOString(),running:true,alarmPlayed:false,autoPausedForGoal:false,planId:config.planId||null,planTitle:config.planTitle||'',taskId:config.taskId||null,taskDate:config.taskId?String(config.taskDate||selectedDate):null,planWasDone:!!(config.planId&&planFind(config.planId)?.item.done),kind:config.kind||data.settings.sessionKind||'study'};data.settings.stopwatch=t;}
  else{
   if(config.planId&&t.planId!==config.planId){alert('یک جلسهٔ دیگر هنوز ذخیره نشده است. اول همان جلسه را تمام کن.');return;}
   t.autoPausedForGoal=false;t.goalPromptUntil=null;t.startedAt=Date.now();t.running=true;
@@ -619,7 +619,8 @@ function finishStopwatch(){
   const secs=elapsed(t);if(secs<5&&!confirm('این جلسه خیلی کوتاه است. ذخیره شود؟'))return;
   const end=new Date();const rawStart=t.firstStartedAt?new Date(t.firstStartedAt):new Date(end.getTime()-secs*1000);
   const start=Number.isNaN(rawStart.getTime())?new Date(end.getTime()-secs*1000):rawStart;
-  const session={id:makeId(),date:dateKey(start),subject:t.subject||'عمومی',kind:t.kind||'study',duration:secs,createdAt:end.toISOString(),startAt:start.toISOString(),endAt:end.toISOString(),startTime:start.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),endTime:end.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),planId:t.planId||null,planTitle:t.planTitle||'',note:''};
+  const session={id:makeId(),date:dateKey(start),subject:t.subject||'عمومی',kind:t.kind||'study',duration:secs,createdAt:end.toISOString(),startAt:start.toISOString(),endAt:end.toISOString(),startTime:start.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),endTime:end.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),planId:t.planId||null,planTitle:t.planTitle||'',taskId:t.taskId||null,taskDate:t.taskId?String(t.taskDate||dateKey(start)):null,note:''};
+  if(t.taskId)applyTaskStudySessionV181(t.taskId,t.taskDate||dateKey(start),secs,end.toISOString(),data.tasks);
   data.sessions.push(session);
   if(t.planId){const p=planFind(t.planId);if(p){p.item.actualSeconds=(Number(p.item.actualSeconds)||0)+secs;if(p.item.doneBeforeSession===undefined)p.item.doneBeforeSession=!!t.planWasDone;p.item.done=true;p.item.doneBySession=true;p.item.completedAt=end.toISOString();}}
   data.settings.stopwatch=null;clearClock();selectedDate=session.date;data.settings.selectedDate=session.date;save();render();
@@ -867,6 +868,8 @@ startStopwatch=function(config={}){
   const match=plansFor(selectedDate).find(p=>linkTextKeyV58(p.title)===linkTextKeyV58(next.planTitle)&&linkTextKeyV58(p.subject)===linkTextKeyV58(next.subject));
   if(match)next.planId=match.id;
  }
+ const current=data.settings.stopwatch;
+ if(current&&(next.taskId||next.planId)&&(String(current.taskId||'')!==String(next.taskId||'')||String(current.planId||'')!==String(next.planId||''))){alert('یک جلسهٔ دیگر باز است؛ ابتدا همان جلسه را ذخیره یا لغو کن.');return;}
  const linked=next.planId?planFind(next.planId)?.item:null;
  if(linked&&next.targetSeconds==null)next.targetSeconds=Number(linked.minutes||60)*60;
  startStopwatchBeforeV58(next);
@@ -1267,6 +1270,7 @@ function validStudyDateV156(value){
  const parsed=new Date(date+'T12:00:00Z');
  return Number.isFinite(parsed.getTime())&&parsed.toISOString().slice(0,10)===date;
 }
+function applyTaskStudySessionV181(taskId,taskDate,duration,at,buckets){const id=String(taskId||'');const seconds=Math.max(0,Math.floor(Number(duration)||0));if(!id||!seconds||!buckets||typeof buckets!=='object')return null;const preferred=String(taskDate||'');let foundDate=preferred;let list=Array.isArray(buckets[preferred])?buckets[preferred]:[];let task=list.find(item=>item&&String(item.id)===id);if(!task){foundDate='';for(const [date,rows] of Object.entries(buckets)){if(!Array.isArray(rows))continue;const match=rows.find(item=>item&&String(item.id)===id);if(match){task=match;foundDate=date;break;}}}if(!task)return null;const stamp=String(at||new Date().toISOString());task.actualSeconds=Math.max(0,Number(task.actualSeconds)||0)+seconds;task.studySessionCount=Math.max(0,Number(task.studySessionCount)||0)+1;task.lastStudiedAt=stamp;if(!task.done){task.done=true;task.completedAt=stamp;}return {id, date:foundDate, actualSeconds:task.actualSeconds, studySessionCount:task.studySessionCount, done:!!task.done};}
 function findTaskV156(id,date){
  const key=String(id||'');if(!key)return null;
  const entries=date?[[String(date),data.tasks[String(date)]||[]]]:Object.entries(data.tasks||{});
