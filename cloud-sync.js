@@ -1158,7 +1158,10 @@
       state.installPrompt.prompt();
       state.installPrompt.userChoice.then(function () { state.installPrompt = null; var b = byId('sosInstallApp'); if (b) b.hidden = true; });
     } else {
-      note('در Chrome روی منوی سه‌نقطه بزن و گزینهٔ «افزودن به صفحهٔ اصلی» یا «Install app» را انتخاب کن. اگر این گزینه نبود، برنامه از همان مرورگر قابل استفاده است.');
+      var ua = navigator.userAgent || '';
+      if (/iphone|ipad|ipod/i.test(ua)) note('برای نصب روی iPhone یا iPad، دکمهٔ Share را در Safari بزن و گزینهٔ Add to Home Screen را انتخاب کن.');
+      else if (/android/i.test(ua)) note('در Chrome اندروید، منوی سه‌نقطه را باز کن و گزینهٔ Install app یا Add to Home screen را انتخاب کن.');
+      else note('برای نصب، در Chrome یا Edge از منوی مرورگر گزینهٔ Install Study OS یا Apps را انتخاب کن.');
     }
   }
   function buildUI() {
@@ -1335,7 +1338,7 @@
   }
   function registerWorker() {
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=143', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
+      window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js?v=182', { scope: './' }).catch(function (err) { console.warn('Study OS offline setup:', err); }); });
     }
   }
   function captureAuthCallback() {
@@ -1412,6 +1415,7 @@
         return false;
       }
     },
+    installApp: installApp,
     openAdminConsole: function () {
       // v142: Admin shares the same visible Cloud workspace, never the hidden legacy mini-panel.
       var api = window.StudyOSCloudV108;
