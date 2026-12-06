@@ -6,7 +6,7 @@ test('v182 preserves all unique navigation routes',()=>{
  const window={},document={readyState:'loading',addEventListener(){}};
  vm.runInNewContext(nav,{window,document,Object,Array,String,Map,Set});
  const api=window.StudyOSNavigationV169;
- assert.equal(api.version,'182.0.0');assert.equal(api.routes.length,14);assert.equal(new Set(api.routes.map(x=>x.id)).size,13);
+ assert.equal(api.version,'182.0.0');assert.equal(api.routes.length,14);assert.equal(new Set(api.routes.map(x=>x.id)).size,14);
  for(const id of ['home','test-center','library','timer','music','planning','calendar','tasks','review','study-assistant','reports','cloud-space','management','settings'])assert.ok(api.routes.some(x=>x.id===id));
 });
 test('mobile has four primary destinations and an accessible More panel',()=>{
