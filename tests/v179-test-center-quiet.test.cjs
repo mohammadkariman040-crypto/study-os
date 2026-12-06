@@ -30,6 +30,7 @@ test('daily marks retain their 44px touch target but no longer draw the green ri
   assert.match(mark, /border:\s*0 !important/);
   assert.match(mark, /background:\s*transparent !important/);
   assert.match(mark, /opacity:\s*\.42 !important/);
+  const active = css.slice(css.indexOf('.daily-test-mark.active,'), css.indexOf('.daily-test-mark:focus-visible'));
   assert.match(css, /#answerWorkspace\.tc-v171-workspace #questions \.daily-test-mark:focus-visible[\s\S]*?outline:\s*2px solid/);
   assert.match(active, /border:\s*0 !important/);
   assert.match(active, /background:\s*transparent !important/);

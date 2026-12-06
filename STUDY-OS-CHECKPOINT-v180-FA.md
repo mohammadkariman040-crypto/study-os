@@ -1,7 +1,7 @@
 # نقطهٔ ادامهٔ پروژه — Study OS v180
 
 - نسخهٔ مبنا: ZIP نسخهٔ v178 که در گفت‌وگو بارگذاری شد.
-- نسخهٔ فعلی: `Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow`.
+- نسخهٔ فعلی: `Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)`.
 - v179 نیز داخل این خروجی حفظ شده است.
 - ۵۳۴ آزمون موفق، صفر خطا و ۳ مورد ردشدهٔ تاریخی.
 - ۶۰ فایل JS اصلی، ۷۰ فایل JS/CJS آزمون و ۷۰ فایل CSS از نظر Syntax/Parse سالم‌اند.
