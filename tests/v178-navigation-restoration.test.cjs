@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const version = 'Study OS v182 — Native-style Mobile Shell & PWA Install (QA build)';
+const version = 'Study OS v183 — Parallel Route Stylesheets (QA build)';
 const dashboard = read('dashboard-v106.js');
 const html = read('index.html');
 const sw = read('sw.js');

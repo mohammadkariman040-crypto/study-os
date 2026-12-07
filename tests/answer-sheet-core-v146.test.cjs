@@ -221,7 +221,7 @@ test('daily tick controls expose their real state and remain visible on touch sc
 });
 
 test('the Test Center offline shell uses a matching versioned asset set', () => {
-  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v182'/);
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v183'/);
   assert.match(sw, /answer-sheet-core-v146\.js\?v=167/);
   assert.match(sw, /study-os-test-center-v146\.css\?v=167/);
   assert.match(html, /cloud-sync\.js\?v=142/);

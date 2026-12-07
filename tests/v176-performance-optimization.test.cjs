@@ -17,10 +17,10 @@ const shellBlock = sw.match(/const SHELL = \[([\s\S]*?)\n\];/);
 const cached = shellBlock ? [...shellBlock[1].matchAll(/["']([^"']+)["']/g)].map(m => m[1]) : [];
 
 test('v176 performance version marker is current while previous app-shell API aliases remain compatible', () => {
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v180 — Test Center Map, Foreground Routing & Persian Text Flow (QA build)');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v183 — Parallel Route Stylesheets (QA build)');
   assert.match(shell, /window\.StudyOSAppShellV175 = window\.StudyOSAppShellV148/);
   assert.match(sw, /v176: Defer ordered startup scripts and prune retired route assets/);
-  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v167'/, 'the established shared cache namespace remains stable');
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v183'/, 'the established shared cache namespace remains stable');
 });
 
 test('all classic startup scripts are deferred and retain document execution order', () => {
@@ -39,9 +39,10 @@ test('all classic startup scripts are deferred and retain document execution ord
     'study-os-ui-late-v122.js?v=122',
     'study-os-v93.js?v=161',
     'spatial-ui-v2.js?v=147',
-    'study-os-app-shell-v161.js?v=181',
+    'study-os-app-shell-v161.js?v=183',
     'dashboard-v106.js?v=178',
-    'study-os-navigation-v169.js?v=169',
+    'study-os-navigation-v138.js?v=138',
+    'study-os-navigation-v182.js?v=182',
     'study-os-v115-repair.js?v=115',
     'study-os-liquid-glass-v145.js?v=145'
   ].map(x => './' + x);

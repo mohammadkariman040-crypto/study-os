@@ -1,4 +1,4 @@
-/* Study OS v175 — shared application shell, route registry and on-demand module asset loader.
+/* Study OS v183 — shared application shell, route registry and parallel route stylesheet loader.
  * This layer deliberately does not own or migrate study data. Existing modules keep
  * their storage, cloud and authentication contracts until a later isolated migration.
  */
@@ -6,7 +6,7 @@
   "use strict";
   if (window.StudyOSAppShellV148) return;
 
-  const VERSION = "181.0.0";
+  const VERSION = "183.0.0";
   const MODULES = [
     { id: "home", path: "/", legacyId: "home", fa: "خانه", en: "Home", group: "core" },
     { id: "test-center", path: "/test-center", legacyId: "test", fa: "مرکز آزمون", en: "Test Center", group: "study", critical: true, assets: { styles: ["./study-os-test-center-v146.css?v=167", "./study-os-test-center-v171.css?v=171", "./study-os-test-center-quiet-v179.css?v=179", "./study-os-test-center-map-v180.css?v=180"], scripts: ["./answer-sheet-core-v146.js?v=167", "./test-center-ux-v171.js?v=180", "./test-center-quiet-v179.js?v=179"] } },
@@ -146,8 +146,10 @@
     if (moduleLoads.has(module.id)) return moduleLoads.get(module.id);
 
     const promise = (async () => {
-      // Load styles before module code, then execute scripts in manifest order.
-      for (const href of assets.styles) await appendStylesheet(href, module.id);
+      // Append every stylesheet synchronously in manifest order. The browser can fetch them
+      // concurrently, while DOM order preserves the intended CSS cascade.
+      // Wait for all styles before executing module scripts in manifest order.
+      await Promise.all(assets.styles.map(href => appendStylesheet(href, module.id)));
       for (const src of assets.scripts) await appendScript(src, module.id);
       loadedModules.add(module.id);
       emit("moduleloaded", { module, assets });
