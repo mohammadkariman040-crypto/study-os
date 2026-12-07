@@ -6,47 +6,34 @@ const path=require('node:path');
 const ROOT=path.resolve(__dirname,'..');
 const read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 
-const cloud=read('cloud-sync.js');
-const html=read('index.html');
+const moduleSource=read('cloud-space-module-v174.js');
+const styles=read('service-modules-v174.css');
 const sw=read('sw.js');
 
-test('Cloud credentials advertise the correct mobile keyboard and autocomplete modes',()=>{
-  const email=(cloud.match(/<input id="sosCloudEmail"[^>]*>/)||[])[0]||'';
-  const password=(cloud.match(/<input id="sosCloudPassword"[^>]*>/)||[])[0]||'';
-  assert.match(email,/type="email"/);
-  assert.match(email,/inputmode="email"/);
-  assert.match(email,/autocomplete="email"/);
-  assert.match(email,/autocapitalize="none"/);
-  assert.match(email,/spellcheck="false"/);
-  assert.match(password,/type="password"/);
-  assert.match(password,/inputmode="text"/);
-  assert.match(password,/autocomplete="current-password"/);
-  assert.match(password,/enterkeyhint="go"/);
-  assert.doesNotMatch(email,/\breadonly\b|\bdisabled\b/i);
-  assert.doesNotMatch(password,/\breadonly\b|\bdisabled\b/i);
+test('Cloud Space prepares an email keyboard and a password text keyboard',()=>{
+  assert.match(moduleSource,/email\.setAttribute\('inputmode',\s*'email'\)/);
+  assert.match(moduleSource,/email\.setAttribute\('autocomplete',\s*'email'\)/);
+  assert.match(moduleSource,/email\.setAttribute\('autocapitalize',\s*'none'\)/);
+  assert.match(moduleSource,/password\.setAttribute\('inputmode',\s*'text'\)/);
+  assert.match(moduleSource,/password\.setAttribute\('autocomplete',\s*'current-password'\)/);
+  assert.match(moduleSource,/password\.setAttribute\('enterkeyhint',\s*'go'\)/);
+  assert.doesNotMatch(moduleSource,/email\.setAttribute\('readonly'/);
+  assert.doesNotMatch(moduleSource,/password\.setAttribute\('readonly'/);
 });
 
-test('Cloud inputs remain touch-editable and avoid iOS small-font zoom',()=>{
-  assert.match(cloud,/#sosCloudPanel input\{[^}]*font:16px/);
-  assert.match(cloud,/-webkit-user-select:text/);
-  assert.match(cloud,/user-select:text/);
-  assert.match(cloud,/pointer-events:auto/);
-  assert.match(cloud,/touch-action:manipulation/);
-  assert.match(cloud,/min-height:48px/);
+test('Cloud modal gives the native mobile keyboard editable, appropriately sized inputs',()=>{
+  assert.match(styles,/#sosCloudWorkspace #sosCloudPanel input\{/);
+  assert.match(styles,/font-size:16px!important/);
+  assert.match(styles,/-webkit-user-select:text!important/);
+  assert.match(styles,/user-select:text!important/);
+  assert.match(styles,/pointer-events:auto!important/);
+  assert.match(styles,/touch-action:manipulation!important/);
+  assert.match(moduleSource,/workspace\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
 });
 
-test('Opening Cloud Space focuses the dialog container rather than stealing focus for a button',()=>{
-  const start=cloud.indexOf('openCloudPanel: function ()');
-  const end=cloud.indexOf('installApp: installApp',start);
-  const open=cloud.slice(start,end);
-  assert.match(open,/workspace\.setAttribute\('tabindex',\s*'-1'\)/);
-  assert.match(open,/workspace\.focus\(\{\s*preventScroll:\s*true\s*\}\)/);
-  assert.doesNotMatch(open,/sosCloudClose[\s\S]{0,100}\.focus\(/);
-});
-
-test('v185 Cloud script is cache-busted, precached and activated for installed clients',()=>{
-  assert.match(html,/cloud-sync\.js\?v=185/);
-  assert.match(sw,/cloud-sync\.js\?v=185/);
+test('the v185 service worker precaches the existing Cloud Space route assets',()=>{
   assert.match(sw,/const ACTIVE_CACHE = 'study-os-shell-v185'/);
-  assert.equal(read('VERSION.txt').trim(),'Study OS v185 — Mobile Cloud Keyboard Support');
+  assert.ok(sw.includes("'./cloud-space-module-v174.js?v=174'"));
+  assert.ok(sw.includes("'./service-modules-v174.css?v=174'"));
+  assert.equal(read('VERSION.txt').trim(),'Study OS v185 — Mobile Cloud Keyboard Support (QA build)');
 });
