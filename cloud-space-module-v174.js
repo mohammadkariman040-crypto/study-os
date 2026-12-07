@@ -19,7 +19,51 @@
         </div>
       </section>`;
     $('s174OpenCloud').onclick = () => {
+      const email = $('sosCloudEmail');
+      const password = $('sosCloudPassword');
+      const url = $('sosCloudUrl');
+      const key = $('sosCloudKey');
+      // Add explicit mobile keyboard hints after the existing Cloud service has mounted its form.
+      if (url) {
+        url.setAttribute('type', 'url');
+        url.setAttribute('inputmode', 'url');
+        url.setAttribute('enterkeyhint', 'next');
+        url.setAttribute('autocapitalize', 'none');
+        url.setAttribute('autocorrect', 'off');
+        url.setAttribute('spellcheck', 'false');
+      }
+      if (key) {
+        key.setAttribute('inputmode', 'text');
+        key.setAttribute('enterkeyhint', 'next');
+        key.setAttribute('autocapitalize', 'none');
+        key.setAttribute('autocorrect', 'off');
+        key.setAttribute('spellcheck', 'false');
+      }
+      if (email) {
+        email.setAttribute('inputmode', 'email');
+        email.setAttribute('enterkeyhint', 'next');
+        email.setAttribute('autocomplete', 'email');
+        email.setAttribute('autocapitalize', 'none');
+        email.setAttribute('autocorrect', 'off');
+        email.setAttribute('spellcheck', 'false');
+      }
+      if (password) {
+        password.setAttribute('inputmode', 'text');
+        password.setAttribute('enterkeyhint', 'go');
+        password.setAttribute('autocomplete', 'current-password');
+        password.setAttribute('autocapitalize', 'none');
+        password.setAttribute('autocorrect', 'off');
+        password.setAttribute('spellcheck', 'false');
+      }
       const result = window.StudyOSCloudV108?.openCloudPanel?.() === true;
+      if (result) {
+        // Keep initial focus outside the fields; a real tap on either input opens the native keyboard.
+        const workspace = $('sosCloudWorkspace');
+        if (workspace) {
+          workspace.setAttribute('tabindex', '-1');
+          workspace.focus({ preventScroll: true });
+        }
+      }
       const status = $('s174CloudStatus');
       status.textContent = result ? tr('پنل فضای ابری باز شد.', 'Cloud Space panel opened.') : tr('پنل فضای ابری در دسترس نیست؛ صفحه را تازه‌سازی و دوباره امتحان کن.', 'Cloud Space is unavailable. Refresh and try again.');
       status.classList.toggle('error', !result);
