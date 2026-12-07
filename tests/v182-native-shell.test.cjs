@@ -32,8 +32,8 @@ test('install action uses the existing cloud install flow and Service Worker v18
 test('PWA manifest and shell assets are versioned and precached',()=>{
  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');
  assert.match(html,/study-os-native-shell-v182\.css\?v=182/);assert.match(html,/study-os-navigation-v182\.js\?v=182/);
- assert.match(sw,/study-os-shell-v182/);assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=182'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
- assert.match(shell,/const VERSION = "181\.0\.0"/);
+ assert.match(sw,/study-os-shell-v183/);assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=182'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
+ assert.match(shell,/const VERSION = "183\.0\.0"/);
 });
 
 test('Music remains a first-class route and is reachable from the mobile More panel',()=>{
