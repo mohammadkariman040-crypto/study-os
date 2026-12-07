@@ -20,6 +20,6 @@ test('font catalogue is requested dynamically for the selected family, not all 1
 test('optimized spatial UI script and service-worker generation are versioned consistently', () => {
   assert.match(html, /spatial-ui-v2\.js\?v=147/);
   assert.match(sw, /spatial-ui-v2\.js\?v=147/);
-  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v183'/);
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v184'/);
   assert.match(sw, /const CACHE = 'study-os-shell-v143'/);
 });

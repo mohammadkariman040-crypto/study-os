@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const ROOT=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
-const nav=read('study-os-navigation-v182.js'),css=read('study-os-native-shell-v182.css'),html=read('index.html'),sw=read('sw.js'),cloud=read('cloud-sync.js'),workflow=read('.github/workflows/critical-tests.yml');
+const nav=read('study-os-navigation-v182.js'),css=read('study-os-native-shell-v184.css'),html=read('index.html'),sw=read('sw.js'),cloud=read('cloud-sync.js'),workflow=read('.github/workflows/critical-tests.yml');
 
 test('mobile navigation is moved out of the glass topbar containing block',()=>{
   assert.match(nav,/let topbarElement = null/);
@@ -29,7 +29,7 @@ test('all fourteen routes remain available and Music is not removed',()=>{
 });
 
 test('More panel remains anchored to the viewport navigation and respects safe areas',()=>{
-  assert.match(css,/#studyOSMainNavigationV169 \.v182-more-panel\{position:absolute!important/);
+  assert.match(css,/#studyOSMainNavigationV169 \.v182-more-panel:not\(\[hidden\]\)\{position:absolute!important/);
   assert.match(css,/bottom:calc\(100% \+ 9px\)!important/);
   assert.match(css,/env\(safe-area-inset-bottom,0px\)/);
   assert.match(css,/max-height:min\(62dvh,480px\)/);
@@ -38,11 +38,11 @@ test('More panel remains anchored to the viewport navigation and respects safe a
 });
 
 test('new shell assets and Service Worker version are coordinated for installed users',()=>{
-  assert.match(html,/study-os-native-shell-v182\.css\?v=182/);
+  assert.match(html,/study-os-native-shell-v184\.css\?v=184/);
   assert.match(html,/study-os-navigation-v182\.js\?v=182/);
   assert.match(html,/cloud-sync\.js\?v=142/);
-  assert.match(sw,/study-os-shell-v183/);
-  assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=182'"));
+  assert.match(sw,/study-os-shell-v184/);
+  assert.ok(sw.includes("'./study-os-native-shell-v184.css?v=184'"));
   assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
   assert.ok(sw.includes("'./cloud-sync.js?v=142'"));
   assert.match(cloud,/register\('\.\/sw\.js\?v=143'/);

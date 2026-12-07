@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const ROOT=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
-const html=read('index.html'),nav=read('study-os-navigation-v182.js'),css=read('study-os-native-shell-v182.css'),sw=read('sw.js'),cloud=read('cloud-sync.js'),manifest=JSON.parse(read('manifest.webmanifest')),shell=read('study-os-app-shell-v161.js');
+const html=read('index.html'),nav=read('study-os-navigation-v182.js'),css=read('study-os-native-shell-v184.css'),sw=read('sw.js'),cloud=read('cloud-sync.js'),manifest=JSON.parse(read('manifest.webmanifest')),shell=read('study-os-app-shell-v161.js');
 test('v182 preserves all unique navigation routes',()=>{
  const window={},document={readyState:'loading',addEventListener(){}};
  vm.runInNewContext(nav,{window,document,Object,Array,String,Map,Set});
@@ -31,8 +31,8 @@ test('install action uses the existing cloud install flow and Service Worker v18
 });
 test('PWA manifest and shell assets are versioned and precached',()=>{
  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');
- assert.match(html,/study-os-native-shell-v182\.css\?v=182/);assert.match(html,/study-os-navigation-v182\.js\?v=182/);
- assert.match(sw,/study-os-shell-v183/);assert.ok(sw.includes("'./study-os-native-shell-v182.css?v=182'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
+ assert.match(html,/study-os-native-shell-v184\.css\?v=184/);assert.match(html,/study-os-navigation-v182\.js\?v=182/);
+ assert.match(sw,/study-os-shell-v184/);assert.ok(sw.includes("'./study-os-native-shell-v184.css?v=184'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
  assert.match(shell,/const VERSION = "183\.0\.0"/);
 });
 
