@@ -211,6 +211,28 @@ test('app-shell loads each module stylesheet before its scripts and serializes s
   assert.equal(harness.api.isModuleLoaded('test-center'), true);
 });
 
+test('app-shell starts all route stylesheet requests together while preserving manifest order and waiting before scripts', async () => {
+  const module = modules.find(item => item.id === 'test-center');
+  const delayedStyle = module.assets.styles[0];
+  const harness = createShellHarness({ delay: [delayedStyle] });
+  const loading = harness.api.loadModule('test-center');
+
+  assert.deepEqual(harness.records.map(record => record.kind), Array(module.assets.styles.length).fill('style'));
+  assert.deepEqual(harness.records.map(record => record.url), module.assets.styles);
+  assert.equal(harness.records.some(record => record.kind === 'script'), false);
+  assert.ok(harness.deferred.has(delayedStyle), 'the first stylesheet remains deliberately pending');
+
+  harness.release(delayedStyle);
+  const loaded = await loading;
+  assert.equal(loaded.id, 'test-center');
+  assert.deepEqual(
+    harness.records.map(record => record.kind),
+    [...Array(module.assets.styles.length).fill('style'), ...Array(module.assets.scripts.length).fill('script')]
+  );
+  assert.deepEqual(harness.records.map(record => record.url), [...module.assets.styles, ...module.assets.scripts]);
+  assert.equal(harness.api.isModuleLoaded('test-center'), true);
+});
+
 test('shared route stylesheets are loaded once across multiple modules', async () => {
   const harness = createShellHarness();
   await harness.api.loadModule('library');
