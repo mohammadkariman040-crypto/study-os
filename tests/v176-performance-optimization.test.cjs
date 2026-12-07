@@ -41,7 +41,8 @@ test('all classic startup scripts are deferred and retain document execution ord
     'spatial-ui-v2.js?v=147',
     'study-os-app-shell-v161.js?v=183',
     'dashboard-v106.js?v=178',
-    'study-os-navigation-v169.js?v=169',
+    'study-os-navigation-v138.js?v=138',
+    'study-os-navigation-v182.js?v=182',
     'study-os-v115-repair.js?v=115',
     'study-os-liquid-glass-v145.js?v=145'
   ].map(x => './' + x);
