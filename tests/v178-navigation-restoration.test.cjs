@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const version = 'Study OS v184 — Collapsed Mobile More Panel (QA build)';
+const version = 'Study OS v185 — Mobile Cloud Keyboard Support (QA build)';
 const dashboard = read('dashboard-v106.js');
 const html = read('index.html');
 const sw = read('sw.js');
