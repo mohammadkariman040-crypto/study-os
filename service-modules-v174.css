@@ -39,3 +39,19 @@
 @media(max-width:600px){#studyOS .s174-player-frame{min-height:160px}#studyOS .s174-player-frame iframe{min-height:190px}}
 
 #s174PlayerPersistentHost{position:fixed;left:-10000px;top:-10000px;width:1px;height:1px;overflow:hidden;opacity:.001;pointer-events:none;z-index:-1}
+
+/* v185: Cloud Space credential fields remain tappable and keyboard-friendly on phones. */
+#sosCloudWorkspace #sosCloudPanel input{
+  box-sizing:border-box!important;
+  min-height:48px!important;
+  max-width:100%!important;
+  font-size:16px!important;
+  line-height:1.35!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  -webkit-user-select:text!important;
+  user-select:text!important;
+  -webkit-tap-highlight-color:transparent;
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+}
