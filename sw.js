@@ -1,10 +1,11 @@
+// v185: restore reliable mobile keyboard access for Cloud Space credentials.
 // v184: keep the mobile More panel collapsed until the user opens it.
 // v181: connect task IDs to timer sessions and show accumulated task study time.
 // v180: question-map status colours, foreground Test Center routing and Persian word wrapping.
 // v179: quiet Test Center controls; consolidate question notes into one toolbar action.
 // v178: dashboard navigation keeps its selected route when reopening the workspace.
 const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
-const ACTIVE_CACHE = 'study-os-shell-v184';
+const ACTIVE_CACHE = 'study-os-shell-v185';
 // v176: Defer ordered startup scripts and prune retired route assets from the shared offline cache.
 // v175: Responsive, RTL/LTR and accessibility layer; retire duplicate legacy rail while preserving module contracts.
 // v174: Route-lazy Assistant, Music, Cloud Space and Management workspaces; preserve service-owned data and permissions.
