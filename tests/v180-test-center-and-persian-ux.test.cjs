@@ -86,5 +86,5 @@ test('v180 route assets remain lazy where appropriate and all new files are prec
   assert.ok(sw.includes("'./study-os-responsive-v175.css?v=180'"));
   assert.match(shell, /window\.StudyOSAppShellV180 = window\.StudyOSAppShellV148/);
   assert.ok(fs.existsSync(path.join(ROOT, 'study-os-responsive-v175.css')));
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v186 — Figma-aligned responsive design, daily motivation and account reactivation UX');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v187 — Immersive study experience, visual learning and focus soundscapes');
 });

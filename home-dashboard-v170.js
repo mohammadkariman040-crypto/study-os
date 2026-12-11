@@ -156,7 +156,21 @@
       ["به جای چندکارگی، یک کار را با توجه کامل انجام بده.", "Give one task your full attention instead of multitasking."],
       ["یادگیری خوب هم به تلاش نیاز دارد و هم به مهربانی با خود.", "Good learning needs both effort and patience with yourself."],
       ["امروز را به فرصتی برای فهمیدن یک چیز تازه تبدیل کن.", "Make today an opportunity to understand one new thing."],
-      ["به کنجکاوی‌ات اعتماد کن و پاسخ را قدم‌به‌قدم پیدا کن.", "Trust your curiosity and work toward the answer step by step."]
+      ["به کنجکاوی‌ات اعتماد کن و پاسخ را قدم‌به‌قدم پیدا کن.", "Trust your curiosity and work toward the answer step by step."],
+      ["یک مفهوم را به زبان خودت توضیح بده؛ همین کار فهم را محکم‌تر می‌کند.", "Explain an idea in your own words; that makes understanding stronger."],
+      ["به جای پرکردن زمان، برای هر جلسه یک هدف روشن انتخاب کن.", "Choose one clear goal for each session instead of simply filling the time."],
+      ["پرسش خوب، راهی برای دیدن دقیق‌تر جزئیات است.", "A good question is a way to see the details more clearly."],
+      ["وقتی پیشرفت را ثبت می‌کنی، مسیرت قابل‌دیدن‌تر می‌شود.", "When you record progress, your path becomes easier to see."],
+      ["یک مبحث پیچیده را آرام‌آرام به بخش‌های قابل‌فهم تبدیل کن.", "Turn a complex topic into smaller pieces you can understand."],
+      ["توجه کامل به یک کار، از چند کار نیمه‌تمام ارزشمندتر است.", "Giving one task your full attention is worth more than half-finishing several."],
+      ["هر بار که دلیل یک پاسخ را پیدا می‌کنی، دانشت عمیق‌تر می‌شود.", "Each time you discover why an answer is right, your understanding grows deeper."],
+      ["برای یادگیری ماندگار، فهم و مرور را کنار هم قرار بده.", "Pair understanding with review to make learning last."],
+      ["اگر برنامه سنگین شد، آن را دوباره واقع‌بینانه تنظیم کن.", "When a plan becomes too heavy, adjust it to something realistic."],
+      ["از اشتباه‌هایت سرنخ بگیر؛ آن‌ها نشان می‌دهند کجا باید دقیق‌تر شوی.", "Use mistakes as clues; they show where more attention is needed."],
+      ["شروع‌کردن با یک سؤال کوچک، ذهن را وارد مسیر یادگیری می‌کند.", "Starting with one small question helps your mind enter learning mode."],
+      ["پیشرفت واقعی گاهی در فهمیدن یک نکتهٔ ظریف پنهان است.", "Real progress is sometimes hidden in understanding one subtle detail."],
+      ["به خودت فرصت بده میان دانسته‌های تازه ارتباط بسازی.", "Give yourself time to connect new ideas with what you already know."],
+      ["یک پایان خوب برای مطالعه، مشخص‌کردن قدم بعدی است.", "A good way to finish a study session is to choose the next step."]
     ];
     const date = dateObject(today);
     const start = new Date(date.getFullYear(), 0, 1, 12, 0, 0);
@@ -274,7 +288,7 @@
         <article class="v170-surface-panel"><header class="v170-section-header"><div><span class="v170-eyebrow">UP NEXT</span><h2>${tr("رویدادهای پیش‌رو", "Coming up")}</h2><small>${tr("دو هفتهٔ آینده", "Next two weeks")}</small></div><button type="button" class="v170-link-button" data-v170-route="calendar">${tr("تقویم", "Calendar")} ←</button></header><div class="v170-event-list">${events}</div></article>
       </section>
       <section class="v170-quick-start"><div><span class="v170-eyebrow">QUICK START</span><h2>${tr("شروع سریع مطالعه", "Start studying quickly")}</h2><p>${tr("درس را انتخاب کن؛ زمان‌سنج آماده است.", "Choose a subject and the timer is ready.")}</p></div><div class="v170-subject-list">${subjects || `<button type="button" class="v170-subject-chip" data-v170-start-subject="${escapeHTML(tr("عمومی", "General"))}">${tr("عمومی", "General")}</button>`}</div></section>
-      <footer class="v170-quote"><span>✦</span><p>${escapeHTML(quoteFor(model.today))}</p><small>${tr("جملهٔ امروز", "DAILY NOTE")}</small></footer>
+      <footer class="v170-quote"><span aria-hidden="true">✦</span><p>${escapeHTML(quoteFor(model.today))}</p><small>${tr("جملهٔ امروز", "DAILY NOTE")}</small><button type="button" class="v170-quote-copy" data-v170-copy-quote title="${tr("کپی جملهٔ امروز", "Copy today's note")}" aria-label="${tr("کپی جملهٔ امروز", "Copy today's note")}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>${tr("کپی جمله", "Copy quote")}</span></button></footer>
       <div class="v170-live-announcement" aria-live="polite" data-v170-announcement></div>`;
     bind();
   }
@@ -304,6 +318,26 @@
     root.addEventListener("click", event => {
       const model = currentModel;
       if (!model) return;
+      const quoteCopyButton = event.target.closest("[data-v170-copy-quote]");
+      if (quoteCopyButton) {
+        const quote = $(".v170-quote p", root)?.textContent?.trim() || "";
+        const announcement = $("[data-v170-announcement]", root);
+        if (!quote || !announcement) return;
+        if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+          announcement.textContent = tr("دسترسی کپی در این مرورگر فعال نیست.", "Clipboard access is unavailable in this browser.");
+          return;
+        }
+        navigator.clipboard.writeText(quote).then(() => {
+          announcement.textContent = tr("جملهٔ امروز کپی شد.", "Today's note was copied.");
+          quoteCopyButton.classList.add("is-copied");
+          quoteCopyButton.setAttribute("aria-label", tr("جمله کپی شد", "Quote copied"));
+          const label = quoteCopyButton.querySelector("span");
+          if (label) label.textContent = tr("کپی شد", "Copied");
+        }).catch(() => {
+          announcement.textContent = tr("کپی انجام نشد؛ دوباره تلاش کن.", "Copy failed. Please try again.");
+        });
+        return;
+      }
       const routeButton = event.target.closest("[data-v170-route]");
       if (routeButton) { navigate(routeButton.dataset.v170Route); return; }
       const subjectButton = event.target.closest("[data-v170-start-subject]");

@@ -32,7 +32,7 @@ test('install action uses the existing cloud install flow and Service Worker v18
 test('PWA manifest and shell assets are versioned and precached',()=>{
  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,'./');
  assert.match(html,/study-os-native-shell-v184\.css\?v=184/);assert.match(html,/study-os-navigation-v182\.js\?v=182/);
- assert.match(sw,/study-os-shell-v185/);assert.ok(sw.includes("'./study-os-native-shell-v184.css?v=184'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
+ assert.match(sw,/study-os-shell-v187/);assert.ok(sw.includes("'./study-os-native-shell-v184.css?v=184'"));assert.ok(sw.includes("'./study-os-navigation-v182.js?v=182'"));
  assert.match(shell,/const VERSION = "183\.0\.0"/);
 });
 

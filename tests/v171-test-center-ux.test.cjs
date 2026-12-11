@@ -96,5 +96,5 @@ test('v171 keeps existing storage, cloud and server contracts untouched', () => 
   assert.ok(cloud.includes('pasokhBargStudyOS_v2'));
   assert.ok(config.length > 0);
   assert.ok(manifest.includes('Study OS'));
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v186 — Figma-aligned responsive design, daily motivation and account reactivation UX');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v187 — Immersive study experience, visual learning and focus soundscapes');
 });
