@@ -6,21 +6,21 @@
   "use strict";
   if (window.StudyOSAppShellV148) return;
 
-  const VERSION = "183.0.0";
+  const VERSION = "189.0.0";
   const MODULES = [
     { id: "home", path: "/", legacyId: "home", fa: "خانه", en: "Home", group: "core" },
-    { id: "test-center", path: "/test-center", legacyId: "test", fa: "مرکز آزمون", en: "Test Center", group: "study", critical: true, assets: { styles: ["./study-os-test-center-v146.css?v=167", "./study-os-test-center-v171.css?v=171", "./study-os-test-center-quiet-v179.css?v=179", "./study-os-test-center-map-v180.css?v=180"], scripts: ["./answer-sheet-core-v146.js?v=167", "./test-center-ux-v171.js?v=180", "./test-center-quiet-v179.js?v=179"] } },
-    { id: "library", path: "/library", legacyId: "library", fa: "کتابخانه", en: "Library", group: "study", assets: { styles: ["./study-os-learning-workflow-v173.css?v=173"], scripts: ["./dashboard-library-v173.js?v=173"] } },
-    { id: "timer", path: "/timer", legacyId: "stopwatch", fa: "زمان‌سنج", en: "Timer", group: "study", assets: { styles: ["./study-os-learning-workflow-v173.css?v=173"], scripts: ["./timer-module-v173.js?v=173"] } },
-    { id: "planning", path: "/planning", legacyId: "planner", fa: "برنامه‌ریزی", en: "Planning", group: "study", assets: { styles: ["./study-os-learning-workflow-v173.css?v=173"], scripts: ["./planning-module-v173.js?v=173"] } },
-    { id: "calendar", path: "/calendar", legacyId: "calendar", fa: "تقویم", en: "Calendar", group: "study", assets: { styles: ["./calendar-module-v160.css?v=160", "./study-os-learning-workflow-v173.css?v=173"], scripts: ["./calendar-module-v173.js?v=173"] } },
-    { id: "tasks", path: "/tasks", legacyId: "tasks", fa: "کارها", en: "Tasks", group: "study", assets: { styles: ["./tasks-module-v159.css?v=181", "./study-os-learning-workflow-v173.css?v=173"], scripts: ["./tasks-module-v173.js?v=181"] } },
-    { id: "review", path: "/review", legacyId: "review", fa: "مرور", en: "Review", group: "study", assets: { styles: ["./review-module-v155.css?v=155", "./study-os-analytics-review-v172.css?v=172"], scripts: ["./review-module-v172.js?v=172"] } },
-    { id: "study-assistant", path: "/study-assistant", legacyId: "assistant", fa: "دستیار مطالعه", en: "Study Assistant", group: "tools", assets: { styles: ["./assistant-module-v174.css?v=174"], scripts: ["./assistant-module-v174.js?v=174"] } },
-    { id: "reports", path: "/reports", legacyId: "reports", fa: "گزارش‌ها", en: "Reports", group: "tools", assets: { styles: ["./study-os-analytics-review-v172.css?v=172"], scripts: ["./reports-module-v172.js?v=172"] } },
-    { id: "music", path: "/music", legacyId: "music", fa: "موسیقی", en: "Music", group: "tools", assets: { styles: ["./service-modules-v174.css?v=174"], scripts: ["./music-module-v174.js?v=174"] } },
-    { id: "cloud-space", path: "/cloud", legacyId: "cloud", fa: "فضای ابری", en: "Cloud Space", group: "core", assets: { styles: ["./service-modules-v174.css?v=174"], scripts: ["./cloud-space-module-v174.js?v=174"] } },
-    { id: "management", path: "/management", legacyId: "admin", fa: "مدیریت", en: "Management", group: "core", assets: { styles: ["./service-modules-v174.css?v=174"], scripts: ["./management-module-v174.js?v=174"] } },
+    { id: "test-center", path: "/test-center", legacyId: "test", fa: "مرکز آزمون", en: "Test Center", group: "study", critical: true, assets: { styles: [], scripts: ["./answer-sheet-core-v146.js?v=167", "./test-center-ux-v171.js?v=180", "./test-center-quiet-v179.js?v=179"] } },
+    { id: "library", path: "/library", legacyId: "library", fa: "کتابخانه", en: "Library", group: "study", assets: { styles: [], scripts: ["./dashboard-library-v173.js?v=173"] } },
+    { id: "timer", path: "/timer", legacyId: "stopwatch", fa: "زمان‌سنج", en: "Timer", group: "study", assets: { styles: [], scripts: ["./timer-module-v173.js?v=173"] } },
+    { id: "planning", path: "/planning", legacyId: "planner", fa: "برنامه‌ریزی", en: "Planning", group: "study", assets: { styles: [], scripts: ["./planning-module-v173.js?v=173"] } },
+    { id: "calendar", path: "/calendar", legacyId: "calendar", fa: "تقویم", en: "Calendar", group: "study", assets: { styles: [], scripts: ["./calendar-module-v173.js?v=173"] } },
+    { id: "tasks", path: "/tasks", legacyId: "tasks", fa: "کارها", en: "Tasks", group: "study", assets: { styles: [], scripts: ["./tasks-module-v173.js?v=181"] } },
+    { id: "review", path: "/review", legacyId: "review", fa: "مرور", en: "Review", group: "study", assets: { styles: [], scripts: ["./review-module-v172.js?v=172"] } },
+    { id: "study-assistant", path: "/study-assistant", legacyId: "assistant", fa: "دستیار مطالعه", en: "Study Assistant", group: "tools", assets: { styles: [], scripts: ["./assistant-module-v174.js?v=174"] } },
+    { id: "reports", path: "/reports", legacyId: "reports", fa: "گزارش‌ها", en: "Reports", group: "tools", assets: { styles: [], scripts: ["./reports-module-v172.js?v=172"] } },
+    { id: "music", path: "/music", legacyId: "music", fa: "موسیقی", en: "Music", group: "tools", assets: { styles: [], scripts: ["./music-module-v174.js?v=174"] } },
+    { id: "cloud-space", path: "/cloud", legacyId: "cloud", fa: "فضای ابری", en: "Cloud Space", group: "core", assets: { styles: [], scripts: ["./cloud-space-module-v174.js?v=174"] } },
+    { id: "management", path: "/management", legacyId: "admin", fa: "مدیریت", en: "Management", group: "core", assets: { styles: [], scripts: ["./management-module-v174.js?v=174"] } },
     { id: "settings", path: "/settings", legacyId: "settings", fa: "تنظیمات", en: "Settings", group: "core" },
     { id: "manual-entry", path: "/manual-entry", legacyId: "manual", fa: "ثبت آزمون", en: "Manual Test Entry", group: "study", internal: true }
   ].map(item => Object.freeze(item));

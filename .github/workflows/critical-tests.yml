@@ -1,17 +1,14 @@
-name: Critical Study OS tests
-
+name: Study OS v189 clean-design and core regression tests
 on:
   pull_request:
     branches: [main]
   push:
-    branches: [main, preview/v106-neon-workspace, preview/v108-study-os-complete-redesign]
+    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
-  critical-tests:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,7 +17,20 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run sync, auth, and recovery regression tests
+      - name: Validate core JavaScript
+        run: |
+          node --check study-space-core-v122.js
+          node --check study-os-v93.js
+          node --check spatial-ui-v2.js
+          node --check study-os-app-shell-v161.js
+          node --check dashboard-v106.js
+          node --check home-dashboard-v170.js
+          node --check study-os-navigation-v182.js
+          node --check answer-sheet-core-v146.js
+          node --check cloud-sync.js
+          node --check sw.js
+          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+      - name: Core account, answer-sheet and synchronization regressions
         run: >-
           node --test
           tests/sync-merge-v1.test.cjs
@@ -31,16 +41,6 @@ jobs:
           tests/recovery-v1.test.cjs
           tests/recovery-indexeddb-v1.test.cjs
           tests/study-data-identity-v104.test.cjs
-          tests/v113-rail-topbar-cloud-save.test.cjs
-          tests/answer-sheet-core-v146.test.cjs tests/v114-ui-behavior-performance.test.cjs tests/v115-interface-repair.test.cjs tests/v118-release.test.cjs tests/v124-performance-foundation.test.cjs tests/v126-mobile-ux.test.cjs tests/v127-global-refresh.test.cjs tests/v128-mobile-native.test.cjs tests/v129-mobile-header.test.cjs tests/v130-cross-device-polish.test.cjs tests/v132-navigation-management.test.cjs tests/v134-global-header.test.cjs tests/v143-liquid-glass.test.cjs tests/v147-performance-optimization.test.cjs tests/v176-performance-optimization.test.cjs tests/v171-test-center-ux.test.cjs tests/v178-navigation-restoration.test.cjs tests/v179-test-center-quiet.test.cjs tests/v180-test-center-and-persian-ux.test.cjs tests/v181-task-timer-link.test.cjs tests/v182-native-shell.test.cjs tests/v183-mobile-navigation-repair.test.cjs tests/v184-more-panel-visibility.test.cjs tests/v185-cloud-mobile-keyboard.test.cjs tests/v186-design-management-motivation.test.cjs tests/v187-experience.test.cjs tests/v188-design-overhaul.test.cjs
-      - name: Validate Study OS dashboard, icons and offline shell
-        run: |
-          node --check dashboard-v106.js
-          node --check home-dashboard-v170.js
-          node --check spatial-ui-v2.js
-          node --check answer-sheet-core-v146.js
-          node --check study-os-navigation-v182.js
-          node --check sw.js
-          node --check cloud-sync.js
-          node --test tests/dashboard-v106.test.cjs tests/dashboard-v108.test.cjs tests/dashboard-v109.test.cjs tests/dashboard-v110.test.cjs tests/dashboard-v111.test.cjs
-          node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+          tests/answer-sheet-core-v146.test.cjs
+      - name: Single design-system contract
+        run: node --test tests/v189-design-system.test.cjs
