@@ -34,7 +34,7 @@ test('offline shell activates v189 and removes previous shell caches', () => {
  const source=fs.readFileSync(path.join(root,'sw.js'),'utf8');
  assert.match(source,/study-os-shell-v189/);
  assert.match(source,/study-os-design-v189\.css\?v=189/);
- assert.match(source,/key!==ACTIVE_CACHE/);
+ assert.match(source,/key\s*!==\s*ACTIVE_CACHE/);
  assert.doesNotMatch(source,/study-os-fieldnote-v188\.css/);
 });
 
