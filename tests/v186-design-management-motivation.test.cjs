@@ -36,7 +36,7 @@ test('v186 CSS is loaded after shell styles and precached for installed PWA user
  const html=read('index.html'),sw=read('sw.js'),shellCss=read('study-os-native-shell-v184.css');
  assert.match(html,/study-os-native-shell-v184\.css\?v=184/);
  assert.match(shellCss,/Study OS v186 — Figma-aligned responsive design layer/);
- assert.match(sw,/study-os-shell-v187/);
+ assert.match(sw,/study-os-shell-v188/);
  assert.ok(sw.includes("'./study-os-native-shell-v184.css?v=184'"));
 });
 test('Test Center map adapts to a four-column touch layout without replacing answer services',()=>{

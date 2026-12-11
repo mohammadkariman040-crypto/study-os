@@ -32,8 +32,8 @@ test('Cloud modal gives the native mobile keyboard editable, appropriately sized
 });
 
 test('the v185 service worker precaches the existing Cloud Space route assets',()=>{
-  assert.match(sw,/const ACTIVE_CACHE = 'study-os-shell-v187'/);
+  assert.match(sw,/const ACTIVE_CACHE = 'study-os-shell-v188'/);
   assert.ok(sw.includes("'./cloud-space-module-v174.js?v=174'"));
   assert.ok(sw.includes("'./service-modules-v174.css?v=174'"));
-  assert.equal(read('VERSION.txt').trim(),'Study OS v187 — Immersive study experience, visual learning and focus soundscapes');
+  assert.equal(read('VERSION.txt').trim(),'Study OS v188 — Fieldnote redesign: a radical new visual identity and responsive workspace');
 });

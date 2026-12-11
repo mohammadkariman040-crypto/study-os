@@ -7,7 +7,8 @@
 // v178: dashboard navigation keeps its selected route when reopening the workspace.
 const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
 // v187: unified visuals, focused media artwork and accessible daily quote actions.
-const ACTIVE_CACHE = 'study-os-shell-v187';
+// v188: Fieldnote visual system and independent desktop/mobile workspace layout.
+const ACTIVE_CACHE = 'study-os-shell-v188';
 // v176: Defer ordered startup scripts and prune retired route assets from the shared offline cache.
 // v175: Responsive, RTL/LTR and accessibility layer; retire duplicate legacy rail while preserving module contracts.
 // v174: Route-lazy Assistant, Music, Cloud Space and Management workspaces; preserve service-owned data and permissions.
@@ -96,6 +97,7 @@ const SHELL = [
   './study-os-responsive-v175.css?v=180',
   './study-os-native-shell-v184.css?v=184',
   './study-os-experience-v187.css?v=187',
+  './study-os-fieldnote-v188.css?v=188',
   './assets-v187/study-orbit.svg?v=187',
   './assets-v187/focus-soundscape.svg?v=187',
   './study-os-navigation-v182.js?v=182',

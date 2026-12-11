@@ -12,7 +12,7 @@ test('v187 visual layer is linked after the existing shell and versioned for the
  const experience=html.indexOf('study-os-experience-v187.css?v=187');
  assert.ok(shell>=0 && experience>shell);
  assert.match(html,/home-dashboard-v170\.js\?v=187/);
- assert.match(sw,/const ACTIVE_CACHE = 'study-os-shell-v187'/);
+ assert.match(sw,/const ACTIVE_CACHE = 'study-os-shell-v188'/);
  for(const asset of ['./study-os-experience-v187.css?v=187','./assets-v187/study-orbit.svg?v=187','./assets-v187/focus-soundscape.svg?v=187','./home-dashboard-v170.js?v=187'])assert.ok(sw.includes(asset),asset);
 });
 

@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const version = 'Study OS v187 — Immersive study experience, visual learning and focus soundscapes';
+const version = 'Study OS v188 — Fieldnote redesign: a radical new visual identity and responsive workspace';
 const dashboard = read('dashboard-v106.js');
 const html = read('index.html');
 const sw = read('sw.js');

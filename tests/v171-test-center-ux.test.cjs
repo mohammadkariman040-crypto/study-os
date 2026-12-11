@@ -96,5 +96,5 @@ test('v171 keeps existing storage, cloud and server contracts untouched', () => 
   assert.ok(cloud.includes('pasokhBargStudyOS_v2'));
   assert.ok(config.length > 0);
   assert.ok(manifest.includes('Study OS'));
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v187 — Immersive study experience, visual learning and focus soundscapes');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v188 — Fieldnote redesign: a radical new visual identity and responsive workspace');
 });
