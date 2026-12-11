@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const ROOT=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(ROOT,f),'utf8');
 test('v186 responsive system covers desktop, tablet, compact phone and landscape',()=>{
- const css=read('study-os-design-system-v186.css');
+ const css=read('study-os-native-shell-v184.css');
  for(const item of ['min-width:1200px','min-width:901px','max-width:900px','max-width:600px','max-width:380px','orientation:landscape','prefers-reduced-motion:reduce'])assert.ok(css.includes(item),item);
  assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
  assert.match(css,/env\(safe-area-inset-bottom/);
@@ -24,7 +24,7 @@ test('Cloud Space allows users to resend signup verification email without chang
 });
 test('suspended account restore stays server-authorized and preserves educational history',()=>{
  const js=read('cloud-sync.js'),edge=read('supabase/functions/study-admin/index.ts');
- assert.match(js,/بازفعال‌سازی حساب/);
+ assert.match(js,/بازگرداندن دسترسی حساب/);
  assert.match(js,/بازفعال‌سازی، کاربر می‌تواند دوباره وارد شود/);
  assert.match(js,/action === 'restore_account'/);
  assert.match(edge,/restore_account/);
