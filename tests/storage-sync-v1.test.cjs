@@ -18,7 +18,7 @@ let passed = 0;
 function check(name, fn) { test(name, () => { fn(); passed++; }); }
 
 check('recovery module is included after the application and UI layers', () => {
-  assert.ok(html.indexOf('study-os-design-v189.css?v=189') < html.indexOf('study-os-recovery-v1.js?v=1'));
+  assert.ok(html.indexOf('study-os-design-v190.css?v=189') < html.indexOf('study-os-recovery-v1.js?v=1'));
 });
 check('automatic recovery uses IndexedDB and keeps a bounded snapshot history', () => {
   assert.match(recovery, /indexedDB\.open\(DB_NAME, DB_VERSION\)/);
@@ -77,9 +77,9 @@ check('PWA shell cache identity is bumped for account/sync code', () => {
   const registrationVersion = Number((cloud.match(/sw\.js\?v=(\d+)/) || [])[1] || 0);
   assert.ok(shellVersion >= 130);
   assert.equal(registrationVersion, shellVersion);
-  assert.match(html, /cloud-sync\.js\?v=142/);
-  assert.match(sw, /cloud-sync\.js\?v=142/);
-  assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=143/);
+  assert.match(html, /cloud-sync\.js\?v=190/);
+  assert.match(sw, /cloud-sync\.js\?v=190/);
+  assert.match(cloud, /navigator\.serviceWorker\.register\(['"]\.\/sw\.js\?v=190/);
   const parsed = JSON.parse(manifest);
   assert.equal(parsed.name, 'Study OS — محیط هوشمند مطالعه و کنکور');
   assert.equal(parsed.lang, 'fa');

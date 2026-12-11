@@ -251,3 +251,8 @@ body[data-v106-route="test"]>header.answer-app-header-v63{padding:9px 12px!impor
 @media(max-width:370px){#studyOSMainNavigationV169{right:5px!important;left:5px!important;padding-inline:4px!important}#studyOSMainNavigationV169 .v169-nav-item,#studyOSMainNavigationV169 .v182-more-toggle{flex-basis:56px!important;width:56px!important;min-width:56px!important}#studyOS .v170-stat-card{gap:6px;padding:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){#studyOSMainNavigationV169 .v169-nav-item.is-active,#studyOSMainNavigationV169 .v182-more-toggle.is-active{outline:2px solid Highlight!important;outline-offset:-2px}#studyOS .scontent :where(.os-card,.card,.panel,.s174-panel){border:1px solid CanvasText!important}}
+
+/* Answer-sheet touch feedback retained in Atlas */
+body[data-v106-route="test"] #questions .daily-test-mark{opacity:.86!important}
+@media(max-width:600px){body[data-v106-route="test"] #questions .daily-test-mark{min-width:40px;min-height:40px}}
+html.sos-device-phone #questions .daily-test-mark{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}

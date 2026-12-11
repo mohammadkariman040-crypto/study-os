@@ -6,8 +6,8 @@ const vm = require('node:vm');
 
 const core = fs.readFileSync('answer-sheet-core-v146.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
-const css = fs.readFileSync('study-os-design-v189.css', 'utf8');
-const glass = fs.readFileSync('study-os-design-v189.css', 'utf8');
+const css = fs.readFileSync('study-os-design-v190.css', 'utf8');
+const glass = fs.readFileSync('study-os-design-v190.css', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
 const cloud = fs.readFileSync('cloud-sync.js', 'utf8');
 
@@ -221,12 +221,12 @@ test('daily tick controls expose their real state and remain visible on touch sc
 });
 
 test('the Test Center offline shell uses a matching versioned asset set', () => {
-  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v189'/);
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v190'/);
   assert.match(sw, /answer-sheet-core-v146\.js\?v=167/);
-  assert.match(sw, /study-os-design-v189\.css\?v=189/);
-  assert.match(html, /cloud-sync\.js\?v=142/);
-  assert.match(sw, /cloud-sync\.js\?v=142/);
-  assert.match(cloud, /register\('\.\/sw\.js\?v=143'/);
+  assert.match(sw, /study-os-design-v190\.css\?v=190/);
+  assert.match(html, /cloud-sync\.js\?v=190/);
+  assert.match(sw, /cloud-sync\.js\?v=190/);
+  assert.match(cloud, /register\('\.\/sw\.js\?v=190'/);
 });
 
 test('answer progress gives calm, scoped feedback without replacing the existing stats', () => {
