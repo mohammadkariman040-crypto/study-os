@@ -17,7 +17,7 @@ const shellBlock = sw.match(/const SHELL = \[([\s\S]*?)\n\];/);
 const cached = shellBlock ? [...shellBlock[1].matchAll(/["']([^"']+)["']/g)].map(m => m[1]) : [];
 
 test('v176 performance version marker is current while previous app-shell API aliases remain compatible', () => {
-  assert.equal(read('VERSION.txt').trim(), 'Study OS v185 — Mobile Cloud Keyboard Support (QA build)');
+  assert.equal(read('VERSION.txt').trim(), 'Study OS v186 — Figma-aligned responsive design, daily motivation and account reactivation UX');
   assert.match(shell, /window\.StudyOSAppShellV175 = window\.StudyOSAppShellV148/);
   assert.match(sw, /v176: Defer ordered startup scripts and prune retired route assets/);
   assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v185'/, 'the established shared cache namespace remains stable');

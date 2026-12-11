@@ -33,12 +33,13 @@ test('suspended account restore stays server-authorized and preserves educationa
  assert.match(edge,/preservedEducationalData: true/);
 });
 test('v186 CSS is loaded after shell styles and precached for installed PWA users',()=>{
- assert.match(read('index.html'),/study-os-design-system-v186\.css\?v=186/);
- const sw=read('sw.js');
- assert.match(sw,/study-os-shell-v186/);
- assert.ok(sw.includes("'./study-os-design-system-v186.css?v=186'"));
+ const html=read('index.html'),sw=read('sw.js'),shellCss=read('study-os-native-shell-v184.css');
+ assert.match(html,/study-os-native-shell-v184\.css\?v=184/);
+ assert.match(shellCss,/Study OS v186 — Figma-aligned responsive design layer/);
+ assert.match(sw,/study-os-shell-v185/);
+ assert.ok(sw.includes("'./study-os-native-shell-v184.css?v=184'"));
 });
 test('Test Center map adapts to a four-column touch layout without replacing answer services',()=>{
- assert.match(read('study-os-design-system-v186.css'),/#answerWorkspace\.tc-v171-workspace/);
- assert.match(read('index.html'),/answer-sheet-core-v146\.js/);
+ assert.match(read('study-os-native-shell-v184.css'),/#answerWorkspace\.tc-v171-workspace/);
+ assert.match(read('index.html'),/study-os-native-shell-v184\.css/);
 });

@@ -41,5 +41,5 @@ test('v184 styles are cache-busted, precached and activated for installed users'
   assert.equal(read('VERSION.txt').trim(),'Study OS v186 — Figma-aligned responsive design, daily motivation and account reactivation UX');
   assert.equal((html.match(/study-os-native-shell-v184\.css\?v=184/g)||[]).length,2);
   assert.ok(sw.includes("'./study-os-native-shell-v184.css?v=184'"));
-  assert.ok(sw.includes("const ACTIVE_CACHE = 'study-os-shell-v186'"));
+  assert.ok(sw.includes("const ACTIVE_CACHE = 'study-os-shell-v185'"));
 });

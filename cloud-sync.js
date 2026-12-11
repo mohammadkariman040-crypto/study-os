@@ -280,7 +280,7 @@
     return fetch(c.url + '/auth/v1/signup', { method: 'POST', headers: { apikey: c.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: password }) })
       .then(parseResponse).then(function (data) {
         byId('sosCloudPassword').value = '';
-        if (data.access_token) { state.emailVerificationPending = false; storeSession(data); return startSync(false).then(function () { note('درخواست ساخت حساب ثبت شد. پس از تأیید مدیر اصلی، اتصال دستگاه و همگام‌سازی خودکار آغاز می‌شود.'); }); }
+        if (data.access_token) { storeSession(data); return startSync(false).then(function () { state.emailVerificationPending = false; note('درخواست ساخت حساب ثبت شد. پس از تأیید مدیر اصلی، اتصال دستگاه و همگام‌سازی خودکار آغاز می‌شود.'); }); }
         state.emailVerificationPending = true;
         refreshAccountUI();
         note('درخواست ساخت حساب ثبت شد. ابتدا ایمیل را تأیید کن؛ سپس مدیر اصلی می‌تواند درخواست عضویت را بررسی کند.');
@@ -535,7 +535,7 @@
         appendAdminAction(actions, 'رد درخواست', 'reject', { accountAction: 'reject_account', userId: user.user_id }, true);
       } else if (suspended) {
         appendText(card, 'p', 'sos-admin-suspended-note', 'سوابق آموزشی این حساب حفظ شده‌اند. با بازفعال‌سازی، کاربر می‌تواند دوباره وارد شود و همگام‌سازی را ادامه دهد.');
-        appendAdminAction(actions, 'بازفعال‌سازی حساب', 'restore-account', { accountAction: 'restore_account', userId: user.user_id }, false);
+        appendAdminAction(actions, 'بازگرداندن دسترسی حساب', 'restore-account', { accountAction: 'restore_account', userId: user.user_id }, false);
       } else if (rejected) {
         appendAdminAction(actions, 'تأیید دوباره حساب', 'approve', { accountAction: 'approve_account', userId: user.user_id }, false);
       } else if (user.role !== 'admin') {

@@ -49,3 +49,121 @@ body .v134-global-topbar .os-top-actions>#v169MusicQuickAccess{display:none!impo
 @media(prefers-reduced-motion:reduce){#studyOSMainNavigationV169 *,#studyOSMainNavigationV169 *::before,#studyOSMainNavigationV169 *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){#studyOSMainNavigationV169 .v169-nav-item.is-active,#studyOSMainNavigationV169 .v182-more-toggle.is-active{border:1px solid Highlight!important}}
 @media print{#studyOSMainNavigationV169,.v182-install-app{display:none!important}}
+
+
+/* Study OS v186 — Figma-aligned responsive design layer; presentation only. */
+#studyOS{--sos-v186-radius:18px;--sos-v186-border:color-mix(in srgb,var(--os-line,#2a3851) 92%,transparent);--sos-v186-shadow:0 12px 34px rgba(2,8,22,.12);color-scheme:dark}
+#studyOS:not(.darkish){--sos-v186-shadow:0 10px 28px rgba(26,42,76,.07);color-scheme:light}
+#studyOS .scontent{box-sizing:border-box!important;width:min(100%,1640px)!important;min-width:0!important;max-width:1640px!important;margin-inline:auto!important;padding-inline:clamp(14px,2.1vw,34px)!important}
+#studyOS .scontent>*,
+#studyOS .scontent>* > *,
+#studyOS .scontent :where(section,article,header,footer,aside,form,fieldset){box-sizing:border-box;min-width:0}
+#studyOS .scontent :where(h1,h2,h3,h4,p,small,label,span,a,strong,button){overflow-wrap:break-word}
+#studyOS :where(.os-card,.card,.panel,.s174-panel,.s174-hero,.v170-focus-panel,.v170-next-panel,.v170-surface-panel){border-color:var(--sos-v186-border)}
+#studyOS .os-card,#studyOS .s174-panel,#studyOS .v170-focus-panel,#studyOS .v170-next-panel,#studyOS .v170-surface-panel{box-shadow:var(--sos-v186-shadow)}
+#studyOS :where(input:not([type=checkbox]):not([type=radio]),select,textarea){max-width:100%;min-width:0}
+#studyOS :where(button,a[href],input,select,textarea,summary):focus-visible{outline:2px solid color-mix(in srgb,var(--os-blue,#74c8ee) 76%,white)!important;outline-offset:3px!important}
+#studyOS .s174-page{gap:15px}
+#studyOS .s174-hero{border-radius:22px;background:radial-gradient(ellipse at 92% 0%,color-mix(in srgb,var(--os-purple,#a99af6) 13%,transparent),transparent 42%),linear-gradient(145deg,color-mix(in srgb,var(--os-panel-2,#1a2740) 96%,var(--os-blue,#74c8ee) 4%),var(--os-panel,#151f32))}
+#studyOS .s174-panel{border-radius:18px;background:color-mix(in srgb,var(--os-panel,#151f32) 96%,var(--os-purple,#a99af6) 4%)}
+#studyOS .s174-control{min-height:46px;border-color:var(--sos-v186-border);border-radius:12px}
+#studyOS .s174-button{min-height:44px;border-radius:12px}
+#studyOS .v170-quote{padding:13px 15px;border:1px solid var(--sos-v186-border);border-radius:16px;background:color-mix(in srgb,var(--os-panel,#151f32) 84%,transparent)}
+#studyOS .v170-quote>span{flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:color-mix(in srgb,var(--os-amber,#e8bf76) 14%,var(--os-panel-2,#1a2740))}
+#studyOS .v170-quote p{font-size:.76rem;line-height:1.9}
+#studyOS .v170-quote small{color:var(--os-purple,#a99af6);font:750 .58rem/1.3 Inter,Tahoma,sans-serif;letter-spacing:.8px}
+#studyOS .v170-surface-panel,#studyOS .v170-focus-panel,#studyOS .v170-next-panel{border-radius:20px}
+#studyOS .v170-stat-card{border-radius:16px}
+#studyOS .v170-plan-copy{overflow-wrap:break-word}
+#answerWorkspace.tc-v171-workspace .tc-v171-q-chip{border-radius:11px;font-variant-numeric:tabular-nums}
+#answerWorkspace.tc-v171-workspace .tc-v171-question-nav{scrollbar-width:thin;scroll-padding-inline:6px}
+#answerWorkspace.tc-v171-workspace .tc-v171-map-legend{padding-top:2px}
+#answerWorkspace.tc-v171-workspace #questions .question{border-radius:14px}
+#answerWorkspace.tc-v171-workspace #questions .opt{touch-action:manipulation}
+#sosCloudWorkspace .sos-cloud-workspace-shell{border-radius:23px!important;border-color:color-mix(in srgb,var(--os-line,#2a3851) 72%,transparent)!important;background:radial-gradient(ellipse at 92% 0%,rgba(111,104,202,.13),transparent 44%),linear-gradient(145deg,#17263a,#101b2c 68%,#172137)!important}
+#sosCloudPanel #sosCloudResendVerification{min-height:42px}
+#sosCloudPanel #sosCloudResendVerification[hidden]{display:none!important}
+#sosCloudPanel #sosCloudSignup,#sosCloudPanel #sosCloudResendVerification{flex:1 1 155px}
+#sosCloudAdminPanel .sos-admin-record{border-radius:15px}
+#sosCloudAdminPanel .sos-admin-record-head{align-items:center}
+#sosCloudAdminPanel .sos-admin-actions button{min-height:38px;border-radius:10px}
+#sosCloudAdminPanel .sos-admin-suspended-note{margin:0;padding:9px 11px;border-radius:11px;color:#f0c477;background:rgba(183,121,31,.11);border:1px solid rgba(183,121,31,.2);font-size:11px;line-height:1.8}
+#sosCloudAdminPanel .sos-admin-actions button[data-account-action="restore_account"]{border-color:rgba(98,211,166,.38)}
+@media(min-width:1200px){
+ #studyOS .scontent{padding-inline:clamp(28px,2.5vw,42px)!important}
+ #studyOS .study-home-v170{gap:17px}
+ #studyOS .v170-hero-grid{grid-template-columns:minmax(0,1.18fr) minmax(290px,.82fr);gap:16px}
+ #studyOS .v170-content-grid,#studyOS .v170-lower-grid{gap:16px}
+}
+@media(min-width:901px) and (max-width:1199px){
+ #studyOS .scontent{padding-inline:20px!important}
+ #studyOS .v170-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studyOS .v170-hero-grid{grid-template-columns:minmax(0,1fr) minmax(260px,.9fr)}
+ #studyOS .v170-content-grid,#studyOS .v170-lower-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studyOS .s174-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ #studyOS .scontent{width:100%!important;padding-inline:clamp(12px,3vw,20px)!important}
+ #studyOS .page-head{gap:10px;align-items:flex-start}
+ #studyOS .page-head h1,#studyOS .page-head h2{line-height:1.45}
+ #studyOS .v170-home-head{align-items:flex-start}
+ #studyOS .v170-hero-grid,#studyOS .v170-content-grid,#studyOS .v170-lower-grid{grid-template-columns:minmax(0,1fr)}
+ #studyOS .v170-next-panel{min-height:unset}
+ #studyOS .v170-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #studyOS .s174-grid{grid-template-columns:minmax(0,1fr)}
+ #studyOS .s174-hero{gap:10px}
+}
+@media(max-width:600px){
+ #studyOS .scontent{padding-inline:12px!important}
+ #studyOS .study-home-v170{gap:12px;padding-top:3px}
+ #studyOS .v170-home-head{gap:8px}
+ #studyOS .v170-home-heading h1{font-size:1.32rem;line-height:1.5}
+ #studyOS .v170-home-heading p{font-size:.68rem}
+ #studyOS .v170-head-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ #studyOS .v170-secondary-button{min-width:0;min-height:43px}
+ #studyOS .v170-focus-panel,#studyOS .v170-next-panel{border-radius:18px}
+ #studyOS .v170-focus-main{align-items:center}
+ #studyOS .v170-focus-copy{min-width:0}
+ #studyOS .v170-focus-copy>strong{font-size:clamp(1.24rem,5vw,1.55rem);white-space:normal;overflow-wrap:break-word}
+ #studyOS .v170-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #studyOS .v170-stat-card{min-height:82px;padding:9px}
+ #studyOS .v170-stat-card b{font-size:1.04rem}
+ #studyOS .v170-surface-panel{min-height:0;padding:14px}
+ #studyOS .v170-quote{gap:9px;padding:11px}
+ #studyOS .v170-quote p{font-size:.7rem}
+ #studyOS .v170-quote small{font-size:.52rem}
+ #studyOS .s174-hero{padding:15px;border-radius:18px}
+ #studyOS .s174-hero h1{font-size:1.4rem}
+ #studyOS .s174-panel{padding:14px}
+ #studyOS .s174-form-grid{grid-template-columns:minmax(0,1fr)}
+ #studyOS .s174-action-row .s174-button{flex:1 1 100%}
+ #sosCloudWorkspace{place-items:start center!important}
+ #sosCloudWorkspace .sos-cloud-workspace-shell{width:100%!important;max-height:calc(100dvh - 82px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow:auto!important}
+ #sosCloudWorkspace #sosCloudPanel{font-size:13px!important}
+ #sosCloudPanel input,#sosCloudPanel select{min-height:48px!important;font-size:16px!important}
+ #sosCloudAdminPanel .sos-admin-record-head{align-items:flex-start}
+ #sosCloudAdminPanel .sos-admin-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #sosCloudAdminPanel .sos-admin-actions button{min-width:0;white-space:normal}
+ #answerWorkspace.tc-v171-workspace .tc-v171-question-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;overflow:visible;padding:3px 1px 5px}
+ #answerWorkspace.tc-v171-workspace .tc-v171-q-chip{width:100%;height:auto;min-height:42px;flex:auto;border-radius:12px;font-size:.78rem}
+ #answerWorkspace.tc-v171-workspace .tc-v171-map-head{grid-template-columns:minmax(0,1fr) 76px}
+}
+@media(max-width:380px){
+ #studyOS .scontent{padding-inline:10px!important}
+ #studyOS .v170-stat-card{gap:6px;padding:8px}
+ #studyOS .v170-stat-card small{white-space:normal}
+ #studyOS .v170-focus-main{gap:9px}
+ #studyOS .v170-progress-ring{width:88px;height:88px}
+ #studyOS .v170-progress-ring:before{inset:6px}
+ #studyOS .v170-focus-copy>strong{font-size:1.18rem}
+ #sosCloudAdminPanel .sos-admin-actions{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px) and (orientation:landscape) and (max-height:560px){
+ #studyOS .scontent{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+ #studyOS .v170-home-head{flex-direction:row;align-items:center}
+ #studyOS .v170-head-actions{width:auto;display:flex}
+}
+@media(prefers-reduced-motion:reduce){
+ #studyOS .scontent *,#studyOS .scontent *::before,#studyOS .scontent *::after,#sosCloudWorkspace *,#studyOSMainNavigationV169 *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+
