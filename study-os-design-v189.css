@@ -47,3 +47,5 @@ body[data-v106-route="test"] #examProgressLabel{font-size:11px;color:var(--muted
 body[data-v106-route="test"] #questions .daily-test-mark.active{opacity:.86!important;color:#319b7a!important}
 html.sos-device-phone #questions .daily-test-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important}
 @media(max-width:600px){}
+
+body[data-v106-route="test"] #examProgressFill{display:block;height:100%;border-radius:99px;background:var(--blue)}
