@@ -1,3 +1,4 @@
+// v186: Figma-aligned responsive design, account recovery UX and expanded daily motivation.
 // v185: restore reliable mobile keyboard access for Cloud Space credentials.
 // v184: keep the mobile More panel collapsed until the user opens it.
 // v181: connect task IDs to timer sessions and show accumulated task study time.
@@ -5,7 +6,7 @@
 // v179: quiet Test Center controls; consolidate question notes into one toolbar action.
 // v178: dashboard navigation keeps its selected route when reopening the workspace.
 const CACHE = 'study-os-shell-v143'; // legacy cache identifier retained for existing compatibility checks
-const ACTIVE_CACHE = 'study-os-shell-v185';
+const ACTIVE_CACHE = 'study-os-shell-v186';
 // v176: Defer ordered startup scripts and prune retired route assets from the shared offline cache.
 // v175: Responsive, RTL/LTR and accessibility layer; retire duplicate legacy rail while preserving module contracts.
 // v174: Route-lazy Assistant, Music, Cloud Space and Management workspaces; preserve service-owned data and permissions.
@@ -93,6 +94,7 @@ const SHELL = [
   './study-os-navigation-v169.css?v=169',
   './study-os-responsive-v175.css?v=180',
   './study-os-native-shell-v184.css?v=184',
+  './study-os-design-system-v186.css?v=186',
   './study-os-navigation-v182.js?v=182',
   './study-os-app-shell-v161.js?v=183',
   './dashboard-v106.js?v=178',

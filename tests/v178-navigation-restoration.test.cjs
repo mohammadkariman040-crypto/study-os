@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const version = 'Study OS v185 — Mobile Cloud Keyboard Support (QA build)';
+const version = 'Study OS v186 — Figma-aligned responsive design, daily motivation and account reactivation UX';
 const dashboard = read('dashboard-v106.js');
 const html = read('index.html');
 const sw = read('sw.js');

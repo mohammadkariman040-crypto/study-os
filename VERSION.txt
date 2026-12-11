@@ -1,1 +1,1 @@
-Study OS v185 — Mobile Cloud Keyboard Support (QA build)
+Study OS v186 — Figma-aligned responsive design, daily motivation and account reactivation UX

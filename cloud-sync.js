@@ -20,7 +20,7 @@
     'plannerSubject', 'taskSubject', 'selectedGoal', 'sessionKind', 'alarmEnabled'
   ];
   var DEVICE_LOCAL_GOAL_SETTINGS = ['focusGoalModeV68'];
-  var state = { session: null, syncing: false, dirty: false, applying: false, panelOpen: false, installPrompt: null, poll: null, pollCount: 0, localRevision: 0, lastLocalChangeAt: 0, queuedRemote: null, realtime: null, realtimeReady: false, realtimeTopic: null, joinRef: null, heartbeat: null, reconnectTimer: null, reconnectAttempt: 0, stopRealtime: false, syncRetryTimer: null, syncRetryAttempt: 0, startupRetryTimer: null, startupRetryAttempt: 0, deviceHeartbeatTimer: null, adminRefreshTimer: null, adminRefreshDebounceTimer: null, approvalCheckTimer: null, profile: null, deviceKey: null, currentDeviceId: null, deviceAccessRevoked: false, adminUsers: [], adminDevices: [], adminTab: 'accounts' };
+  var state = { session: null, syncing: false, dirty: false, applying: false, panelOpen: false, installPrompt: null, poll: null, pollCount: 0, localRevision: 0, lastLocalChangeAt: 0, queuedRemote: null, realtime: null, realtimeReady: false, realtimeTopic: null, joinRef: null, heartbeat: null, reconnectTimer: null, reconnectAttempt: 0, stopRealtime: false, syncRetryTimer: null, syncRetryAttempt: 0, startupRetryTimer: null, startupRetryAttempt: 0, deviceHeartbeatTimer: null, adminRefreshTimer: null, adminRefreshDebounceTimer: null, approvalCheckTimer: null, profile: null, deviceKey: null, currentDeviceId: null, deviceAccessRevoked: false, adminUsers: [], adminDevices: [], adminTab: 'accounts', emailVerificationPending: false };
 
   function byId(id) { return document.getElementById(id); }
   function readJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; } }
@@ -175,7 +175,7 @@
     if (el) { el.textContent = msg; el.className = 'sos-cloud-note' + (isError ? ' error' : ''); }
   }
   function setBusy(busy) {
-    ['sosCloudSignup','sosCloudLogin','sosCloudSyncNow','sosCloudSaveConfig'].forEach(function (id) {
+    ['sosCloudSignup','sosCloudLogin','sosCloudResendVerification','sosCloudSyncNow','sosCloudSaveConfig'].forEach(function (id) {
       var el = byId(id); if (el) el.disabled = !!busy;
     });
   }
@@ -280,16 +280,30 @@
     return fetch(c.url + '/auth/v1/signup', { method: 'POST', headers: { apikey: c.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: password }) })
       .then(parseResponse).then(function (data) {
         byId('sosCloudPassword').value = '';
-        if (data.access_token) { storeSession(data); return startSync(false).then(function () { note('درخواست ساخت حساب ثبت شد. پس از تأیید مدیر اصلی، اتصال دستگاه و همگام‌سازی خودکار آغاز می‌شود.'); }); }
-        note('درخواست ساخت حساب ثبت شد. ایمیل را تأیید کن؛ پس از آن مدیر اصلی باید حساب را تأیید کند.');
+        if (data.access_token) { state.emailVerificationPending = false; storeSession(data); return startSync(false).then(function () { note('درخواست ساخت حساب ثبت شد. پس از تأیید مدیر اصلی، اتصال دستگاه و همگام‌سازی خودکار آغاز می‌شود.'); }); }
+        state.emailVerificationPending = true;
+        refreshAccountUI();
+        note('درخواست ساخت حساب ثبت شد. ابتدا ایمیل را تأیید کن؛ سپس مدیر اصلی می‌تواند درخواست عضویت را بررسی کند.');
         return null;
       });
+  }
+  function resendVerification() {
+    var c = getConfig(), email = (byId('sosCloudEmail').value || '').trim();
+    if (!email) return Promise.reject(new Error('ابتدا ایمیل حساب را وارد کن.'));
+    return fetch(c.url + '/auth/v1/resend', {
+      method: 'POST',
+      headers: { apikey: c.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type: 'signup', email: email })
+    }).then(parseResponse).then(function () {
+      note('درخواست ارسال دوبارهٔ ایمیل تأیید ثبت شد. صندوق ورودی و پوشهٔ هرزنامه را بررسی کن.');
+      return true;
+    });
   }
   function login() {
     var c = getConfig(), email = (byId('sosCloudEmail').value || '').trim(), password = byId('sosCloudPassword').value;
     if (!email || !password) return Promise.reject(new Error('ایمیل و گذرواژه را وارد کن.'));
     return fetch(c.url + '/auth/v1/token?grant_type=password', { method: 'POST', headers: { apikey: c.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, password: password }) })
-      .then(parseResponse).then(function (data) { byId('sosCloudPassword').value = ''; storeSession(data); return startSync(true); });
+      .then(parseResponse).then(function (data) { state.emailVerificationPending = false; byId('sosCloudPassword').value = ''; storeSession(data); return startSync(true); });
   }
   function currentUserId() { var s = getSession(); return s && s.user && s.user.id; }
   function edgeRequest(action, extra) {
@@ -520,7 +534,8 @@
         appendAdminAction(actions, 'تأیید حساب', 'approve', { accountAction: 'approve_account', userId: user.user_id }, false);
         appendAdminAction(actions, 'رد درخواست', 'reject', { accountAction: 'reject_account', userId: user.user_id }, true);
       } else if (suspended) {
-        appendAdminAction(actions, 'بازگرداندن دسترسی حساب', 'restore-account', { accountAction: 'restore_account', userId: user.user_id }, false);
+        appendText(card, 'p', 'sos-admin-suspended-note', 'سوابق آموزشی این حساب حفظ شده‌اند. با بازفعال‌سازی، کاربر می‌تواند دوباره وارد شود و همگام‌سازی را ادامه دهد.');
+        appendAdminAction(actions, 'بازفعال‌سازی حساب', 'restore-account', { accountAction: 'restore_account', userId: user.user_id }, false);
       } else if (rejected) {
         appendAdminAction(actions, 'تأیید دوباره حساب', 'approve', { accountAction: 'approve_account', userId: user.user_id }, false);
       } else if (user.role !== 'admin') {
@@ -602,8 +617,8 @@
       var action = target.dataset.accountAction;
       if (action === 'reject_account' && !window.confirm('درخواست عضویت این حساب رد شود؟')) return;
       if (action === 'suspend_account' && !window.confirm('دسترسی این حساب قطع شود؟ اطلاعات آزمون و مطالعه حذف نمی‌شوند و بعداً می‌توانی دسترسی را بازگردانی.')) return;
-      if (action === 'restore_account' && !window.confirm('دسترسی این حساب دوباره فعال شود؟')) return;
-      edgeRequest(action, { userId: target.dataset.userId }).then(function () { note(action === 'approve_account' ? 'حساب تأیید شد.' : action === 'suspend_account' ? 'دسترسی حساب قطع شد؛ اطلاعات آموزشی حفظ شده‌اند.' : action === 'restore_account' ? 'دسترسی حساب بازگردانده شد.' : 'درخواست حساب رد شد.'); return refreshAdminAccounts(); })
+      if (action === 'restore_account' && !window.confirm('دسترسی این حساب دوباره فعال شود؟ سوابق آموزشی حذف نمی‌شوند و کاربر پس از ورود دوباره می‌تواند همگام‌سازی را ادامه دهد.')) return;
+      edgeRequest(action, { userId: target.dataset.userId }).then(function () { note(action === 'approve_account' ? 'حساب تأیید شد.' : action === 'suspend_account' ? 'دسترسی حساب قطع شد؛ اطلاعات آموزشی حفظ شده‌اند.' : action === 'restore_account' ? 'حساب دوباره فعال شد؛ کاربر می‌تواند دوباره وارد شود.' : 'درخواست حساب رد شد.'); return refreshAdminAccounts(); })
         .catch(function (e) { note('تغییر وضعیت حساب انجام نشد: ' + e.message, true); });
     }
   }
@@ -1132,9 +1147,11 @@
     if (login) login.hidden = logged;
     if (signup) signup.hidden = logged;
     if (sync) sync.hidden = !(logged && state.profile && state.profile.approved === true && state.profile.access_suspended !== true && state.currentDeviceId && !state.deviceAccessRevoked);
+    var resend = byId('sosCloudResendVerification');
+    if (resend) resend.hidden = logged;
     if (devices) devices.hidden = !(logged && state.profile && state.profile.approved === true && state.profile.access_suspended !== true);
     if (adminPanel) adminPanel.hidden = !(logged && state.profile && state.profile.role === 'admin' && state.profile.approved === true && state.profile.access_suspended !== true);
-    if (logged && state.profile && state.profile.access_suspended === true) setStatus('دسترسی حساب تعلیق شده', 'error');
+    if (logged && state.profile && state.profile.access_suspended === true) { setStatus('دسترسی حساب تعلیق شده', 'error'); note('دسترسی این حساب تعلیق شده است. سوابق آموزشی حذف نشده‌اند؛ فقط مدیر اصلی می‌تواند دسترسی را بازگردانی کند.', true); }
     else if (logged && state.profile && state.profile.approved !== true) setStatus(state.profile.approval_status === 'rejected' ? 'درخواست رد شده' : 'در انتظار تأیید مدیر', 'warn');
     else if (logged) setStatus('حساب متصل', 'ok'); else setStatus('فقط روی این دستگاه', 'idle');
   }
@@ -1260,7 +1277,7 @@
       '<label for="sosCloudUrl">نشانی پروژهٔ Supabase</label><input id="sosCloudUrl" inputmode="url" autocomplete="url" placeholder="https://your-project.supabase.co">' +
       '<label for="sosCloudKey">کلید عمومی (anon / publishable)</label><input id="sosCloudKey" type="password" autocomplete="off" placeholder="کلید عمومی پروژه">' +
       '<div class="sos-cloud-actions"><button id="sosCloudSaveConfig" type="button">ذخیرهٔ تنظیمات پروژه</button><button id="sosInstallApp" type="button" class="secondary">افزودن به صفحهٔ اصلی</button></div>' +
-      '<div id="sosCloudAuthFields"><label for="sosCloudEmail">ایمیل حساب</label><input id="sosCloudEmail" type="email" autocomplete="username" placeholder="ایمیل حساب"><label for="sosCloudPassword">گذرواژه</label><input id="sosCloudPassword" type="password" autocomplete="current-password" placeholder="گذرواژه"><div class="sos-cloud-actions"><button id="sosCloudLogin" type="button">ورود</button><button id="sosCloudSignup" type="button" class="secondary">درخواست ساخت حساب</button><span class="sos-cloud-small" id="sosCloudInviteOnly">ساخت حساب پس از ثبت درخواست و تأیید مدیر اصلی فعال می‌شود.</span></div></div>' +
+      '<div id="sosCloudAuthFields"><label for="sosCloudEmail">ایمیل حساب</label><input id="sosCloudEmail" type="email" autocomplete="username" placeholder="ایمیل حساب"><label for="sosCloudPassword">گذرواژه</label><input id="sosCloudPassword" type="password" autocomplete="current-password" placeholder="گذرواژه"><div class="sos-cloud-actions"><button id="sosCloudLogin" type="button">ورود</button><button id="sosCloudSignup" type="button" class="secondary">درخواست ساخت حساب</button><button id="sosCloudResendVerification" type="button" class="secondary" hidden>ارسال دوبارهٔ ایمیل تأیید</button><span class="sos-cloud-small" id="sosCloudInviteOnly">ساخت حساب پس از ثبت درخواست و تأیید مدیر اصلی فعال می‌شود.</span></div></div>' +
       '<div class="sos-cloud-actions"><button id="sosCloudSyncNow" type="button" hidden>همگام‌سازی همین حالا</button><button id="sosCloudLogout" type="button" class="secondary" hidden>خروج از حساب</button></div>' +
       '<section id="sosCloudDevicesPanel" class="sos-cloud-section" hidden><h4>دستگاه‌های این حساب · حداکثر ۳</h4><div id="sosCloudDeviceList"></div></section>' +
       '<section id="sosCloudAdminPanel" class="sos-cloud-section sos-cloud-admin-v99" hidden>' +
@@ -1281,7 +1298,8 @@
     byId('sosCloudClose').onclick = function () { showPanel(false); };
     byId('sosCloudSaveConfig').onclick = function () { try { saveConfig(); } catch (e) { note(e.message, true); } };
     byId('sosCloudLogin').onclick = function () { setBusy(true); login().catch(function (e) { note('ورود انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
-    byId('sosCloudSignup').onclick = function () { setBusy(true); signup().catch(function (e) { note('ثبت درخواست انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
+    byId('sosCloudResendVerification').onclick = function () { setBusy(true); resendVerification().catch(function (e) { note('ارسال ایمیل تأیید انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
+     byId('sosCloudSignup').onclick = function () { setBusy(true); signup().catch(function (e) { note('ثبت درخواست انجام نشد: ' + e.message, true); }).then(function () { setBusy(false); }); };
     byId('sosCloudDeviceList').addEventListener('click', handleAccountPanelClick);
     byId('sosCloudAdminPanel').addEventListener('click', handleAccountPanelClick);
     byId('sosCloudAdminSearch').addEventListener('input', function () { renderAdminAccounts(state.adminUsers, state.adminDevices); });

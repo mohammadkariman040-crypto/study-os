@@ -111,10 +111,57 @@
       ["امروز فقط قدم بعدی را روشن کن.", "Make the next step clear today."],
       ["یادگیری عمیق، از توجه به یک مسئله آغاز می‌شود.", "Deep learning begins by giving one problem your attention."],
       ["قرار نیست همه‌چیز را یک‌باره انجام بدهی.", "You do not have to do everything at once."],
-      ["هر بار که برمی‌گردی و ادامه می‌دهی، قوی‌تر می‌شوی.", "Every time you return and continue, you grow stronger."]
+      ["هر بار که برمی‌گردی و ادامه می‌دهی، قوی‌تر می‌شوی.", "Every time you return and continue, you grow stronger."],
+      ["یک شروع کوچک می‌تواند مسیر یک روز را تغییر دهد.", "A small beginning can change the direction of a day."],
+      ["برای فهمیدن، گاهی یک پرسش خوب از ده پاسخ سریع ارزشمندتر است.", "One thoughtful question can be worth more than ten quick answers."],
+      ["اشتباه، پایان یادگیری نیست؛ بخشی از نقشهٔ آن است.", "A mistake is not the end of learning; it is part of its map."],
+      ["به‌جای عجله، به هر مسئله فرصت روشن‌شدن بده.", "Give each problem room to become clear instead of rushing."],
+      ["پیشرفت را با دیروز خودت بسنج، نه با مسیر دیگران.", "Measure progress against yesterday, not someone else's path."],
+      ["تمرکز از انتخاب یک کار روشن در همین لحظه شروع می‌شود.", "Focus begins by choosing one clear task for this moment."],
+      ["استراحت آگاهانه به ذهن فرصت می‌دهد آموخته‌ها را مرتب کند.", "Intentional rest gives the mind room to organize what it has learned."],
+      ["هر بار که چیزی را توضیح می‌دهی، فهمت را عمیق‌تر می‌کنی.", "Each time you explain an idea, you deepen your understanding."],
+      ["اگر راهی جواب نداد، روش را عوض کن؛ ارزش هدفت را نه.", "When an approach fails, change the method, not the value of the goal."],
+      ["امروز لازم نیست کامل باشد؛ کافی است یک قدم واقعی برداری.", "Today does not need to be perfect; one real step is enough."],
+      ["کنجکاوی را حفظ کن؛ یادگیری با دیدن چیزهای تازه زنده می‌ماند.", "Protect your curiosity; learning stays alive through discovery."],
+      ["یک مبحث سخت را به پرسش‌های کوچک‌تر تقسیم کن.", "Break a difficult topic into smaller, answerable questions."],
+      ["پایداری یعنی بعد از مکث، دوباره با انتخاب خودت ادامه بدهی.", "Consistency means choosing to return after a pause."],
+      ["به کیفیت توجهت اهمیت بده، نه فقط به مدت زمان مطالعه.", "Value the quality of your attention, not only the hours studied."],
+      ["هر صفحه می‌تواند ایده‌ای تازه به دانسته‌هایت اضافه کند.", "Every page can add a new idea to what you know."],
+      ["یادداشت کوتاه امروز، می‌تواند مرور فردا را آسان‌تر کند.", "A brief note today can make tomorrow's review easier."],
+      ["وقتی حواست پرت شد، بدون سرزنش دوباره به کار برگرد.", "When attention wanders, return to the task without blame."],
+      ["هدف روشن، تصمیم بعدی را ساده‌تر می‌کند.", "A clear purpose makes the next decision easier."],
+      ["یادگیری مسابقه نیست؛ ساختن توانایی در طول زمان است.", "Learning is not a race; it is a skill built over time."],
+      ["برای پرسیدن سؤال‌های بهتر، به خودت زمان بده.", "Give yourself time to ask better questions."],
+      ["کارهای کوچکِ انجام‌شده، پایهٔ تغییرهای بزرگ‌اند.", "Small completed actions are the foundation of meaningful change."],
+      ["فهم عمیق از ارتباط‌دادن ایده‌ها به یکدیگر شکل می‌گیرد.", "Deep understanding grows by connecting ideas."],
+      ["یک بار دیگر مرورکردن، می‌تواند جزئیات مهمی را آشکار کند.", "One more thoughtful review can reveal important details."],
+      ["لازم نیست همهٔ مسیر را ببینی؛ قدم بعدی را پیدا کن.", "You do not need to see the whole path; find the next step."],
+      ["هر روز می‌توانی روشی بهتر برای یادگرفتن کشف کنی.", "Each day is a chance to discover a better way to learn."],
+      ["به ذهن فرصت بده تا میان اطلاعات، ارتباط پیدا کند.", "Give your mind time to find connections between information."],
+      ["پیشرفت آرام هم پیشرفت است؛ آن را نادیده نگیر.", "Quiet progress is still progress; do not overlook it."],
+      ["وقتی مسئله‌ای دشوار است، کنجکاوی را جایگزین ترس کن.", "When a problem is difficult, let curiosity replace fear."],
+      ["اول بفهم، بعد حفظ کن؛ معنا ماندگارتر از تکرار تنهاست.", "Understand first, then memorize; meaning lasts longer than repetition alone."],
+      ["یک برنامهٔ قابل‌اجرا از برنامه‌ای شلوغ و ناتمام بهتر است.", "A workable plan is better than an overloaded, unfinished plan."],
+      ["هر جلسهٔ مطالعه را با یک هدف کوچک و مشخص آغاز کن.", "Begin each study session with one small, specific goal."],
+      ["از خودت انتظار یادگیری داشته باش، نه بی‌نقص‌بودن.", "Expect learning from yourself, not perfection."],
+      ["پرسش‌های امروز، پایهٔ پاسخ‌های دقیق‌تر فردا هستند.", "Today's questions are the foundation of tomorrow's clearer answers."],
+      ["وقتی چیزی را نمی‌فهمی، همان‌جا نقطهٔ شروع کشف است.", "Not understanding something can be the starting point of discovery."],
+      ["زمانی را برای مرور بگذار تا دانسته‌هایت پیوند بخورند.", "Make room for review so your knowledge can connect."],
+      ["ذهن با تمرین و بازخورد، راه‌های تازه می‌سازد.", "With practice and feedback, the mind builds new paths."],
+      ["به یک قدم خوب اجازه بده جای انتظار برای شرایط بی‌نقص را بگیرد.", "Let one good step replace waiting for perfect conditions."],
+      ["گاهی بهترین تصمیم، ساده‌ترکردن فهرست کارهاست.", "Sometimes the best decision is to simplify the task list."],
+      ["چیزی را که امروز یاد گرفتی، با زبان خودت توضیح بده.", "Explain something you learned today in your own words."],
+      ["مسیر تو با انتخاب‌های کوچک و تکرارشونده ساخته می‌شود.", "Your path is shaped by small choices repeated over time."],
+      ["هر مکثی می‌تواند فرصتی برای تنظیم دوبارهٔ مسیر باشد.", "A pause can be an opportunity to realign your direction."],
+      ["به جای چندکارگی، یک کار را با توجه کامل انجام بده.", "Give one task your full attention instead of multitasking."],
+      ["یادگیری خوب هم به تلاش نیاز دارد و هم به مهربانی با خود.", "Good learning needs both effort and patience with yourself."],
+      ["امروز را به فرصتی برای فهمیدن یک چیز تازه تبدیل کن.", "Make today an opportunity to understand one new thing."],
+      ["به کنجکاوی‌ات اعتماد کن و پاسخ را قدم‌به‌قدم پیدا کن.", "Trust your curiosity and work toward the answer step by step."]
     ];
-    const day = dateObject(today).getDate() + dateObject(today).getMonth() * 31;
-    return quotes[day % quotes.length][isFa() ? 0 : 1];
+    const date = dateObject(today);
+    const start = new Date(date.getFullYear(), 0, 1, 12, 0, 0);
+    const dayOfYear = Math.floor((date.getTime() - start.getTime()) / 86400000);
+    return quotes[dayOfYear % quotes.length][isFa() ? 0 : 1];
   }
   function nextAction(model) {
     const timer = model.timer;
@@ -227,7 +274,7 @@
         <article class="v170-surface-panel"><header class="v170-section-header"><div><span class="v170-eyebrow">UP NEXT</span><h2>${tr("رویدادهای پیش‌رو", "Coming up")}</h2><small>${tr("دو هفتهٔ آینده", "Next two weeks")}</small></div><button type="button" class="v170-link-button" data-v170-route="calendar">${tr("تقویم", "Calendar")} ←</button></header><div class="v170-event-list">${events}</div></article>
       </section>
       <section class="v170-quick-start"><div><span class="v170-eyebrow">QUICK START</span><h2>${tr("شروع سریع مطالعه", "Start studying quickly")}</h2><p>${tr("درس را انتخاب کن؛ زمان‌سنج آماده است.", "Choose a subject and the timer is ready.")}</p></div><div class="v170-subject-list">${subjects || `<button type="button" class="v170-subject-chip" data-v170-start-subject="${escapeHTML(tr("عمومی", "General"))}">${tr("عمومی", "General")}</button>`}</div></section>
-      <footer class="v170-quote"><span>✦</span><p>${escapeHTML(quoteFor(model.today))}</p><small>STUDY OS</small></footer>
+      <footer class="v170-quote"><span>✦</span><p>${escapeHTML(quoteFor(model.today))}</p><small>${tr("جملهٔ امروز", "DAILY NOTE")}</small></footer>
       <div class="v170-live-announcement" aria-live="polite" data-v170-announcement></div>`;
     bind();
   }
