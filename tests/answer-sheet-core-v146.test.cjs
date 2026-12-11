@@ -6,8 +6,8 @@ const vm = require('node:vm');
 
 const core = fs.readFileSync('answer-sheet-core-v146.js', 'utf8');
 const html = fs.readFileSync('index.html', 'utf8');
-const css = fs.readFileSync('study-os-test-center-v146.css', 'utf8');
-const glass = fs.readFileSync('study-os-liquid-glass-v145.css', 'utf8');
+const css = fs.readFileSync('study-os-design-v189.css', 'utf8');
+const glass = fs.readFileSync('study-os-design-v189.css', 'utf8');
 const sw = fs.readFileSync('sw.js', 'utf8');
 const cloud = fs.readFileSync('cloud-sync.js', 'utf8');
 
@@ -215,15 +215,15 @@ test('daily tick controls expose their real state and remain visible on touch sc
   assert.match(css, /:focus-visible/);
   const shell = fs.readFileSync('study-os-app-shell-v161.js', 'utf8');
   assert.doesNotMatch(html, /<script[^>]+src=[\"']\.\/answer-sheet-core-v146\.js\?v=167/);
-  assert.match(shell, /study-os-test-center-v146\.css\?v=167/);
+  assert.match(shell, /styles:\s*\[\].*scripts:.*answer-sheet-core-v146\.js/);
   assert.match(shell, /answer-sheet-core-v146\.js\?v=167/);
   assert.doesNotMatch(glass, /study-os-test-center-v146\.css/, 'Test Center styles must not be imported globally');
 });
 
 test('the Test Center offline shell uses a matching versioned asset set', () => {
-  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v188'/);
+  assert.match(sw, /const ACTIVE_CACHE = 'study-os-shell-v189'/);
   assert.match(sw, /answer-sheet-core-v146\.js\?v=167/);
-  assert.match(sw, /study-os-test-center-v146\.css\?v=167/);
+  assert.match(sw, /study-os-design-v189\.css\?v=189/);
   assert.match(html, /cloud-sync\.js\?v=142/);
   assert.match(sw, /cloud-sync\.js\?v=142/);
   assert.match(cloud, /register\('\.\/sw\.js\?v=143'/);
