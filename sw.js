@@ -124,9 +124,7 @@ const SHELL = [
   './review-module-v155.css?v=155',
   './study-os-navigation-v138.js?v=138',
   './study-os-v115-repair.js?v=115',
-  './assets-v106/hero-v110.svg',
-  './assets-v187/study-orbit.svg?v=187',
-  './assets-v187/focus-soundscape.svg?v=187'
+  './assets-v106/hero-v110.svg'
 ];
 
 // Old route renderers are retained in the source tree for compatibility/reference,
