@@ -1,4 +1,4 @@
-name: Study OS v189 clean-design and core regression tests
+name: Study OS v190 clean-design and core regression tests
 on:
   pull_request:
     branches: [main]
@@ -43,4 +43,4 @@ jobs:
           tests/study-data-identity-v104.test.cjs
           tests/answer-sheet-core-v146.test.cjs
       - name: Single design-system contract
-        run: node --test tests/v189-design-system.test.cjs
+        run: node --test tests/v190-design-system.test.cjs
