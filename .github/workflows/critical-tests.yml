@@ -1,4 +1,4 @@
-name: Study OS v190 clean-design and core regression tests
+name: Study OS v191 PRISM design and core regression tests
 on:
   pull_request:
     branches: [main]
@@ -24,6 +24,7 @@ jobs:
           node --check spatial-ui-v2.js
           node --check study-os-app-shell-v161.js
           node --check dashboard-v106.js
+          node --check study-os-redesign-v191.js
           node --check home-dashboard-v170.js
           node --check study-os-navigation-v182.js
           node --check answer-sheet-core-v146.js
@@ -42,5 +43,5 @@ jobs:
           tests/recovery-indexeddb-v1.test.cjs
           tests/study-data-identity-v104.test.cjs
           tests/answer-sheet-core-v146.test.cjs
-      - name: Single design-system contract
-        run: node --test tests/v190-design-system.test.cjs
+      - name: Prism design and embedded Test Center contracts
+        run: node --test tests/v190-design-system.test.cjs tests/v191-prism-redesign.test.cjs
