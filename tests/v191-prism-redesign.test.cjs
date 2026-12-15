@@ -43,7 +43,7 @@ test('Test Center stays inside the Study OS workspace and retains its original a
   assert.match(js, /function mountTestCenter\(\)/);
   assert.match(js, /function restoreTestCenter\(\)/);
   assert.match(css, /#studyOS #sPanel>\.v191-test-center-workspace/);
-  assert.ok(html.includes('answer-sheet-core-v146.js'));
+  assert.ok(read('study-os-app-shell-v161.js').includes('answer-sheet-core-v146.js'));
 });
 
 test('the v191 app shell and cloud worker use the same cache generation', () => {
