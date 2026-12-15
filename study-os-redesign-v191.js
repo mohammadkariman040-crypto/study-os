@@ -84,6 +84,12 @@
       '<div class="v191-theme-card-head"><span aria-hidden="true">◈</span><div><b>' + title + '</b><small>' + subtitle + '</small></div></div>' +
       '<div class="v191-theme-list" role="group" aria-label="' + title + '">' + options + '</div>';
     grid.appendChild(card);
+    const legacyThemeButton = document.querySelector('#sPanel [data-v108-setting="theme"]');
+    if (legacyThemeButton && !legacyThemeButton.hasAttribute("data-v191-theme-entry")) {
+      legacyThemeButton.setAttribute("data-v108-setting", "palette");
+      legacyThemeButton.setAttribute("data-v191-theme-entry", "");
+      legacyThemeButton.addEventListener("click", () => card.scrollIntoView({ behavior: "smooth", block: "center" }));
+    }
   }
 
   function buildHero() {
@@ -178,11 +184,13 @@
   }
 
   function updateClock() {
+    const timeText = new Date().toLocaleTimeString(isFa() ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", hour12: false });
+    const dateText = new Date().toLocaleDateString(isFa() ? "fa-IR" : "en-US", { weekday: "short", month: "short", day: "numeric" });
     document.querySelectorAll("[data-v191-clock]").forEach(node => {
-      node.textContent = new Date().toLocaleTimeString(isFa() ? "fa-IR" : "en-US", { hour: "2-digit", minute: "2-digit", hour12: false });
+      if (node.textContent !== timeText) node.textContent = timeText;
     });
     document.querySelectorAll("[data-v191-date]").forEach(node => {
-      node.textContent = new Date().toLocaleDateString(isFa() ? "fa-IR" : "en-US", { weekday: "short", month: "short", day: "numeric" });
+      if (node.textContent !== dateText) node.textContent = dateText;
     });
   }
 
