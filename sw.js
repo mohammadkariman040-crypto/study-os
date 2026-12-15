@@ -1,15 +1,15 @@
 /* Study OS v190 — one clean app shell; previous caches are retired on activation. */
-const CACHE = 'study-os-shell-v190';
-const ACTIVE_CACHE = 'study-os-shell-v190';
+const CACHE = 'study-os-shell-v191';
+const ACTIVE_CACHE = 'study-os-shell-v191';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest?v=120',
-  './study-os-design-v190.css?v=190',
+  './study-os-design-v191.css?v=191',
   './study-os-four-drops.svg?v=120',
   './favicon-v106.svg?v=120',
   './apple-touch-icon.png?v=120',
-  './cloud-sync.js?v=190',
+  './cloud-sync.js?v=191',
   './study-space-core-v122.js?v=181',
   './study-os-ui-late-v122.js?v=122',
   './study-os-recovery-v1.js?v=1',
@@ -17,6 +17,7 @@ const SHELL = [
   './spatial-ui-v2.js?v=147',
   './study-os-app-shell-v161.js?v=183',
   './dashboard-v106.js?v=178',
+  './study-os-redesign-v191.js?v=191',
   './home-dashboard-v170.js?v=187',
   './study-os-navigation-v138.js?v=138',
   './study-os-navigation-v182.js?v=182',
