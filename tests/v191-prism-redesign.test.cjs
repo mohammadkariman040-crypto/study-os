@@ -68,3 +68,12 @@ test('all existing application modules remain registered', () => {
   ]) assert.ok(source.includes(script), 'missing functional module: ' + script);
   assert.match(read('VERSION.txt'), /Study OS v191/);
 });
+
+test('main navigation remains pointer-interactive', () => {
+  const css = read('study-os-design-v191.css');
+  assert.doesNotMatch(css, /#studyOSMainNavigationV169\s*\{[^}]*pointer-events\s*:\s*none\s*!important/i);
+  assert.doesNotMatch(css, /#studyOSMainNavigationV169\s+\.v169-nav-item\s*\{[^}]*pointer-events\s*:\s*none\s*!important/i);
+  const nav = read('study-os-navigation-v182.js');
+  assert.match(nav, /button\.addEventListener\('click'/);
+  assert.match(nav, /api\.navigate\(target/);
+});
