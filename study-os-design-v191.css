@@ -525,8 +525,7 @@ body>.v134-global-topbar .os-top-actions [id*="LanguageToggle"]{
 #studyOS .os-save{display:none!important}
 #studyOS .os-main{padding-top:0!important}
 #studyOS .scontent{padding-top:20px!important}
-#studyOSMainNavigationV169{pointer-events:none!important}
-#studyOSMainNavigationV169 .v169-nav-item{pointer-events:none!important}
+/* v192: keep the canonical navigation and its route buttons interactive. */
 
 /* Home hero: the main visual identity of Study OS. */
 #studyOS .study-home-v170{display:flex;flex-direction:column;gap:18px;max-width:100%;padding:0 0 20px}
